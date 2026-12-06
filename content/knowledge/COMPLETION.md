@@ -61,7 +61,7 @@ A record is complete only when all fields are substantively authored in EN/RU/UK
 | `minor-swords-five` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-swords-six` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-swords-seven` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
-| `minor-swords-eight` | — | — | — | 0/8 | — | — | — | — | — | not started |
+| `minor-swords-eight` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-swords-nine` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-swords-ten` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-swords-page` | — | — | — | 0/8 | — | — | — | — | — | not started |

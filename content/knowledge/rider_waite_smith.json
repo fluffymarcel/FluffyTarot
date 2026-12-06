@@ -21882,6 +21882,375 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-eight",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-eight",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "eight",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Eight of Swords",
+        "ru": "Восьмёрка Мечей",
+        "uk": "Вісімка Мечів"
+      },
+      "archetype": {
+        "en": "The constrained witness: fear and limited options can reinforce one another, yet careful attention may reveal a next move without denying real barriers.",
+        "ru": "Скованная свидетельница: страх и ограниченные варианты усиливают друг друга, но внимательный взгляд может найти следующий шаг, не отрицая реальных преград.",
+        "uk": "Скута свідкиня: страх і обмежені варіанти посилюють одне одного, та уважний погляд може виявити наступний крок, не заперечуючи реальних перешкод."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "perceived restriction",
+            "fear",
+            "narrow choices",
+            "avoidance"
+          ],
+          "ru": [
+            "ощущение ограничения",
+            "страх",
+            "узкий выбор",
+            "избегание"
+          ],
+          "uk": [
+            "відчуття обмеження",
+            "страх",
+            "вузький вибір",
+            "уникання"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Fear, incomplete information or actual constraints can make choices feel narrower; identify what is fixed and where agency remains.",
+          "ru": "Страх, нехватка сведений или реальные ограничения сужают выбор; выясните, что неизменно и где остаётся возможность действовать.",
+          "uk": "Страх, брак відомостей чи реальні обмеження звужують вибір; з’ясуйте, що незмінне і де лишається простір дії."
+        },
+        "detailedMeaning": {
+          "en": "A blindfolded, loosely bound woman stands inside a ring of eight swords; a castle lies at a distance and the ground around her appears wet. The blades surround her but do not touch her body, while the bindings and blindfold restrict movement and sight. This image holds two truths at once: danger or external limits may be real, and fear can make available routes hard to notice. The card asks for a careful inventory, not forced optimism. Seek safe help, test one small option and do not blame yourself for constraints imposed by others or circumstance.",
+          "ru": "Женщина с повязкой на глазах и неплотными путами стоит внутри круга из восьми мечей; вдали виден замок, земля кажется влажной. Клинки окружают её, но не касаются тела; путы и повязка ограничивают движение и обзор. Здесь важны обе правды: опасность или внешние запреты могут быть реальными, а страх затрудняет поиск доступного пути. Карта предлагает осторожную проверку возможностей, а не принудительный оптимизм. Ищите безопасную поддержку, попробуйте один небольшой вариант и не вините себя за ограничения, созданные обстоятельствами или другими людьми.",
+          "uk": "Жінка із зав’язаними очима й нещільними путами стоїть усередині кола з восьми мечів; удалині видно замок, земля здається вологою. Клинки оточують її, але не торкаються тіла; пута й пов’язка обмежують рух і зір. Важливі обидві правди: небезпека чи зовнішні заборони можуть бути реальними, а страх ускладнює пошук доступного шляху. Карта пропонує обережно перевірити можливості, а не вдаватися до примусового оптимізму. Шукайте безпечної підтримки, випробуйте один малий варіант і не звинувачуйте себе в обмеженнях, створених обставинами чи іншими людьми."
+        },
+        "constructiveExpression": {
+          "en": "Separate external limits from assumptions, ask for practical support and test the safest available next step.",
+          "ru": "Отделите внешние ограничения от предположений, попросите практической помощи и проверьте самый безопасный следующий шаг.",
+          "uk": "Відділіть зовнішні обмеження від припущень, попросіть практичної допомоги й перевірте найбезпечніший наступний крок."
+        },
+        "strengths": {
+          "en": [
+            "careful risk awareness",
+            "resourcefulness under constraint"
+          ],
+          "ru": [
+            "осторожная оценка риска",
+            "находчивость в ограничениях"
+          ],
+          "uk": [
+            "обережне оцінювання ризику",
+            "винахідливість за обмежень"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "catastrophic thinking",
+            "underestimating available support"
+          ],
+          "ru": [
+            "катастрофизация",
+            "недооценка доступной поддержки"
+          ],
+          "uk": [
+            "катастрофізація",
+            "недооцінка доступної підтримки"
+          ]
+        },
+        "reflection": {
+          "en": "Which limits are confirmed, which are feared, and who can help me check safely?",
+          "ru": "Какие ограничения подтверждены, какие вызваны страхом и кто поможет проверить это безопасно?",
+          "uk": "Які обмеження підтверджені, які зумовлені страхом і хто допоможе безпечно це перевірити?"
+        },
+        "reversalMode": "mixed"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "reconsideration",
+            "small openings",
+            "self-limiting beliefs",
+            "heightened restriction"
+          ],
+          "ru": [
+            "переоценка",
+            "небольшие возможности",
+            "самоограничивающие убеждения",
+            "усиление скованности"
+          ],
+          "uk": [
+            "переосмислення",
+            "невеликі можливості",
+            "самообмежувальні переконання",
+            "посилення скутості"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A blind spot may be clearing and options becoming visible, or pressure may intensify the feeling of being trapped.",
+          "ru": "Слепая зона может проясниться и открыть варианты, либо давление усилит чувство ловушки.",
+          "uk": "Сліпа зона може прояснитися й відкрити варіанти, або тиск посилить відчуття пастки."
+        },
+        "detailedMeaning": {
+          "en": "Reversal can show the blindfold loosening: someone questions an absolute belief, names available support or takes a first step despite uncertainty. It can also describe mounting anxiety, isolation or an external restriction that has not eased. Do not assume liberation is simply a change of attitude. Map practical barriers, distinguish solvable from unsafe, and involve trusted people or qualified services. Agency may begin as a request, boundary or plan rather than a dramatic escape.",
+          "ru": "Перевёрнутая карта может означать ослабление повязки: человек ставит под сомнение категоричное убеждение, замечает поддержку или делает первый шаг при неуверенности. Она также говорит об усилении тревоги, изоляции или внешних запретах, которые не исчезли. Освобождение не сводится к перемене настроя. Опишите практические преграды, отличите решаемые от небезопасных и привлеките надёжных людей или компетентные службы. Возможность действовать может начаться с просьбы, границы или плана, а не драматического побега.",
+          "uk": "Перевернута карта може означати послаблення пов’язки: людина ставить під сумнів категоричне переконання, помічає підтримку чи робить перший крок попри невпевненість. Вона також говорить про посилення тривоги, ізоляцію чи зовнішні заборони, які не зникли. Звільнення не зводиться до зміни настрою. Опишіть практичні перепони, відрізніть розв’язні від небезпечних і залучіть надійних людей чи фахові служби. Можливість діяти може початися з прохання, межі чи плану, а не драматичної втечі."
+        },
+        "constructiveExpression": {
+          "en": "Name one assumption to test and one external barrier that needs assistance, accommodation or protection.",
+          "ru": "Назовите одно предположение для проверки и одну внешнюю преграду, требующую помощи, адаптации или защиты.",
+          "uk": "Назвіть одне припущення для перевірки й одну зовнішню перепону, що потребує допомоги, пристосування чи захисту."
+        },
+        "strengths": {
+          "en": [
+            "recognizing options",
+            "asking for support"
+          ],
+          "ru": [
+            "умение замечать варианты",
+            "готовность просить поддержки"
+          ],
+          "uk": [
+            "уміння помічати варіанти",
+            "готовність просити підтримки"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "overconfidence about easy solutions",
+            "deepening helplessness"
+          ],
+          "ru": [
+            "уверенность в простых решениях",
+            "усиление беспомощности"
+          ],
+          "uk": [
+            "впевненість у простих рішеннях",
+            "посилення безпорадності"
+          ]
+        },
+        "reflection": {
+          "en": "What small choice is genuinely available, and what restriction needs outside help?",
+          "ru": "Какой небольшой выбор действительно доступен и какое ограничение требует внешней помощи?",
+          "uk": "Який малий вибір справді доступний і яке обмеження потребує зовнішньої допомоги?"
+        },
+        "reversalMode": "mixed"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A blindfolded woman with loose bindings stands among eight swords; a distant castle rises beyond the enclosed space and the ground appears wet."
+          ],
+          "ru": [
+            "Женщина с повязкой и неплотными путами стоит среди восьми мечей; за ограждённым пространством виден замок, земля кажется влажной."
+          ],
+          "uk": [
+            "Жінка з пов’язкою й нещільними путами стоїть серед восьми мечів; за обмеженим простором видно замок, земля здається вологою."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The encircling blades and obscured sight make restriction palpable, while loose bindings and gaps between swords leave agency conceivable but not effortless; the distant castle marks separation from security or authority."
+          ],
+          "ru": [
+            "Круг клинков и закрытый взгляд делают ограничение ощутимым; неплотные путы и промежутки допускают действие, но не без усилий, а дальний замок подчёркивает отдалённость безопасности или власти."
+          ],
+          "uk": [
+            "Коло клинків і закритий погляд роблять обмеження відчутним; нещільні пута й проміжки допускають дію, але не без зусиль, а далекий замок підкреслює віддаленість безпеки чи влади."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Threat perception can narrow attention and make alternatives difficult to imagine, especially under coercion, isolation or uncertainty. Some barriers are structural and require material help, advocacy or protection; others may be assumptions worth testing gradually. Avoid blaming someone for feeling trapped. Restore agency through informed, safe and incremental choices.",
+        "ru": "Восприятие угрозы сужает внимание и мешает представить альтернативы, особенно при принуждении, изоляции и неопределённости. Одни преграды структурны и требуют материальной помощи, защиты прав или безопасности; другие — предположения, которые можно проверять постепенно. Не обвиняйте человека в чувстве ловушки. Возвращайте возможность действовать через безопасные, информированные и небольшие выборы.",
+        "uk": "Сприйняття загрози звужує увагу й заважає уявити альтернативи, особливо за примусу, ізоляції та невизначеності. Одні перепони структурні й потребують матеріальної допомоги, захисту прав чи безпеки; інші — припущення, які можна перевіряти поступово. Не звинувачуйте людину у відчутті пастки. Повертайте здатність діяти через безпечні, поінформовані й невеликі вибори."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Options may feel closed; map real constraints and one safe, supported step.",
+            "ru": "Варианты кажутся закрытыми; опишите реальные ограничения и один безопасный шаг с поддержкой.",
+            "uk": "Варіанти здаються закритими; опишіть реальні обмеження й один безпечний крок із підтримкою."
+          },
+          "reversed": {
+            "en": "A small opening may appear, though some barriers still need outside help.",
+            "ru": "Может открыться небольшой путь, хотя часть преград всё ещё требует помощи.",
+            "uk": "Може відкритися невеликий шлях, хоча частина перешкод іще потребує допомоги."
+          },
+          "reflection": {
+            "en": "What is fixed, what is assumed and what can be tested safely?",
+            "ru": "Что неизменно, что предполагается и что можно безопасно проверить?",
+            "uk": "Що незмінне, що припускається і що можна безпечно перевірити?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Fear or unequal power can make honest choices feel unavailable; assess safety before confrontation.",
+            "ru": "Страх или неравенство сил могут лишать выбора; оцените безопасность до разговора.",
+            "uk": "Страх чи нерівність сил можуть позбавляти вибору; оцініть безпеку до розмови."
+          },
+          "reversed": {
+            "en": "Support may help restore options, but do not demand instant trust or reconciliation.",
+            "ru": "Поддержка поможет вернуть варианты, но не требуйте немедленного доверия или примирения.",
+            "uk": "Підтримка допоможе повернути варіанти, але не вимагайте негайної довіри чи примирення."
+          },
+          "reflection": {
+            "en": "Can I speak freely and safely in this relationship?",
+            "ru": "Могу ли я говорить в этих отношениях свободно и безопасно?",
+            "uk": "Чи можу я в цих стосунках говорити вільно й безпечно?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A rigid workplace or unclear authority may constrain options; document facts and identify a safe channel for support.",
+            "ru": "Жёсткая рабочая среда или неясные полномочия ограничивают выбор; фиксируйте факты и ищите безопасную поддержку.",
+            "uk": "Жорстке робоче середовище чи нечіткі повноваження обмежують вибір; фіксуйте факти й шукайте безпечної підтримки."
+          },
+          "reversed": {
+            "en": "A transfer, accommodation or candid advice may open a route; verify feasibility before relying on it.",
+            "ru": "Перевод, адаптация условий или откровенный совет могут открыть путь; проверьте осуществимость.",
+            "uk": "Переведення, пристосування умов чи відверта порада можуть відкрити шлях; перевірте здійсненність."
+          },
+          "reflection": {
+            "en": "Which constraint requires negotiation, and which belief can I test?",
+            "ru": "Какое ограничение требует переговоров, а какое убеждение можно проверить?",
+            "uk": "Яке обмеження потребує переговорів, а яке переконання можна перевірити?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Anxiety, access barriers or gaps in preparation may make study feel impossible; identify which kind of support is needed.",
+            "ru": "Тревога, барьеры доступа или пробелы подготовки делают учёбу невозможной; выясните, какая поддержка нужна.",
+            "uk": "Тривога, бар’єри доступу чи прогалини підготовки роблять навчання неможливим; з’ясуйте, якої підтримки бракує."
+          },
+          "reversed": {
+            "en": "A tutor, accommodation or revised study plan can reveal options, without promising instant confidence.",
+            "ru": "Наставник, адаптация или новый план покажут варианты, но не обещают мгновенной уверенности.",
+            "uk": "Наставник, пристосування чи новий план відкриють варіанти, але не обіцяють миттєвої впевненості."
+          },
+          "reflection": {
+            "en": "Is the obstacle knowledge, time, access, confidence or something else?",
+            "ru": "Препятствие — это знания, время, доступ, уверенность или что-то иное?",
+            "uk": "Перешкода — це знання, час, доступ, упевненість чи щось інше?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Debt or limited income may be a real constraint; seek reliable advice and map obligations without shame.",
+            "ru": "Долг или малый доход — реальные ограничения; обратитесь за надёжным советом и учтите обязательства без стыда.",
+            "uk": "Борг чи обмежений дохід — реальні перепони; зверніться по надійну пораду й облікуйте зобов’язання без сорому."
+          },
+          "reversed": {
+            "en": "A payment option or support service may emerge; verify terms and avoid assuming the problem is solved.",
+            "ru": "Может появиться вариант оплаты или служба помощи; проверьте условия, не считая проблему решённой.",
+            "uk": "Може з’явитися варіант оплати чи служба допомоги; перевірте умови, не вважаючи проблему розв’язаною."
+          },
+          "reflection": {
+            "en": "What financial fact or resource have I not yet checked?",
+            "ru": "Какой финансовый факт или ресурс я ещё не проверил?",
+            "uk": "Який фінансовий факт чи ресурс я ще не перевірив?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Notice fear-shaped assumptions without treating real hardship as a mindset problem.",
+            "ru": "Замечайте предположения, созданные страхом, не сводя реальные трудности к настрою.",
+            "uk": "Помічайте припущення, породжені страхом, не зводячи реальні труднощі до настрою."
+          },
+          "reversed": {
+            "en": "Reclaim agency through one manageable choice and ask for help where self-effort is not enough.",
+            "ru": "Верните себе возможность действовать небольшим выбором и просите помощи там, где усилий мало.",
+            "uk": "Поверніть собі здатність діяти малим вибором і просіть допомоги там, де власних зусиль замало."
+          },
+          "reflection": {
+            "en": "What choice can I make without denying what I cannot control?",
+            "ru": "Какой выбор возможен без отрицания неподконтрольного?",
+            "uk": "Який вибір можливий без заперечення того, що не контролюю?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Fear may hide alternatives; list constraints, options and people who can help assess them safely.",
+            "ru": "Страх скрывает альтернативы; перечислите ограничения, варианты и тех, кто поможет их оценить.",
+            "uk": "Страх приховує альтернативи; перелічіть обмеження, варіанти й тих, хто допоможе їх оцінити."
+          },
+          "reversed": {
+            "en": "New perspective can support a choice, but distinguish a real opening from pressure to act immediately.",
+            "ru": "Новый взгляд поможет выбрать, но отличайте реальную возможность от давления действовать немедленно.",
+            "uk": "Новий погляд допоможе обрати, але відрізняйте реальну можливість від тиску діяти негайно."
+          },
+          "reflection": {
+            "en": "Which option is safest, feasible and consistent with my needs?",
+            "ru": "Какой вариант безопасен, осуществим и отвечает моим потребностям?",
+            "uk": "Який варіант безпечний, здійсненний і відповідає моїм потребам?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A rank plateau can feel like a trap; review replays for one repeated decision error and seek coaching or a role adjustment, without blaming confidence alone.",
+            "ru": "Застой рейтинга ощущается ловушкой; разберите повторы, найдите повторяющуюся ошибку и попросите обучения, не сводя всё к уверенности.",
+            "uk": "Застій рейтингу відчувається пасткою; розберіть повтори, знайдіть повторювану помилку й попросіть навчання, не зводячи все до впевненості."
+          },
+          "reversed": {
+            "en": "A new strategy or confidence may reopen choices; change one variable and track evidence rather than expecting a guaranteed climb.",
+            "ru": "Новая стратегия или уверенность вернут варианты; меняйте по одному фактору и следите за данными, не ожидая гарантированного роста.",
+            "uk": "Нова стратегія чи впевненість повернуть варіанти; змінюйте один чинник і стежте за даними, не очікуючи гарантованого зростання."
+          },
+          "reflection": {
+            "en": "Which decision is within my control, and what support would improve it?",
+            "ru": "Какое решение зависит от меня и какая поддержка улучшит его?",
+            "uk": "Яке рішення залежить від мене і яка підтримка його поліпшить?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-seven",
+          "kind": "contrast",
+          "basis": {
+            "en": "The Seven shows tactical movement outside a camp; the Eight feels encircled and must first distinguish real constraints from fear-narrowed perception.",
+            "ru": "Семёрка показывает обходной манёвр; Восьмёрка ощущает окружение и различает реальные ограничения и суженное страхом восприятие.",
+            "uk": "Сімка показує тактичний обхід; Вісімка відчуває оточення й розрізняє реальні обмеження та сприйняття, звужене страхом."
+          }
+        },
+        {
+          "targetCardId": "minor-swords-nine",
+          "kind": "progression",
+          "basis": {
+            "en": "The Eight’s sense of restricted choices can intensify into the Nine’s night-time worry, or careful support can interrupt that progression.",
+            "ru": "Ощущение ограниченного выбора в Восьмёрке может усилиться до ночной тревоги Девятки, но поддержка способна прервать этот путь.",
+            "uk": "Відчуття обмеженого вибору у Вісімці може посилитися до нічної тривоги Дев’ятки, але підтримка здатна перервати цей рух."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not tell someone their restrictions are imaginary or promise that confidence alone will solve them. Seek appropriate support when coercion, safety or severe distress is involved."
+        ],
+        "ru": [
+          "Не говорите, что ограничения выдуманы, и не обещайте решить их одной уверенностью. При принуждении, угрозе безопасности или тяжёлом состоянии нужна подходящая поддержка."
+        ],
+        "uk": [
+          "Не кажіть, що обмеження вигадані, й не обіцяйте розв’язати їх самою впевненістю. За примусу, загрози безпеці чи тяжкого стану потрібна належна підтримка."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
