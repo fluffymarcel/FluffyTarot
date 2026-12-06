@@ -74,7 +74,7 @@ A record is complete only when all fields are substantively authored in EN/RU/UK
 | `minor-pentacles-four` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-five` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-six` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
-| `minor-pentacles-seven` | — | — | — | 0/8 | — | — | — | — | — | not started |
+| `minor-pentacles-seven` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-eight` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-pentacles-nine` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-pentacles-ten` | — | — | — | 0/8 | — | — | — | — | — | not started |

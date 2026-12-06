@@ -26871,6 +26871,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-seven",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-seven",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "seven",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Seven of Pentacles",
+        "ru": "Семёрка Пентаклей",
+        "uk": "Сімка Пентаклів"
+      },
+      "archetype": {
+        "en": "The patient cultivator: effort has been invested, and wise growth includes evaluating what is taking root.",
+        "ru": "Терпеливый садовник: усилия вложены, и мудрый рост требует оценить, что действительно приживается.",
+        "uk": "Терплячий садівник: зусилля вкладені, і мудре зростання потребує оцінити, що справді проростає."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "patience",
+            "assessment",
+            "long-term effort",
+            "cultivation"
+          ],
+          "ru": [
+            "терпение",
+            "оценка",
+            "долгие усилия",
+            "выращивание"
+          ],
+          "uk": [
+            "терпіння",
+            "оцінювання",
+            "тривалі зусилля",
+            "плекання"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Pause to assess slow progress, decide what merits continued care and allow a realistic time horizon.",
+          "ru": "Остановитесь, чтобы оценить медленный прогресс, определить, чему стоит уделить внимание, и задать реалистичный срок.",
+          "uk": "Зупиніться, щоб оцінити повільний поступ, визначити, що варто плекати, і встановити реалістичний час."
+        },
+        "detailedMeaning": {
+          "en": "A gardener leans on a hoe and looks toward a plant bearing seven pentacles. The tool, pause and crop are visible; the scene does not show a harvest already gathered. In the RWS tradition, the card often marks labour reaching a checkpoint: growth exists, but its pace and eventual yield remain matters for evaluation. It can counsel patience, yet not endless waiting. Compare effort with evidence, resources and the value of the goal. The pentacles on living growth make this a card of cultivation rather than instant reward.",
+          "ru": "Садовник опирается на мотыгу и смотрит на растение с семью пентаклями. Инструмент, пауза и плоды видны на карте; собранного урожая сцена не показывает. В традиции RWS карта часто обозначает этап проверки труда: рост есть, но его темп и будущая отдача требуют оценки. Она советует терпение, но не бесконечное ожидание. Сравните усилия с фактами, ресурсами и ценностью цели. Пентакли на живом растении связывают карту с выращиванием, а не мгновенной наградой.",
+          "uk": "Садівник спирається на мотику й дивиться на рослину із сімома пентаклями. Інструмент, пауза й плоди видно на карті; зібраного врожаю сцена не показує. У традиції RWS карта часто позначає етап оцінки праці: зростання є, але його темп і майбутню віддачу треба зважити. Вона радить терпіння, але не нескінченне очікування. Порівняйте зусилля з фактами, ресурсами й цінністю мети. Пентаклі на живій рослині пов’язують карту з вирощуванням, а не миттєвою нагородою."
+        },
+        "constructiveExpression": {
+          "en": "Sustained care paired with honest review and willingness to adapt.",
+          "ru": "Постоянная забота в сочетании с честной оценкой и готовностью менять подход.",
+          "uk": "Послідовна турбота разом із чесним оцінюванням і готовністю змінити підхід."
+        },
+        "strengths": {
+          "en": [
+            "patience",
+            "long-range thinking",
+            "evaluating progress"
+          ],
+          "ru": [
+            "терпение",
+            "долгосрочное мышление",
+            "оценка прогресса"
+          ],
+          "uk": [
+            "терпіння",
+            "довгострокове мислення",
+            "оцінювання поступу"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "impatience",
+            "sunk-cost attachment",
+            "stagnation"
+          ],
+          "ru": [
+            "нетерпение",
+            "привязанность к уже вложенному",
+            "застой"
+          ],
+          "uk": [
+            "нетерпіння",
+            "прив’язаність до вже вкладеного",
+            "застій"
+          ]
+        },
+        "reflection": {
+          "en": "What is genuinely growing, and what evidence would justify continued investment?",
+          "ru": "Что действительно растёт и какие факты оправдывают дальнейшие вложения?",
+          "uk": "Що справді зростає і які факти виправдовують подальші вкладення?"
+        },
+        "reversalMode": "delay"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "impatience",
+            "poor return",
+            "discouragement",
+            "misdirected effort"
+          ],
+          "ru": [
+            "нетерпение",
+            "слабая отдача",
+            "уныние",
+            "неверно направленные усилия"
+          ],
+          "uk": [
+            "нетерпіння",
+            "слабка віддача",
+            "зневіра",
+            "хибно спрямовані зусилля"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A review may reveal delay, discouragement or investment that no longer fits the goal; respond to evidence rather than panic.",
+          "ru": "Пересмотр может выявить задержку, разочарование или вложения, которые больше не соответствуют цели; опирайтесь на факты, а не панику.",
+          "uk": "Перегляд може виявити затримку, зневіру чи вкладення, що вже не відповідають меті; спирайтеся на факти, а не паніку."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Seven can show frustration with slow results, neglect of a project or continued investment because stopping feels like admitting failure. It may also reflect impatience that pulls up a developing effort before it has had a fair chance. The card asks for a concrete audit: what has changed, what is still viable, and what is the opportunity cost of waiting? Reallocation, a revised milestone or a deliberate pause can each be responsible; neither persistence nor withdrawal is automatically correct.",
+          "ru": "Перевёрнутая Семёрка может говорить о раздражении медленным результатом, заброшенном проекте или продолжении вложений из страха признать неудачу. Она также может отражать нетерпение, из-за которого развивающемуся делу не дают шанса. Проведите конкретную проверку: что изменилось, что ещё жизнеспособно и какова цена ожидания? Перераспределение ресурсов, новая промежуточная цель или осознанная пауза могут быть ответственными решениями; ни настойчивость, ни отказ не верны автоматически.",
+          "uk": "Перевернута Сімка може говорити про роздратування повільним результатом, занедбаний проєкт або подальші вкладення через страх визнати невдачу. Вона також може відображати нетерпіння, яке не дає справі дозріти. Проведіть конкретну перевірку: що змінилося, що ще життєздатне і якою є ціна очікування? Перерозподіл ресурсів, новий проміжний рубіж або свідома пауза можуть бути відповідальними рішеннями; ні наполегливість, ні відмова не є правильними автоматично."
+        },
+        "constructiveExpression": {
+          "en": "Changing the plan when evidence warrants it and releasing effort from unproductive channels.",
+          "ru": "Менять план при достаточных основаниях и переставать вкладываться в бесплодные направления.",
+          "uk": "Змінювати план за наявності підстав і припиняти вкладення в безрезультатні напрями."
+        },
+        "strengths": {
+          "en": [
+            "reassessment",
+            "recognizing limits",
+            "redirecting resources"
+          ],
+          "ru": [
+            "переоценка",
+            "признание ограничений",
+            "перенаправление ресурсов"
+          ],
+          "uk": [
+            "переоцінка",
+            "визнання меж",
+            "перенаправлення ресурсів"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "quitting reactively",
+            "chasing sunk costs",
+            "resentful waiting"
+          ],
+          "ru": [
+            "импульсивный отказ",
+            "погоня за возвратом вложенного",
+            "ожидание с обидой"
+          ],
+          "uk": [
+            "імпульсивна відмова",
+            "спроба повернути вкладене",
+            "очікування з образою"
+          ]
+        },
+        "reflection": {
+          "en": "Am I reacting to one disappointing moment, or responding to a pattern of evidence?",
+          "ru": "Реагирую ли я на один неудачный момент или на устойчивую картину фактов?",
+          "uk": "Чи реагую я на одну невдачу, чи на стійку картину фактів?"
+        },
+        "reversalMode": "delay"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A figure rests on a hoe beside a cultivated plant.",
+            "Seven pentacles appear among the plant’s leaves or fruit.",
+            "The figure looks toward the growth rather than performing visible harvesting."
+          ],
+          "ru": [
+            "Фигура отдыхает, опираясь на мотыгу, рядом с выращенным растением.",
+            "Среди его листьев или плодов изображены семь пентаклей.",
+            "Персонаж смотрит на рост, а не собирает видимый урожай."
+          ],
+          "uk": [
+            "Постать відпочиває, спираючись на мотику, біля вирощеної рослини.",
+            "Серед її листя чи плодів зображено сім пентаклів.",
+            "Персонаж дивиться на рослину, а не збирає видимий урожай."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The pause beside cultivated growth traditionally suggests reviewing effort and waiting for development.",
+            "Because the harvest is not shown as gathered, expectations and timing remain open rather than guaranteed."
+          ],
+          "ru": [
+            "Пауза рядом с выращенным растением традиционно означает оценку усилий и ожидание развития.",
+            "Урожай ещё не собран, поэтому сроки и результат не гарантированы."
+          ],
+          "uk": [
+            "Пауза біля вирощеної рослини традиційно означає оцінювання зусиль і очікування розвитку.",
+            "Урожай ще не зібрано, тому строки й результат не гарантовані."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Seven explores patience without idealizing it. People can confuse loyalty to an effort with loyalty to its original plan, or confuse a temporary delay with failure. A grounded review separates sunk costs from future value, recognizes fatigue and allows changing direction without shame.",
+        "ru": "Семёрка исследует терпение, не превращая его в добродетель любой ценой. Человек может путать верность делу с верностью первоначальному плану или принимать задержку за провал. Взвешенная оценка отделяет прошлые затраты от будущей ценности, учитывает усталость и допускает смену курса без стыда.",
+        "uk": "Сімка досліджує терпіння, не перетворюючи його на чесноту за будь-яку ціну. Людина може плутати відданість справі з вірністю первісному плану або сприймати затримку як провал. Зважена оцінка відокремлює минулі витрати від майбутньої цінності, враховує втому й дозволяє змінити курс без сорому."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A pause to assess slow growth asks whether effort, time and expected return still align.",
+            "ru": "Пауза для оценки медленного роста помогает понять, совпадают ли усилия, сроки и ожидаемый результат.",
+            "uk": "Пауза для оцінки повільного зростання допомагає з’ясувати, чи узгоджені зусилля, час і очікуваний результат."
+          },
+          "reversed": {
+            "en": "Impatience or sunk-cost thinking may distort the review. Change course from evidence, not frustration alone.",
+            "ru": "Нетерпение или нежелание признать уже понесённые затраты могут исказить оценку. Меняйте курс по фактам, а не только из раздражения.",
+            "uk": "Нетерплячість або небажання визнати вже вкладені ресурси можуть спотворити оцінку. Змінюйте курс за фактами, а не лише через роздратування."
+          },
+          "reflection": {
+            "en": "What measurable signs show that this effort is developing as intended?",
+            "ru": "Какие измеримые признаки показывают, что усилия дают нужное развитие?",
+            "uk": "Які вимірювані ознаки показують, що зусилля розвиваються належним чином?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A relationship may be in a patient building phase. Notice sustained care and discuss what each person hopes will grow.",
+            "ru": "Отношения могут проходить этап терпеливого созидания. Замечайте постоянную заботу и обсуждайте, чего каждый хочет достичь вместе.",
+            "uk": "Стосунки можуть бути на етапі терплячого розбудовування. Помічайте постійну турботу й обговорюйте, що кожен хоче плекати разом."
+          },
+          "reversed": {
+            "en": "Waiting for change without conversation can become resentment. Evaluate shared effort and needs honestly.",
+            "ru": "Ожидание перемен без разговора может превратиться в обиду. Честно оцените общий вклад и потребности.",
+            "uk": "Очікування змін без розмови може перетворитися на образу. Чесно оцініть спільні зусилля й потреби."
+          },
+          "reflection": {
+            "en": "What has grown between us, and what still needs attention or a direct conversation?",
+            "ru": "Что уже выросло между нами и что ещё требует внимания или прямого разговора?",
+            "uk": "Що вже виросло між нами і що ще потребує уваги чи прямої розмови?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Long projects call for a progress review rather than an impulsive resignation or expansion. Compare milestones with the original plan.",
+            "ru": "Долгий проект требует проверки прогресса, а не импульсивного ухода или расширения. Сравните этапы с исходным планом.",
+            "uk": "Тривалий проєкт потребує перегляду поступу, а не імпульсивного звільнення чи розширення. Порівняйте етапи з початковим планом."
+          },
+          "reversed": {
+            "en": "Work may consume effort without a credible return, or impatience may obscure gradual gains. Check data, workload and alternatives.",
+            "ru": "Работа может требовать усилий без убедительной отдачи, либо нетерпение мешает увидеть постепенный рост. Проверьте данные, нагрузку и альтернативы.",
+            "uk": "Робота може вимагати зусиль без переконливої віддачі, або нетерпіння заважає побачити поступ. Перевірте дані, навантаження й альтернативи."
+          },
+          "reflection": {
+            "en": "Which milestone would justify continuing, adjusting scope or stopping this project?",
+            "ru": "Какой этап станет основанием продолжать, изменить масштаб или остановить проект?",
+            "uk": "Який етап стане підставою продовжувати, змінити масштаб чи завершити проєкт?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Skills mature through repeated practice; review feedback and identify where the method is paying off.",
+            "ru": "Навыки созревают благодаря практике; пересмотрите обратную связь и определите, какой метод приносит пользу.",
+            "uk": "Навички зростають завдяки практиці; перегляньте відгуки й визначте, який спосіб навчання дає результат."
+          },
+          "reversed": {
+            "en": "Studying longer is not always studying better. Change an ineffective routine or ask for feedback before investing more time.",
+            "ru": "Больше учиться не всегда значит учиться эффективнее. Измените неработающий режим или попросите обратную связь, прежде чем вкладывать больше времени.",
+            "uk": "Більше навчатися не завжди означає навчатися ефективніше. Змініть неефективний режим або попросіть відгук, перш ніж вкладати більше часу."
+          },
+          "reflection": {
+            "en": "What evidence from practice or assessment should shape my next study cycle?",
+            "ru": "Какие результаты практики или оценки должны повлиять на следующий цикл занятий?",
+            "uk": "Які результати практики чи оцінювання мають визначити наступний цикл навчання?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "An investment or savings plan deserves a measured review of timeline, risk and progress. This card is not a promise of profit.",
+            "ru": "План накоплений или вложений стоит спокойно оценить по срокам, рискам и динамике. Карта не обещает прибыль.",
+            "uk": "План заощаджень чи вкладень варто спокійно оцінити за строками, ризиками й поступом. Карта не обіцяє прибутку."
+          },
+          "reversed": {
+            "en": "Poor returns, impatience or escalating commitment may be present. Recheck assumptions and seek qualified advice before adding funds.",
+            "ru": "Возможны слабая отдача, нетерпение или наращивание вложений из-за уже потраченного. Пересмотрите допущения и получите квалифицированный совет.",
+            "uk": "Можливі слабка віддача, нетерпіння чи збільшення вкладень через уже витрачене. Перевірте припущення й отримайте фахову пораду."
+          },
+          "reflection": {
+            "en": "What assumptions, time horizon and downside risk am I using to judge this plan?",
+            "ru": "Какие допущения, сроки и риски потерь я учитываю, оценивая этот план?",
+            "uk": "Які припущення, часовий горизонт і ризик втрат я враховую, оцінюючи цей план?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Growth may be real yet not immediately visible. Track a small practice over time instead of demanding instant transformation.",
+            "ru": "Рост может быть реальным, даже если он пока незаметен. Отслеживайте небольшую практику со временем, не требуя мгновенного преображения.",
+            "uk": "Зростання може бути реальним, навіть якщо його ще не видно. Спостерігайте за невеликою практикою з часом, не вимагаючи миттєвих змін."
+          },
+          "reversed": {
+            "en": "Self-criticism can mistake a slow season for failure. Also ask whether persistence serves you or merely protects an old investment.",
+            "ru": "Самокритика может принять медленный период за провал. Спросите и другое: служит ли упорство вам или лишь защищает прежние вложения.",
+            "uk": "Самокритика може сприймати повільний період як невдачу. Запитайте й інше: чи служить наполегливість вам, чи лише захищає минулі вкладення."
+          },
+          "reflection": {
+            "en": "What progress can I acknowledge, and what am I continuing only because I already began?",
+            "ru": "Какой прогресс я могу признать и что продолжаю лишь потому, что уже начал?",
+            "uk": "Який поступ я можу визнати і що продовжую лише тому, що вже почав?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Use a review point: compare likely outcomes, costs and your capacity before choosing to wait, revise or harvest.",
+            "ru": "Назначьте точку пересмотра: сравните вероятные результаты, затраты и свои силы перед решением ждать, менять курс или завершать.",
+            "uk": "Визначте момент перегляду: порівняйте ймовірні результати, витрати й власні сили перед рішенням чекати, змінювати курс чи завершувати."
+          },
+          "reversed": {
+            "en": "Avoid choosing from impatience or sunk costs. Define what evidence would change your mind and by when.",
+            "ru": "Не решайте из нетерпения или из-за уже понесённых затрат. Определите, какие факты и к какому сроку изменят ваше решение.",
+            "uk": "Не вирішуйте через нетерпіння чи вже понесені витрати. Визначте, які факти й до якого часу змінять ваше рішення."
+          },
+          "reflection": {
+            "en": "What is my review date, and which observable results would support each option?",
+            "ru": "Когда я пересмотрю решение и какие наблюдаемые результаты поддержат каждый вариант?",
+            "uk": "Коли я перегляну рішення і які помітні результати підтримають кожен варіант?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A training cycle benefits from patient tracking: practice quality, consistency and recovery matter alongside rank.",
+            "ru": "Цикл подготовки выигрывает от терпеливого отслеживания качества занятий, регулярности и восстановления наряду с рейтингом.",
+            "uk": "Цикл підготовки виграє від терплячого відстеження якості тренувань, регулярності й відновлення поряд із рейтингом."
+          },
+          "reversed": {
+            "en": "A plateau may call for targeted practice or rest; repeated grinding without review can deepen fatigue. No outcome is guaranteed.",
+            "ru": "Плато может требовать целевой практики или отдыха; повторение без анализа усиливает усталость. Результат не гарантирован.",
+            "uk": "Плато може потребувати цільової практики чи відпочинку; повторення без аналізу посилює втому. Результат не гарантований."
+          },
+          "reflection": {
+            "en": "Which performance signal will I review, and when will I change the training plan?",
+            "ru": "Какой показатель я пересмотрю и когда изменю план тренировок?",
+            "uk": "Який показник я перегляну і коли зміню план тренувань?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-six",
+          "kind": "progression",
+          "basis": {
+            "en": "The Six concerns fair distribution of current resources; the Seven asks what sustained investment may grow and whether it merits more care.",
+            "ru": "Шестёрка касается справедливого распределения имеющихся ресурсов; Семёрка спрашивает, что вырастет из длительных вложений и стоит ли продолжать заботу.",
+            "uk": "Шістка стосується справедливого розподілу наявних ресурсів; Сімка запитує, що виросте з тривалих вкладень і чи варто далі плекати справу."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-eight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Seven pauses to assess a developing effort; the Eight returns to focused craft and deliberate repetition.",
+            "ru": "Семёрка делает паузу для оценки развития; Восьмёрка возвращается к сосредоточенному мастерству и регулярной практике.",
+            "uk": "Сімка робить паузу, щоб оцінити розвиток; Вісімка повертається до зосередженої майстерності й цілеспрямованої практики."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not promise that patience guarantees success or equate stopping with failure.",
+          "Avoid financial advice based on the card; review real evidence and qualified guidance."
+        ],
+        "ru": [
+          "Не обещайте, что терпение гарантирует успех, и не приравнивайте отказ к провалу.",
+          "Не давайте финансовых советов на основании карты; проверяйте факты и обращайтесь к специалисту."
+        ],
+        "uk": [
+          "Не обіцяйте, що терпіння гарантує успіх, і не прирівнюйте зупинку до невдачі.",
+          "Не давайте фінансових порад на підставі карти; перевіряйте факти й звертайтеся до фахівця."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
