@@ -1,0 +1,22 @@
+# JavaScript
+node_modules/
+dist/
+.pnpm-store/
+
+# Rust / Tauri
+target/
+src-tauri/target/
+src-tauri/gen/
+
+# Local app data and secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.db
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

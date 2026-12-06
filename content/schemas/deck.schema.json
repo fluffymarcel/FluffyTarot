@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/deck.schema.json",
+  "title": "Tarot deck definition",
+  "type": "object",
+  "required": ["id", "version", "name", "creator", "tradition", "locale", "cardIds", "artworkRefs", "artworkLicenseRef"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "name": { "$ref": "locale.schema.json" },
+    "creator": { "type": "string" },
+    "tradition": { "type": "string" },
+    "locale": { "type": "string", "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$" },
+    "cardIds": { "type": "array", "minItems": 78, "maxItems": 78, "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, "uniqueItems": true },
+    "artworkRefs": { "type": "object", "patternProperties": { "^[a-z0-9]+(?:-[a-z0-9]+)*$": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
+    "artworkLicenseRef": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

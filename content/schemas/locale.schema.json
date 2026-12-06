@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/locale.schema.json",
+  "title": "Localized text map",
+  "type": "object",
+  "minProperties": 1,
+  "patternProperties": { "^[a-z]{2}(?:-[A-Z]{2})?$": { "type": "string", "minLength": 1 } },
+  "additionalProperties": false
+}

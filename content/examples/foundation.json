@@ -1,0 +1,43 @@
+{
+  "deck": {
+    "id": "rws-foundation",
+    "version": 1,
+    "name": { "en": "Rider–Waite–Smith (content foundation)" },
+    "creator": "Public-domain tradition reference; card art not included",
+    "tradition": "Rider–Waite–Smith",
+    "locale": "en",
+    "cardIds": ["major-00-the-fool","major-01-the-magician","major-02-the-high-priestess","major-03-the-empress","major-04-the-emperor","major-05-the-hierophant","major-06-the-lovers","major-07-the-chariot","major-08-strength","major-09-the-hermit","major-10-wheel-of-fortune","major-11-justice","major-12-the-hanged-man","major-13-death","major-14-temperance","major-15-the-devil","major-16-the-tower","major-17-the-star","major-18-the-moon","major-19-the-sun","major-20-judgment","major-21-the-world","minor-wands-ace","minor-wands-two","minor-wands-three","minor-wands-four","minor-wands-five","minor-wands-six","minor-wands-seven","minor-wands-eight","minor-wands-nine","minor-wands-ten","minor-wands-page","minor-wands-knight","minor-wands-queen","minor-wands-king","minor-cups-ace","minor-cups-two","minor-cups-three","minor-cups-four","minor-cups-five","minor-cups-six","minor-cups-seven","minor-cups-eight","minor-cups-nine","minor-cups-ten","minor-cups-page","minor-cups-knight","minor-cups-queen","minor-cups-king","minor-swords-ace","minor-swords-two","minor-swords-three","minor-swords-four","minor-swords-five","minor-swords-six","minor-swords-seven","minor-swords-eight","minor-swords-nine","minor-swords-ten","minor-swords-page","minor-swords-knight","minor-swords-queen","minor-swords-king","minor-pentacles-ace","minor-pentacles-two","minor-pentacles-three","minor-pentacles-four","minor-pentacles-five","minor-pentacles-six","minor-pentacles-seven","minor-pentacles-eight","minor-pentacles-nine","minor-pentacles-ten","minor-pentacles-page","minor-pentacles-knight","minor-pentacles-queen","minor-pentacles-king"],
+    "artworkRefs": {},
+    "artworkLicenseRef": null
+  },
+  "card": {
+    "id": "major-00-the-fool",
+    "arcana": "major",
+    "suit": null,
+    "rank": "major",
+    "order": 0,
+    "name": { "en": "The Fool", "ru": "Шут", "uk": "Блазень" }
+  },
+  "spreadCatalogRef": "../spreads.json",
+  "spreadId": "single-card-reflection",
+  "spreadVersion": 1,
+  "interpretation": {
+    "cardId": "major-00-the-fool",
+    "locale": "en",
+    "orientation": "upright",
+    "meanings": {
+      "general": "An opening, a new direction, or a willingness to begin without knowing every step.",
+      "psychological": "Curiosity and openness may be present alongside uncertainty.",
+      "relationship": "A connection may be entering a fresh or exploratory stage.",
+      "career": "A new role or experiment may invite careful, informed exploration.",
+      "financial": "Check practical details before taking a financial leap.",
+      "personalDevelopment": "Notice where curiosity can be paired with grounded preparation."
+    },
+    "symbolism": ["Threshold", "Beginnings"],
+    "visualDetails": [],
+    "challenges": ["Confusing spontaneity with lack of preparation"],
+    "advice": ["Choose one small step and understand its risks."],
+    "relatedArchetypes": ["Seeker"],
+    "combinations": []
+  }
+}

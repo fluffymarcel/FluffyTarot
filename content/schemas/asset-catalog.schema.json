@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/asset-catalog.schema.json",
+  "title": "Furry Arcana artwork catalog",
+  "type": "object",
+  "required": ["version", "researchSnapshot", "assets"],
+  "properties": {
+    "version": { "const": 2 },
+    "researchSnapshot": { "type": "string", "format": "date" },
+    "assets": { "type": "array", "items": { "$ref": "asset.schema.json" } }
+  },
+  "additionalProperties": false
+}

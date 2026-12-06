@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/interpretation.schema.json",
+  "title": "Localized card interpretation",
+  "type": "object",
+  "required": ["cardId", "locale", "orientation", "meanings", "symbolism", "visualDetails", "challenges", "advice", "relatedArchetypes", "combinations"],
+  "properties": {
+    "cardId": { "type": "string" },
+    "locale": { "type": "string", "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$" },
+    "orientation": { "enum": ["upright", "reversed"] },
+    "meanings": { "type": "object", "required": ["general", "psychological", "relationship", "career", "financial", "personalDevelopment"], "properties": { "general": { "type": "string" }, "psychological": { "type": "string" }, "relationship": { "type": "string" }, "career": { "type": "string" }, "financial": { "type": "string" }, "personalDevelopment": { "type": "string" } }, "additionalProperties": false },
+    "symbolism": { "type": "array", "items": { "type": "string" } },
+    "visualDetails": { "type": "array", "items": { "type": "string" } },
+    "challenges": { "type": "array", "items": { "type": "string" } },
+    "advice": { "type": "array", "items": { "type": "string" } },
+    "relatedArchetypes": { "type": "array", "items": { "type": "string" } },
+    "combinations": { "type": "array", "items": { "type": "object", "required": ["cardId", "note"], "properties": { "cardId": { "type": "string" }, "note": { "type": "string" } }, "additionalProperties": false } }
+  },
+  "additionalProperties": false
+}

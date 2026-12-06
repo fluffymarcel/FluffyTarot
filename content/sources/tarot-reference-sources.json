@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "waite-pictorial-key-1910",
+      "author": "Arthur Edward Waite",
+      "title": "The Pictorial Key to the Tarot",
+      "publicationDate": "1910",
+      "publisher": "William Rider & Son Limited",
+      "url": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot",
+      "sourceCategory": "primary",
+      "copyrightStatus": "The 1910 text is generally treated as public domain in the United States due to its publication date; status may differ by jurisdiction. This entry applies to the text only and grants no rights to scans, typography, or card illustrations.",
+      "researchRelevance": [
+        "Waite's own divinatory descriptions",
+        "Rider-Waite-Smith card symbolism and image descriptions",
+        "historical terminology and suit descriptions",
+        "Waite explicitly frames the divinatory schedule as a compilation of meanings attributed to cards and does not present every attribution as ancient or universal."
+      ],
+      "applicableSubjects": [
+        "major-arcana",
+        "minor-arcana",
+        "reversals",
+        "symbolism",
+        "suits",
+        "court-cards"
+      ],
+      "sections": [
+        "Part I, §2 The Trumps Major and their Inner Symbolism",
+        "Part I, §3 The Four Suits",
+        "Part III, §3 The Greater Arcana and their Divinatory Meanings",
+        "Part III, §4 Some Additional Meanings of the Lesser Arcana",
+        "Part III entries for the individual cards"
+      ],
+      "limitations": "Use as evidence for Waite's own early-twentieth-century account, not as proof of universal or ancient meanings. Waite describes the divinatory schedule as historically compiled and calls some attributions arbitrary. FURRY ARCANA explanations are original synthesis and may differ from his esoteric framework.",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "waite-smith-illustrated-edition-commons",
+      "author": "Arthur Edward Waite; illustrations by Pamela Colman Smith",
+      "title": "The Pictorial Key to the Tarot (illustrated edition scan)",
+      "publicationDate": "1910; scan record identifies a later edition/reprint",
+      "publisher": "William Rider & Son Limited; digitized copy hosted by Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Pictorial_Key_to_the_Tarot.pdf",
+      "sourceCategory": "primary-reproduction",
+      "copyrightStatus": "A scan listing is not a blanket license. Rights in the historical text and the illustrations, scan, and digitization may differ by jurisdiction and edition. Do not include image files in the application without a separate rights review.",
+      "researchRelevance": [
+        "checking observable details and composition in the historical illustrated edition"
+      ],
+      "applicableSubjects": [
+        "visual-symbolism"
+      ],
+      "limitations": "Use only to verify what is visibly depicted; do not imply that an image has been cleared for redistribution.",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "vam-history-tarot-2026",
+      "author": "Rebecca Billingham, Ruth Hibbard, and Josephine Nardecchia",
+      "title": "A history of tarot cards",
+      "publicationDate": "Updated 2026-07-16",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://www.vam.ac.uk/articles/tarot-cards",
+      "sourceCategory": "institutional-context",
+      "copyrightStatus": "Copyright remains with the publisher and credited rights holders; this catalog records bibliographic facts and does not reproduce article text or images.",
+      "researchRelevance": [
+        "museum context for tarot's history and surviving cards",
+        "distinguishing tarot's early game use from its later divinatory use",
+        "suit terminology and historical variation"
+      ],
+      "applicableSubjects": [
+        "tarot-history",
+        "suits",
+        "rider-waite-smith-context"
+      ],
+      "limitations": "Institutional overview used for broad historical context; not evidence for an individual card interpretation.",
+      "accessedAt": "2026-12-04"
+    }
+  ]
+}

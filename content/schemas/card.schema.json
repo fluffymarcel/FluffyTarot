@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/card.schema.json",
+  "title": "Tarot card",
+  "type": "object",
+  "required": ["id", "arcana", "suit", "rank", "order", "name"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "arcana": { "enum": ["major", "minor"] },
+    "suit": { "type": ["string", "null"], "enum": ["wands", "cups", "swords", "pentacles", null] },
+    "rank": { "enum": ["major", "ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"] },
+    "order": { "type": "integer", "minimum": 0, "maximum": 21 },
+    "name": { "$ref": "locale.schema.json" }
+  },
+  "allOf": [{ "if": { "properties": { "arcana": { "const": "major" } } }, "then": { "properties": { "suit": { "const": null }, "rank": { "const": "major" } } } }, { "if": { "properties": { "arcana": { "const": "minor" } } }, "then": { "properties": { "suit": { "enum": ["wands", "cups", "swords", "pentacles"] }, "rank": { "not": { "const": "major" } }, "order": { "minimum": 1, "maximum": 14 } } } }],
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/contributor.schema.json",
+  "title": "Artwork contributor identity and role",
+  "type": "object",
+  "required": ["role", "publicName", "handle", "platform", "profileUrl", "identityStatus", "notes"],
+  "properties": {
+    "role": { "enum": ["artist", "photographer", "subject_model", "performer", "character_owner", "fursuit_maker", "editor", "colorist", "designer", "writer", "publisher", "rights_holder", "other"] },
+    "publicName": { "type": ["string", "null"] },
+    "handle": { "type": ["string", "null"] },
+    "platform": { "type": ["string", "null"] },
+    "profileUrl": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+    "identityStatus": { "enum": ["verified_from_primary_source", "unverified", "unknown"] },
+    "notes": { "type": "string" }
+  },
+  "allOf": [{
+    "if": { "properties": { "identityStatus": { "const": "verified_from_primary_source" } }, "required": ["identityStatus"] },
+    "then": {
+      "properties": { "profileUrl": { "type": "string", "format": "uri" } },
+      "anyOf": [
+        { "properties": { "publicName": { "type": "string", "minLength": 1 } }, "required": ["publicName"] },
+        { "properties": { "handle": { "type": "string", "minLength": 1 } }, "required": ["handle"] }
+      ]
+    }
+  }],
+  "additionalProperties": false,
+  "$defs": { "identifiedContributor": { "allOf": [{ "$ref": "#" }, { "properties": { "identityStatus": { "const": "verified_from_primary_source" } }, "required": ["identityStatus"] }, { "anyOf": [{ "properties": { "publicName": { "type": "string", "minLength": 1 } }, "required": ["publicName"] }, { "properties": { "handle": { "type": "string", "minLength": 1 } }, "required": ["handle"] }] }] } }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/asset.schema.json",
+  "title": "Artwork discovery and attribution record",
+  "type": "object",
+  "required": ["id", "title", "category", "description", "contributors", "originalPublicationUrl", "discoverySourceUrl", "creatorProfileUrl", "platform", "publishedDate", "sfwStatus", "license", "permissionStatus", "productionStatus", "potentialUses", "recommendedNextAction", "localAssetPath", "visibleCredit"],
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["tarot_deck", "tarot_illustration", "furry_illustration", "character_portrait", "fursuit_photograph", "situational_furry_photograph", "environment_art", "photography_portfolio"] },
+    "description": { "type": "string", "minLength": 1 },
+    "contributors": { "type": "array", "minItems": 1, "items": { "$ref": "contributor.schema.json" } },
+    "originalPublicationUrl": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+    "discoverySourceUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "creatorProfileUrl": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
+    "platform": { "type": "string", "minLength": 1 },
+    "publishedDate": { "type": ["string", "null"], "format": "date" },
+    "sfwStatus": { "enum": ["reviewed_sfw", "reviewed_not_sfw", "unreviewed"] },
+    "humanAuthorshipStatus": { "enum": ["verified_from_primary_source", "unverified", "unknown"] },
+    "license": { "$ref": "license.schema.json" },
+    "permissionStatus": { "enum": ["discovery_only", "permission_required", "approved", "prohibited"] },
+    "productionStatus": { "enum": ["reference_only", "in_review", "approved", "rejected"] },
+    "depictedPartyConsent": { "enum": ["documented", "not_applicable", "unknown", "declined"] },
+    "potentialUses": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "recommendedNextAction": { "type": "string", "minLength": 1 },
+    "localAssetPath": { "type": ["string", "null"], "pattern": "^(?!//)(?![a-zA-Z][a-zA-Z0-9+.-]*:)" },
+    "visibleCredit": { "type": ["string", "null"] }
+  },
+  "allOf": [{
+    "if": { "properties": { "productionStatus": { "const": "approved" } }, "required": ["productionStatus"] },
+    "then": {
+      "required": ["depictedPartyConsent", "humanAuthorshipStatus"],
+      "properties": {
+        "sfwStatus": { "const": "reviewed_sfw" },
+        "permissionStatus": { "const": "approved" },
+        "depictedPartyConsent": { "enum": ["documented", "not_applicable"] },
+        "humanAuthorshipStatus": { "const": "verified_from_primary_source" },
+        "license": { "$ref": "#/$defs/productionLicense" },
+        "localAssetPath": { "type": "string", "minLength": 1, "pattern": "^(?!//)(?![a-zA-Z][a-zA-Z0-9+.-]*:)" },
+        "visibleCredit": { "type": "string", "minLength": 13, "pattern": "^Credits to: \\S.+$" },
+        "contributors": { "type": "array", "minItems": 1, "items": { "$ref": "contributor.schema.json#/$defs/identifiedContributor" } }
+      }
+    }
+  }],
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "productionLicense": {
+      "type": "object",
+      "required": ["status", "name", "url", "commercialRedistribution", "allowedModifications", "proofReference"],
+      "properties": {
+        "status": { "enum": ["license_granted", "permission_granted", "public_domain_verified"] },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "commercialRedistribution": { "const": true },
+        "allowedModifications": { "type": "array", "items": { "type": "string" } },
+        "proofReference": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

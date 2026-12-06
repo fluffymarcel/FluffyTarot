@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/spread.schema.json",
+  "title": "Versioned tarot spread definition",
+  "type": "object",
+  "required": ["id", "version", "name", "category", "metadata", "cardCount", "positions", "relationships", "layout"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "name": { "$ref": "#/$defs/localizedText" },
+    "category": { "enum": ["reflection", "situation", "timeline", "decision", "relationship", "goal_progress", "classic"] },
+    "traditionId": { "oneOf": [{ "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, { "type": "null" }] },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "cardCount": { "type": "integer", "minimum": 1, "maximum": 78 },
+    "positions": { "type": "array", "minItems": 1, "maxItems": 78, "items": { "$ref": "#/$defs/position" } },
+    "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } },
+    "layout": { "oneOf": [{ "$ref": "#/$defs/layout" }, { "type": "null" }] }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "required": ["en", "ru", "uk"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 },
+        "uk": { "type": "string", "minLength": 1 }
+      },
+      "patternProperties": { "^(?!en$|ru$|uk$)[a-z]{2}(?:-[A-Z]{2})?$": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["description", "purpose", "suitableQuestionCategories", "recommendedCardCount", "difficulty", "estimatedMinutes", "usageRecommendation"],
+      "properties": {
+        "description": { "$ref": "#/$defs/localizedText" },
+        "purpose": { "$ref": "#/$defs/localizedText" },
+        "suitableQuestionCategories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$" } },
+        "recommendedCardCount": { "type": "integer", "minimum": 1, "maximum": 78 },
+        "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
+        "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 240 },
+        "usageRecommendation": { "oneOf": [{ "$ref": "#/$defs/localizedText" }, { "type": "null" }] }
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "required": ["id", "order", "name", "description", "semanticMeaning", "interpretationGuidance", "readingRole"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "order": { "type": "integer", "minimum": 0 },
+        "name": { "$ref": "#/$defs/localizedText" },
+        "description": { "$ref": "#/$defs/localizedText" },
+        "semanticMeaning": { "$ref": "#/$defs/localizedText" },
+        "interpretationGuidance": { "$ref": "#/$defs/localizedText" },
+        "readingRole": { "$ref": "#/$defs/localizedText" }
+      },
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["fromPositionId", "toPositionId", "kind", "explanation"],
+      "properties": {
+        "fromPositionId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "toPositionId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "kind": { "enum": ["supports", "challenges", "clarifies", "contrasts", "develops", "influences", "potential_outcome_of_path"] },
+        "explanation": { "$ref": "#/$defs/localizedText" }
+      },
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "required": ["kind", "rows", "columns", "positions"],
+      "properties": {
+        "kind": { "enum": ["linear", "cross", "celtic_cross", "branches", "grid", "custom"] },
+        "rows": { "type": "integer", "minimum": 1 },
+        "columns": { "type": "integer", "minimum": 1 },
+        "positions": {
+          "type": "array", "minItems": 1, "items": {
+            "type": "object", "required": ["positionId", "row", "column"],
+            "properties": {
+              "positionId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+              "row": { "type": "integer", "minimum": 0 },
+              "column": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

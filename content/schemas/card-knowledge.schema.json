@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/card-knowledge.schema.json",
+  "title": "Tradition-scoped tarot card knowledge record",
+  "type": "object",
+  "required": ["recordId", "recordVersion", "traditionId", "cardId", "arcana", "suit", "rank", "sources", "interpretationOrigin", "identity", "archetype", "upright", "reversed", "visualSymbolism", "psychology", "contexts", "relations", "cautions", "translationReview"],
+  "properties": {
+    "recordId": { "type": "string", "pattern": "^rider_waite_smith:[a-z0-9-]+$" },
+    "recordVersion": { "type": "integer", "minimum": 1 },
+    "traditionId": { "const": "rider_waite_smith" },
+    "cardId": { "type": "string", "pattern": "^(major-[0-9]{2}-[a-z0-9-]+|minor-(wands|cups|swords|pentacles)-(ace|two|three|four|five|six|seven|eight|nine|ten|page|knight|queen|king))$" },
+    "arcana": { "enum": ["major", "minor"] },
+    "suit": { "enum": ["wands", "cups", "swords", "pentacles", null] },
+    "rank": { "enum": ["major", "ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"] },
+    "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "interpretationOrigin": { "const": "furry_arcana_original" },
+    "identity": { "$ref": "#/$defs/localizedObject" },
+    "archetype": { "$ref": "#/$defs/localizedObject" },
+    "upright": { "$ref": "#/$defs/orientation" },
+    "reversed": { "$ref": "#/$defs/orientation" },
+    "visualSymbolism": { "type": "object", "required": ["observed", "interpretations"], "properties": { "observed": { "$ref": "#/$defs/localizedList" }, "interpretations": { "$ref": "#/$defs/localizedList" } }, "additionalProperties": false },
+    "psychology": { "$ref": "#/$defs/localizedObject" },
+    "contexts": { "type": "object", "required": ["general", "relationships", "career", "education", "finances", "personalDevelopment", "decisions", "goalsCompetition"], "properties": { "general": { "$ref": "#/$defs/context" }, "relationships": { "$ref": "#/$defs/context" }, "career": { "$ref": "#/$defs/context" }, "education": { "$ref": "#/$defs/context" }, "finances": { "$ref": "#/$defs/context" }, "personalDevelopment": { "$ref": "#/$defs/context" }, "decisions": { "$ref": "#/$defs/context" }, "goalsCompetition": { "$ref": "#/$defs/context" } }, "additionalProperties": false },
+    "relations": { "type": "array", "items": { "type": "object", "required": ["targetCardId", "kind", "basis"], "properties": { "targetCardId": { "type": "string" }, "kind": { "enum": ["shared_archetype", "complement", "contrast", "progression"] }, "basis": { "$ref": "#/$defs/localizedObject" } }, "additionalProperties": false } },
+    "cautions": { "$ref": "#/$defs/localizedList" },
+    "translationReview": { "type": "object", "required": ["en", "ru", "uk"], "properties": { "en": { "enum": ["not_native_reviewed", "native_reviewed"] }, "ru": { "enum": ["not_native_reviewed", "native_reviewed"] }, "uk": { "enum": ["not_native_reviewed", "native_reviewed"] } }, "additionalProperties": false }
+  },
+  "$defs": {
+    "localeObject": { "type": "object", "required": ["en", "ru", "uk"], "properties": { "en": { "type": "string", "minLength": 1 }, "ru": { "type": "string", "minLength": 1 }, "uk": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
+    "localizedObject": { "$ref": "#/$defs/localeObject" },
+    "localizedList": { "type": "object", "required": ["en", "ru", "uk"], "properties": { "en": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }, "ru": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }, "uk": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } }, "additionalProperties": false },
+    "orientation": { "type": "object", "required": ["keywords", "coreMeaning", "detailedMeaning", "constructiveExpression", "strengths", "challenges", "reflection", "reversalMode"], "properties": { "keywords": { "$ref": "#/$defs/localizedList" }, "coreMeaning": { "$ref": "#/$defs/localizedObject" }, "detailedMeaning": { "$ref": "#/$defs/localizedObject" }, "constructiveExpression": { "$ref": "#/$defs/localizedObject" }, "strengths": { "$ref": "#/$defs/localizedList" }, "challenges": { "$ref": "#/$defs/localizedList" }, "reflection": { "$ref": "#/$defs/localizedObject" }, "reversalMode": { "enum": ["not_applicable", "excess", "deficiency", "delay", "internalization", "avoidance", "distortion", "blocked_expression", "mixed"] } }, "additionalProperties": false },
+    "context": { "type": "object", "required": ["upright", "reversed", "reflection"], "properties": { "upright": { "$ref": "#/$defs/localizedObject" }, "reversed": { "$ref": "#/$defs/localizedObject" }, "reflection": { "$ref": "#/$defs/localizedObject" } }, "additionalProperties": false }
+  },
+  "additionalProperties": false
+}

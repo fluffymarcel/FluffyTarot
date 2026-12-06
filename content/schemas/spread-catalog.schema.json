@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/spread-catalog.schema.json",
+  "title": "Localized tarot spread catalog",
+  "type": "object",
+  "required": ["version", "spreads"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "spreads": { "type": "array", "minItems": 1, "items": { "$ref": "spread.schema.json" } }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://furryarcana.example/schemas/license.schema.json",
+  "title": "Artwork license and permission record",
+  "type": "object",
+  "required": ["status", "name", "url", "commercialRedistribution", "allowedModifications", "proofReference"],
+  "properties": {
+    "status": { "enum": ["unknown", "copyrighted_permission_required", "permission_requested", "license_granted", "permission_granted", "public_domain_verified", "prohibited"] },
+    "name": { "type": "string", "minLength": 1 },
+    "url": { "type": ["string", "null"], "format": "uri" },
+    "commercialRedistribution": { "type": ["boolean", "null"] },
+    "allowedModifications": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "proofReference": { "type": ["string", "null"] }
+  },
+  "allOf": [{
+    "if": { "properties": { "status": { "enum": ["license_granted", "permission_granted", "public_domain_verified"] } }, "required": ["status"] },
+    "then": { "properties": { "proofReference": { "type": "string", "minLength": 1 } } }
+  }],
+  "additionalProperties": false
+}
