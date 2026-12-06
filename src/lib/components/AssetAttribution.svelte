@@ -18,6 +18,9 @@
     <figcaption>
       <details>
         <summary>Attribution and licensing details</summary>
+        <p>Artwork: {productionAsset.title}</p>
+        <p>Required visible credit: {productionAsset.visibleCredit}</p>
+        <p>Source platform: {productionAsset.platform}</p>
         <p>License: {productionAsset.license.name} ({productionAsset.license.status.replaceAll('_', ' ')})</p>
         <p>Permission status: {productionAsset.permissionStatus}</p>
         <ul aria-label="Image contributors">
@@ -29,7 +32,7 @@
             </li>
           {/each}
         </ul>
-        <a class="original-source" href={productionAsset.originalPublicationUrl} target="_blank" rel="noreferrer">View original source</a>
+        <a class="original-source" href={productionAsset.originalPublicationUrl} target="_blank" rel="noreferrer">View original publication</a>
       </details>
     </figcaption>
   </figure>

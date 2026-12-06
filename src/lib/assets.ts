@@ -55,6 +55,7 @@ export interface AssetRecord {
   license: AssetLicense;
   permissionStatus: 'discovery_only' | 'permission_required' | 'approved' | 'prohibited';
   productionStatus: 'reference_only' | 'in_review' | 'approved' | 'rejected';
+  productionEligible?: boolean;
   depictedPartyConsent?: 'documented' | 'not_applicable' | 'unknown' | 'declined';
   potentialUses: string[];
   recommendedNextAction: string;
@@ -63,6 +64,7 @@ export interface AssetRecord {
 }
 
 export type ProductionAsset = AssetRecord & {
+  productionEligible: true;
   originalPublicationUrl: string;
   localAssetPath: string;
   visibleCredit: string;
@@ -82,6 +84,7 @@ export function isProductionAsset(value: unknown): value is ProductionAsset {
   const asset = value as Partial<AssetRecord>;
   if (
     asset.productionStatus !== 'approved'
+    || asset.productionEligible !== true
     || asset.permissionStatus !== 'approved'
     || asset.sfwStatus !== 'reviewed_sfw'
     || asset.humanAuthorshipStatus !== 'verified_from_primary_source'

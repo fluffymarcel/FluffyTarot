@@ -7,7 +7,7 @@
   "properties": {
     "id": { "$ref": "#/$defs/id" },
     "title": { "type": "string", "minLength": 1 },
-    "category": { "enum": ["tarot_deck", "tarot_illustration", "furry_illustration", "character_portrait", "fursuit_photograph", "situational_furry_photograph", "environment_art", "photography_portfolio"] },
+    "category": { "enum": ["tarot_deck", "tarot_card_art", "tarot_illustration", "furry_illustration", "character_portrait", "fursuit_photograph", "situational_furry_photograph", "environment_art", "photography_portfolio"] },
     "description": { "type": "string", "minLength": 1 },
     "contributors": { "type": "array", "minItems": 1, "items": { "$ref": "contributor.schema.json" } },
     "originalPublicationUrl": { "type": ["string", "null"], "format": "uri", "pattern": "^https?://" },
@@ -20,6 +20,7 @@
     "license": { "$ref": "license.schema.json" },
     "permissionStatus": { "enum": ["discovery_only", "permission_required", "approved", "prohibited"] },
     "productionStatus": { "enum": ["reference_only", "in_review", "approved", "rejected"] },
+    "productionEligible": { "type": "boolean" },
     "depictedPartyConsent": { "enum": ["documented", "not_applicable", "unknown", "declined"] },
     "potentialUses": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
     "recommendedNextAction": { "type": "string", "minLength": 1 },
@@ -29,10 +30,11 @@
   "allOf": [{
     "if": { "properties": { "productionStatus": { "const": "approved" } }, "required": ["productionStatus"] },
     "then": {
-      "required": ["depictedPartyConsent", "humanAuthorshipStatus"],
+      "required": ["depictedPartyConsent", "humanAuthorshipStatus", "productionEligible"],
       "properties": {
         "sfwStatus": { "const": "reviewed_sfw" },
         "permissionStatus": { "const": "approved" },
+        "productionEligible": { "const": true },
         "depictedPartyConsent": { "enum": ["documented", "not_applicable"] },
         "humanAuthorshipStatus": { "const": "verified_from_primary_source" },
         "license": { "$ref": "#/$defs/productionLicense" },
