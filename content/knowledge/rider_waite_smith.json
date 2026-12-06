@@ -22620,6 +22620,375 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-ten",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-ten",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "ten",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Ten of Swords",
+        "ru": "Десятка Мечей",
+        "uk": "Десятка Мечів"
+      },
+      "archetype": {
+        "en": "The exhausted ending: a painful cycle has reached its limit, and recovery begins by accepting what cannot continue.",
+        "ru": "Изнуряющий финал: болезненный цикл достиг предела, и восстановление начинается с признания того, что не может продолжаться.",
+        "uk": "Виснажливий фінал: болісний цикл досяг межі, і відновлення починається з визнання того, що не може тривати."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "painful ending",
+            "collapse",
+            "exhaustion",
+            "acceptance"
+          ],
+          "ru": [
+            "болезненный конец",
+            "крах",
+            "истощение",
+            "принятие"
+          ],
+          "uk": [
+            "болісне завершення",
+            "крах",
+            "виснаження",
+            "прийняття"
+          ]
+        },
+        "coreMeaning": {
+          "en": "An unsustainable situation or strategy has run its course; acknowledge the loss and protect the first conditions for recovery.",
+          "ru": "Нежизнеспособная ситуация или стратегия исчерпала себя; признайте утрату и создайте условия для восстановления.",
+          "uk": "Нежиттєздатна ситуація чи стратегія вичерпала себе; визнайте втрату й створіть умови для відновлення."
+        },
+        "detailedMeaning": {
+          "en": "A prone figure in a red garment lies with ten swords across the back; one hand is visible, while dark water, distant hills and a narrow band of yellow light mark the horizon. The scene is severe and final in feeling, yet the light does not cancel the pain or promise an easy dawn. It may describe a collapse, betrayal, defeat or the end of a strategy that can no longer work. The useful question is what has definitively ended, what immediate care is needed and what must not be repeated. This card is not a literal forecast of death or disaster.",
+          "ru": "Фигура в красной одежде лежит лицом вниз, в спину вонзены десять мечей; видна одна рука, за тёмной водой и дальними холмами появляется узкая полоса жёлтого света. Сцена тяжела и кажется окончательной, но свет не отменяет боль и не обещает лёгкого рассвета. Карта может говорить о крахе, предательстве, поражении или завершении стратегии, которая больше не работает. Важно выяснить, что окончательно закончилось, какая забота нужна сейчас и чего не следует повторять. Это не буквальное предсказание смерти или катастрофы.",
+          "uk": "Постать у червоному вбранні лежить долілиць, у спину встромлено десять мечів; видно одну руку, а за темною водою й далекими пагорбами з’являється вузька смуга жовтого світла. Сцена тяжка й здається остаточною, але світло не скасовує болю й не обіцяє легкого світанку. Карта може говорити про крах, зраду, поразку чи завершення стратегії, яка більше не працює. Важливо з’ясувати, що остаточно скінчилося, якої турботи потрібно тепер і чого не слід повторювати. Це не буквальне передбачення смерті чи катастрофи."
+        },
+        "constructiveExpression": {
+          "en": "Stop repeating the failed cycle, attend to immediate needs and postpone major rebuilding until there is support and rest.",
+          "ru": "Прекратите повторять исчерпанный цикл, позаботьтесь о насущном и отложите масштабное восстановление до появления сил и поддержки.",
+          "uk": "Припиніть повторювати вичерпаний цикл, подбайте про нагальне й відкладіть масштабну відбудову до появи сил і підтримки."
+        },
+        "strengths": {
+          "en": [
+            "recognizing an endpoint",
+            "capacity to rebuild after loss"
+          ],
+          "ru": [
+            "умение признать предел",
+            "способность восстановиться после утраты"
+          ],
+          "uk": [
+            "уміння визнати межу",
+            "здатність відновитися після втрати"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "despair",
+            "replaying the final blow"
+          ],
+          "ru": [
+            "отчаяние",
+            "повторное переживание удара"
+          ],
+          "uk": [
+            "відчай",
+            "повторне переживання удару"
+          ]
+        },
+        "reflection": {
+          "en": "What has ended, what needs care now, and what lesson can wait until I have recovered?",
+          "ru": "Что завершилось, какая забота нужна сейчас и какой вывод подождёт до восстановления?",
+          "uk": "Що скінчилося, якої турботи потрібно тепер і який висновок зачекає до відновлення?"
+        },
+        "reversalMode": "mixed"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "recovery",
+            "resistance to closure",
+            "prolonged difficulty",
+            "rebuilding"
+          ],
+          "ru": [
+            "восстановление",
+            "сопротивление завершению",
+            "затяжные трудности",
+            "возрождение"
+          ],
+          "uk": [
+            "відновлення",
+            "опір завершенню",
+            "тривалі труднощі",
+            "відбудова"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Recovery may be beginning, or resistance to accepting an ending may prolong a painful cycle.",
+          "ru": "Восстановление может начаться, либо сопротивление завершению затянет болезненный цикл.",
+          "uk": "Відновлення може початися, або опір завершенню затягне болісний цикл."
+        },
+        "detailedMeaning": {
+          "en": "Reversal can show a person slowly rising after a severe setback, finding support and reclaiming agency in small steps. It can also describe an ending repeatedly postponed, a harmful pattern revived or difficulty that continues despite efforts. Do not rush someone to call the experience over, and do not mistake endurance for healing. Ask what has materially changed, what remains unsafe or unresolved and what support makes rebuilding realistic. The first sign of recovery may be rest, a boundary or one practical task—not a triumphant new beginning.",
+          "ru": "Перевёрнутая карта может показать постепенное восстановление после тяжёлого удара, поиск поддержки и возвращение способности действовать малыми шагами. Но она также означает откладываемый конец, возобновление вредной модели или трудности, которые пока продолжаются. Не торопите человека объявлять пережитое завершённым и не путайте терпение с исцелением. Проверьте, что изменилось на деле, что остаётся небезопасным или нерешённым и какая поддержка сделает восстановление реальным. Его первым знаком могут быть отдых, граница или одно практическое дело, а не победный старт.",
+          "uk": "Перевернута карта може показати поступове відновлення після тяжкого удару, пошук підтримки й повернення здатності діяти малими кроками. Але вона також означає відкладений кінець, відновлення шкідливої моделі чи труднощі, що поки тривають. Не квапте людину оголошувати пережите завершеним і не плутайте витривалість зі зціленням. Перевірте, що змінилося насправді, що лишається небезпечним чи невирішеним і яка підтримка зробить відбудову реальною. Першою ознакою відновлення можуть бути відпочинок, межа чи одна практична справа, а не переможний старт."
+        },
+        "constructiveExpression": {
+          "en": "Allow recovery to be gradual; name what is still unresolved and choose one safe, sustainable rebuilding step.",
+          "ru": "Позвольте восстановлению идти постепенно; назовите нерешённое и выберите один безопасный посильный шаг.",
+          "uk": "Дозвольте відновленню бути поступовим; назвіть невирішене й оберіть один безпечний посильний крок."
+        },
+        "strengths": {
+          "en": [
+            "patient recovery",
+            "willingness to change course"
+          ],
+          "ru": [
+            "терпеливое восстановление",
+            "готовность изменить направление"
+          ],
+          "uk": [
+            "терпляче відновлення",
+            "готовність змінити напрям"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "prolonging an ended pattern",
+            "expecting recovery to be linear"
+          ],
+          "ru": [
+            "затягивание завершившейся модели",
+            "ожидание линейного восстановления"
+          ],
+          "uk": [
+            "затягування завершеної моделі",
+            "очікування лінійного відновлення"
+          ]
+        },
+        "reflection": {
+          "en": "Am I healing, resisting closure or still facing a real ongoing problem?",
+          "ru": "Я восстанавливаюсь, сопротивляюсь завершению или всё ещё сталкиваюсь с реальной проблемой?",
+          "uk": "Я відновлююся, опираюся завершенню чи досі стикаюся з реальною проблемою?"
+        },
+        "reversalMode": "mixed"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A figure in red lies face down with ten swords across the back; dark water, distant hills and a narrow yellow glow appear on the horizon."
+          ],
+          "ru": [
+            "Фигура в красном лежит лицом вниз, в спину вонзены десять мечей; видны тёмная вода, дальние холмы и узкий жёлтый свет на горизонте."
+          ],
+          "uk": [
+            "Постать у червоному лежить долілиць, у спину встромлено десять мечів; видно темну воду, далекі пагорби й вузьке жовте світло на обрії."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The still body and many blades make the ending stark; the distant light suggests a changed horizon without minimizing the present wound or promising its timing."
+          ],
+          "ru": [
+            "Неподвижная фигура и множество клинков делают конец суровым; дальний свет указывает на иной горизонт, не преуменьшая рану и не обещая сроков."
+          ],
+          "uk": [
+            "Нерухома постать і численні клинки роблять завершення суворим; далеке світло вказує на інший обрій, не применшуючи рану й не обіцяючи строків."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "When a coping strategy or situation collapses, shock and exhaustion can narrow attention to the final blow. Recovery needs safety, rest, support and realistic next steps; meaning-making can come later. Do not equate catastrophic imagery with a diagnosis or literal prediction, and do not dismiss real loss as merely a mindset.",
+        "ru": "Когда рушится способ справляться или сама ситуация, потрясение и истощение могут сузить внимание до последнего удара. Для восстановления нужны безопасность, отдых, поддержка и реалистичные шаги; поиск смысла может подождать. Не считайте драматичный образ диагнозом или буквальным прогнозом и не сводите реальную утрату к настрою.",
+        "uk": "Коли руйнується спосіб упоратися чи сама ситуація, потрясіння й виснаження можуть звузити увагу до останнього удару. Для відновлення потрібні безпека, відпочинок, підтримка й реалістичні кроки; пошук сенсу може зачекати. Не вважайте драматичний образ діагнозом чи буквальним прогнозом і не зводьте реальну втрату до настрою."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Something unsustainable may have reached its end; protect immediate needs before planning a new chapter.",
+            "ru": "Нечто нежизнеспособное могло завершиться; позаботьтесь о насущном до планов на новый этап.",
+            "uk": "Щось нежиттєздатне могло завершитися; подбайте про нагальне до планів на новий етап."
+          },
+          "reversed": {
+            "en": "Recovery can start unevenly, or closure may be resisted; check what has actually changed.",
+            "ru": "Восстановление начинается неровно или завершению сопротивляются; проверьте реальные изменения.",
+            "uk": "Відновлення починається нерівно або завершенню опираються; перевірте реальні зміни."
+          },
+          "reflection": {
+            "en": "What needs to stop now, and what can wait until I have support?",
+            "ru": "Что нужно прекратить сейчас и что подождёт до появления поддержки?",
+            "uk": "Що слід припинити тепер і що зачекає до появи підтримки?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A relationship pattern or bond may have reached a painful limit; attend to safety and grief without declaring every future connection doomed.",
+            "ru": "Модель отношений или связь могла достичь болезненного предела; позаботьтесь о безопасности и горе, не объявляя обреченными все будущие отношения.",
+            "uk": "Модель стосунків чи зв’язок могли досягти болісної межі; подбайте про безпеку й горе, не оголошуючи приреченими всі майбутні стосунки."
+          },
+          "reversed": {
+            "en": "Reconnection or repair is possible only if behavior changes and all parties freely want it; separation may still be necessary.",
+            "ru": "Возобновление связи возможно лишь при изменении поведения и свободном желании всех; расставание всё ещё может быть необходимым.",
+            "uk": "Відновлення зв’язку можливе лише за зміни поведінки й вільного бажання всіх; розрив усе ще може бути необхідним."
+          },
+          "reflection": {
+            "en": "What has definitively ended, and what boundary protects me now?",
+            "ru": "Что окончательно завершилось и какая граница защитит меня сейчас?",
+            "uk": "Що остаточно завершилося і яка межа захистить мене тепер?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A failed project, role or organizational approach may need to end; document lessons after immediate recovery.",
+            "ru": "Неудачный проект, должность или подход могут требовать завершения; разберите уроки после отдыха.",
+            "uk": "Невдалий проєкт, роль чи підхід можуть потребувати завершення; осмисліть уроки після відпочинку."
+          },
+          "reversed": {
+            "en": "A gradual return may be possible, but do not revive an unsustainable workload without changed conditions.",
+            "ru": "Постепенное возвращение возможно, но не возобновляйте непосильную нагрузку без перемен.",
+            "uk": "Поступове повернення можливе, але не відновлюйте непосильне навантаження без змін."
+          },
+          "reflection": {
+            "en": "Which part of this work must end, and what condition must change?",
+            "ru": "Что в этой работе должно завершиться и какое условие следует изменить?",
+            "uk": "Що в цій роботі має завершитися і яку умову слід змінити?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "A plan or course may no longer be viable; stabilize first, then decide whether to pause, transfer or restart differently.",
+            "ru": "План или курс может быть нежизнеспособным; сначала восстановитесь, затем решайте, взять паузу, перейти или начать иначе.",
+            "uk": "План чи курс може бути нежиттєздатним; спершу відновіться, а тоді вирішуйте, зробити паузу, перевестися чи почати інакше."
+          },
+          "reversed": {
+            "en": "Returning to study is possible in stages; address the barrier that caused the previous collapse.",
+            "ru": "К учёбе можно вернуться поэтапно; устраните преграду, приведшую к срыву.",
+            "uk": "До навчання можна повертатися поетапно; усуньте перешкоду, що спричинила зрив."
+          },
+          "reflection": {
+            "en": "What support or changed method would make another attempt sustainable?",
+            "ru": "Какая поддержка или новый метод сделают следующую попытку устойчивой?",
+            "uk": "Яка підтримка чи новий метод зроблять наступну спробу сталою?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "A financial arrangement may have become untenable; identify urgent obligations and seek qualified, practical advice.",
+            "ru": "Финансовое положение могло стать невыносимым; определите срочные обязательства и обратитесь за компетентным советом.",
+            "uk": "Фінансове становище могло стати непосильним; визначте термінові зобов’язання й зверніться по фахову пораду."
+          },
+          "reversed": {
+            "en": "Stabilization may begin with a payment plan or assistance, but verify terms and expect gradual repair.",
+            "ru": "Стабилизация может начаться с графика платежей или помощи; проверяйте условия и ждите постепенного восстановления.",
+            "uk": "Стабілізація може початися з графіка платежів чи допомоги; перевіряйте умови й очікуйте поступового відновлення."
+          },
+          "reflection": {
+            "en": "What is urgent, what can be negotiated and who can advise me?",
+            "ru": "Что срочно, о чём можно договориться и кто даст совет?",
+            "uk": "Що термінове, про що можна домовитися і хто порадить?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Let an exhausted identity or coping pattern end; do not demand that you find meaning before you have rested.",
+            "ru": "Позвольте истощившейся роли или модели завершиться; не требуйте найти смысл до отдыха.",
+            "uk": "Дозвольте виснаженій ролі чи моделі завершитися; не вимагайте знайти сенс до відпочинку."
+          },
+          "reversed": {
+            "en": "Recovery may be underway; notice small gains without treating setbacks as proof that healing failed.",
+            "ru": "Восстановление может идти; отмечайте малые улучшения, не считая откаты доказательством провала.",
+            "uk": "Відновлення може тривати; помічайте малі поліпшення, не вважаючи відступ доказом невдачі."
+          },
+          "reflection": {
+            "en": "What can I stop carrying, and what care do I need before rebuilding?",
+            "ru": "Что можно перестать нести и какая забота нужна до восстановления?",
+            "uk": "Що можна перестати нести і якої турботи потребую до відбудови?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Accept a clear ending where continuing only repeats harm; defer secondary choices until the immediate crisis settles.",
+            "ru": "Примите очевидный конец, если продолжение повторяет вред; второстепенные решения отложите до спада кризиса.",
+            "uk": "Прийміть очевидне завершення, якщо продовження повторює шкоду; другорядні рішення відкладіть до вщухання кризи."
+          },
+          "reversed": {
+            "en": "Before restarting, check whether causes and conditions have changed rather than relying on hope alone.",
+            "ru": "Перед новым началом проверьте, изменились ли причины и условия, а не полагайтесь лишь на надежду.",
+            "uk": "Перед новим початком перевірте, чи змінилися причини й умови, а не покладайтеся лише на надію."
+          },
+          "reflection": {
+            "en": "What evidence shows that a restart would be different this time?",
+            "ru": "Какие факты показывают, что новое начало будет иным?",
+            "uk": "Які факти свідчать, що новий початок буде іншим?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A losing streak, exhausted practice plan or ineffective strategy may need to stop; recover, review evidence and choose what to change before queueing again.",
+            "ru": "Серия поражений, истощающий режим или неэффективная стратегия требуют остановки; восстановитесь, разберите факты и измените план до новой игры.",
+            "uk": "Серія поразок, виснажливий режим чи неефективна стратегія потребують паузи; відновіться, розберіть факти й змініть план до нової гри."
+          },
+          "reversed": {
+            "en": "A return to competition can be gradual; avoid chasing rank to erase a loss, and do not assume recovery guarantees a result.",
+            "ru": "Возвращайтесь к соревнованию постепенно; не гонитесь за рейтингом ради отмены поражения и не считайте восстановление гарантией результата.",
+            "uk": "Повертайтеся до змагання поступово; не женіться за рейтингом, щоб стерти поразку, і не вважайте відновлення гарантією результату."
+          },
+          "reflection": {
+            "en": "What approach has reached its limit, and what single change can I test after rest?",
+            "ru": "Какой подход исчерпал себя и какое одно изменение проверить после отдыха?",
+            "uk": "Який підхід вичерпався і яку одну зміну перевірити після відпочинку?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-nine",
+          "kind": "progression",
+          "basis": {
+            "en": "The Nine’s repeated worry can culminate in the Ten’s exhaustion and ending; the Ten asks what cycle must stop before recovery can begin.",
+            "ru": "Повторяющаяся тревога Девятки может привести к истощению Десятки; та спрашивает, какой цикл нужно прекратить для восстановления.",
+            "uk": "Повторювана тривога Дев’ятки може привести до виснаження Десятки; та питає, який цикл слід припинити для відновлення."
+          }
+        },
+        {
+          "targetCardId": "major-13-death",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both concern an ending and what follows it; the Ten emphasizes painful mental or circumstantial exhaustion, while Death frames transformation beyond an old form.",
+            "ru": "Обе карты говорят о завершении и дальнейшем: Десятка подчёркивает болезненное истощение, Смерть — преобразование за пределами старой формы.",
+            "uk": "Обидві карти говорять про завершення й подальше: Десятка підкреслює болісне виснаження, Смерть — перетворення поза старою формою."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not read this card as literal death, inevitable disaster or a diagnosis. A real ending can still require practical help, safety planning and time to recover."
+        ],
+        "ru": [
+          "Не толкуйте карту как буквальную смерть, неизбежную катастрофу или диагноз. Реальное завершение может требовать практической помощи, плана безопасности и времени."
+        ],
+        "uk": [
+          "Не тлумачте карту як буквальну смерть, неминучу катастрофу чи діагноз. Реальне завершення може потребувати практичної допомоги, плану безпеки й часу."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
