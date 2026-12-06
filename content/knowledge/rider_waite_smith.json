@@ -24513,6 +24513,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-ace",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-ace",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ace",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Ace of Pentacles",
+        "ru": "Туз Пентаклей",
+        "uk": "Туз Пентаклів"
+      },
+      "archetype": {
+        "en": "The tangible seed: practical potential becomes meaningful through care, resources and sustained action.",
+        "ru": "Осязаемое семя: практический потенциал обретает смысл благодаря заботе, ресурсам и последовательным действиям.",
+        "uk": "Відчутне зерно: практичний потенціал набуває сенсу завдяки турботі, ресурсам і послідовним діям."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "material opportunity",
+            "practical beginning",
+            "resources",
+            "grounded growth"
+          ],
+          "ru": [
+            "материальная возможность",
+            "практическое начало",
+            "ресурсы",
+            "устойчивый рост"
+          ],
+          "uk": [
+            "матеріальна нагода",
+            "практичний початок",
+            "ресурси",
+            "ґрунтовне зростання"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A tangible opportunity or useful resource can support a new beginning, but potential needs practical choices and continued care to become a result.",
+          "ru": "Конкретная возможность или полезный ресурс поддерживают новое начало, но потенциал требует практических решений и постоянной заботы, чтобы стать результатом.",
+          "uk": "Конкретна нагода чи корисний ресурс підтримують новий початок, але потенціал потребує практичних рішень і постійної турботи, щоб стати результатом."
+        },
+        "detailedMeaning": {
+          "en": "In the Rider-Waite-Smith image, a hand extends from a cloud holding a large pentacle above a garden. Flowering plants frame a path that leads through a distant archway toward mountains. These are visible features. Traditionally, the pentacle is read as material or embodied resources, while the cultivated garden suggests growth that depends on tending and the path indicates a beginning with a route ahead. The card can point to a job lead, a tool, a study opportunity, a healthier routine or another concrete opening. It marks capacity, not completion: estimate the cost, learn the craft, use the available support and return to the work. A seed can flourish, be delayed or go unused depending on conditions and action.",
+          "ru": "На изображении Уэйта—Смит рука выходит из облака и держит крупный пентакль над садом. Цветущие растения обрамляют дорожку, ведущую через далёкую арку к горам. Это видимые детали. В традиционном прочтении пентакль означает материальные или телесные ресурсы, ухоженный сад — рост, требующий заботы, а путь — начало, у которого есть продолжение. Карта может указывать на предложение о работе, инструмент, возможность учиться, более здоровую привычку или иной конкретный шанс. Она говорит о способности, а не о завершённом результате: оцените затраты, осваивайте навык, используйте поддержку и возвращайтесь к делу. Семя может прорасти, задержаться или остаться неиспользованным в зависимости от условий и действий.",
+          "uk": "На зображенні Вейта—Сміт рука виходить із хмари й тримає великий пентакль над садом. Квітучі рослини обрамляють стежку, що веде крізь далеку арку до гір. Це видимі деталі. У традиційному тлумаченні пентакль означає матеріальні або тілесні ресурси, доглянутий сад — зростання, що потребує турботи, а шлях — початок із подальшим маршрутом. Карта може вказувати на робочу пропозицію, інструмент, нагоду для навчання, здоровішу звичку чи інший конкретний шанс. Вона свідчить про потенціал, а не завершений результат: оцініть витрати, опановуйте навичку, використовуйте підтримку й повертайтеся до справи. Насінина може прорости, затриматися чи лишитися невикористаною залежно від умов і дій."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "practical awareness",
+            "patience",
+            "resourcefulness"
+          ],
+          "ru": [
+            "практическая осмотрительность",
+            "терпение",
+            "умение использовать ресурсы"
+          ],
+          "uk": [
+            "практична уважність",
+            "терпіння",
+            "уміння використовувати ресурси"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "mistaking potential for certainty",
+            "neglecting follow-through",
+            "overvaluing possessions"
+          ],
+          "ru": [
+            "путать потенциал с уверенностью",
+            "забрасывать начатое",
+            "переоценивать вещи"
+          ],
+          "uk": [
+            "плутати потенціал із певністю",
+            "не доводити до кінця",
+            "переоцінювати речі"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "delayed opportunity",
+            "weak foundations",
+            "unused potential",
+            "resource imbalance"
+          ],
+          "ru": [
+            "задержка возможности",
+            "слабая основа",
+            "неиспользованный потенциал",
+            "нехватка ресурсов"
+          ],
+          "uk": [
+            "затримка нагоди",
+            "слабка основа",
+            "невикористаний потенціал",
+            "дисбаланс ресурсів"
+          ]
+        },
+        "coreMeaning": {
+          "en": "An opportunity may be poorly timed, under-resourced or neglected; revise the foundation and practical plan before assuming it will grow on its own.",
+          "ru": "Возможность может оказаться несвоевременной, недофинансированной или заброшенной; пересмотрите основу и практический план, не ожидая самостоятельного роста.",
+          "uk": "Нагода може бути невчасною, недостатньо забезпеченою чи занедбаною; перегляньте основу й практичний план, не очікуючи самостійного зростання."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Ace can describe a useful opening that is delayed, missed or approached without enough preparation. A plan may promise more than its time, money, energy or skill can support. It can also show potential left untouched because the first step feels too ordinary, or material security pursued so tightly that wellbeing and purpose are crowded out. This is not always a closed door: sometimes the seed is still viable after budgeting, rescheduling, learning basics or reducing scope. Look at actual terms and constraints. If the foundation is unsound, repair it before investing more; if the chance has passed, record the lesson and prepare for another opening.",
+          "ru": "Перевёрнутый Туз может говорить о полезном шансе, который задержался, был упущен или встретил недостаточную подготовку. План может обещать больше, чем позволяют время, деньги, силы или навыки. Потенциал также остаётся нетронутым, если первый шаг кажется слишком будничным, или стремление к безопасности вытесняет благополучие и цель. Это не всегда закрытая дверь: иногда семя ещё жизнеспособно после пересмотра бюджета и сроков, освоения основ или сокращения масштаба. Оцените реальные условия. Если основание ненадёжно, укрепите его до новых вложений; если возможность ушла, извлеките урок и подготовьтесь к следующей.",
+          "uk": "Перевернутий Туз може вказувати на корисний шанс, що затримався, був утрачений або зустрів недостатню підготовку. План може обіцяти більше, ніж дозволяють час, гроші, сили чи навички. Потенціал також лишається недоторканим, якщо перший крок здається надто буденним, або прагнення безпеки витісняє добробут і мету. Це не завжди зачинені двері: іноді насінина ще життєздатна після перегляду бюджету й строків, опанування основ чи зменшення масштабу. Оцініть реальні умови. Якщо основа ненадійна, зміцніть її перед новими вкладеннями; якщо нагода минула, засвойте урок і підготуйтеся до наступної."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "realistic reassessment",
+            "willingness to prepare",
+            "careful resource use"
+          ],
+          "ru": [
+            "реалистичная переоценка",
+            "готовность подготовиться",
+            "бережное использование ресурсов"
+          ],
+          "uk": [
+            "реалістична переоцінка",
+            "готовність підготуватися",
+            "дбайливе використання ресурсів"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "wishful budgeting",
+            "passivity",
+            "material fixation"
+          ],
+          "ru": [
+            "бюджет на желаемых цифрах",
+            "пассивность",
+            "зацикленность на материальном"
+          ],
+          "uk": [
+            "бюджет на бажаних цифрах",
+            "пасивність",
+            "зацикленість на матеріальному"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "delay"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A hand emerges from a cloud holding a large coin marked with a pentacle.",
+            "A garden of flowering plants occupies the foreground.",
+            "A path leads through an archway toward distant mountains."
+          ],
+          "ru": [
+            "Из облака появляется рука, держащая крупную монету с пентаклем.",
+            "Передний план занимает сад с цветущими растениями.",
+            "Дорожка ведёт через арку к далёким горам."
+          ],
+          "uk": [
+            "З хмари з’являється рука, що тримає велику монету з пентаклем.",
+            "Передній план займає сад із квітучими рослинами.",
+            "Стежка веде крізь арку до далеких гір."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The offered pentacle can signify a material resource or opportunity; this is a traditional reading of the object.",
+            "The tended garden and onward path may suggest cultivation and a beginning with further work ahead, rather than guaranteed arrival."
+          ],
+          "ru": [
+            "Предложенный пентакль можно понимать как материальный ресурс или возможность; это традиционное прочтение предмета.",
+            "Ухоженный сад и уходящая дорожка могут означать развитие и начало, за которым предстоит работа, а не гарантированный результат."
+          ],
+          "uk": [
+            "Запропонований пентакль можна тлумачити як матеріальний ресурс чи нагоду; це традиційне прочитання предмета.",
+            "Доглянутий сад і стежка вдалину можуть означати плекання та початок, за яким іще буде праця, а не гарантований результат."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, this Ace is the willingness to make an intention concrete: estimate effort, accept gradual learning and care for the conditions that support change. It can strengthen a sense of agency through small visible actions. Its shadow is to confuse ownership with safety, postpone action until conditions are perfect, or treat a promising beginning as proof of eventual success. Grounded hope holds both possibility and limits in view.",
+        "ru": "Психологически этот Туз означает готовность воплотить намерение: оценить усилия, принять постепенное обучение и поддерживать условия для перемен. Небольшие видимые действия укрепляют ощущение влияния на свою жизнь. Теневая сторона — путать обладание с безопасностью, ждать идеальных условий или считать перспективное начало доказательством будущего успеха. Заземлённая надежда учитывает и возможности, и ограничения.",
+        "uk": "Психологічно цей Туз означає готовність утілити намір: оцінити зусилля, прийняти поступове навчання й підтримувати умови для змін. Невеликі видимі дії зміцнюють відчуття впливу на власне життя. Тіньовий бік — плутати володіння з безпекою, чекати ідеальних умов або вважати перспективний початок доказом майбутнього успіху. Ґрунтовна надія зважає і на можливості, і на обмеження."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A concrete opening is available, but it is a seed rather than a finished result. Assess what it requires in time, tools and care, then take the first practical step.",
+            "ru": "Появилась конкретная возможность, но это семя, а не готовый результат. Оцените нужные время, средства и заботу, затем сделайте первый практический шаг.",
+            "uk": "З’явилася конкретна нагода, але це насінина, а не готовий результат. Оцініть потрібні час, засоби й турботу, а тоді зробіть перший практичний крок."
+          },
+          "reversed": {
+            "en": "Potential may be delayed, poorly resourced or left unused; expectations may outrun the foundation. Recheck feasibility and what practical support is missing before investing further.",
+            "ru": "Потенциал может задержаться, не иметь ресурсов или остаться неиспользованным; ожидания могут опередить основу. Проверьте осуществимость и нужную поддержку до новых вложений.",
+            "uk": "Потенціал може затриматися, не мати ресурсів або залишитися невикористаним; очікування можуть випередити основу. Перевірте здійсненність і потрібну підтримку перед подальшими вкладеннями."
+          },
+          "reflection": {
+            "en": "What can I begin with the resources I actually have?",
+            "ru": "Что я могу начать, опираясь на имеющиеся ресурсы?",
+            "uk": "Що я можу почати, спираючись на наявні ресурси?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A relationship can grow through dependable gestures, shared plans and care in ordinary life. Treat a promising start as something to nurture, not proof of a guaranteed future.",
+            "ru": "Отношения могут крепнуть благодаря надёжным поступкам, общим планам и заботе в повседневности. Воспринимайте перспективное начало как то, что нужно взращивать, а не как гарантию будущего.",
+            "uk": "Стосунки можуть міцнішати завдяки надійним вчинкам, спільним планам і турботі в буденності. Сприймайте перспективний початок як те, що треба плекати, а не як гарантію майбутнього."
+          },
+          "reversed": {
+            "en": "Practical needs, unequal effort or material expectations may be ignored. Discuss time, money and reliability openly; do not treat gifts or security as substitutes for mutual care.",
+            "ru": "Практические нужды, неравный вклад или материальные ожидания могут остаться без внимания. Обсудите время, деньги и надёжность; подарки и безопасность не заменяют взаимную заботу.",
+            "uk": "Практичні потреби, нерівний внесок чи матеріальні очікування можуть лишитися поза увагою. Обговоріть час, гроші й надійність; подарунки та безпека не замінюють взаємної турботи."
+          },
+          "reflection": {
+            "en": "What small reliable action would help this bond take root?",
+            "ru": "Какой небольшой надёжный поступок поможет отношениям укорениться?",
+            "uk": "Який невеликий надійний вчинок допоможе стосункам укорінитися?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A new role, contract, client or project may offer a practical foothold. Examine responsibilities, resources and growth conditions, then build credibility through consistent work.",
+            "ru": "Новая роль, договор, клиент или проект могут дать практическую опору. Изучите обязанности, ресурсы и возможности развития, затем укрепляйте доверие последовательной работой.",
+            "uk": "Нова роль, договір, клієнт чи проєкт можуть дати практичну опору. З’ясуйте обов’язки, ресурси й умови розвитку, а тоді зміцнюйте довіру послідовною працею."
+          },
+          "reversed": {
+            "en": "An offer may be delayed, underfunded or less solid than advertised; preparation may be missing. Verify terms, budget and required skills before committing.",
+            "ru": "Предложение может задержаться, быть недофинансированным или менее надёжным, чем кажется; подготовки может не хватать. Проверьте условия, бюджет и навыки до обязательств.",
+            "uk": "Пропозиція може затриматися, бути недофінансованою чи менш надійною, ніж здається; підготовки може бракувати. Перевірте умови, бюджет і навички до зобов’язань."
+          },
+          "reflection": {
+            "en": "What tangible resource or skill would make this opportunity workable?",
+            "ru": "Какой конкретный ресурс или навык сделает возможность осуществимой?",
+            "uk": "Який конкретний ресурс чи навичка зробить нагоду здійсненною?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "A course, tool or subject can become the start of practical competence. Set a modest study routine and connect concepts to exercises, examples or a portfolio.",
+            "ru": "Курс, инструмент или предмет могут стать началом практической компетентности. Создайте посильный учебный режим и связывайте теорию с упражнениями, примерами или портфолио.",
+            "uk": "Курс, інструмент чи предмет можуть стати початком практичної компетентності. Встановіть посильний режим навчання й поєднуйте теорію з вправами, прикладами чи портфоліо."
+          },
+          "reversed": {
+            "en": "Buying materials or enrolling may replace actual practice, or poor planning may interrupt study. Check costs and schedule, then protect regular time for application.",
+            "ru": "Покупка материалов или запись на курс могут подменить практику, а плохое планирование — прервать занятия. Проверьте расходы и расписание, затем выделите время для упражнений.",
+            "uk": "Купівля матеріалів чи запис на курс можуть підмінити практику, а погане планування — перервати навчання. Перевірте витрати й розклад, а тоді виділіть час на вправи."
+          },
+          "reflection": {
+            "en": "What can I practice this week that will show measurable learning?",
+            "ru": "Что я могу потренировать на этой неделе, чтобы увидеть измеримый прогресс?",
+            "uk": "Що я можу практикувати цього тижня, щоб побачити вимірюваний поступ?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "A resource, income opportunity or savings habit could establish firmer ground. Read terms, keep a realistic reserve and plan for maintenance as well as purchase; the card does not promise profit.",
+            "ru": "Ресурс, возможность дохода или привычка откладывать могут укрепить почву. Изучайте условия, сохраняйте реалистичный резерв и учитывайте обслуживание, а не только покупку; карта не обещает прибыль.",
+            "uk": "Ресурс, нагода для доходу чи звичка заощаджувати можуть зміцнити основу. Вивчайте умови, зберігайте реалістичний резерв і враховуйте обслуговування, а не лише купівлю; карта не обіцяє прибутку."
+          },
+          "reversed": {
+            "en": "A budget may not support the plan, terms may be unfavorable or spending may be driven by the promise of security. Recalculate, check obligations and avoid committing on wishful estimates.",
+            "ru": "Бюджет может не поддерживать план, условия могут быть невыгодны, а траты — вызваны обещанием безопасности. Пересчитайте смету, проверьте обязательства и не опирайтесь на желаемые цифры.",
+            "uk": "Бюджет може не підтримувати план, умови можуть бути невигідними, а витрати — зумовлені обіцянкою безпеки. Перерахуйте кошторис, перевірте зобов’язання й не покладайтеся на бажані цифри."
+          },
+          "reflection": {
+            "en": "Which written terms and recurring costs belong in the real budget?",
+            "ru": "Какие письменные условия и регулярные расходы нужно включить в бюджет?",
+            "uk": "Які письмові умови й регулярні витрати треба включити до реального бюджету?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Ground an intention in a repeatable habit, physical care or useful skill. Small actions build trust in your ability to follow through more reliably than a grand promise.",
+            "ru": "Закрепите намерение повторяемой привычкой, заботой о теле или полезным навыком. Небольшие действия укрепляют доверие к себе надёжнее громких обещаний.",
+            "uk": "Закріпіть намір повторюваною звичкою, турботою про тіло чи корисною навичкою. Невеликі дії зміцнюють довіру до себе надійніше за гучні обіцянки."
+          },
+          "reversed": {
+            "en": "You may undervalue your capacity, wait for perfect conditions or focus on possessions as proof of worth. Identify one achievable action and separate self-respect from material status.",
+            "ru": "Вы можете недооценивать силы, ждать идеальных условий или считать вещи доказательством ценности. Выберите посильное действие и отделите самоуважение от материального статуса.",
+            "uk": "Ви можете недооцінювати сили, чекати ідеальних умов чи вважати речі доказом власної цінності. Оберіть посильну дію й відокремте самоповагу від матеріального статусу."
+          },
+          "reflection": {
+            "en": "What grounded routine would make this intention visible in daily life?",
+            "ru": "Какая устойчивая привычка воплотит это намерение в повседневности?",
+            "uk": "Яка ґрунтовна звичка втілить цей намір у щоденному житті?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Compare the practical value, cost, timing and upkeep of each option. Choose the one with a credible foundation and room to develop, not merely the most attractive promise.",
+            "ru": "Сравните практическую пользу, стоимость, сроки и обслуживание вариантов. Выберите вариант с надёжной основой и возможностью развития, а не с самым привлекательным обещанием.",
+            "uk": "Порівняйте практичну користь, вартість, строки й обслуговування варіантів. Оберіть той, що має надійну основу й простір для розвитку, а не найпривабливішу обіцянку."
+          },
+          "reversed": {
+            "en": "A promising choice may be premature if resources or terms are unclear. Delay commitment long enough to verify essentials, or define a smaller first step.",
+            "ru": "Перспективный выбор может быть преждевременным, если ресурсы и условия неясны. Отложите обязательство ради проверки или определите меньший первый шаг.",
+            "uk": "Перспективний вибір може бути передчасним, якщо ресурси й умови неясні. Відкладіть зобов’язання для перевірки або визначте менший перший крок."
+          },
+          "reflection": {
+            "en": "What evidence would show that this is a workable beginning rather than wishful thinking?",
+            "ru": "Какие факты покажут, что это осуществимое начало, а не желаемое за действительное?",
+            "uk": "Які факти покажуть, що це здійсненний початок, а не бажане за дійсне?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Treat the goal as a long-term project: establish fundamentals, practice consistently, track one useful measure and invest effort at a sustainable pace. For a rank goal such as Titan in Dota 2, the card favors a solid training foundation, not instant rank or guaranteed success.",
+            "ru": "Отнеситесь к цели как к долгому проекту: укрепляйте основы, занимайтесь регулярно, отслеживайте полезный показатель и вкладывайте силы устойчиво. Для цели вроде ранга Titan в Dota 2 карта советует прочную базу практики, а не обещает быстрый ранг или успех.",
+            "uk": "Сприймайте мету як довгий проєкт: зміцнюйте основи, практикуйтеся регулярно, відстежуйте корисний показник і вкладайте сили сталим темпом. Для мети на кшталт рангу Titan у Dota 2 карта радить міцну практичну основу, а не обіцяє швидкий ранг чи успіх."
+          },
+          "reversed": {
+            "en": "A plan may lack time, tools or consistent practice; buying gear or chasing quick gains can distract from fundamentals. Reduce the goal to a repeatable next action and review progress honestly.",
+            "ru": "Плану может не хватать времени, инструментов или регулярной практики; покупки и погоня за быстрым результатом отвлекают от основ. Сведите цель к повторяемому шагу и честно оценивайте прогресс.",
+            "uk": "Плану може бракувати часу, засобів чи регулярної практики; покупки й гонитва за швидким результатом відвертають від основ. Зведіть мету до повторюваного кроку й чесно оцінюйте поступ."
+          },
+          "reflection": {
+            "en": "Which fundamental can I practice consistently, and how will I notice improvement?",
+            "ru": "Какую базовую вещь я могу тренировать регулярно и как замечу улучшение?",
+            "uk": "Яку базову навичку я можу тренувати регулярно і як помічу покращення?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-page",
+          "kind": "progression",
+          "basis": {
+            "en": "The Ace presents a tangible resource or opening; the Page begins the patient study and practice needed to develop it into competence.",
+            "ru": "Туз даёт конкретный ресурс или возможность; Паж начинает последовательное обучение и практику, превращающие их в умение.",
+            "uk": "Туз дає конкретний ресурс чи нагоду; Паж починає послідовне навчання й практику, що перетворюють їх на вміння."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-eight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Ace is the seed of practical potential; the Eight of Pentacles shows skill cultivated through repeated craft and attention.",
+            "ru": "Туз — семя практического потенциала; Восьмёрка Пентаклей показывает навык, выращенный повторным трудом и вниманием.",
+            "uk": "Туз — зерно практичного потенціалу; Вісімка Пентаклів показує навичку, вирощену повторною працею та увагою."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "A promising opportunity is not a guarantee; check terms, resources and likely effort.",
+          "Material stability matters, but possessions alone do not establish wellbeing or purpose."
+        ],
+        "ru": [
+          "Перспективная возможность не гарантирует успеха: проверьте условия, ресурсы и нужные усилия.",
+          "Материальная устойчивость важна, но одни вещи не обеспечивают благополучие и смысл."
+        ],
+        "uk": [
+          "Перспективна нагода не гарантує успіху: перевірте умови, ресурси й потрібні зусилля.",
+          "Матеріальна стійкість важлива, але самі речі не забезпечують добробуту й сенсу."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }

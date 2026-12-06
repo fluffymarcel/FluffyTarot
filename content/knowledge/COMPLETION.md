@@ -68,7 +68,7 @@ A record is complete only when all fields are substantively authored in EN/RU/UK
 | `minor-swords-knight` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-swords-queen` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-swords-king` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
-| `minor-pentacles-ace` | — | — | — | 0/8 | — | — | — | — | — | not started |
+| `minor-pentacles-ace` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-two` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-pentacles-three` | — | — | — | 0/8 | — | — | — | — | — | not started |
 | `minor-pentacles-four` | — | — | — | 0/8 | — | — | — | — | — | not started |
