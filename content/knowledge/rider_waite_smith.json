@@ -26085,6 +26085,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-five",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-five",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "five",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Five of Pentacles",
+        "ru": "Пятёрка Пентаклей",
+        "uk": "П’ятірка Пентаклів"
+      },
+      "archetype": {
+        "en": "The exposed passage: hardship and exclusion are real burdens, yet the image leaves open the question of what support may be reachable.",
+        "ru": "Открытая трудность: лишения и исключённость — реальное бремя, но образ оставляет вопрос о доступной поддержке.",
+        "uk": "Відкрите випробування: скрута й відчуження — реальний тягар, але образ залишає питання про доступну підтримку."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "material hardship",
+            "insecurity",
+            "isolation",
+            "seeking support"
+          ],
+          "ru": [
+            "материальные трудности",
+            "неуверенность",
+            "изоляция",
+            "поиск поддержки"
+          ],
+          "uk": [
+            "матеріальні труднощі",
+            "незахищеність",
+            "ізоляція",
+            "пошук підтримки"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Difficult material or social conditions may be demanding endurance and practical help. Feeling shut out is significant, but it does not prove that no assistance or connection exists.",
+          "ru": "Трудные материальные или социальные обстоятельства могут требовать стойкости и практической помощи. Чувство исключённости важно, но не доказывает, что поддержки или связи нет.",
+          "uk": "Складні матеріальні чи соціальні обставини можуть вимагати витривалості й практичної допомоги. Відчуття відчуження важливе, але не доводить, що підтримки чи зв’язку немає."
+        },
+        "detailedMeaning": {
+          "en": "Two figures move through snow outside an illuminated building. One uses crutches; their clothing appears worn and their posture suggests strain. A stained-glass window shows five pentacles. These are visible details. The image contrasts the figures outdoors in winter with light behind the window; it does not establish that they see an entrance, can reach it or will be admitted. Traditionally the scene is associated with hardship, exclusion and spiritual or communal support nearby. In a reading, difficulty may be financial, social, emotional or practical depending on the question. It should not shame the person or imply that mindset caused the hardship. Consider concrete needs, safe sources of help and the real barriers to reaching them.",
+          "ru": "Две фигуры идут по снегу снаружи освещённого здания. Одна опирается на костыли; одежда выглядит изношенной, позы передают напряжение. В витраже изображены пять пентаклей. Это видимые детали. Сцена противопоставляет зимнюю улицу свету за окном, но не говорит, что фигуры видят вход, могут добраться до него или будут приняты. Традиционно образ связывают с лишениями, исключённостью и возможной близостью духовной или общественной поддержки. В раскладе трудность может быть финансовой, социальной, эмоциональной или практической — в зависимости от вопроса. Карта не должна стыдить человека или внушать, что трудности вызваны образом мышления. Важно определить конкретные нужды, безопасные источники помощи и реальные препятствия к ней.",
+          "uk": "Дві постаті йдуть крізь сніг зовні освітленої будівлі. Одна спирається на милиці; одяг здається зношеним, а пози передають напруження. У вітражі зображено п’ять пентаклів. Це видимі деталі. Сцена протиставляє зимову вулицю світлу за вікном, але не свідчить, що постаті бачать вхід, можуть до нього дістатися чи будуть прийняті. Традиційно образ пов’язують зі скрутою, відчуженням і можливою близькістю духовної чи громадської підтримки. У розкладі труднощі можуть бути фінансовими, соціальними, емоційними чи практичними — залежно від питання. Карта не повинна соромити людину або натякати, що труднощі спричинені мисленням. Важливо визначити конкретні потреби, безпечні джерела допомоги й реальні перешкоди до неї."
+        },
+        "constructiveExpression": {
+          "en": "Recognizing need without shame, accepting safe assistance, and taking practical steps to protect health and stability.",
+          "ru": "Признать нужду без стыда, принять безопасную помощь и предпринять практические шаги для сохранения здоровья и устойчивости.",
+          "uk": "Визнати потребу без сорому, прийняти безпечну допомогу й зробити практичні кроки для збереження здоров’я та стабільності."
+        },
+        "strengths": {
+          "en": [
+            "endurance",
+            "honest recognition of need",
+            "openness to assistance"
+          ],
+          "ru": [
+            "стойкость",
+            "честное признание нужды",
+            "готовность принять помощь"
+          ],
+          "uk": [
+            "витривалість",
+            "чесне визнання потреби",
+            "готовність прийняти допомогу"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "shame about hardship",
+            "isolation",
+            "assuming help is impossible"
+          ],
+          "ru": [
+            "стыд из-за трудностей",
+            "изоляция",
+            "убеждение, что помощь невозможна"
+          ],
+          "uk": [
+            "сором через труднощі",
+            "ізоляція",
+            "переконання, що допомога неможлива"
+          ]
+        },
+        "reflection": {
+          "en": "What is the most immediate need, and what safe, concrete support could help meet it?",
+          "ru": "Какая потребность сейчас самая срочная и какая безопасная, конкретная поддержка поможет её удовлетворить?",
+          "uk": "Яка потреба зараз найнагальніша і яка безпечна, конкретна підтримка допоможе її задовольнити?"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "gradual recovery",
+            "accepting support",
+            "continued hardship",
+            "reconnection"
+          ],
+          "ru": [
+            "постепенное восстановление",
+            "принятие поддержки",
+            "продолжающиеся трудности",
+            "возобновление связи"
+          ],
+          "uk": [
+            "поступове відновлення",
+            "прийняття підтримки",
+            "труднощі тривають",
+            "відновлення зв’язку"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Support may be becoming easier to reach, or a person may be reconnecting after isolation. Improvement can be gradual; unresolved circumstances still need practical attention.",
+          "ru": "Поддержка может становиться доступнее, или человек восстанавливает связь после изоляции. Улучшение бывает постепенным; нерешённые обстоятельства всё ещё требуют практического внимания.",
+          "uk": "Підтримка може ставати доступнішою, або людина відновлює зв’язок після ізоляції. Покращення буває поступовим; невирішені обставини й далі потребують практичної уваги."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Five can indicate a first opening after a hard stretch: accepting help, finding community or recognizing a resource previously overlooked. It may also show reluctance to ask, shame about receiving assistance or practical conditions that remain difficult despite effort. Do not promise automatic recovery. Check what has changed, what barriers persist and whether the support offered is safe and adequate. Where improvement is real, acknowledge it while continuing the steps that maintain stability. Where hardship remains, direct attention to concrete needs and additional resources rather than treating a more hopeful outlook as a solution by itself.",
+          "ru": "Перевёрнутая Пятёрка может указывать на первую возможность после тяжёлого периода: принятие помощи, возвращение к сообществу или замеченный ранее ресурс. Она также может говорить о нежелании просить, стыде из-за помощи или сохраняющихся трудностях несмотря на усилия. Карта не обещает автоматического восстановления. Проверьте, что изменилось, какие препятствия остались и безопасна ли достаточна ли предлагаемая поддержка. Если улучшение действительно есть, отметьте его и продолжайте поддерживать стабильность. Если трудности сохраняются, сосредоточьтесь на конкретных нуждах и дополнительных ресурсах, а не считайте более оптимистичный взгляд самостоятельным решением.",
+          "uk": "Перевернута П’ятірка може вказувати на першу можливість після важкого періоду: прийняття допомоги, повернення до спільноти чи помічений раніше ресурс. Вона також може говорити про небажання просити, сором через допомогу або труднощі, що тривають попри зусилля. Карта не обіцяє автоматичного відновлення. Перевірте, що змінилося, які перешкоди лишилися і чи безпечна та достатня запропонована підтримка. Якщо покращення справжнє, визнайте його й продовжуйте кроки для збереження стійкості. Якщо труднощі тривають, зосередьтеся на конкретних потребах і додаткових ресурсах, а не вважайте оптимістичніший погляд самостійним розв’язанням."
+        },
+        "constructiveExpression": {
+          "en": "Gradual reconnection, appropriate help-seeking, and rebuilding stability while remaining honest about what is unresolved.",
+          "ru": "Постепенно восстанавливать связь с людьми, обращаться за уместной помощью и укреплять устойчивость, не отрицая нерешённых трудностей.",
+          "uk": "Поступово відновлювати зв’язок із людьми, звертатися по доречну допомогу й зміцнювати стабільність, не заперечуючи невирішених труднощів."
+        },
+        "strengths": {
+          "en": [
+            "willingness to reconnect",
+            "recognizing available resources",
+            "measured hope"
+          ],
+          "ru": [
+            "готовность восстановить связь",
+            "замечание доступных ресурсов",
+            "умеренная надежда"
+          ],
+          "uk": [
+            "готовність відновити зв’язок",
+            "помічання доступних ресурсів",
+            "виважена надія"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "refusing needed help",
+            "assuming recovery is complete",
+            "minimizing unresolved hardship"
+          ],
+          "ru": [
+            "отказ от нужной помощи",
+            "убеждение, что всё уже прошло",
+            "обесценивание сохраняющихся трудностей"
+          ],
+          "uk": [
+            "відмова від потрібної допомоги",
+            "переконання, що все вже минуло",
+            "знецінення труднощів, що тривають"
+          ]
+        },
+        "reflection": {
+          "en": "What has genuinely improved, what remains difficult, and what further support is still needed?",
+          "ru": "Что действительно стало лучше, что по-прежнему трудно и какая дополнительная поддержка ещё нужна?",
+          "uk": "Що справді покращилося, що й досі складно і якої додаткової підтримки ще бракує?"
+        },
+        "reversalMode": "mixed"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "Two figures move through snow beside an illuminated building.",
+            "One figure uses crutches; both wear clothing that appears worn.",
+            "A stained-glass window above them contains five pentacles."
+          ],
+          "ru": [
+            "Две фигуры идут по снегу рядом с освещённым зданием.",
+            "Одна фигура опирается на костыли; одежда обеих выглядит изношенной.",
+            "В витраже над ними изображены пять пентаклей."
+          ],
+          "uk": [
+            "Дві постаті йдуть снігом біля освітленої будівлі.",
+            "Одна постать спирається на милиці; одяг обох здається зношеним.",
+            "У вітражі над ними зображено п’ять пентаклів."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The exterior winter scene and lighted window can traditionally suggest hardship alongside possible communal or spiritual support, but do not prove access to help.",
+            "The five coins set in the window connect material need with a place of shelter or belonging in traditional readings."
+          ],
+          "ru": [
+            "Зимняя улица и светящееся окно традиционно говорят о трудностях рядом с возможной общественной или духовной поддержкой, но не доказывают её доступность.",
+            "Пять монет в окне связывают материальную нужду с местом укрытия или принадлежности в традиционном прочтении."
+          ],
+          "uk": [
+            "Зимова вулиця й освітлене вікно традиційно вказують на труднощі поруч із можливою громадською чи духовною підтримкою, але не доводять її доступності.",
+            "П’ять монет у вікні пов’язують матеріальну потребу з місцем прихистку чи належності в традиційному прочитанні."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, the Five describes the strain of vulnerability and the way exclusion can narrow attention toward immediate survival. Seeking help can be difficult when shame, past rejection or real access barriers are present; those barriers should not be dismissed as mindset. The card can also invite a careful search for connection and resources without requiring a person to feel hopeful first. Resilience here is not solitary toughness: it may include rest, advocacy, practical aid and relationships where need can be named safely.",
+        "ru": "Психологически Пятёрка описывает напряжение уязвимости и то, как отчуждение сужает внимание до выживания. Просить о помощи трудно из-за стыда, прежнего отказа или реальных препятствий доступа; их нельзя списывать на образ мышления. Карта может предложить осторожно искать связь и ресурсы, не требуя сначала почувствовать надежду. Стойкость здесь не равна одиночному терпению: она может включать отдых, защиту интересов, практическую помощь и безопасные отношения, где можно назвать нужду.",
+        "uk": "Психологічно П’ятірка описує напруження вразливості й те, як відчуження звужує увагу до виживання. Просити допомоги важко через сором, попередню відмову чи реальні перешкоди доступу; їх не можна списувати на спосіб мислення. Карта може запропонувати обережно шукати зв’язок і ресурси, не вимагаючи спершу відчути надію. Витривалість тут не дорівнює самотньому терпінню: вона може включати відпочинок, захист інтересів, практичну допомогу й безпечні стосунки, де можна назвати потребу."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Material strain, exclusion or a difficult practical stretch may be taking real effort to endure. Name the need without shame and consider which people, services or resources could help; hardship is not proof of personal failure.",
+            "ru": "Материальное напряжение, исключённость или трудный практический период требуют реальных усилий. Назовите нужду без стыда и подумайте, кто или что может помочь: трудности не доказывают личную несостоятельность.",
+            "uk": "Матеріальне напруження, відчуження чи складний практичний період потребують реальних зусиль. Назвіть потребу без сорому й подумайте, хто або що може допомогти: труднощі не доводять особистої неспроможності."
+          },
+          "reversed": {
+            "en": "A difficult period may be easing as support becomes visible or acceptable, but improvement can be gradual. If conditions remain hard, identify concrete assistance rather than treating hope as a substitute for it.",
+            "ru": "Трудный период может смягчаться, когда помощь становится заметной или её легче принять, но улучшение бывает постепенным. Если обстоятельства всё ещё тяжелы, ищите конкретную поддержку, а не заменяйте ею надежду.",
+            "uk": "Складний період може слабшати, коли допомога стає помітною чи її легше прийняти, але покращення буває поступовим. Якщо обставини й далі важкі, шукайте конкретну підтримку, а не замінюйте нею надію."
+          },
+          "reflection": {
+            "en": "What need is most urgent, and what practical support is available or safe to ask for?",
+            "ru": "Какая нужда сейчас важнее всего и о какой реальной помощи можно безопасно попросить?",
+            "uk": "Яка потреба зараз найнагальніша і про яку реальну допомогу можна безпечно попросити?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Partners or friends may be facing strain together, or one person may feel emotionally or socially left outside. A direct, gentle request for specific support can make care more actionable without assuming the other person already knows.",
+            "ru": "Партнёры или друзья могут вместе переживать трудности, либо кто-то чувствует себя эмоционально или социально покинутым. Прямая мягкая просьба о конкретной поддержке делает заботу понятнее, не предполагая, что другой и так всё знает.",
+            "uk": "Партнери чи друзі можуть разом переживати скруту, або хтось почувається емоційно чи соціально відстороненим. Пряме, лагідне прохання про конкретну підтримку робить турботу зрозумілішою, не припускаючи, що інший і так усе знає."
+          },
+          "reversed": {
+            "en": "Isolation may persist because help feels unsafe, unavailable or difficult to accept; shared hardship may also be weighing on both people. Clarify what each can offer and seek outside support when the relationship cannot meet every need.",
+            "ru": "Изоляция может сохраняться, если помощь кажется небезопасной, недоступной или её трудно принять; общая беда может давить на обоих. Обсудите, что каждый может дать, и ищите внешнюю поддержку, если отношений недостаточно.",
+            "uk": "Ізоляція може тривати, якщо допомога здається небезпечною, недоступною чи її важко прийняти; спільна скрута може тиснути на обох. З’ясуйте, що кожен може дати, і шукайте зовнішню підтримку, якщо стосунків недостатньо."
+          },
+          "reflection": {
+            "en": "What specific support would help, and can it be requested without blame?",
+            "ru": "Какая конкретная поддержка поможет и можно ли попросить о ней без обвинений?",
+            "uk": "Яка конкретна підтримка допоможе і чи можна попросити про неї без звинувачень?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Job insecurity, exclusion or inadequate working resources may be present. Document the practical problem, identify trusted colleagues or formal support channels and make a realistic plan for the next immediate need.",
+            "ru": "Возможны неуверенность в работе, исключение из коллектива или нехватка рабочих средств. Зафиксируйте проблему, найдите надёжных коллег или официальную поддержку и составьте реалистичный план ближайших действий.",
+            "uk": "Можливі нестабільність роботи, відчуження в колективі чи брак робочих засобів. Зафіксуйте проблему, знайдіть надійних колег або офіційну підтримку й складіть реалістичний план найближчих дій."
+          },
+          "reversed": {
+            "en": "The workplace may still lack fair access, adequate equipment or recognition. Do not interpret a moment of relief as proof that structural problems are solved; seek the support or change that matches the actual conditions.",
+            "ru": "На работе может по-прежнему не хватать равного доступа, оборудования или признания. Временное облегчение не доказывает, что структурные проблемы решены; ищите подходящую ситуации поддержку или перемены.",
+            "uk": "На роботі й далі може бракувати рівного доступу, обладнання чи визнання. Тимчасове полегшення не доводить, що структурні проблеми розв’язані; шукайте підтримку чи зміни, відповідні обставинам."
+          },
+          "reflection": {
+            "en": "What immediate workplace need should be documented or raised with a trusted person?",
+            "ru": "Какую рабочую нужду важно зафиксировать или обсудить с надёжным человеком?",
+            "uk": "Яку робочу потребу важливо зафіксувати чи обговорити з надійною людиною?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Academic strain may be tied to limited materials, time, access or isolation. Ask an instructor, peer group or student support service about one concrete resource, and break the next task into manageable parts.",
+            "ru": "Учебное напряжение может быть связано с нехваткой материалов, времени, доступа или общения. Узнайте у преподавателя, группы или службы поддержки об одном конкретном ресурсе и разделите ближайшую задачу на части.",
+            "uk": "Навчальне напруження може бути пов’язане з браком матеріалів, часу, доступу чи спілкування. Запитайте викладача, групу або службу підтримки про один конкретний ресурс і поділіть найближче завдання на посильні частини."
+          },
+          "reversed": {
+            "en": "A support option may exist but feel hard to approach, or barriers may remain unresolved. Identify what prevents access, ask about alternatives and adjust workload where possible instead of blaming yourself for struggling.",
+            "ru": "Вариант поддержки может существовать, но обращаться за ним трудно; препятствия могут оставаться. Выясните, что мешает доступу, спросите об альтернативах и по возможности скорректируйте нагрузку, не обвиняя себя.",
+            "uk": "Варіант підтримки може існувати, але звернутися по неї важко; перешкоди можуть залишатися. З’ясуйте, що заважає доступу, запитайте про альтернативи й за можливості скоригуйте навантаження, не звинувачуючи себе."
+          },
+          "reflection": {
+            "en": "What would make the next learning step more accessible: time, materials, explanation or company?",
+            "ru": "Что сделает следующий шаг в учёбе доступнее: время, материалы, объяснение или общение?",
+            "uk": "Що зробить наступний крок у навчанні доступнішим: час, матеріали, пояснення чи товариство?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "This card can reflect real material insecurity, constrained resources or unexpected expenses. Focus first on essentials, verify available benefits or trusted assistance and make decisions from actual figures; it offers no prediction or investment advice.",
+            "ru": "Карта может отражать реальную материальную незащищённость, ограниченные средства или непредвиденные расходы. Сначала позаботьтесь о главном, проверьте доступную помощь и опирайтесь на реальные цифры; это не прогноз и не инвестиционный совет.",
+            "uk": "Карта може відображати реальну матеріальну незахищеність, обмежені ресурси чи непередбачені витрати. Спершу подбайте про найнеобхідніше, перевірте доступну допомогу й спирайтеся на фактичні цифри; це не прогноз і не інвестиційна порада."
+          },
+          "reversed": {
+            "en": "Some pressure may be easing or assistance becoming reachable, but debts, costs or income limits can persist. Recheck the figures and eligibility for practical help; do not assume the difficulty has disappeared.",
+            "ru": "Часть напряжения может ослабеть или помощь стать доступнее, но долги, расходы и ограничения дохода могут сохраняться. Перепроверьте расчёты и право на поддержку; не считайте проблему решённой автоматически.",
+            "uk": "Частина напруження може послабитися або допомога стати доступнішою, але борги, витрати й обмеження доходу можуть зберігатися. Перевірте розрахунки та право на підтримку; не вважайте проблему автоматично розв’язаною."
+          },
+          "reflection": {
+            "en": "Which essential cost is most urgent, and what trustworthy practical assistance can I investigate?",
+            "ru": "Какой необходимый расход сейчас срочнее и какую надёжную помощь можно выяснить?",
+            "uk": "Яка необхідна витрата зараз найнагальніша і яку надійну практичну допомогу можна з’ясувати?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Enduring hardship can coexist with vulnerability; you do not need to turn every difficulty into a lesson to deserve care. Notice your limits, accept support where safe and recognize the effort it takes to continue.",
+            "ru": "Стойкость во время трудностей совместима с уязвимостью; не нужно превращать каждую беду в урок, чтобы заслужить заботу. Замечайте пределы, принимайте безопасную поддержку и признавайте усилия, нужные для продолжения.",
+            "uk": "Стійкість під час труднощів сумісна з вразливістю; не треба перетворювати кожну біду на урок, щоб заслуговувати на турботу. Помічайте межі, приймайте безпечну підтримку й визнавайте зусилля, потрібні для продовження."
+          },
+          "reversed": {
+            "en": "You may be beginning to reconnect with help, or still feel ashamed or wary of receiving it. Move at a pace that preserves safety and distinguish self-reliance from having to manage everything alone.",
+            "ru": "Вы можете вновь принимать помощь или всё ещё стыдиться её и опасаться. Двигайтесь в безопасном темпе и отличайте самостоятельность от обязанности справляться в одиночку.",
+            "uk": "Ви можете знову приймати допомогу або все ще соромитися її й остерігатися. Рухайтеся в безпечному темпі й відрізняйте самостійність від обов’язку впоратися наодинці."
+          },
+          "reflection": {
+            "en": "What kind of help would feel respectful and safe to receive?",
+            "ru": "Какая помощь ощущалась бы уважительной и безопасной?",
+            "uk": "Яка допомога відчувалася б шанобливою та безпечною?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "When resources are scarce, compare options by immediate needs, risks and support available. Separate urgent choices from long-term ones and avoid treating temporary constraints as proof that no path can change.",
+            "ru": "При нехватке ресурсов сравнивайте варианты по насущным нуждам, рискам и доступной поддержке. Отделите срочные решения от долгосрочных и не считайте временные ограничения доказательством безвыходности.",
+            "uk": "За браку ресурсів порівнюйте варіанти за нагальними потребами, ризиками й доступною підтримкою. Відокремте термінові рішення від довгострокових і не вважайте тимчасові обмеження доказом безвиході."
+          },
+          "reversed": {
+            "en": "Fear may narrow the options, while unresolved hardship may make delay costly. Gather reliable information, ask a trusted person to review choices and identify the least harmful next step.",
+            "ru": "Страх может сузить выбор, а неразрешённые трудности делают промедление дорогим. Соберите надёжные сведения, обсудите варианты с близким человеком и определите наименее вредный следующий шаг.",
+            "uk": "Страх може звузити вибір, а невирішені труднощі роблять зволікання дорогим. Зберіть надійні відомості, обговоріть варіанти з довіреною людиною й визначте найменш шкідливий наступний крок."
+          },
+          "reflection": {
+            "en": "Which limitation is temporary, which is structural, and what support could change the options?",
+            "ru": "Какое ограничение временное, какое системное и какая помощь может изменить выбор?",
+            "uk": "Яке обмеження тимчасове, яке структурне і яка підтримка може змінити варіанти?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A losing streak, rank plateau or limited practice resources may feel isolating. Review one useful signal, seek constructive feedback or coaching and plan a sustainable next session; the card neither predicts rank nor guarantees recovery.",
+            "ru": "Полоса поражений, остановка рейтинга или нехватка времени на практику могут ощущаться изолирующе. Разберите один полезный показатель, попросите отзыв или совет наставника и спланируйте посильную тренировку; карта не предсказывает ранг и не гарантирует восстановление.",
+            "uk": "Смуга поразок, зупинка рейтингу чи брак часу на практику можуть ізолювати. Розберіть один корисний показник, попросіть відгук або пораду наставника й сплануйте посильне тренування; карта не передбачає ранг і не гарантує відновлення."
+          },
+          "reversed": {
+            "en": "Support may be hard to access or repeated setbacks may continue. Reassess time, team communication and available tools; if feedback is harmful or vague, seek a more constructive source instead of assuming you must struggle alone.",
+            "ru": "Поддержка может быть недоступна, а неудачи — продолжаться. Пересмотрите время, общение в команде и доступные средства; если обратная связь вредна или расплывчата, найдите более конструктивный источник.",
+            "uk": "Підтримка може бути недоступною, а невдачі — тривати. Перегляньте час, спілкування в команді й доступні засоби; якщо відгук шкідливий чи нечіткий, знайдіть конструктивніше джерело."
+          },
+          "reflection": {
+            "en": "What constructive feedback or practical resource could make the next attempt less isolating?",
+            "ru": "Какая полезная обратная связь или практический ресурс сделают следующую попытку менее одинокой?",
+            "uk": "Який конструктивний відгук чи практичний ресурс зробить наступну спробу менш самотньою?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-four",
+          "kind": "contrast",
+          "basis": {
+            "en": "The Four protects what is held; the Five shows vulnerability when security is absent or insufficient. Together they ask how to preserve essentials without closing off help or exchange.",
+            "ru": "Четвёрка защищает имеющееся; Пятёрка показывает уязвимость при недостатке безопасности. Вместе карты спрашивают, как сохранить необходимое и не закрыться от помощи или обмена.",
+            "uk": "Четвірка захищає наявне; П’ятірка показує вразливість за браку безпеки. Разом карти запитують, як зберегти необхідне й не закритися від допомоги чи обміну."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-six",
+          "kind": "progression",
+          "basis": {
+            "en": "The Five names need and possible exclusion; the Six turns attention toward material exchange, assistance and the fairness of giving and receiving.",
+            "ru": "Пятёрка обозначает нужду и возможную исключённость; Шестёрка переносит внимание на обмен, помощь и справедливость отдачи и получения.",
+            "uk": "П’ятірка називає потребу й можливе відчуження; Шістка переносить увагу на обмін, допомогу та справедливість давання й отримання."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Hardship is not proof of personal failure, and asking for help may be constrained by real barriers.",
+          "A hopeful interpretation does not resolve material needs by itself; identify concrete support and remaining obstacles."
+        ],
+        "ru": [
+          "Трудности не доказывают личной несостоятельности, а просьбе о помощи могут мешать реальные препятствия.",
+          "Надёжда сама по себе не решает материальные нужды: определите конкретную поддержку и оставшиеся барьеры."
+        ],
+        "uk": [
+          "Труднощі не доводять особистої неспроможності, а проханню про допомогу можуть заважати реальні перешкоди.",
+          "Надія сама по собі не розв’язує матеріальних потреб: визначте конкретну підтримку й перешкоди, що лишилися."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
