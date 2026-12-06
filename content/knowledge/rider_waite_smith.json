@@ -23358,6 +23358,375 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-knight",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-knight",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "knight",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Knight of Swords",
+        "ru": "Рыцарь Мечей",
+        "uk": "Лицар Мечів"
+      },
+      "archetype": {
+        "en": "The advancing intellect: conviction and speed can break a stalemate when guided by judgment, but haste can outrun consequence.",
+        "ru": "Наступающий разум: убеждённость и скорость сдвигают тупик, если ими руководит рассудительность; спешка же опережает последствия.",
+        "uk": "Розум у наступі: переконаність і швидкість зрушують глухий кут, якщо ними керує розсудливість; поспіх же випереджає наслідки."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "decisive action",
+            "intellectual ambition",
+            "directness",
+            "strategic initiative"
+          ],
+          "ru": [
+            "решительное действие",
+            "интеллектуальное стремление",
+            "прямота",
+            "стратегическая инициатива"
+          ],
+          "uk": [
+            "рішуча дія",
+            "інтелектуальне прагнення",
+            "прямота",
+            "стратегічна ініціатива"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Move toward a clearly defined challenge with courage and focus, while checking that speed serves the goal rather than impulse.",
+          "ru": "Смело и сосредоточенно идите к ясной цели, проверяя, служит ли скорость замыслу, а не импульсу.",
+          "uk": "Сміливо й зосереджено рухайтеся до чіткої мети, перевіряючи, чи служить швидкість задуму, а не імпульсу."
+        },
+        "detailedMeaning": {
+          "en": "An armored knight rides a pale horse at speed, sword raised; the horse’s mane and the rider’s cloak stream in the wind, trees bend and birds cross a turbulent sky. The composition is directed and forceful, not a still debate. It can signify a timely intervention, pursuit of truth, ambitious study or a plan executed with nerve. The same momentum risks aggression, skipped information and collateral damage. Decide what must happen now, what can wait for verification and who will bear the consequences of the charge.",
+          "ru": "Вооружённый всадник быстро мчится на светлой лошади с поднятым мечом; грива и плащ развеваются, деревья склонены ветром, в неспокойном небе летят птицы. Композиция направлена и стремительна — это не спокойный спор. Карта может означать своевременное вмешательство, поиск правды, амбициозную учёбу или смелое исполнение плана. Та же скорость несёт риск агрессии, пропущенных сведений и побочного вреда. Определите, что нужно сделать сейчас, что проверить и кто понесёт последствия рывка.",
+          "uk": "Озброєний вершник швидко мчить на світлому коні з піднятим мечем; грива й плащ розвіваються, дерева схилені вітром, у неспокійному небі летять птахи. Композиція спрямована й стрімка — це не спокійна дискусія. Карта може означати вчасне втручання, пошук правди, амбітне навчання чи сміливе виконання плану. Та сама швидкість несе ризик агресії, пропущених відомостей і побічної шкоди. Визначте, що треба зробити зараз, що перевірити і хто нестиме наслідки ривка."
+        },
+        "constructiveExpression": {
+          "en": "Choose the objective, gather essential facts, then act decisively with a check on impact and timing.",
+          "ru": "Определите цель, соберите необходимые факты и действуйте решительно, учитывая влияние и момент.",
+          "uk": "Визначте мету, зберіть необхідні факти й дійте рішуче, зважаючи на вплив і час."
+        },
+        "strengths": {
+          "en": [
+            "courage to confront a challenge",
+            "rapid strategic thinking"
+          ],
+          "ru": [
+            "смелость встретить вызов",
+            "быстрое стратегическое мышление"
+          ],
+          "uk": [
+            "сміливість прийняти виклик",
+            "швидке стратегічне мислення"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "impulsiveness",
+            "overriding others with certainty"
+          ],
+          "ru": [
+            "импульсивность",
+            "давление уверенностью на других"
+          ],
+          "uk": [
+            "імпульсивність",
+            "тиск на інших власною певністю"
+          ]
+        },
+        "reflection": {
+          "en": "What deserves immediate action, and what must I verify before charging ahead?",
+          "ru": "Что требует немедленного действия и что проверить до рывка?",
+          "uk": "Що потребує негайної дії і що перевірити до ривка?"
+        },
+        "reversalMode": "excess"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "recklessness",
+            "scattered effort",
+            "hesitation",
+            "misdirected force"
+          ],
+          "ru": [
+            "безрассудство",
+            "рассеянные усилия",
+            "колебание",
+            "неверно направленная сила"
+          ],
+          "uk": [
+            "безрозсудність",
+            "розпорошені зусилля",
+            "вагання",
+            "хибно спрямована сила"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Momentum may become careless or scattered, or frustration may stall action that needs clearer direction.",
+          "ru": "Движение становится неосторожным и рассеянным, либо раздражение останавливает действие, которому нужно направление.",
+          "uk": "Рух стає необачним і розпорошеним, або роздратування зупиняє дію, якій потрібен напрям."
+        },
+        "detailedMeaning": {
+          "en": "Reversal can describe a charge launched without enough information, sharp words that close discussion or many actions aimed at no coherent objective. It may instead show frustration, hesitation after a setback or an inability to choose a pace. Do not merely suppress energy: narrow the target, check assumptions, listen to affected people and sequence the work. If a delay protects safety or improves accuracy, it is judgment—not cowardice.",
+          "ru": "Перевёрнутая карта может означать рывок без сведений, резкие слова, закрывающие диалог, или множество действий без общей цели. Она также говорит о раздражении, колебании после неудачи или невозможности выбрать темп. Не подавляйте энергию целиком: сузьте цель, проверьте предположения, выслушайте затронутых людей и упорядочьте шаги. Если пауза защищает безопасность или точность, это рассудительность, а не трусость.",
+          "uk": "Перевернута карта може означати ривок без достатніх відомостей, різкі слова, що закривають діалог, або безліч дій без спільної мети. Вона також говорить про роздратування, вагання після невдачі чи неможливість обрати темп. Не придушуйте енергію цілком: звузьте мету, перевірте припущення, вислухайте причетних і впорядкуйте кроки. Якщо пауза захищає безпеку чи точність, це розсудливість, а не боягузтво."
+        },
+        "constructiveExpression": {
+          "en": "Pause long enough to align effort with one goal; resume with verified information and proportionate force.",
+          "ru": "Остановитесь, чтобы направить усилия на одну цель; продолжайте с проверенными данными и соразмерной силой.",
+          "uk": "Зупиніться, щоб спрямувати зусилля на одну мету; продовжуйте з перевіреними даними й співмірною силою."
+        },
+        "strengths": {
+          "en": [
+            "ability to redirect",
+            "willingness to reconsider timing"
+          ],
+          "ru": [
+            "умение перенаправить усилия",
+            "готовность пересмотреть сроки"
+          ],
+          "uk": [
+            "уміння перенаправити зусилля",
+            "готовність переглянути час"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "avoidable conflict",
+            "frustration-driven delay"
+          ],
+          "ru": [
+            "предотвратимый конфликт",
+            "задержка из раздражения"
+          ],
+          "uk": [
+            "конфлікт, якого можна уникнути",
+            "затримка через роздратування"
+          ]
+        },
+        "reflection": {
+          "en": "Is my energy misdirected, excessive or waiting for a clearer plan?",
+          "ru": "Моя энергия направлена неверно, чрезмерна или ждёт ясного плана?",
+          "uk": "Моя енергія хибно спрямована, надмірна чи чекає на ясний план?"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "An armored rider on a pale horse charges with a raised sword; cloak and horse’s mane stream backward, trees bend and birds fly beneath unsettled clouds."
+          ],
+          "ru": [
+            "Вооружённый всадник на светлой лошади мчится с поднятым мечом; плащ и грива развеваются, деревья склонены, под тревожными облаками летят птицы."
+          ],
+          "uk": [
+            "Озброєний вершник на світлому коні мчить із піднятим мечем; плащ і грива розвіваються, дерева схилені, під неспокійними хмарами летять птахи."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The horse’s speed and wind-bent landscape embody directed force; the raised sword suggests a conviction already moving into action, while the unsettled sky cautions that conditions are not fully calm."
+          ],
+          "ru": [
+            "Скорость коня и согнутый ветром пейзаж воплощают направленную силу; поднятый меч показывает убеждение в действии, а тревожное небо напоминает о нестабильности условий."
+          ],
+          "uk": [
+            "Швидкість коня й зігнутий вітром краєвид утілюють спрямовану силу; піднятий меч показує переконання в дії, а неспокійне небо нагадує про несталі умови."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Urgency can mobilize attention and courage, but high arousal narrows perspective and weakens listening. Intellectual confidence is most useful when it remains corrigible: test a claim, notice impact and let new evidence change the plan. A pause can be strategic when it prevents avoidable harm.",
+        "ru": "Срочность мобилизует внимание и смелость, но сильное возбуждение сужает перспективу и мешает слушать. Интеллектуальная уверенность полезна, если допускает коррекцию: проверьте тезис, оцените влияние и меняйте план при новых фактах. Пауза бывает стратегией, если предотвращает вред.",
+        "uk": "Терміновість мобілізує увагу й сміливість, але сильне збудження звужує перспективу й заважає слухати. Інтелектуальна впевненість корисна, якщо допускає корекцію: перевірте тезу, оцініть вплив і змінюйте план за нових фактів. Пауза буває стратегією, якщо запобігає шкоді."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A challenge calls for decisive movement; confirm the target and likely impact before acting.",
+            "ru": "Вызов требует решительности; уточните цель и возможные последствия до действия.",
+            "uk": "Виклик потребує рішучості; уточніть мету й можливі наслідки до дії."
+          },
+          "reversed": {
+            "en": "If effort is scattered or forceful, slow down and choose one clear next move.",
+            "ru": "Если усилия рассеяны или чрезмерны, замедлитесь и выберите один ясный шаг.",
+            "uk": "Якщо зусилля розпорошені чи надмірні, сповільніться й оберіть один чіткий крок."
+          },
+          "reflection": {
+            "en": "What is the objective, and what would make my action proportionate?",
+            "ru": "Какова цель и что сделает действие соразмерным?",
+            "uk": "Яка мета і що зробить дію співмірною?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Directly naming an issue can help when paired with listening and respect for the other person’s pace.",
+            "ru": "Прямой разговор поможет, если вы также слушаете и уважаете темп другого человека.",
+            "uk": "Пряма розмова допоможе, якщо ви також слухаєте й поважаєте темп іншої людини."
+          },
+          "reversed": {
+            "en": "An argument may be accelerating; stop verbal attacks and return to the concern when both can engage safely.",
+            "ru": "Ссора ускоряется; прекратите словесные нападки и вернитесь к теме, когда разговор станет безопасным.",
+            "uk": "Сварка загострюється; припиніть словесні напади й поверніться до теми, коли розмова стане безпечною."
+          },
+          "reflection": {
+            "en": "Can I state the truth clearly without trying to overpower the other person?",
+            "ru": "Могу ли я говорить прямо, не подавляя собеседника?",
+            "uk": "Чи можу я сказати прямо, не пригнічуючи співрозмовника?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A time-sensitive project benefits from a clear owner, fast decisions and a check for overlooked risks.",
+            "ru": "Срочный проект требует ответственного, быстрых решений и проверки пропущенных рисков.",
+            "uk": "Терміновий проєкт потребує відповідального, швидких рішень і перевірки пропущених ризиків."
+          },
+          "reversed": {
+            "en": "Rushing a launch or confrontation may create rework; align stakeholders and sequence tasks first.",
+            "ru": "Спешка с запуском или спором приведёт к переделкам; сначала согласуйте участников и этапы.",
+            "uk": "Поспіх із запуском чи суперечкою спричинить переробки; спершу узгодьте учасників і етапи."
+          },
+          "reflection": {
+            "en": "Which decision truly needs speed, and which needs another review?",
+            "ru": "Какое решение действительно срочное, а какое требует проверки?",
+            "uk": "Яке рішення справді термінове, а яке потребує перевірки?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "A focused sprint can help prepare for a deadline; prioritize core material and verify understanding.",
+            "ru": "Сосредоточенный рывок поможет к сроку; выделите главное и проверьте понимание.",
+            "uk": "Зосереджений ривок допоможе до строку; визначте головне й перевірте розуміння."
+          },
+          "reversed": {
+            "en": "Last-minute cramming or arguing with feedback may exhaust effort; slow down and address the actual gap.",
+            "ru": "Зубрёжка в последний момент или спор с отзывом истощат силы; найдите реальный пробел.",
+            "uk": "Зубріння в останню мить чи суперечка з відгуком виснажать; знайдіть справжню прогалину."
+          },
+          "reflection": {
+            "en": "What is the highest-value topic to master before the deadline?",
+            "ru": "Какую важнейшую тему освоить до срока?",
+            "uk": "Яку найважливішу тему опанувати до строку?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Act promptly on a time-sensitive financial matter after checking terms and consequences.",
+            "ru": "Быстро займитесь срочным финансовым вопросом, предварительно проверив условия и последствия.",
+            "uk": "Швидко вирішіть термінове фінансове питання, попередньо перевіривши умови й наслідки."
+          },
+          "reversed": {
+            "en": "Pressure can invite an impulsive purchase or risky commitment; pause and verify the full cost.",
+            "ru": "Давление провоцирует импульсивную покупку или риск; остановитесь и проверьте полную стоимость.",
+            "uk": "Тиск провокує імпульсивну покупку чи ризик; зупиніться й перевірте повну вартість."
+          },
+          "reflection": {
+            "en": "What facts and time limits are real rather than sales pressure?",
+            "ru": "Какие факты и сроки реальны, а что является давлением продавца?",
+            "uk": "Які факти й строки реальні, а що є тиском продавця?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Commit energy to a meaningful challenge and stay teachable as you move.",
+            "ru": "Направьте силы на значимый вызов и сохраняйте готовность учиться в пути.",
+            "uk": "Спрямуйте сили на важливий виклик і залишайтеся готовими вчитися в процесі."
+          },
+          "reversed": {
+            "en": "Notice whether impatience or fear of failure is driving the pace; recalibrate without abandoning the goal automatically.",
+            "ru": "Заметьте, не управляют ли темпом нетерпение или страх неудачи; скорректируйтесь без автоматического отказа от цели.",
+            "uk": "Помітьте, чи не керують темпом нетерплячість або страх невдачі; скоригуйтеся без автоматичної відмови від мети."
+          },
+          "reflection": {
+            "en": "What skill helps me act boldly without losing judgment?",
+            "ru": "Какой навык поможет действовать смело, сохраняя рассудительность?",
+            "uk": "Яка навичка допоможе діяти сміливо, зберігаючи розсудливість?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "When the facts are sufficient, make the call and communicate the rationale clearly.",
+            "ru": "Когда фактов достаточно, принимайте решение и ясно объясните основания.",
+            "uk": "Коли фактів достатньо, ухваліть рішення й чітко поясніть підстави."
+          },
+          "reversed": {
+            "en": "If key information is missing or you feel provoked, delay commitment long enough to review options.",
+            "ru": "Если важных данных не хватает или вас провоцируют, отложите решение для проверки вариантов.",
+            "uk": "Якщо важливих даних бракує або вас провокують, відкладіть рішення, щоб перевірити варіанти."
+          },
+          "reflection": {
+            "en": "Am I acting from evidence and purpose, or from the need to act now?",
+            "ru": "Я действую по фактам и цели или из потребности срочно действовать?",
+            "uk": "Я дію за фактами й метою чи через потребу негайно діяти?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Commit to a tactical plan, make fast calls under pressure and reassess after the round; initiative helps but does not guarantee a win.",
+            "ru": "Следуйте тактическому плану, быстро решайте под давлением и анализируйте после раунда; инициатива не гарантирует победу.",
+            "uk": "Дотримуйтеся тактичного плану, швидко вирішуйте під тиском і аналізуйте після раунду; ініціатива не гарантує перемоги."
+          },
+          "reversed": {
+            "en": "Tilt, overconfidence or rushing a fight can undo good preparation; pause, communicate and reset the objective.",
+            "ru": "Тильт, самоуверенность или поспешный бой перечеркнут подготовку; остановитесь, обсудите и уточните цель.",
+            "uk": "Тільт, самовпевненість чи поспішний бій зведуть нанівець підготовку; зупиніться, обговоріть і уточніть мету."
+          },
+          "reflection": {
+            "en": "Which call needs speed, and which needs one more check with the team?",
+            "ru": "Какое решение требует скорости, а какое — ещё одной проверки с командой?",
+            "uk": "Яке рішення потребує швидкості, а яке — ще однієї перевірки з командою?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-page",
+          "kind": "progression",
+          "basis": {
+            "en": "The Page observes, asks and develops a theory; the Knight turns thought into swift action, making disciplined verification even more important.",
+            "ru": "Паж наблюдает, спрашивает и формирует гипотезу; Рыцарь быстро действует, поэтому проверка становится ещё важнее.",
+            "uk": "Паж спостерігає, запитує й формує гіпотезу; Лицар швидко діє, тому перевірка стає ще важливішою."
+          }
+        },
+        {
+          "targetCardId": "minor-swords-king",
+          "kind": "contrast",
+          "basis": {
+            "en": "Both wield intellectual force; the Knight emphasizes speed and initiative, while the King weighs principles, evidence and wider consequences before judgment.",
+            "ru": "Обе карты используют силу мысли: Рыцарь подчёркивает скорость и инициативу, Король взвешивает принципы, факты и последствия.",
+            "uk": "Обидві карти використовують силу думки: Лицар підкреслює швидкість та ініціативу, Король зважує принципи, факти й наслідки."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Directness is not permission to intimidate, and speed is not proof of accuracy. Consider safety, consent and consequences before acting."
+        ],
+        "ru": [
+          "Прямота не даёт права запугивать, а скорость не доказывает точность. Учитывайте безопасность, согласие и последствия."
+        ],
+        "uk": [
+          "Прямота не дає права залякувати, а швидкість не доводить точність. Зважайте на безпеку, згоду й наслідки."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
