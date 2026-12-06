@@ -29625,6 +29625,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-king",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-king",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "king",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "King of Pentacles",
+        "ru": "Король Пентаклей",
+        "uk": "Король Пентаклів"
+      },
+      "archetype": {
+        "en": "The responsible steward: material competence and influence put to durable, generous use.",
+        "ru": "Ответственный хозяин: материальная компетентность и влияние служат устойчивому и щедрому благу.",
+        "uk": "Відповідальний господар: матеріальна компетентність і вплив служать сталому й щедрому добру."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "stewardship",
+            "reliability",
+            "material mastery",
+            "responsible leadership"
+          ],
+          "ru": [
+            "ответственное управление",
+            "надёжность",
+            "материальное мастерство",
+            "зрелое лидерство"
+          ],
+          "uk": [
+            "відповідальне управління",
+            "надійність",
+            "матеріальна майстерність",
+            "зріле лідерство"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Practical experience and stable resources can be used to protect, build and support others responsibly.",
+          "ru": "Практический опыт и ресурсы можно использовать для ответственного создания устойчивости и поддержки других.",
+          "uk": "Практичний досвід і ресурси можна використати для відповідального творення стійкості й підтримки інших."
+        },
+        "detailedMeaning": {
+          "en": "A mature king sits on an ornate throne decorated with bull motifs, holding a pentacle and a sceptre. Vines, grapes and a castle or built landscape appear around him. The visible abundance is paired with symbols of authority and cultivated land. In RWS tradition he represents practical mastery, reliability and stewardship of material life. His security can benefit a household or community when influence is used fairly. The card also asks whether order has become possession or rigidity. Read leadership through its effects: who gains stability, who has a voice and whether resources remain alive and useful.",
+          "ru": "Зрелый король сидит на украшенном бычьими мотивами троне, держа пентакль и скипетр. Вокруг видны лозы, виноград и замок или застроенный ландшафт. Изобилие сочетается со знаками власти и возделанной земли. В традиции RWS он воплощает практическое мастерство, надёжность и ответственное управление материальной жизнью. Его устойчивость поддерживает дом или сообщество, если влияние используется справедливо. Карта также спрашивает, не превратился ли порядок в собственничество или негибкость. Оценивайте руководство по последствиям: кто получает опору, чей голос услышан и остаются ли ресурсы полезными.",
+          "uk": "Зрілий король сидить на оздобленому мотивами биків троні, тримаючи пентакль і скіпетр. Навколо видно виноградні лози, грона й замок або забудований краєвид. Достаток поєднаний зі знаками влади та обробленої землі. У традиції RWS він уособлює практичну майстерність, надійність і відповідальне управління матеріальним життям. Його стійкість підтримує дім чи громаду, якщо вплив застосовують справедливо. Карта також запитує, чи не перетворився порядок на власницькість або негнучкість. Оцінюйте керівництво за наслідками: хто має опору, чий голос почуто і чи залишаються ресурси корисними."
+        },
+        "constructiveExpression": {
+          "en": "Using expertise and authority to build durable value, share opportunity and remain accountable.",
+          "ru": "Использовать опыт и власть для создания устойчивой ценности, общих возможностей и ответственности.",
+          "uk": "Використовувати досвід і владу для створення сталої цінності, спільних можливостей і відповідальності."
+        },
+        "strengths": {
+          "en": [
+            "practical judgment",
+            "stewardship",
+            "calm authority"
+          ],
+          "ru": [
+            "практическое суждение",
+            "ответственное управление",
+            "спокойный авторитет"
+          ],
+          "uk": [
+            "практичне судження",
+            "відповідальне управління",
+            "спокійний авторитет"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "greed",
+            "rigidity",
+            "equating worth with possession"
+          ],
+          "ru": [
+            "жадность",
+            "негибкость",
+            "отождествление ценности с владением"
+          ],
+          "uk": [
+            "жадібність",
+            "негнучкість",
+            "ототожнення цінності з володінням"
+          ]
+        },
+        "reflection": {
+          "en": "What responsibility comes with the resources or influence I hold?",
+          "ru": "Какая ответственность связана с ресурсами или влиянием, которыми я обладаю?",
+          "uk": "Яка відповідальність пов’язана з ресурсами чи впливом, які я маю?"
+        },
+        "reversalMode": "excess"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "materialism",
+            "control",
+            "rigidity",
+            "misused authority"
+          ],
+          "ru": [
+            "материализм",
+            "контроль",
+            "негибкость",
+            "злоупотребление властью"
+          ],
+          "uk": [
+            "матеріалізм",
+            "контроль",
+            "негнучкість",
+            "зловживання владою"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Security may be pursued through hoarding, dominance or fear of change instead of responsible stewardship.",
+          "ru": "Безопасность могут искать через накопительство, давление или страх перемен вместо ответственного управления.",
+          "uk": "Безпеку можуть шукати через накопичення, тиск чи страх змін замість відповідального управління."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the King can represent possessiveness, misuse of authority, status anxiety or a refusal to adapt a once-successful system. It may also describe instability beneath a confident exterior. The card does not identify a specific person or prove their motives. Examine decisions, access and accountability: are resources being used for shared well-being, or only to preserve control? Where possible, introduce transparent rules, independent review or a more sustainable plan. Practical maturity includes knowing when to revise a structure and when to release what no longer serves.",
+          "ru": "Перевёрнутый Король может указывать на собственничество, злоупотребление властью, тревогу о статусе или отказ менять когда-то успешную систему. Он также может говорить о нестабильности за уверенным фасадом. Карта не определяет конкретного человека и не доказывает его мотивы. Проверьте решения, доступ и подотчётность: служат ли ресурсы общему благополучию или сохранению контроля? По возможности введите прозрачные правила, независимую проверку или более устойчивый план. Практическая зрелость включает способность менять структуру и отпускать утратившее смысл.",
+          "uk": "Перевернутий Король може вказувати на власницькість, зловживання владою, тривогу про статус чи відмову змінювати колись успішну систему. Він також може говорити про нестійкість за впевненим фасадом. Карта не визначає конкретну людину й не доводить її мотивів. Перевірте рішення, доступ і підзвітність: чи служать ресурси спільному добробуту, чи лише збереженню контролю? Якщо можливо, запровадьте прозорі правила, незалежний перегляд або сталіший план. Практична зрілість включає здатність змінювати структуру й відпускати те, що втратило сенс."
+        },
+        "constructiveExpression": {
+          "en": "Sharing authority, making stewardship transparent and accepting evidence that a structure needs change.",
+          "ru": "Делиться полномочиями, делать управление прозрачным и принимать факты, требующие перемен.",
+          "uk": "Ділитися повноваженнями, робити управління прозорим і приймати факти, що вимагають змін."
+        },
+        "strengths": {
+          "en": [
+            "accountability",
+            "revising a stale system",
+            "sharing resources fairly"
+          ],
+          "ru": [
+            "подотчётность",
+            "обновление устаревшей системы",
+            "справедливое распределение ресурсов"
+          ],
+          "uk": [
+            "підзвітність",
+            "оновлення застарілої системи",
+            "справедливий розподіл ресурсів"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "hoarding",
+            "domination",
+            "denial of vulnerability"
+          ],
+          "ru": [
+            "накопительство",
+            "доминирование",
+            "отрицание уязвимости"
+          ],
+          "uk": [
+            "накопичення",
+            "домінування",
+            "заперечення вразливості"
+          ]
+        },
+        "reflection": {
+          "en": "What evidence would show that my approach protects people rather than merely preserving control?",
+          "ru": "Какие факты покажут, что мой подход защищает людей, а не только сохраняет контроль?",
+          "uk": "Які факти покажуть, що мій підхід захищає людей, а не лише зберігає контроль?"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A crowned king sits on an ornate throne with bull imagery.",
+            "He holds a pentacle and a sceptre.",
+            "Vines and grapes surround the throne; a fortified building appears behind."
+          ],
+          "ru": [
+            "Король в короне сидит на украшенном троне с изображениями быков.",
+            "Он держит пентакль и скипетр.",
+            "Трон окружают лозы и виноград; позади видна крепость или замок."
+          ],
+          "uk": [
+            "Король у короні сидить на оздобленому троні із зображеннями биків.",
+            "Він тримає пентакль і скіпетр.",
+            "Трон оточують лози й виноград; позаду видно укріплену споруду."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The cultivated vines and stronghold traditionally connect material abundance with sustained stewardship and established power.",
+            "The coin and sceptre place practical resources beside authority, raising the question of how leadership is exercised."
+          ],
+          "ru": [
+            "Возделанные лозы и укрепление традиционно связывают достаток с длительным управлением и сложившейся властью.",
+            "Монета рядом со скипетром соединяет ресурсы и полномочия, ставя вопрос об их использовании."
+          ],
+          "uk": [
+            "Оброблені лози й укріплення традиційно пов’язують достаток із тривалим управлінням та усталеною владою.",
+            "Монета поруч зі скіпетром поєднує ресурси й повноваження, порушуючи питання про спосіб керівництва."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The King represents confidence grounded in competence and responsibility for consequences. Stability can be generous and life-supporting, but identity may become fused with control, wealth or authority. A reflective reading distinguishes stewardship from ownership over other people and asks whether success remains accountable and adaptable.",
+        "ru": "Король воплощает уверенность, основанную на компетентности и ответственности за последствия. Устойчивость может поддерживать жизнь и быть щедрой, но личность может чрезмерно связаться с контролем, богатством или властью. Взвешенное толкование отличает управление от владения другими и спрашивает, остаётся ли успех подотчётным и гибким.",
+        "uk": "Король уособлює впевненість, засновану на компетентності й відповідальності за наслідки. Стійкість може підтримувати життя й бути щедрою, але особистість може надмірно пов’язатися з контролем, багатством чи владою. Зважене тлумачення відрізняє управління від володіння іншими й запитує, чи залишається успіх підзвітним і гнучким."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Mature stewardship, practical judgment and stable provision can create lasting security. Use authority responsibly and keep resources productive.",
+            "ru": "Зрелое управление, практическая мудрость и надёжное обеспечение создают долгую устойчивость. Пользуйтесь властью ответственно и поддерживайте движение ресурсов.",
+            "uk": "Зріле управління, практична мудрість і надійне забезпечення створюють тривалу стійкість. Користуйтеся владою відповідально й підтримуйте рух ресурсів."
+          },
+          "reversed": {
+            "en": "Security may harden into greed, control or resistance to change. Examine who benefits from the arrangement and what it costs.",
+            "ru": "Стремление к безопасности может превратиться в жадность, контроль или сопротивление переменам. Посмотрите, кто получает пользу и какой ценой.",
+            "uk": "Прагнення безпеки може перетворитися на жадібність, контроль чи опір змінам. Подивіться, хто має користь і якою ціною."
+          },
+          "reflection": {
+            "en": "How can I use what I manage to create stability without closing off growth or fairness?",
+            "ru": "Как использовать то, чем я распоряжаюсь, для устойчивости, не закрывая путь росту и справедливости?",
+            "uk": "Як використати те, чим я розпоряджаюся, для стійкості, не закриваючи шлях зростанню й справедливості?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Commitment may show through reliability, shared planning and concrete protection. Care should support the other person’s agency, not manage it.",
+            "ru": "Преданность проявляется через надёжность, совместные планы и практическую защиту. Забота поддерживает самостоятельность близкого, а не управляет ею.",
+            "uk": "Відданість виявляється через надійність, спільні плани й практичний захист. Турбота підтримує самостійність близької людини, а не керує нею."
+          },
+          "reversed": {
+            "en": "Possessiveness, status concerns or financial control may strain the bond. Discuss power and shared decisions with clear boundaries.",
+            "ru": "Собственничество, тревога о статусе или финансовый контроль могут вредить связи. Обсудите власть и совместные решения, обозначив границы.",
+            "uk": "Власницькість, турбота про статус чи фінансовий контроль можуть шкодити зв’язку. Обговоріть владу й спільні рішення, визначивши межі."
+          },
+          "reflection": {
+            "en": "Does protection feel supportive to both of us, and are decisions genuinely shared?",
+            "ru": "Чувствуется ли защита поддержкой для обоих и действительно ли решения общие?",
+            "uk": "Чи відчувається захист підтримкою для обох і чи справді рішення спільні?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Experienced leadership and sound resource management can support durable results. Mentor others and leave room for better methods.",
+            "ru": "Опытное руководство и разумное управление ресурсами поддерживают устойчивый результат. Наставляйте других и допускайте улучшение методов.",
+            "uk": "Досвідчене керівництво й розумне управління ресурсами підтримують сталий результат. Наставляйте інших і залишайте місце для кращих методів."
+          },
+          "reversed": {
+            "en": "A leader may hoard authority, reward loyalty over merit or resist necessary change. Seek transparent criteria and documented decisions.",
+            "ru": "Руководитель может удерживать власть, ценить лояльность выше заслуг или мешать нужным переменам. Ищите прозрачные критерии и документированные решения.",
+            "uk": "Керівник може утримувати владу, цінувати лояльність вище за заслуги чи перешкоджати потрібним змінам. Шукайте прозорі критерії й задокументовані рішення."
+          },
+          "reflection": {
+            "en": "What standard of fairness and stewardship should guide my authority or expertise?",
+            "ru": "Какие принципы справедливости и ответственности должны направлять мои полномочия или опыт?",
+            "uk": "Які принципи справедливості й відповідальності мають спрямовувати мої повноваження чи досвід?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Applied expertise and long-range planning support mastery. Use knowledge practically and make guidance accessible to learners.",
+            "ru": "Практическая экспертиза и долгосрочное планирование ведут к мастерству. Применяйте знания и делайте наставничество доступным.",
+            "uk": "Практична експертиза й довгострокове планування ведуть до майстерності. Застосовуйте знання й робіть наставництво доступним."
+          },
+          "reversed": {
+            "en": "Confidence may become dogmatism, or learning may be neglected once credentials are earned. Stay teachable and update outdated knowledge.",
+            "ru": "Уверенность может стать догматизмом, а обучение прекращается после получения диплома. Оставайтесь восприимчивыми и обновляйте устаревшие знания.",
+            "uk": "Упевненість може стати догматизмом, а навчання припиняється після здобуття диплома. Залишайтеся відкритими й оновлюйте застарілі знання."
+          },
+          "reflection": {
+            "en": "Which expertise needs practical application, sharing or renewal?",
+            "ru": "Какие знания стоит применить, передать другим или обновить?",
+            "uk": "Які знання варто застосувати, передати іншим чи оновити?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Long-term planning, diversified resources and responsible stewardship may support stability. Review risk, obligations and the needs of dependents.",
+            "ru": "Долгосрочное планирование, разные источники ресурсов и ответственное управление поддерживают устойчивость. Оценивайте риски, обязательства и нужды зависимых людей.",
+            "uk": "Довгострокове планування, різні джерела ресурсів і відповідальне управління підтримують стійкість. Оцінюйте ризики, зобов’язання й потреби тих, хто залежить від вас."
+          },
+          "reversed": {
+            "en": "Greed, rigid control or excessive confidence in assets can expose vulnerabilities. Review actual obligations and seek independent professional advice.",
+            "ru": "Жадность, жёсткий контроль или чрезмерная вера в активы могут скрыть уязвимости. Пересмотрите обязательства и обратитесь к независимому специалисту.",
+            "uk": "Жадібність, жорсткий контроль чи надмірна впевненість в активах можуть приховати вразливості. Перегляньте зобов’язання й зверніться до незалежного фахівця."
+          },
+          "reflection": {
+            "en": "What risks or obligations need review before I rely on this financial structure?",
+            "ru": "Какие риски и обязательства нужно проверить, прежде чем полагаться на финансовую структуру?",
+            "uk": "Які ризики й зобов’язання треба перевірити, перш ніж покладатися на фінансову структуру?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Integrate ambition with responsibility and grounded self-respect. Mature confidence can provide security while remaining generous and flexible.",
+            "ru": "Сочетайте амбиции с ответственностью и уважением к реальности. Зрелая уверенность создаёт устойчивость, сохраняя щедрость и гибкость.",
+            "uk": "Поєднуйте амбіції з відповідальністю й повагою до реальності. Зріла впевненість створює стійкість, зберігаючи щедрість і гнучкість."
+          },
+          "reversed": {
+            "en": "Worth may be tied to wealth, control or being indispensable. Explore what remains meaningful when status and productivity are set aside.",
+            "ru": "Самооценка может зависеть от богатства, контроля или незаменимости. Подумайте, что сохраняет смысл без статуса и продуктивности.",
+            "uk": "Самооцінка може залежати від багатства, контролю чи незамінності. Подумайте, що зберігає сенс без статусу й продуктивності."
+          },
+          "reflection": {
+            "en": "Which values would I keep even if my role, income or influence changed?",
+            "ru": "Какие ценности я сохраню, даже если изменятся роль, доход или влияние?",
+            "uk": "Які цінності я збережу, навіть якщо зміняться роль, дохід чи вплив?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Consider durability, accountability and who will be affected over time. Choose a plan that manages resources without confusing control with security.",
+            "ru": "Оценивайте прочность, ответственность и долгосрочные последствия для людей. Выбирайте план управления ресурсами, не путая контроль с безопасностью.",
+            "uk": "Оцінюйте міцність, відповідальність і довготривалі наслідки для людей. Оберіть план управління ресурсами, не плутаючи контроль із безпекою."
+          },
+          "reversed": {
+            "en": "A decision may protect wealth or authority at the expense of fairness and adaptability. Compare alternatives and invite informed challenge.",
+            "ru": "Решение может защищать богатство или власть в ущерб справедливости и гибкости. Сравните варианты и выслушайте обоснованную критику.",
+            "uk": "Рішення може захищати багатство чи владу коштом справедливості й гнучкості. Порівняйте варіанти й вислухайте обґрунтовану критику."
+          },
+          "reflection": {
+            "en": "What would a fair and sustainable steward consider before deciding?",
+            "ru": "Что учёл бы справедливый и ответственный распорядитель перед решением?",
+            "uk": "Що врахував би справедливий і відповідальний розпорядник перед рішенням?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Strategic preparation, disciplined resource management and calm leadership can support a team over a season. Set fair standards and share credit.",
+            "ru": "Стратегическая подготовка, разумное распределение ресурсов и спокойное руководство поддерживают команду весь сезон. Устанавливайте справедливые правила и делитесь признанием.",
+            "uk": "Стратегічна підготовка, розумний розподіл ресурсів і спокійне керівництво підтримують команду впродовж сезону. Встановлюйте справедливі правила й діліться визнанням."
+          },
+          "reversed": {
+            "en": "A captain or competitor may become controlling, overconfident or fixated on status. Reassess team trust and avoid risking more than intended.",
+            "ru": "Капитан или участник может стать контролирующим, самоуверенным или зацикленным на статусе. Проверьте доверие в команде и не рискуйте сверх меры.",
+            "uk": "Капітан чи учасник може стати контролюючим, самовпевненим або зацикленим на статусі. Перевірте довіру в команді й не ризикуйте понад міру."
+          },
+          "reflection": {
+            "en": "How can I lead or compete responsibly while keeping the team’s shared values in view?",
+            "ru": "Как руководить или соревноваться ответственно, помня об общих ценностях команды?",
+            "uk": "Як керувати чи змагатися відповідально, пам’ятаючи про спільні цінності команди?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-knight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Knight earns trust through dependable routines; the King applies accumulated experience to broader stewardship and leadership.",
+            "ru": "Рыцарь заслуживает доверие постоянством; Король применяет накопленный опыт к более широкому управлению и руководству.",
+            "uk": "Лицар здобуває довіру послідовністю; Король застосовує накопичений досвід до ширшого управління й керівництва."
+          }
+        },
+        {
+          "targetCardId": "major-04-the-emperor",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both cards concern authority and structure; the Emperor foregrounds order and rule, while the King of Pentacles focuses on material stewardship and practical results.",
+            "ru": "Обе карты связаны с властью и структурой: Император подчёркивает порядок и правила, Король Пентаклей — управление ресурсами и практический результат.",
+            "uk": "Обидві карти пов’язані з владою й структурою: Імператор підкреслює порядок і правила, Король Пентаклів — управління ресурсами й практичний результат."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not assume a wealthy or powerful person is benevolent, or infer motives from a card.",
+          "Do not frame material success as guaranteed or as a measure of human worth."
+        ],
+        "ru": [
+          "Не считайте влиятельного или богатого человека непременно благожелательным и не выводите мотивы из карты.",
+          "Не представляйте материальный успех как гарантию или меру человеческой ценности."
+        ],
+        "uk": [
+          "Не вважайте впливову чи заможну людину неодмінно доброзичливою і не визначайте мотиви за картою.",
+          "Не подавайте матеріальний успіх як гарантію чи мірило людської цінності."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }

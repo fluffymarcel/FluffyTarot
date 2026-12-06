@@ -81,4 +81,4 @@ A record is complete only when all fields are substantively authored in EN/RU/UK
 | `minor-pentacles-page` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-knight` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
 | `minor-pentacles-queen` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
-| `minor-pentacles-king` | — | — | — | 0/8 | — | — | — | — | — | not started |
+| `minor-pentacles-king` | yes | yes | yes | 8/8 U/R + reflection | yes | yes | yes | yes | yes | source IDs set | complete |
