@@ -27264,6 +27264,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-eight",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-eight",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "eight",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Eight of Pentacles",
+        "ru": "Восьмёрка Пентаклей",
+        "uk": "Вісімка Пентаклів"
+      },
+      "archetype": {
+        "en": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "ru": "Преданный мастер: компетентность рождается из внимания, повторения и честного отношения к труду.",
+        "uk": "Відданий майстер: компетентність народжується з уваги, повторення й чесного ставлення до праці."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "craft",
+            "practice",
+            "skill",
+            "diligence"
+          ],
+          "ru": [
+            "мастерство",
+            "практика",
+            "навык",
+            "усердие"
+          ],
+          "uk": [
+            "майстерність",
+            "практика",
+            "навичка",
+            "старанність"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Focused practice and attention to detail can build skill through finished, repeatable work.",
+          "ru": "Сосредоточенная практика и внимание к деталям развивают навык через завершённую регулярную работу.",
+          "uk": "Зосереджена практика й увага до деталей розвивають навичку через завершену регулярну роботу."
+        },
+        "detailedMeaning": {
+          "en": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+          "ru": "Мастер сидит за рабочим столом и обрабатывает один пентакль; рядом выставлены другие завершённые монеты, а вдали виден город. Сцена подчёркивает ручную работу, концентрацию и ряд готовых изделий. В традиции RWS это ученичество и мастерство, развиваемое практикой; город связывает труд с более широким сообществом или заработком. Карта ценит аккуратность и компетентность, но также спрашивает, осмыслен ли труд, справедливо ли он оплачивается и остаётся ли место жизни вне мастерской.",
+          "uk": "Майстер сидить за робочим столом і обробляє один пентакль; поруч виставлено інші завершені монети, а вдалині видно місто. Сцена підкреслює ручну працю, зосередженість і низку готових виробів. У традиції RWS це учнівство й майстерність, розвинена практикою; місто пов’язує працю з ширшою громадою чи заробітком. Карта цінує ретельність і компетентність, але також запитує, чи має праця сенс, чи справедливо її винагороджують і чи залишається місце для життя поза майстернею."
+        },
+        "constructiveExpression": {
+          "en": "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+          "ru": "Работать внимательно, учиться на исправлениях и доводить полезные задачи до нужного качества.",
+          "uk": "Працювати уважно, вчитися на виправленнях і доводити корисні завдання до належної якості."
+        },
+        "strengths": {
+          "en": [
+            "concentration",
+            "craftsmanship",
+            "reliability"
+          ],
+          "ru": [
+            "концентрация",
+            "мастерство",
+            "надёжность"
+          ],
+          "uk": [
+            "зосередженість",
+            "майстерність",
+            "надійність"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "drudgery",
+            "perfectionism",
+            "neglecting the wider purpose"
+          ],
+          "ru": [
+            "изнурительная рутина",
+            "перфекционизм",
+            "забвение общей цели"
+          ],
+          "uk": [
+            "виснажлива рутина",
+            "перфекціонізм",
+            "втрата ширшої мети"
+          ]
+        },
+        "reflection": {
+          "en": "What skill deserves deliberate practice, and what finished result would demonstrate progress?",
+          "ru": "Какой навык заслуживает целенаправленной практики и какой завершённый результат покажет рост?",
+          "uk": "Яка навичка заслуговує цілеспрямованої практики і який завершений результат покаже поступ?"
+        },
+        "reversalMode": "excess"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "careless work",
+            "perfectionism",
+            "repetition without learning",
+            "burnout"
+          ],
+          "ru": [
+            "небрежность",
+            "перфекционизм",
+            "повтор без обучения",
+            "истощение"
+          ],
+          "uk": [
+            "недбалість",
+            "перфекціонізм",
+            "повторення без навчання",
+            "виснаження"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Effort may have lost quality or purpose through shortcuts, monotony or standards so rigid that nothing is finished.",
+          "ru": "Усилия могут терять качество или смысл из-за shortcuts, монотонности или стандартов, не позволяющих завершить работу.",
+          "uk": "Зусилля можуть втрачати якість чи сенс через недбалі скорочення, одноманітність або стандарти, що не дають завершити роботу."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Eight can describe cutting corners, repeating tasks without learning, feeling trapped in monotonous labour or endlessly polishing work that is already adequate. It may also reflect exhaustion rather than a lack of discipline. Examine the process: are instructions clear, is the workload sustainable, and does feedback lead to improvement? A smaller scope, rest, better teaching or a fairer arrangement may restore quality more effectively than simply demanding more effort.",
+          "ru": "Перевёрнутая Восьмёрка может говорить о работе спустя рукава, повторении без обучения, ощущении ловушки монотонного труда или бесконечной полировке уже достаточного результата. Иногда она отражает истощение, а не недостаток дисциплины. Проверьте процесс: ясны ли требования, посильна ли нагрузка и помогает ли обратная связь улучшаться? Сокращение объёма, отдых, качественное обучение или более справедливые условия могут вернуть качество лучше, чем простое требование работать усерднее.",
+          "uk": "Перевернута Вісімка може говорити про недбалість, повторення без навчання, відчуття пастки одноманітної праці або нескінченне шліфування вже достатнього результату. Іноді вона відображає виснаження, а не брак дисципліни. Перевірте процес: чи зрозумілі вимоги, чи посильне навантаження і чи допомагає відгук удосконалюватися? Менший обсяг, відпочинок, якісніше навчання або справедливіші умови можуть повернути якість краще, ніж проста вимога докладати більше зусиль."
+        },
+        "constructiveExpression": {
+          "en": "Restore meaning by adjusting standards, repairing the process and making room for recovery.",
+          "ru": "Вернуть смысл, скорректировав стандарты, улучшив процесс и предусмотрев восстановление.",
+          "uk": "Повернути сенс, скоригувавши стандарти, поліпшивши процес і передбачивши відновлення."
+        },
+        "strengths": {
+          "en": [
+            "spotting process problems",
+            "accepting useful correction",
+            "setting a sustainable pace"
+          ],
+          "ru": [
+            "умение замечать проблемы процесса",
+            "принятие полезных исправлений",
+            "устойчивый темп"
+          ],
+          "uk": [
+            "уміння помічати проблеми процесу",
+            "прийняття корисних виправлень",
+            "сталий темп"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "carelessness",
+            "overwork",
+            "never finishing"
+          ],
+          "ru": [
+            "небрежность",
+            "переработка",
+            "невозможность завершить"
+          ],
+          "uk": [
+            "недбалість",
+            "перевтома",
+            "неможливість завершити"
+          ]
+        },
+        "reflection": {
+          "en": "Is the obstacle skill, unclear process, unfair workload or an impossible standard?",
+          "ru": "Что мешает: навык, неясный процесс, несправедливая нагрузка или недостижимый стандарт?",
+          "uk": "Що заважає: навичка, незрозумілий процес, несправедливе навантаження чи недосяжний стандарт?"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A seated craftsperson works on a pentacle at a bench.",
+            "Other pentacles are displayed in a row nearby.",
+            "A town or cluster of buildings appears in the distance."
+          ],
+          "ru": [
+            "Сидящий мастер работает над пентаклем за столом.",
+            "Рядом в ряд выставлены другие пентакли.",
+            "Вдали виден город или группа зданий."
+          ],
+          "uk": [
+            "Майстер сидить за столом і працює над пентаклем.",
+            "Поруч у ряд виставлено інші пентаклі.",
+            "Удалині видно місто чи групу будівель."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The repeated finished coins traditionally suggest practice, apprenticeship and accumulated competence.",
+            "The solitary bench emphasizes concentration, while the distant town can connect craft with livelihood and community."
+          ],
+          "ru": [
+            "Ряд готовых монет традиционно связывают с практикой, ученичеством и накопленным мастерством.",
+            "Отдельная рабочая скамья подчёркивает концентрацию, а город вдали связывает ремесло с заработком и обществом."
+          ],
+          "uk": [
+            "Ряд готових монет традиційно пов’язують із практикою, учнівством і накопиченою майстерністю.",
+            "Окрема робоча лава підкреслює зосередженість, а місто вдалині пов’язує ремесло із заробітком і громадою."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "ru": "Восьмёрка говорит о формировании компетентности через повторение и обратную связь. Практика даёт чувство влияния и уверенности, но самооценка может чрезмерно зависеть от результата или совершенства. Полезное толкование отличает выбранную дисциплину от эксплуатации и истощения, считая отдых частью устойчивого развития навыка.",
+        "uk": "Вісімка говорить про формування компетентності через повторення й відгук. Практика дає відчуття дієвості та впевненості, але самооцінка може надмірно залежати від результату чи досконалості. Доречне тлумачення відрізняє обрану дисципліну від експлуатації та виснаження й вважає відпочинок частиною сталого розвитку навички."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Focused practice, careful workmanship and willingness to learn support steady improvement. Quality grows through repeated attention, not a shortcut.",
+            "ru": "Сосредоточенная практика, аккуратная работа и готовность учиться дают постепенное мастерство. Качество растёт благодаря вниманию, а не обходному пути.",
+            "uk": "Зосереджена практика, ретельна робота й готовність навчатися дають поступову майстерність. Якість зростає завдяки увазі, а не короткому шляху."
+          },
+          "reversed": {
+            "en": "Repetition may have become drudgery, careless output or perfectionism that prevents finishing. Improve the method, not just the hours.",
+            "ru": "Повторение могло стать рутиной, небрежной работой или перфекционизмом, мешающим завершать. Улучшайте метод, а не только увеличивайте часы.",
+            "uk": "Повторення могло стати рутиною, недбалою роботою чи перфекціонізмом, що заважає завершувати. Поліпшуйте метод, а не лише додавайте години."
+          },
+          "reflection": {
+            "en": "Which specific skill can I practise with feedback, and what standard is good enough for now?",
+            "ru": "Какой конкретный навык я могу отрабатывать с обратной связью и какой уровень сейчас достаточен?",
+            "uk": "Яку конкретну навичку я можу відпрацьовувати з відгуком і який рівень зараз достатній?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Trust may be built through small dependable acts and learning how to care for one another. Show effort in ways the other person can recognize.",
+            "ru": "Доверие укрепляется небольшими надёжными поступками и обучением взаимной заботе. Проявляйте старание так, чтобы другой человек мог его заметить.",
+            "uk": "Довіра зміцнюється невеликими надійними вчинками й навчанням взаємної турботи. Виявляйте зусилля так, щоб інша людина могла їх помітити."
+          },
+          "reversed": {
+            "en": "One person may be doing all the emotional labour, or repeated effort may avoid a needed conversation. Share the work and address the underlying issue.",
+            "ru": "Один человек может нести всю эмоциональную нагрузку, а постоянные усилия обходят необходимый разговор. Разделите заботу и обсудите причину.",
+            "uk": "Одна людина може нести все емоційне навантаження, а постійні зусилля оминають потрібну розмову. Розділіть турботу й обговоріть причину."
+          },
+          "reflection": {
+            "en": "What small, observable action would make care more mutual this week?",
+            "ru": "Какой небольшой, заметный поступок сделает заботу взаимнее на этой неделе?",
+            "uk": "Який невеликий, помітний вчинок зробить турботу взаємнішою цього тижня?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "An apprenticeship, craft or specialist role rewards accuracy and steady learning. Build a portfolio of finished work and request specific feedback.",
+            "ru": "Стажировка, ремесло или узкая специализация вознаграждают точность и постоянное обучение. Собирайте завершённые работы и просите конкретную обратную связь.",
+            "uk": "Стажування, ремесло чи вузька спеціалізація винагороджують точність і постійне навчання. Збирайте завершені роботи й просіть конкретний відгук."
+          },
+          "reversed": {
+            "en": "Monotonous work, poor standards or fear of mistakes may erode quality. Clarify expectations and seek a better process or mentoring.",
+            "ru": "Монотонная работа, низкие стандарты или страх ошибок могут ухудшать качество. Уточните ожидания и найдите лучший процесс или наставника.",
+            "uk": "Монотонна праця, низькі стандарти чи страх помилок можуть погіршувати якість. Уточніть очікування й знайдіть кращий процес або наставника."
+          },
+          "reflection": {
+            "en": "What will I complete, and who can give actionable feedback on its quality?",
+            "ru": "Что я завершу и кто сможет дать практичную обратную связь о качестве?",
+            "uk": "Що я завершу і хто зможе дати практичний відгук про якість?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Deliberate exercises and review of mistakes build competence. Break a broad subject into repeatable tasks and measure understanding, not time spent.",
+            "ru": "Целенаправленные упражнения и разбор ошибок развивают компетентность. Разбейте предмет на повторяемые задания и оценивайте понимание, а не часы.",
+            "uk": "Цілеспрямовані вправи й аналіз помилок розвивають компетентність. Поділіть предмет на повторювані завдання й оцінюйте розуміння, а не години."
+          },
+          "reversed": {
+            "en": "Rote repetition without comprehension or endless preparation may stall learning. Change study technique, ask a question and test recall.",
+            "ru": "Механическое повторение без понимания или бесконечная подготовка тормозят обучение. Измените метод, задайте вопрос и проверьте воспроизведение.",
+            "uk": "Механічне повторення без розуміння чи нескінченна підготовка гальмують навчання. Змініть метод, поставте запитання й перевірте відтворення."
+          },
+          "reflection": {
+            "en": "Which exercise will reveal whether I can use this knowledge independently?",
+            "ru": "Какое упражнение покажет, могу ли я самостоятельно применить это знание?",
+            "uk": "Яка вправа покаже, чи можу я самостійно застосувати ці знання?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Careful work, training or consistent service may build earning capacity over time. Set realistic costs and track the value of the skill developed.",
+            "ru": "Качественная работа, обучение или постоянная услуга со временем могут повысить доходность. Реалистично учитывайте затраты и ценность навыка.",
+            "uk": "Якісна праця, навчання чи стабільна послуга з часом можуть підвищити дохідність. Реалістично враховуйте витрати й цінність навички."
+          },
+          "reversed": {
+            "en": "Unpaid overwork, low compensation or a costly course without clear benefit deserves review. Avoid equating busyness with financial progress.",
+            "ru": "Неоплачиваемая переработка, низкая оплата или дорогой курс без ясной пользы требуют пересмотра. Занятость не равна финансовому прогрессу.",
+            "uk": "Неоплачувана понаднормова праця, низька оплата чи дорогий курс без ясної користі потребують перегляду. Зайнятість не дорівнює фінансовому поступу."
+          },
+          "reflection": {
+            "en": "What return, skill or opportunity justifies this time and expense?",
+            "ru": "Какая отдача, навык или возможность оправдывает эти время и расходы?",
+            "uk": "Яка віддача, навичка чи можливість виправдовує цей час і витрати?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.",
+            "ru": "Небольшая ежедневная дисциплина формирует привычки надёжнее громких обещаний. Включайте в практику отдых и право на несовершенный черновик.",
+            "uk": "Невелика щоденна дисципліна формує звички надійніше за гучні обіцянки. Залишайте у практиці місце для відпочинку й недосконалих чернеток."
+          },
+          "reversed": {
+            "en": "Perfectionism may disguise fear of being seen learning, while burnout can make discipline unsustainable. Reduce scope and finish one honest attempt.",
+            "ru": "Перфекционизм может скрывать страх показать процесс обучения, а выгорание делает дисциплину неустойчивой. Сократите масштаб и завершите одну попытку.",
+            "uk": "Перфекціонізм може приховувати страх показати навчання, а виснаження робить дисципліну несталою. Зменште масштаб і завершіть одну чесну спробу."
+          },
+          "reflection": {
+            "en": "What routine is sustainable, and what am I allowed to learn imperfectly?",
+            "ru": "Какой режим устойчив и чему я могу позволить себе учиться несовершенно?",
+            "uk": "Який режим є сталим і чому я можу дозволити собі навчатися недосконало?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Choose the route that develops a useful capability and permits practice. Compare the quality of learning, supervision and time required.",
+            "ru": "Выбирайте путь, который развивает полезный навык и позволяет практиковаться. Сравните качество обучения, наставничество и сроки.",
+            "uk": "Оберіть шлях, що розвиває корисну навичку й дає практикуватися. Порівняйте якість навчання, наставництво й потрібний час."
+          },
+          "reversed": {
+            "en": "Do not accept a path solely because it demands endless effort. Check whether the work produces learning, fair value and a viable endpoint.",
+            "ru": "Не выбирайте путь лишь потому, что он требует бесконечных усилий. Проверьте, даёт ли работа обучение, справедливую отдачу и достижимый финал.",
+            "uk": "Не обирайте шлях лише тому, що він вимагає нескінченних зусиль. Перевірте, чи дає праця навчання, справедливу віддачу й досяжний результат."
+          },
+          "reflection": {
+            "en": "Which option lets me practise, improve and know when the task is complete?",
+            "ru": "Какой вариант позволяет практиковаться, улучшаться и понимать, когда работа завершена?",
+            "uk": "Який варіант дає практикуватися, вдосконалюватися й розуміти, коли роботу завершено?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+            "ru": "Разбирайте повторы, отрабатывайте одну механику и вносите постепенные изменения. Системная подготовка важнее предположений о росте рейтинга.",
+            "uk": "Переглядайте повтори, відпрацьовуйте одну механіку й робіть поступові зміни. Системна підготовка важливіша за припущення про зростання рейтингу."
+          },
+          "reversed": {
+            "en": "Grinding while tilted or copying strategies without understanding can reinforce errors. Pause, isolate a skill and seek precise feedback.",
+            "ru": "Игра на эмоциях или копирование непонятной тактики закрепляют ошибки. Сделайте паузу, выделите один навык и найдите точную обратную связь.",
+            "uk": "Гра на емоціях чи копіювання незрозумілої тактики закріплюють помилки. Зробіть паузу, виділіть одну навичку й знайдіть точний відгук."
+          },
+          "reflection": {
+            "en": "Which one skill will I practise, and how will I tell whether the method improved it?",
+            "ru": "Какой один навык я буду отрабатывать и как пойму, что метод его улучшил?",
+            "uk": "Яку одну навичку я відпрацьовуватиму і як зрозумію, що метод її покращив?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-seven",
+          "kind": "progression",
+          "basis": {
+            "en": "The Seven pauses to assess investment and growth; the Eight returns to deliberate practice and the craft of improving a chosen process.",
+            "ru": "Семёрка останавливается для оценки вложений и роста; Восьмёрка возвращается к целенаправленной практике и улучшению выбранного процесса.",
+            "uk": "Сімка зупиняється, щоб оцінити вкладення й зростання; Вісімка повертається до цілеспрямованої практики й удосконалення обраного процесу."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-three",
+          "kind": "complement",
+          "basis": {
+            "en": "The Three emphasizes collaboration and recognition of skilled work; the Eight focuses on the individual repetition through which craft is built.",
+            "ru": "Тройка подчёркивает сотрудничество и признание квалифицированного труда; Восьмёрка — личную практику, из которой складывается мастерство.",
+            "uk": "Трійка підкреслює співпрацю й визнання вмілої праці; Вісімка — особисту практику, з якої постає майстерність."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "ru": [
+          "Не приравнивайте долгие часы к мастерству и не романтизируйте неоплачиваемый труд.",
+          "Карта не доказывает профессиональную компетентность и не гарантирует продвижение."
+        ],
+        "uk": [
+          "Не прирівнюйте довгі години до майстерності й не романтизуйте неоплачувану працю.",
+          "Карта не доводить професійну компетентність і не гарантує просування."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
