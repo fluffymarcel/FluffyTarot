@@ -23727,6 +23727,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-queen",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-queen",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "queen",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Queen of Swords",
+        "ru": "Королева Мечей",
+        "uk": "Королева Мечів"
+      },
+      "archetype": {
+        "en": "The discerning voice: experience clarifies what matters, while a principled boundary lets truth be spoken without surrendering fairness or humanity.",
+        "ru": "Проницательный голос: опыт проясняет главное, а принципиальная граница позволяет говорить правду, не отказываясь от справедливости и человечности.",
+        "uk": "Проникливий голос: досвід прояснює головне, а принципова межа дає змогу говорити правду, не зрікаючись справедливості й людяності."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "discernment",
+            "clear communication",
+            "independence",
+            "fair boundaries"
+          ],
+          "ru": [
+            "проницательность",
+            "ясная речь",
+            "самостоятельность",
+            "справедливые границы"
+          ],
+          "uk": [
+            "проникливість",
+            "чітке мовлення",
+            "самостійність",
+            "справедливі межі"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Use experience and evidence to see clearly, speak honestly and hold a firm boundary without punishing.",
+          "ru": "Опирайтесь на опыт и факты, чтобы ясно видеть, честно говорить и сохранять твёрдую границу без наказания.",
+          "uk": "Спирайтеся на досвід і факти, щоб ясно бачити, чесно говорити й зберігати тверду межу без покарання."
+        },
+        "detailedMeaning": {
+          "en": "The crowned queen sits in profile on a stone throne, holding an upright sword while extending her free hand. Her lifted chin, open sky, distant bird and clouds frame an alert solitary figure. Waite associates her with acuity, observation and separation, but the image does not require hostility. The sword suggests considered judgement; the open hand can balance authority with receptivity. The card favors truth, independent decisions and boundaries informed by experience. Its challenge is to distinguish precision from harshness: standards can protect dignity, yet inflexibility or cutting delivery may close the conversation that clarity should open.",
+          "ru": "Королева в короне сидит в профиль на каменном троне, держа вертикальный меч и протягивая свободную руку. Поднятый подбородок, открытое небо, далёкая птица и облака обрамляют внимательную уединённую фигуру. Уэйт связывает её с проницательностью, наблюдательностью и отделением, но образ не требует враждебности. Меч означает взвешенное суждение; раскрытая ладонь уравновешивает авторитет восприимчивостью. Карта поддерживает правдивость, самостоятельные решения и границы на основе опыта. Важно отличать точность от резкости: принципы защищают достоинство, но негибкость или колкий тон могут закрыть разговор, который должна открыть ясность.",
+          "uk": "Королева в короні сидить у профіль на кам’яному троні, тримаючи вертикальний меч і простягаючи вільну руку. Підняте підборіддя, відкрите небо, далекий птах і хмари обрамляють уважну усамітнену постать. Вейт пов’язує її з проникливістю, спостережливістю та відокремленням, але образ не вимагає ворожості. Меч означає зважене судження; відкрита долоня врівноважує авторитет сприйнятливістю. Карта підтримує правдивість, самостійні рішення й межі на основі досвіду. Важливо відрізняти точність від різкості: принципи захищають гідність, але негнучкість чи уїдливий тон можуть закрити розмову, яку мала відкрити ясність."
+        },
+        "constructiveExpression": {
+          "en": "State evidence and expectations plainly; listen before deciding.",
+          "ru": "Чётко изложите факты и ожидания; выслушайте других до решения.",
+          "uk": "Чітко викладіть факти й очікування; вислухайте інших до рішення."
+        },
+        "strengths": {
+          "en": [
+            "independent judgement",
+            "careful observation",
+            "honest expression"
+          ],
+          "ru": [
+            "самостоятельное суждение",
+            "внимательное наблюдение",
+            "честное выражение"
+          ],
+          "uk": [
+            "самостійне судження",
+            "уважне спостереження",
+            "чесне висловлення"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "overly sharp criticism",
+            "emotional guardedness",
+            "rigid standards"
+          ],
+          "ru": [
+            "чрезмерно резкая критика",
+            "эмоциональная закрытость",
+            "жёсткие стандарты"
+          ],
+          "uk": [
+            "надмірно різка критика",
+            "емоційна закритість",
+            "жорсткі стандарти"
+          ]
+        },
+        "reflection": {
+          "en": "How can I be direct, fair and open to what I do not yet know?",
+          "ru": "Как говорить прямо и справедливо, оставаясь открытой к неизвестному?",
+          "uk": "Як говорити прямо й справедливо, залишаючись відкритою до невідомого?"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "biased judgement",
+            "cutting speech",
+            "defensive distance",
+            "uncertain boundaries"
+          ],
+          "ru": [
+            "предвзятое суждение",
+            "резкие слова",
+            "защитная отстранённость",
+            "неясные границы"
+          ],
+          "uk": [
+            "упереджене судження",
+            "різкі слова",
+            "захисна відстороненість",
+            "нечіткі межі"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Discernment may become contempt or self-protection; doubt may weaken a needed limit. Recheck evidence, tone and purpose before speaking or withdrawing.",
+          "ru": "Проницательность может стать презрением или защитной отстранённостью; сомнение может ослабить нужную границу. Проверьте факты, тон и цель перед разговором или уходом.",
+          "uk": "Проникливість може стати зневагою чи захисною відстороненістю; сумнів може послабити потрібну межу. Перевірте факти, тон і мету перед розмовою чи віддаленням."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Queen can show judgement hardened by hurt, criticism used to control, or fear of vulnerability. Elsewhere she may signal hesitation: someone knows a boundary is needed but fears seeming unfair. Neither makes her inherently cold. Ask whether the standard is consistent, facts checked, and distance protective rather than avoidant. The card can invite receptive intelligence: acknowledge uncertainty, revise an overly severe conclusion and speak truth without turning it into a weapon.",
+          "ru": "Перевёрнутая Королева может указывать на суждение, ожесточённое болью, критику как контроль или страх уязвимости. Иногда это колебание: человек понимает необходимость границы, но боится показаться несправедливым. Это не делает её холодной. Проверьте последовательность критериев, факты и то, защищает ли дистанция или лишь помогает избегать разговора. Карта предлагает признать неопределённость, пересмотреть чрезмерно суровый вывод и говорить правду, не превращая её в оружие.",
+          "uk": "Перевернута Королева може вказувати на судження, загартоване болем, критику як контроль або страх вразливості. Іноді це вагання: людина розуміє потребу межі, але боїться здатися несправедливою. Це не робить її холодною. Перевірте послідовність критеріїв, факти й те, чи захищає дистанція, а не допомагає уникати розмови. Карта пропонує визнати невизначеність, переглянути надмірно суворий висновок і говорити правду, не роблячи з неї зброї."
+        },
+        "constructiveExpression": {
+          "en": "Pause, test the conclusion and choose accurate rather than punitive language.",
+          "ru": "Сделайте паузу, проверьте вывод и выберите точные, не карательные слова.",
+          "uk": "Зробіть паузу, перевірте висновок і доберіть точні, а не каральні слова."
+        },
+        "strengths": {
+          "en": [
+            "ability to revise a conclusion",
+            "awareness of bias",
+            "honesty about uncertainty"
+          ],
+          "ru": [
+            "готовность пересмотреть вывод",
+            "осознание предвзятости",
+            "честность в отношении сомнений"
+          ],
+          "uk": [
+            "готовність переглянути висновок",
+            "усвідомлення упередженості",
+            "чесність щодо сумнівів"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "contempt disguised as clarity",
+            "withholding needed truth",
+            "punishing perfectionism"
+          ],
+          "ru": [
+            "презрение под видом ясности",
+            "умалчивание важной правды",
+            "карательный перфекционизм"
+          ],
+          "uk": [
+            "зневага під виглядом ясності",
+            "замовчування важливої правди",
+            "каральний перфекціонізм"
+          ]
+        },
+        "reflection": {
+          "en": "Is this boundary protective and consistent, or a verdict delivered from hurt?",
+          "ru": "Эта граница защищает и последовательна — или это приговор из обиды?",
+          "uk": "Ця межа захищає й послідовна — чи це вирок через образу?"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "Crowned queen seated in profile on a carved stone throne.",
+            "Upright sword in one hand; other hand extended.",
+            "Open sky, clouds and a small distant bird."
+          ],
+          "ru": [
+            "Королева в короне сидит в профиль на резном каменном троне.",
+            "В одной руке вертикальный меч, другая протянута.",
+            "Открытое небо, облака и маленькая птица вдали."
+          ],
+          "uk": [
+            "Королева в короні сидить у профіль на різьбленому кам’яному троні.",
+            "В одній руці вертикальний меч, інша простягнута.",
+            "Відкрите небо, хмари й маленький птах удалині."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The upright blade suggests discrimination and judgement; the open hand can balance authority with receptivity.",
+            "The solitary seat and open sky suggest independence, not proof of emotional coldness."
+          ],
+          "ru": [
+            "Вертикальный клинок символизирует различение и суждение; раскрытая ладонь уравновешивает авторитет восприимчивостью.",
+            "Уединённое место и открытое небо передают независимость, но не холодность."
+          ],
+          "uk": [
+            "Вертикальний клинок символізує розрізнення й судження; відкрита долоня врівноважує авторитет сприйнятливістю.",
+            "Усамітнене місце й відкрите небо передають незалежність, але не холодність."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Queen represents reflective distance: feelings are acknowledged without letting them obscure evidence or values. Experience sharpens judgement and makes boundaries possible. Under strain, this may become intellectualization, relentless evaluation or a belief that needing support is weakness. Her mature form joins thought with feeling, speaks precisely and revises a view when facts change.",
+        "ru": "Королева воплощает рефлексивную дистанцию: чувства признаются, но не заслоняют факты и ценности. Опыт обостряет суждение и помогает ставить границы. Под давлением это может стать интеллектуализацией, непрерывной оценкой или убеждением, что просить поддержки — слабость. Зрелый образ соединяет мысль с чувством, говорит точно и пересматривает мнение при изменении фактов.",
+        "uk": "Королева втілює рефлексивну дистанцію: почуття визнаються, але не затьмарюють факти й цінності. Досвід загострює судження та допомагає встановлювати межі. Під тиском це може стати інтелектуалізацією, невпинним оцінюванням або переконанням, що просити підтримки — слабкість. Зрілий образ поєднує думку з почуттям, говорить точно й переглядає погляд, коли змінюються факти."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Name what is true, separate evidence from assumption, and set a boundary that protects fairness rather than punishes. Experience gives perspective; directness works best with humane listening.",
+            "ru": "Назовите факты, отделите их от предположений и установите границу ради справедливости, а не наказания. Опыт даёт перспективу; прямота полезна вместе с внимательным слушанием.",
+            "uk": "Назвіть факти, відокремте їх від припущень і встановіть межу заради справедливості, а не покарання. Досвід дає перспективу; прямота корисна разом з уважним слуханням."
+          },
+          "reversed": {
+            "en": "Clarity may harden into contempt, or fear of conflict may silence an important truth. Test a sharp judgement against evidence and notice whether a needed limit is avoided.",
+            "ru": "Ясность может стать презрением, а страх конфликта — заставить умолчать правду. Проверьте резкий вывод фактами и замечайте, не избегаете ли нужной границы.",
+            "uk": "Ясність може стати зневагою, а страх конфлікту — змусити замовчати правду. Перевірте різкий висновок фактами й помічайте, чи не уникаєте потрібної межі."
+          },
+          "reflection": {
+            "en": "What do I know, what am I inferring, and how can I state my limit without denying anyone dignity?",
+            "ru": "Что я знаю, что предполагаю и как обозначить границу, сохраняя достоинство каждого?",
+            "uk": "Що я знаю, що припускаю і як окреслити межу, зберігаючи гідність кожного?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Honest conversation and clear expectations can make closeness safer. Speak plainly about needs while allowing affection to remain present; independence need not mean withdrawal.",
+            "ru": "Честный разговор и ясные ожидания делают близость надёжнее. Говорите о потребностях прямо, сохраняя нежность: самостоятельность не требует отстранения.",
+            "uk": "Чесна розмова й ясні очікування роблять близькість надійнішою. Говоріть про потреби прямо, зберігаючи ніжність: самостійність не вимагає відсторонення."
+          },
+          "reversed": {
+            "en": "A boundary may sound like a cutting verdict, or silence may disguise resentment. Clarify what happened and what must change; do not use honesty as cover for cruelty.",
+            "ru": "Граница может прозвучать как язвительный приговор, а молчание — скрывать обиду. Проясните, что случилось и что изменить; не прикрывайте жестокость честностью.",
+            "uk": "Межа може прозвучати як уїдливий вирок, а мовчання — приховувати образу. З’ясуйте, що сталося і що змінити; не прикривайте жорстокість чесністю."
+          },
+          "reflection": {
+            "en": "Can I be truthful and firm while leaving room for the other person’s account?",
+            "ru": "Могу ли я быть честной и твёрдой, оставив место версии другого человека?",
+            "uk": "Чи можу я бути чесною й твердою, залишивши місце для погляду іншої людини?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Use expertise, precise communication and fair standards to assess a proposal or workplace issue. Ground decisions in facts and limits, not status or resentment.",
+            "ru": "Опирайтесь на опыт, точную речь и справедливые критерии при оценке предложения или ситуации. Основывайте решение на фактах, а не статусе или обиде.",
+            "uk": "Спирайтеся на досвід, точне мовлення й справедливі критерії, оцінюючи пропозицію чи ситуацію. Ґрунтуйте рішення на фактах, а не статусі чи образі."
+          },
+          "reversed": {
+            "en": "Perfectionism or a cutting tone can make feedback unusable; fear of authority can mute an objection. Record specifics and critique the work, not character.",
+            "ru": "Перфекционизм или колкий тон мешают использовать отзыв; страх начальства заставляет молчать. Фиксируйте детали и критикуйте работу, а не личность.",
+            "uk": "Перфекціонізм або уїдливий тон заважають використати відгук; страх керівництва змушує мовчати. Фіксуйте деталі й критикуйте роботу, а не особистість."
+          },
+          "reflection": {
+            "en": "Which standard matters, and how can I communicate it fairly?",
+            "ru": "Какой критерий важен и как сообщить о нём справедливо?",
+            "uk": "Який критерій важливий і як повідомити про нього справедливо?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Read critically, compare sources and ask precise questions. Experience reveals weak arguments; willingness to revise keeps discernment from becoming rigidity.",
+            "ru": "Читайте критически, сопоставляйте источники и задавайте точные вопросы. Опыт помогает замечать слабые доводы, готовность пересмотреть мнение предотвращает догматизм.",
+            "uk": "Читайте критично, зіставляйте джерела й ставте точні запитання. Досвід допомагає помічати слабкі аргументи, готовність переглянути думку запобігає догматизму."
+          },
+          "reversed": {
+            "en": "Overanalysis, shame about asking, or dismissing feedback obstruct learning. Locate the specific gap and seek clarification without treating correction as humiliation.",
+            "ru": "Переанализ, стыд задать вопрос или пренебрежение отзывом мешают учёбе. Найдите пробел и попросите пояснения, не считая исправление унижением.",
+            "uk": "Надмірний аналіз, сором запитати чи зневага до відгуку заважають навчанню. Знайдіть прогалину й попросіть пояснення, не вважаючи виправлення приниженням."
+          },
+          "reflection": {
+            "en": "What claim needs stronger evidence, and what question would clarify it?",
+            "ru": "Какому утверждению нужны доказательства и какой вопрос его прояснит?",
+            "uk": "Якому твердженню потрібні докази і яке запитання його прояснить?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Review terms, compare costs and make budget choices calmly. Informed independence helps, but the card promises no profit and does not replace qualified advice.",
+            "ru": "Проверьте условия, сравните расходы и спокойно планируйте бюджет. Самостоятельность полезна, но карта не обещает прибыль и не заменяет совет специалиста.",
+            "uk": "Перевірте умови, порівняйте витрати й спокійно плануйте бюджет. Самостійність корисна, але карта не обіцяє прибутку й не замінює поради фахівця."
+          },
+          "reversed": {
+            "en": "A severe rule may ignore needs; rationalization may hide costs or obligations. Check records and terms rather than relying on shame or guesswork.",
+            "ru": "Суровое правило может не учитывать нужды, а самооправдание — скрывать траты или долги. Сверяйтесь с документами, а не со стыдом или догадками.",
+            "uk": "Суворе правило може не враховувати потреб, а самовиправдання — приховувати витрати чи борги. Звіряйтеся з документами, а не із соромом чи здогадками."
+          },
+          "reflection": {
+            "en": "What do the actual figures and written terms say?",
+            "ru": "Что говорят реальные цифры и письменные условия?",
+            "uk": "Що кажуть фактичні цифри й письмові умови?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Learn from experience without letting disappointment define you. Examine the standards that serve you and practice speech containing truth and compassion.",
+            "ru": "Учитесь на опыте, не позволяя разочарованию определять вас. Изучите полезные принципы и практикуйте речь, соединяющую правду и сострадание.",
+            "uk": "Вчіться з досвіду, не дозволяючи розчаруванню визначати вас. Перегляньте корисні принципи й практикуйте мовлення, що поєднує правду та співчуття."
+          },
+          "reversed": {
+            "en": "Self-criticism can disguise itself as high standards; detachment can hide pain. Question the inner verdict and distinguish accountability from punishment.",
+            "ru": "Самокритика маскируется под стандарты, отстранённость скрывает боль. Поставьте внутренний приговор под сомнение и отличайте ответственность от наказания.",
+            "uk": "Самокритика маскується під стандарти, відстороненість приховує біль. Поставте внутрішній вирок під сумнів і відрізняйте відповідальність від покарання."
+          },
+          "reflection": {
+            "en": "Can my honesty include kindness toward myself?",
+            "ru": "Может ли моя честность быть доброй и ко мне самой?",
+            "uk": "Чи може моя чесність бути доброю і до мене самої?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Define the question, list verifiable facts, set limits and weigh consequences impartially. Advice may help, but ownership of the choice remains yours.",
+            "ru": "Сформулируйте вопрос, перечислите проверяемые факты, обозначьте границы и взвесьте последствия. Совет полезен, но решение остаётся вашим.",
+            "uk": "Сформулюйте питання, перелічіть перевірні факти, окресліть межі й зважте наслідки. Порада корисна, але рішення залишається вашим."
+          },
+          "reversed": {
+            "en": "A premature verdict, endless analysis or refusal to hear evidence can distort a choice. Test assumptions and check whether anger is speaking for you.",
+            "ru": "Преждевременный вывод, бесконечный анализ или отказ слышать данные искажают выбор. Проверьте предположения и не говорит ли за вас гнев.",
+            "uk": "Передчасний висновок, нескінченний аналіз чи відмова чути дані спотворюють вибір. Перевірте припущення й чи не говорить за вас гнів."
+          },
+          "reflection": {
+            "en": "Which evidence could change my mind, and what limit remains essential?",
+            "ru": "Какие факты изменят моё мнение и какая граница принципиальна?",
+            "uk": "Які факти змінять мою думку і яка межа принципова?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Review performance objectively, separate a correctable mistake from a verdict on ability and choose one realistic priority. Strategy helps but cannot guarantee rank or victory.",
+            "ru": "Объективно разберите результат, отделите ошибку от оценки способностей и выберите реальный приоритет. Стратегия помогает, но не гарантирует ранг или победу.",
+            "uk": "Об’єктивно розберіть результат, відокремте помилку від оцінки здібностей і виберіть реальний пріоритет. Стратегія допомагає, але не гарантує ранг чи перемогу."
+          },
+          "reversed": {
+            "en": "Overthinking, harsh self-review or contempt for teammates undermine progress. Replace sweeping blame with one observable adjustment and stop reviewing when it no longer helps.",
+            "ru": "Переанализ, жёсткая самокритика или презрение к команде мешают прогрессу. Замените обвинения одним изменением и завершите разбор, когда он не помогает.",
+            "uk": "Надмірний аналіз, жорстка самокритика чи зневага до команди заважають прогресу. Замініть звинувачення однією зміною й завершіть розбір, коли він не допомагає."
+          },
+          "reflection": {
+            "en": "What one measurable adjustment is worth testing next?",
+            "ru": "Какое измеримое изменение стоит проверить дальше?",
+            "uk": "Яку вимірювану зміну варто перевірити далі?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-knight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Knight acts quickly on conviction; the Queen adds experience, proportion and attention to consequences.",
+            "ru": "Рыцарь действует быстро и убеждённо; Королева добавляет опыт, соразмерность и внимание к последствиям.",
+            "uk": "Лицар діє швидко й переконано; Королева додає досвід, поміркованість і увагу до наслідків."
+          }
+        },
+        {
+          "targetCardId": "minor-swords-king",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both value discernment and clear speech. The Queen stresses personal independence and boundaries; the King emphasizes stewardship of judgement and wider systems.",
+            "ru": "Обе карты ценят проницательность и ясную речь. Королева подчёркивает самостоятельность и границы; Король — ответственность суждения и влияние на систему.",
+            "uk": "Обидві карти цінують проникливість і чітке мовлення. Королева підкреслює самостійність і межі; Король — відповідальність судження та вплив на систему."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Directness is not automatically fair; verify facts and consider impact before delivering a verdict.",
+          "Boundaries do not require contempt, and compassion does not require abandoning a sound limit."
+        ],
+        "ru": [
+          "Прямота не всегда справедлива: проверяйте факты и влияние слов.",
+          "Граница не требует презрения, а сострадание — отказа от обоснованного предела."
+        ],
+        "uk": [
+          "Прямота не завжди справедлива: перевіряйте факти й вплив слів.",
+          "Межа не потребує зневаги, а співчуття — відмови від обґрунтованого обмеження."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
