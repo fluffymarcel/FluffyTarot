@@ -28446,6 +28446,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-page",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-page",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "page",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Page of Pentacles",
+        "ru": "Паж Пентаклей",
+        "uk": "Паж Пентаклів"
+      },
+      "archetype": {
+        "en": "The grounded student: curiosity becomes useful when an idea is handled, studied and practised.",
+        "ru": "Практичный ученик: любопытство становится полезным, когда идею изучают и воплощают.",
+        "uk": "Практичний учень: допитливість стає корисною, коли ідею вивчають і втілюють."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "study",
+            "practical opportunity",
+            "curiosity",
+            "application"
+          ],
+          "ru": [
+            "учёба",
+            "практическая возможность",
+            "любознательность",
+            "применение"
+          ],
+          "uk": [
+            "навчання",
+            "практична можливість",
+            "допитливість",
+            "застосування"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A tangible possibility can become worthwhile through study, patience and consistent first steps.",
+          "ru": "Конкретная возможность может принести пользу благодаря учёбе, терпению и последовательным первым шагам.",
+          "uk": "Конкретна можливість може стати цінною завдяки навчанню, терпінню й послідовним першим крокам."
+        },
+        "detailedMeaning": {
+          "en": "A youth stands in a green landscape, holding a single pentacle with both hands and looking closely at it. Mountains and cultivated ground appear beyond. The card’s still pose directs attention to the object under study. In RWS tradition the Page of Pentacles is a learner or messenger of a practical opening: a course, task, offer or skill that needs tending. It is not proof of a literal young person or guaranteed success. The pentacle is examined rather than spent, suggesting curiosity joined to care, patience and the willingness to begin at the level one is actually at.",
+          "ru": "Юный персонаж стоит в зелёном ландшафте и держит один пентакль обеими руками, внимательно рассматривая его. На заднем плане видны горы и обработанная земля. Неподвижная поза направляет взгляд на предмет изучения. В традиции RWS Паж Пентаклей — ученик или вестник практической возможности: курса, задачи, предложения или навыка, требующего заботы. Это не доказательство появления буквального юного человека и не гарантия успеха. Пентакль рассматривают, а не тратят: любознательность соединяется с осторожностью, терпением и готовностью начать с реального уровня.",
+          "uk": "Юний персонаж стоїть у зеленому краєвиді й тримає один пентакль обома руками, уважно його розглядаючи. На тлі видно гори й оброблену землю. Нерухома поза спрямовує увагу на предмет вивчення. У традиції RWS Паж Пентаклів — учень або вісник практичної можливості: курсу, завдання, пропозиції чи навички, що потребує турботи. Це не доказ появи буквальної молодої людини й не гарантія успіху. Пентакль розглядають, а не витрачають: допитливість поєднується з обачністю, терпінням і готовністю почати з реального рівня."
+        },
+        "constructiveExpression": {
+          "en": "Turning curiosity into a modest, well-planned action and learning through practice.",
+          "ru": "Превращать любопытство в небольшой продуманный шаг и учиться на практике.",
+          "uk": "Перетворювати допитливість на невеликий продуманий крок і навчатися на практиці."
+        },
+        "strengths": {
+          "en": [
+            "teachability",
+            "attention to detail",
+            "practical curiosity"
+          ],
+          "ru": [
+            "обучаемость",
+            "внимание к деталям",
+            "практическое любопытство"
+          ],
+          "uk": [
+            "здатність навчатися",
+            "увага до деталей",
+            "практична допитливість"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "procrastination",
+            "inexperience",
+            "scattered interests"
+          ],
+          "ru": [
+            "откладывание",
+            "неопытность",
+            "рассеянные интересы"
+          ],
+          "uk": [
+            "зволікання",
+            "недосвідченість",
+            "розпорошені інтереси"
+          ]
+        },
+        "reflection": {
+          "en": "What can I learn by taking one concrete step and observing the result?",
+          "ru": "Чему я научусь, если сделаю один конкретный шаг и оценю результат?",
+          "uk": "Чого я навчуся, якщо зроблю один конкретний крок і оціню результат?"
+        },
+        "reversalMode": "blocked_expression"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "poor follow-through",
+            "delay",
+            "impracticality",
+            "distraction"
+          ],
+          "ru": [
+            "непоследовательность",
+            "задержка",
+            "непрактичность",
+            "отвлечение"
+          ],
+          "uk": [
+            "непослідовність",
+            "затримка",
+            "непрактичність",
+            "відволікання"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A promising idea may be delayed, underprepared or scattered across too many interests; restore structure before abandoning it.",
+          "ru": "Перспективная идея может откладываться, быть неподготовленной или рассеиваться между увлечениями; верните ей структуру, прежде чем отказаться.",
+          "uk": "Перспективна ідея може відкладатися, бути непідготовленою чи губитися між захопленнями; поверніть їй структуру, перш ніж відмовитися."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Page may show an opportunity approached without a workable plan, study postponed, or interest that never becomes practice. It can also reflect self-doubt that labels a beginner’s normal mistakes as proof of inability. Check what support, schedule or basic knowledge is missing. A small completed task can distinguish a viable opening from a fantasy; if the terms are poor or the goal no longer matters, revising or declining is also practical.",
+          "ru": "Перевёрнутый Паж может означать возможность без рабочего плана, отложенную учёбу или интерес, который так и не стал практикой. Он также может отражать неуверенность, при которой обычные ошибки новичка кажутся доказательством неспособности. Проверьте, какой поддержки, расписания или базовых знаний не хватает. Небольшое завершённое задание поможет отличить реальную перспективу от фантазии; если условия плохи или цель утратила смысл, изменить её или отказаться тоже практично.",
+          "uk": "Перевернутий Паж може означати можливість без робочого плану, відкладене навчання чи інтерес, що так і не став практикою. Він також може відображати невпевненість, коли звичайні помилки початківця здаються доказом нездатності. Перевірте, якої підтримки, розкладу чи базових знань бракує. Невелике завершене завдання допоможе відрізнити реальну перспективу від фантазії; якщо умови погані або мета втратила сенс, змінити її чи відмовитися теж практично."
+        },
+        "constructiveExpression": {
+          "en": "Reducing scope, learning what is missing and following through on one grounded experiment.",
+          "ru": "Сократить масштаб, освоить недостающее и довести до конца один практичный эксперимент.",
+          "uk": "Зменшити масштаб, опанувати те, чого бракує, і довести до кінця один практичний експеримент."
+        },
+        "strengths": {
+          "en": [
+            "willingness to restart",
+            "asking practical questions",
+            "learning from feedback"
+          ],
+          "ru": [
+            "готовность начать заново",
+            "практичные вопросы",
+            "обучение на обратной связи"
+          ],
+          "uk": [
+            "готовність почати знову",
+            "практичні запитання",
+            "навчання з відгуку"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "chasing novelty",
+            "avoiding beginner status",
+            "unrealistic expectations"
+          ],
+          "ru": [
+            "погоня за новизной",
+            "избегание роли новичка",
+            "нереалистичные ожидания"
+          ],
+          "uk": [
+            "гонитва за новизною",
+            "уникання ролі початківця",
+            "нереалістичні очікування"
+          ]
+        },
+        "reflection": {
+          "en": "What is one small piece I can finish before judging the whole opportunity?",
+          "ru": "Какую небольшую часть я могу завершить, прежде чем оценивать всю возможность?",
+          "uk": "Яку невелику частину я можу завершити, перш ніж оцінювати всю можливість?"
+        },
+        "reversalMode": "delay"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A youthful figure stands in a green field holding one pentacle with both hands.",
+            "The figure looks directly at the coin.",
+            "Hills or mountains and cultivated land appear behind."
+          ],
+          "ru": [
+            "Юная фигура стоит в зелёном поле и держит один пентакль обеими руками.",
+            "Персонаж смотрит прямо на монету.",
+            "На заднем плане видны холмы или горы и обработанная земля."
+          ],
+          "uk": [
+            "Юна постать стоїть у зеленому полі й тримає один пентакль обома руками.",
+            "Персонаж дивиться прямо на монету.",
+            "На тлі видно пагорби чи гори й оброблену землю."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The careful gaze traditionally suggests study, attention and a practical idea being considered.",
+            "The landscape can imply room for growth, but the coin is still held rather than turned into a completed harvest."
+          ],
+          "ru": [
+            "Внимательный взгляд традиционно означает учёбу, сосредоточенность и обдумывание практической идеи.",
+            "Ландшафт допускает рост, но монета пока только рассматривается, а не превращена в результат."
+          ],
+          "uk": [
+            "Уважний погляд традиційно означає навчання, зосередженість і розгляд практичної ідеї.",
+            "Краєвид допускає зростання, але монету поки лише розглядають, а не перетворюють на результат."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Page represents a learning stance: curiosity, patience with early mistakes and attention to material reality. It can encourage agency through small actions, while reminding the reader not to confuse beginner status with incapacity. A grounded interpretation supports exploration without claiming to know the user’s age, aptitude or future.",
+        "ru": "Паж воплощает позицию ученика: любознательность, терпимость к ранним ошибкам и внимание к реальности. Он поддерживает инициативу небольшими действиями и напоминает, что неопытность не равна неспособности. Бережное толкование поощряет исследование, не делая выводов о возрасте, способностях или будущем человека.",
+        "uk": "Паж уособлює позицію учня: допитливість, терпимість до перших помилок і увагу до реальності. Він підтримує ініціативу невеликими діями й нагадує, що недосвідченість не дорівнює нездатності. Дбайливе тлумачення заохочує дослідження, не роблячи висновків про вік, здібності чи майбутнє людини."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A practical opportunity invites curiosity, study and a first reliable step. Treat promise as something to develop, not a result already secured.",
+            "ru": "Практическая возможность приглашает к любознательности, учёбе и первому надёжному шагу. Потенциал нужно развивать, а не считать готовым результатом.",
+            "uk": "Практична можливість запрошує до допитливості, навчання й першого надійного кроку. Потенціал треба розвивати, а не вважати готовим результатом."
+          },
+          "reversed": {
+            "en": "Good intentions may lack follow-through, or attention may scatter among too many new interests. Choose one grounded task and complete it.",
+            "ru": "Благих намерений может не хватать для продолжения дела, а внимание рассеивается между увлечениями. Выберите одну конкретную задачу и завершите её.",
+            "uk": "Добрим намірам може бракувати послідовності, а увага розпорошується між захопленнями. Оберіть одне конкретне завдання й завершіть його."
+          },
+          "reflection": {
+            "en": "What first step will turn this possibility into observable practice?",
+            "ru": "Какой первый шаг превратит возможность в конкретную практику?",
+            "uk": "Який перший крок перетворить можливість на конкретну практику?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A connection may grow through thoughtful gestures and learning each other’s everyday needs. Let curiosity be sincere rather than an evaluation.",
+            "ru": "Связь может крепнуть через внимательные поступки и изучение повседневных потребностей друг друга. Пусть интерес будет искренним, а не проверкой.",
+            "uk": "Зв’язок може міцніти через уважні вчинки й пізнання щоденних потреб одне одного. Нехай цікавість буде щирою, а не перевіркою."
+          },
+          "reversed": {
+            "en": "Promises may stay theoretical, or one person may approach closeness as a project to manage. Notice consistency and talk about expectations.",
+            "ru": "Обещания могут оставаться словами, или близость воспринимается как проект управления. Замечайте последовательность и обсуждайте ожидания.",
+            "uk": "Обіцянки можуть залишатися словами, або близькість сприймається як проєкт для керування. Помічайте послідовність і обговорюйте очікування."
+          },
+          "reflection": {
+            "en": "What have we learned about each other through actions, not only promises?",
+            "ru": "Что мы узнали друг о друге благодаря поступкам, а не только обещаниям?",
+            "uk": "Що ми дізналися одне про одного завдяки вчинкам, а не лише обіцянкам?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A beginner’s role, training path or tangible project may offer a base for competence. Ask questions, keep commitments and learn the practical details.",
+            "ru": "Начальная должность, обучение или конкретный проект могут стать основой компетентности. Задавайте вопросы, выполняйте договорённости и изучайте детали.",
+            "uk": "Початкова посада, навчання чи конкретний проєкт можуть стати основою компетентності. Ставте запитання, виконуйте домовленості й вивчайте деталі."
+          },
+          "reversed": {
+            "en": "Excitement may outrun preparation, or an opportunity may be ignored through delay. Check requirements and make a manageable plan.",
+            "ru": "Энтузиазм может опережать подготовку, либо возможность теряется из-за откладывания. Уточните требования и составьте посильный план.",
+            "uk": "Ентузіазм може випереджати підготовку, або можливість губиться через зволікання. Перевірте вимоги й складіть посильний план."
+          },
+          "reflection": {
+            "en": "What would a dependable beginner do this week to learn the role?",
+            "ru": "Что надёжный новичок может сделать на этой неделе, чтобы освоить роль?",
+            "uk": "Що надійний новачок може зробити цього тижня, щоб опанувати роль?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Curiosity becomes progress when paired with materials, a schedule and hands-on practice. Begin with foundations and ask for clarification early.",
+            "ru": "Любознательность становится прогрессом при наличии материалов, расписания и практики. Начните с основ и сразу просите разъяснений.",
+            "uk": "Допитливість стає поступом завдяки матеріалам, розкладу й практиці. Почніть з основ і вчасно просіть пояснень."
+          },
+          "reversed": {
+            "en": "Studying may be inconsistent, overly theoretical or distracted by novelty. Set a small study routine and test what you can apply.",
+            "ru": "Учёба может быть нерегулярной, слишком теоретической или отвлечённой новизной. Задайте короткий режим и проверьте практическое применение.",
+            "uk": "Навчання може бути нерегулярним, надто теоретичним чи відволікатися на новизну. Запровадьте короткий режим і перевірте практичне застосування."
+          },
+          "reflection": {
+            "en": "What basic concept or exercise should I complete before moving to the next topic?",
+            "ru": "Какую базовую тему или упражнение стоит завершить до перехода дальше?",
+            "uk": "Яку базову тему чи вправу варто завершити перед переходом далі?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "A small, realistic savings or learning goal can start a sound financial habit. Verify terms before accepting a new offer.",
+            "ru": "Небольшая реалистичная цель накопления или обучения может укрепить финансовую привычку. Проверяйте условия новых предложений.",
+            "uk": "Невелика реалістична мета заощадження чи навчання може зміцнити фінансову звичку. Перевіряйте умови нових пропозицій."
+          },
+          "reversed": {
+            "en": "Inexperience, impulsive purchases or neglect of basic budgeting may create avoidable strain. Learn the terms and track actual costs.",
+            "ru": "Неопытность, импульсивные покупки или отсутствие бюджета могут создать лишнее напряжение. Изучите условия и учитывайте фактические расходы.",
+            "uk": "Недосвідченість, імпульсивні покупки чи відсутність бюджету можуть створити зайву напругу. Вивчіть умови й відстежуйте реальні витрати."
+          },
+          "reflection": {
+            "en": "What modest financial habit can I practise, and what terms must I verify first?",
+            "ru": "Какую небольшую финансовую привычку я могу выработать и какие условия нужно проверить?",
+            "uk": "Яку невелику фінансову звичку я можу сформувати і які умови треба перевірити?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Approach a new skill with humility and interest. The learner’s strength is willingness to practise, not pretending to know already.",
+            "ru": "Подходите к новому навыку с открытостью и смирением. Сила ученика — готовность практиковаться, а не притворяться знатоком.",
+            "uk": "Підходьте до нової навички з відкритістю й скромністю. Сила учня — готовність практикуватися, а не вдавати знавця."
+          },
+          "reversed": {
+            "en": "Fear of looking inexperienced can delay beginning; alternatively, novelty may be pursued without commitment. Allow a rough first attempt.",
+            "ru": "Страх показаться неопытным может мешать начать; либо новизна ищется без обязательств. Разрешите себе несовершенную первую попытку.",
+            "uk": "Страх здаватися недосвідченим може заважати почати; або новизна шукається без зобов’язань. Дозвольте собі недосконалу першу спробу."
+          },
+          "reflection": {
+            "en": "What can I attempt as a learner without needing it to prove my worth?",
+            "ru": "Что я могу попробовать как ученик, не превращая попытку в доказательство своей ценности?",
+            "uk": "Що я можу спробувати як учень, не перетворюючи спробу на доказ власної цінності?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Prefer the option that offers a concrete learning path and manageable first step. Gather practical details before committing.",
+            "ru": "Предпочтите вариант с конкретным обучением и посильным первым шагом. Перед обязательством соберите практические сведения.",
+            "uk": "Віддайте перевагу варіанту з конкретним навчанням і посильним першим кроком. Перед зобов’язанням зберіть практичні відомості."
+          },
+          "reversed": {
+            "en": "A shiny prospect may lack structure, or perfectionism may prevent a modest start. Test assumptions with a small reversible step.",
+            "ru": "Привлекательное предложение может быть неструктурированным, а перфекционизм — мешать простому началу. Проверьте допущения небольшим обратимым шагом.",
+            "uk": "Приваблива перспектива може бути неструктурованою, а перфекціонізм — заважати простому початку. Перевірте припущення невеликим оборотним кроком."
+          },
+          "reflection": {
+            "en": "What can I verify or try at low risk before making a larger commitment?",
+            "ru": "Что можно проверить или попробовать с небольшим риском до серьёзного обязательства?",
+            "uk": "Що можна перевірити чи спробувати з невеликим ризиком до серйозного зобов’язання?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Study the rules, practise fundamentals and treat early attempts as information. Build a repeatable plan rather than expecting instant rank gains.",
+            "ru": "Изучайте правила, отрабатывайте основы и считайте первые попытки источником данных. Создайте повторяемый план без ожидания мгновенного роста рейтинга.",
+            "uk": "Вивчайте правила, відпрацьовуйте основи й сприймайте перші спроби як дані. Створіть повторюваний план без очікування миттєвого зростання рейтингу."
+          },
+          "reversed": {
+            "en": "A new game or goal may be started enthusiastically and abandoned quickly. Choose one mechanic or milestone and follow through before switching.",
+            "ru": "Новая игра или цель может быть начата с энтузиазмом и быстро оставлена. Выберите одну механику или рубеж и завершите его до переключения.",
+            "uk": "Нову гру чи мету можна почати із захватом і швидко покинути. Оберіть одну механіку чи рубіж і доведіть до кінця, перш ніж перемикатися."
+          },
+          "reflection": {
+            "en": "What beginner-level task will produce useful feedback on the next attempt?",
+            "ru": "Какая задача для начинающего даст полезную обратную связь для следующей попытки?",
+            "uk": "Яке завдання для початківця дасть корисний відгук для наступної спроби?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-ace",
+          "kind": "progression",
+          "basis": {
+            "en": "The Ace offers a seed of material possibility; the Page studies that seed and begins learning how to cultivate it.",
+            "ru": "Туз предлагает зерно практической возможности; Паж изучает его и учится выращивать.",
+            "uk": "Туз пропонує зерно практичної можливості; Паж вивчає його й учиться плекати."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-knight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Page is curious and beginning to learn; the Knight applies steadiness and responsibility to sustained work.",
+            "ru": "Паж любознателен и только учится; Рыцарь применяет последовательность и ответственность в длительном труде.",
+            "uk": "Паж допитливий і лише навчається; Лицар застосовує послідовність і відповідальність у тривалій праці."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not assume the Page represents a literal young person or guaranteed offer.",
+          "Avoid shaming inexperience; check actual resources and conditions."
+        ],
+        "ru": [
+          "Не считайте Пажа буквальным юным человеком или гарантией предложения.",
+          "Не стыдите за неопытность; проверяйте реальные ресурсы и условия."
+        ],
+        "uk": [
+          "Не вважайте Пажа буквальним юнаком чи гарантією пропозиції.",
+          "Не соромте за недосвідченість; перевіряйте реальні ресурси й умови."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
