@@ -27657,6 +27657,402 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-nine",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-nine",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "nine",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Nine of Pentacles",
+        "ru": "Девятка Пентаклей",
+        "uk": "Дев’ятка Пентаклів"
+      },
+      "archetype": {
+        "en": "The cultivated independent: earned comfort and self-possession, enriched by knowing what sustains them.",
+        "ru": "Самостоятельная хранительница сада: заслуженный достаток и внутренняя опора, подкреплённые пониманием их источников.",
+        "uk": "Самостійна господиня саду: здобутий добробут і внутрішня опора, підсилені розумінням їхніх джерел."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "independence",
+            "cultivated comfort",
+            "self-possession",
+            "earned success"
+          ],
+          "ru": [
+            "самостоятельность",
+            "созданный комфорт",
+            "самообладание",
+            "заслуженный успех"
+          ],
+          "uk": [
+            "самостійність",
+            "плеканий комфорт",
+            "самовладання",
+            "здобутий успіх"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Enjoy a well-cultivated measure of independence while staying aware of the work and support that sustain it.",
+          "ru": "Наслаждайтесь созданной самостоятельностью, помня о труде и поддержке, которые её сохраняют.",
+          "uk": "Насолоджуйтеся плеканою самостійністю, пам’ятаючи про працю й підтримку, що її зберігають."
+        },
+        "detailedMeaning": {
+          "en": "A richly dressed woman stands in a cultivated garden among nine pentacles, with a gloved bird of prey and a small snail visible in the scene. The garden is tended rather than wild; the falcon is restrained on her glove. In RWS tradition the card evokes refinement, material ease and independence developed through discipline. Its pleasure is not simply luxury: it can be satisfaction in a life shaped with care. The snail quietly complicates the image with slowness and persistence. Read the card as an invitation to appreciate what is cultivated while acknowledging resources, labour and relationships that may support apparent self-sufficiency.",
+          "ru": "Богато одетая женщина стоит в ухоженном саду среди девяти пентаклей; в сцене видны хищная птица на перчатке и маленькая улитка. Сад обработан, а сокол удерживается на руке. В традиции RWS карта связана с утончённостью, материальным комфортом и самостоятельностью, созданной дисциплиной. Её радость — не только роскошь, но и удовлетворение жизнью, устроенной с заботой. Улитка ненавязчиво добавляет тему медленного постоянства. Карта предлагает ценить выращенное и одновременно замечать ресурсы, труд и отношения, которые могут поддерживать внешнюю независимость.",
+          "uk": "Багато вбрана жінка стоїть у доглянутому саду серед дев’яти пентаклів; у сцені видно хижого птаха на рукавичці й маленького равлика. Сад оброблений, а сокіл стриманий на руці. У традиції RWS карта пов’язана з витонченістю, матеріальним комфортом і самостійністю, здобутою дисципліною. Її радість — не лише розкіш, а й задоволення життям, облаштованим із турботою. Равлик ненав’язливо додає тему повільної сталості. Карта пропонує цінувати вирощене й водночас помічати ресурси, працю та стосунки, що можуть підтримувати зовнішню незалежність."
+        },
+        "constructiveExpression": {
+          "en": "Taking pleasure in cultivated achievement while maintaining realistic reserves and connection.",
+          "ru": "Радоваться созданному благополучию, сохраняя разумные резервы и связи.",
+          "uk": "Радіти створеному добробуту, зберігаючи розумні резерви й зв’язки."
+        },
+        "strengths": {
+          "en": [
+            "self-reliance",
+            "discernment",
+            "care for what is cultivated"
+          ],
+          "ru": [
+            "самостоятельность",
+            "разборчивость",
+            "забота о созданном"
+          ],
+          "uk": [
+            "самостійність",
+            "розважливість",
+            "турбота про виплекане"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "isolation",
+            "status attachment",
+            "fragile comfort"
+          ],
+          "ru": [
+            "изоляция",
+            "зависимость от статуса",
+            "хрупкий комфорт"
+          ],
+          "uk": [
+            "ізоляція",
+            "залежність від статусу",
+            "крихкий комфорт"
+          ]
+        },
+        "reflection": {
+          "en": "What deserves appreciation in the life I have cultivated, and what sustains it?",
+          "ru": "Что в созданной мной жизни заслуживает признания и что её поддерживает?",
+          "uk": "Що у створеному мною житті варте вдячності і що його підтримує?"
+        },
+        "reversalMode": "distortion"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "dependence behind appearances",
+            "overindulgence",
+            "isolation",
+            "financial strain"
+          ],
+          "ru": [
+            "зависимость за внешним блеском",
+            "излишества",
+            "изоляция",
+            "финансовое напряжение"
+          ],
+          "uk": [
+            "залежність за зовнішнім блиском",
+            "надмірності",
+            "ізоляція",
+            "фінансова напруга"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Comfort or independence may be less secure than they look, or success may feel empty when it is pursued only for display.",
+          "ru": "Комфорт или независимость могут быть менее устойчивыми, чем кажутся, а успех — пустым, если гнаться лишь за внешним видом.",
+          "uk": "Комфорт чи незалежність можуть бути менш стійкими, ніж здаються, а успіх — порожнім, якщо гнатися лише за показністю."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Nine can expose the costs behind an elegant image: debt, dependence, overwork or isolation. It may also indicate difficulty receiving companionship because self-sufficiency has become a rule. In other circumstances it warns against spending or performing success to meet someone else’s standard. Look at actual security, not just presentation, and decide which comforts serve well-being. Reconnection, a practical budget or permission to ask for help may restore more freedom than preserving appearances.",
+          "ru": "Перевёрнутая Девятка может обнаружить цену красивого образа: долги, зависимость, переработку или изоляцию. Она также может указывать на трудность принимать близость, если самостоятельность стала жёстким правилом. В других случаях карта предостерегает от расходов и демонстрации успеха ради чужих стандартов. Оцените реальную устойчивость, а не только видимость, и решите, какие удобства действительно поддерживают благополучие. Возобновление связей, бюджет или разрешение просить о помощи могут вернуть больше свободы, чем сохранение имиджа.",
+          "uk": "Перевернута Дев’ятка може виявити ціну красивого образу: борги, залежність, перевтому чи ізоляцію. Вона також може вказувати на складність приймати близькість, якщо самостійність стала жорстким правилом. В інших обставинах карта застерігає від витрат і демонстрації успіху заради чужих стандартів. Оцініть реальну стійкість, а не лише вигляд, і вирішіть, які зручності справді підтримують добробут. Відновлення зв’язків, бюджет чи дозвіл попросити про допомогу можуть повернути більше свободи, ніж збереження іміджу."
+        },
+        "constructiveExpression": {
+          "en": "Rebuilding security from actual resources and allowing connection without surrendering autonomy.",
+          "ru": "Восстанавливать устойчивость на основе реальных ресурсов и принимать близость без отказа от автономии.",
+          "uk": "Відновлювати стійкість на основі реальних ресурсів і приймати близькість, не відмовляючись від автономії."
+        },
+        "strengths": {
+          "en": [
+            "recognizing hidden costs",
+            "reconnecting",
+            "redefining enough"
+          ],
+          "ru": [
+            "умение замечать скрытые расходы",
+            "восстановление связи",
+            "новое понимание достатка"
+          ],
+          "uk": [
+            "уміння помічати приховані витрати",
+            "відновлення зв’язку",
+            "нове розуміння достатку"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "overspending",
+            "performing success",
+            "refusing support"
+          ],
+          "ru": [
+            "чрезмерные траты",
+            "показной успех",
+            "отказ от поддержки"
+          ],
+          "uk": [
+            "надмірні витрати",
+            "показний успіх",
+            "відмова від підтримки"
+          ]
+        },
+        "reflection": {
+          "en": "Which part of my independence is secure, and where would support increase real freedom?",
+          "ru": "Какая часть моей самостоятельности устойчива и где поддержка даст больше реальной свободы?",
+          "uk": "Яка частина моєї самостійності стійка і де підтримка дасть більше справжньої свободи?"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A woman stands among vines in a cultivated garden.",
+            "Nine pentacles are arranged within the foliage.",
+            "She wears a patterned robe and a bird of prey perches on her gloved hand.",
+            "A small snail appears near the lower edge."
+          ],
+          "ru": [
+            "Женщина стоит среди лоз в ухоженном саду.",
+            "В листве расположены девять пентаклей.",
+            "На её перчатке сидит хищная птица; на платье узор.",
+            "У нижнего края видна небольшая улитка."
+          ],
+          "uk": [
+            "Жінка стоїть серед лоз у доглянутому саду.",
+            "У листі розташовано дев’ять пентаклів.",
+            "На її рукавичці сидить хижий птах; одяг оздоблено візерунком.",
+            "Біля нижнього краю видно невеликого равлика."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The tended garden traditionally evokes cultivated abundance and care over time.",
+            "The hooded or restrained falcon can suggest disciplined power and refinement, while the snail reinforces slow development."
+          ],
+          "ru": [
+            "Ухоженный сад традиционно означает достаток, созданный заботой и временем.",
+            "Сдерживаемый сокол может символизировать дисциплинированную силу и утончённость, а улитка — медленное развитие."
+          ],
+          "uk": [
+            "Доглянутий сад традиційно означає достаток, створений турботою й часом.",
+            "Стриманий сокіл може символізувати дисципліновану силу й витонченість, а равлик — повільний розвиток."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Nine speaks to autonomy, pleasure and the need to recognize one’s own work. It also invites scrutiny of the belief that needing others diminishes independence. A balanced reading can honour pride and solitude while asking whether comfort, status or productivity has become the sole measure of worth.",
+        "ru": "Девятка говорит об автономии, удовольствии и признании собственного труда. Она также предлагает пересмотреть убеждение, будто потребность в других уменьшает самостоятельность. Сбалансированное чтение ценит гордость и уединение, но спрашивает, не стали ли комфорт, статус или продуктивность единственной мерой ценности.",
+        "uk": "Дев’ятка говорить про автономію, задоволення й визнання власної праці. Вона також пропонує переглянути переконання, ніби потреба в інших зменшує самостійність. Збалансоване тлумачення цінує гордість і усамітнення, але запитує, чи не стали комфорт, статус або продуктивність єдиною мірою цінності."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Enjoyment of a secure, cultivated life and earned independence. Appreciate what is flourishing without mistaking comfort for invulnerability.",
+            "ru": "Наслаждение устойчивостью, выращенным достатком и самостоятельностью. Цените благополучие, не принимая комфорт за неуязвимость.",
+            "uk": "Насолода стійкістю, плеканим достатком і самостійністю. Цінуйте добробут, не вважаючи комфорт невразливістю."
+          },
+          "reversed": {
+            "en": "Appearances may conceal dependence, overspending or difficulty enjoying success. Reassess what the lifestyle costs and who supports it.",
+            "ru": "За внешним благополучием могут скрываться зависимость, чрезмерные траты или неспособность радоваться успеху. Оцените цену образа жизни и роль других.",
+            "uk": "За зовнішнім добробутом можуть ховатися залежність, надмірні витрати чи нездатність радіти успіху. Оцініть ціну способу життя й роль інших."
+          },
+          "reflection": {
+            "en": "What have I cultivated, and what support or limits make this security possible?",
+            "ru": "Что я вырастил и какая поддержка или границы делают эту устойчивость возможной?",
+            "uk": "Що я виплекав і яка підтримка чи межі роблять цю стійкість можливою?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A bond can honour independence and shared pleasure without demanding constant proof of need. Chosen solitude may be healthy, not rejection.",
+            "ru": "Отношения могут уважать самостоятельность и совместную радость без постоянных доказательств зависимости. Добровольное уединение не обязательно означает отказ от близости.",
+            "uk": "Стосунки можуть поважати самостійність і спільну радість без постійного доведення залежності. Обране усамітнення не обов’язково означає відмову від близькості."
+          },
+          "reversed": {
+            "en": "A relationship may lean on status, material comfort or one-sided dependence. Discuss reciprocity and preserve each person’s agency.",
+            "ru": "Отношения могут опираться на статус, комфорт или одностороннюю зависимость. Обсудите взаимность и сохраните самостоятельность каждого.",
+            "uk": "Стосунки можуть триматися на статусі, комфорті чи однобічній залежності. Обговоріть взаємність і збережіть самостійність кожного."
+          },
+          "reflection": {
+            "en": "Can we enjoy closeness while respecting each other’s independence and contributions?",
+            "ru": "Можем ли мы радоваться близости, уважая самостоятельность и вклад друг друга?",
+            "uk": "Чи можемо ми радіти близькості, поважаючи самостійність і внесок одне одного?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Skill and consistent work may provide autonomy and a satisfying standard of living. Recognize the labour, networks and circumstances behind apparent self-sufficiency.",
+            "ru": "Навыки и постоянный труд могут дать автономию и достойный уровень жизни. Замечайте труд, связи и обстоятельства, стоящие за внешней самостоятельностью.",
+            "uk": "Навички й послідовна праця можуть дати автономію та гідний рівень життя. Помічайте працю, зв’язки й обставини за зовнішньою самостійністю."
+          },
+          "reversed": {
+            "en": "A polished image may require unsustainable spending or hidden dependence. Review workload, compensation and whether success is defined by display.",
+            "ru": "Презентабельный образ может требовать неустойчивых расходов или скрывать зависимость. Оцените нагрузку, оплату и не определяется ли успех внешним блеском.",
+            "uk": "Презентабельний образ може вимагати несталих витрат або приховувати залежність. Оцініть навантаження, оплату й чи не визначається успіх показністю."
+          },
+          "reflection": {
+            "en": "What parts of my professional independence are real, and what costs are easy to overlook?",
+            "ru": "Какие стороны моей профессиональной независимости реальны и какие затраты легко не заметить?",
+            "uk": "Які сторони моєї професійної незалежності реальні і які витрати легко не помітити?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Independent study and cultivated expertise can bring confidence. Acknowledge teachers and resources that helped make the achievement possible.",
+            "ru": "Самостоятельное обучение и развитая экспертиза укрепляют уверенность. Признавайте преподавателей и ресурсы, помогшие достичь результата.",
+            "uk": "Самостійне навчання й розвинена експертиза зміцнюють упевненість. Визнавайте викладачів і ресурси, що допомогли досягти результату."
+          },
+          "reversed": {
+            "en": "Working alone may limit feedback, or pressure to appear accomplished may eclipse learning. Seek critique before polishing presentation.",
+            "ru": "Самостоятельность может ограничить обратную связь, а желание выглядеть успешным — затмить обучение. Ищите критику до шлифовки презентации.",
+            "uk": "Самостійність може обмежити відгук, а прагнення здаватися успішним — затьмарити навчання. Шукайте критику до шліфування презентації."
+          },
+          "reflection": {
+            "en": "What can I now do independently, and whose feedback would deepen the skill?",
+            "ru": "Что я уже умею делать самостоятельно и чей отзыв поможет углубить навык?",
+            "uk": "Що я вже вмію робити самостійно і чий відгук допоможе поглибити навичку?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Comfort may reflect deliberate saving, stable income or assets developed over time. Maintain reserves and distinguish durable security from appearances.",
+            "ru": "Комфорт может быть следствием накоплений, стабильного дохода или активов, созданных со временем. Поддерживайте резерв и отличайте устойчивость от вида.",
+            "uk": "Комфорт може бути наслідком заощаджень, стабільного доходу чи активів, створених із часом. Підтримуйте резерв і відрізняйте стійкість від зовнішнього вигляду."
+          },
+          "reversed": {
+            "en": "Luxury may be financed by debt, or independence may be fragile without backup. Review actual balances and avoid spending to maintain an image.",
+            "ru": "Роскошь может оплачиваться долгом, а самостоятельность быть хрупкой без резерва. Проверьте реальные остатки и не тратьте ради имиджа.",
+            "uk": "Розкіш може фінансуватися боргом, а самостійність бути крихкою без резерву. Перевірте фактичні залишки й не витрачайте заради іміджу."
+          },
+          "reflection": {
+            "en": "Which figures show durable security, and which purchases are mainly for appearance?",
+            "ru": "Какие цифры показывают устойчивость, а какие покупки нужны преимущественно для впечатления?",
+            "uk": "Які цифри свідчать про стійкість, а які покупки потрібні переважно для враження?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Self-respect grows from recognizing effort and taking pleasure in what you have built. Independence can include asking for support when it is chosen.",
+            "ru": "Самоуважение укрепляется признанием собственных усилий и радостью от созданного. Самостоятельность может включать добровольную просьбу о поддержке.",
+            "uk": "Самоповага міцніє через визнання власних зусиль і радість від створеного. Самостійність може включати добровільне прохання про підтримку."
+          },
+          "reversed": {
+            "en": "You may tie worth to productivity, status or doing everything alone. Make space for rest, ordinary connection and needs that cannot be earned.",
+            "ru": "Можно связать ценность с продуктивностью, статусом или полной самостоятельностью. Оставьте место отдыху, общению и потребностям, которые не нужно заслуживать.",
+            "uk": "Можна пов’язати цінність із продуктивністю, статусом чи цілковитою самостійністю. Залиште місце відпочинку, спілкуванню й потребам, які не треба заслужити."
+          },
+          "reflection": {
+            "en": "Can I value myself apart from what I own, produce or manage alone?",
+            "ru": "Могу ли я ценить себя независимо от имущества, достижений и умения справляться одному?",
+            "uk": "Чи можу я цінувати себе незалежно від майна, досягнень і здатності впоратися самому?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Choose an option that protects autonomy and preserves the quality of life you value. Check ongoing maintenance, not just the initial reward.",
+            "ru": "Выберите вариант, который поддерживает автономию и важное качество жизни. Учитывайте обслуживание и долгосрочные затраты, а не только первую выгоду.",
+            "uk": "Оберіть варіант, що підтримує автономію й важливу якість життя. Врахуйте обслуговування та довгострокові витрати, а не лише початкову вигоду."
+          },
+          "reversed": {
+            "en": "A decision driven by status or fear of dependence may be costly. Compare actual needs, hidden obligations and practical fallback options.",
+            "ru": "Решение из-за статуса или страха зависимости может обойтись дорого. Сравните реальные потребности, скрытые обязательства и запасные варианты.",
+            "uk": "Рішення через статус чи страх залежності може дорого коштувати. Порівняйте реальні потреби, приховані зобов’язання й запасні варіанти."
+          },
+          "reflection": {
+            "en": "Which choice supports lasting autonomy rather than merely looking successful?",
+            "ru": "Какой выбор поддержит долгосрочную самостоятельность, а не только будет выглядеть успешным?",
+            "uk": "Який вибір підтримає тривалу самостійність, а не лише матиме вигляд успішного?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Enjoy progress earned through disciplined practice; a stable routine and personal standards may matter more than public rank.",
+            "ru": "Наслаждайтесь прогрессом, достигнутым дисциплиной; стабильный режим и личные стандарты могут быть важнее рейтинга.",
+            "uk": "Насолоджуйтеся поступом, досягнутим дисципліною; стабільний режим і особисті стандарти можуть бути важливішими за рейтинг."
+          },
+          "reversed": {
+            "en": "Status display, solo queue pressure or spending to keep up may undermine enjoyment. Set limits and define success on your own terms.",
+            "ru": "Демонстрация статуса, давление одиночной очереди или траты «чтобы не отставать» могут лишить удовольствия. Установите пределы и своё определение успеха.",
+            "uk": "Демонстрація статусу, тиск соло-черги чи витрати «щоб не відставати» можуть забрати задоволення. Встановіть межі й власне визначення успіху."
+          },
+          "reflection": {
+            "en": "What achievement would feel satisfying even if nobody else saw it?",
+            "ru": "Какое достижение радовало бы меня, даже если бы его никто не увидел?",
+            "uk": "Яке досягнення тішило б мене, навіть якби його ніхто не побачив?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-eight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Eight develops craft through focused labour; the Nine shows a cultivated life and autonomy that may grow from sustained competence.",
+            "ru": "Восьмёрка развивает мастерство сосредоточенным трудом; Девятка показывает созданную жизнь и самостоятельность, к которым он может привести.",
+            "uk": "Вісімка розвиває майстерність зосередженою працею; Дев’ятка показує виплекане життя й самостійність, до яких вона може привести."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-ten",
+          "kind": "contrast",
+          "basis": {
+            "en": "The Nine emphasizes individual self-possession and cultivated comfort; the Ten widens prosperity to family, inheritance and shared continuity.",
+            "ru": "Девятка подчёркивает личную самостоятельность и созданный комфорт; Десятка расширяет достаток до семьи, наследия и общих поколений.",
+            "uk": "Дев’ятка підкреслює особисту самостійність і плеканий комфорт; Десятка розширює добробут до родини, спадку й спільної тяглості."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not equate luxury with happiness or assume that apparent independence means no support was involved.",
+          "Do not infer another person’s finances or relationship status from the card."
+        ],
+        "ru": [
+          "Не приравнивайте роскошь к счастью и не считайте внешнюю независимость доказательством отсутствия поддержки.",
+          "Не выводите финансовое положение или статус отношений другого человека из карты."
+        ],
+        "uk": [
+          "Не прирівнюйте розкіш до щастя й не вважайте зовнішню незалежність доказом відсутності підтримки.",
+          "Не визначайте фінансовий стан чи статус стосунків іншої людини за картою."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
