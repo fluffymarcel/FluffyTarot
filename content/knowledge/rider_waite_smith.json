@@ -29588,7 +29588,7 @@
       },
       "relations": [
         {
-          "targetCardId": "minor-pentacles-queen",
+          "targetCardId": "minor-pentacles-ten",
           "kind": "shared_archetype",
           "basis": {
             "en": "The Queen and Ten both attend to continuity and material care; the Queen focuses on immediate nurturing practice, while the Ten situates it in shared legacy.",
