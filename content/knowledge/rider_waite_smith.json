@@ -24906,6 +24906,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-two",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-two",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "two",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Two of Pentacles",
+        "ru": "Двойка Пентаклей",
+        "uk": "Двійка Пентаклів"
+      },
+      "archetype": {
+        "en": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "ru": "Гибкий балансировщик: меняющиеся требования можно согласовать ритмом и расстановкой приоритетов, но равновесие нужно поддерживать.",
+        "uk": "Гнучкий балансувальник: мінливі вимоги можна узгодити ритмом і розстановкою пріоритетів, але рівновагу треба підтримувати."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "adaptability",
+            "prioritization",
+            "resource management",
+            "changing rhythm"
+          ],
+          "ru": [
+            "гибкость",
+            "расстановка приоритетов",
+            "управление ресурсами",
+            "переменный ритм"
+          ],
+          "uk": [
+            "гнучкість",
+            "розстановка пріоритетів",
+            "управління ресурсами",
+            "мінливий ритм"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Coordinate competing duties with flexibility, realistic limits and regular reassessment. The situation may be manageable, but it is still moving.",
+          "ru": "Согласуйте конкурирующие обязанности гибко, учитывая реальные пределы и регулярно пересматривая план. Ситуация может быть управляемой, но она меняется.",
+          "uk": "Узгоджуйте конкуруючі обов’язки гнучко, враховуючи реальні межі й регулярно переглядаючи план. Ситуація може бути керованою, але вона змінюється."
+        },
+        "detailedMeaning": {
+          "en": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+          "ru": "Фигура жонглирует двумя пентаклями, соединёнными петлёй в форме знака бесконечности; позади видны корабли на заметно неспокойных волнах. Движение человека контрастирует с неустойчивым морем. Это наблюдаемые детали. В традиционном прочтении петля означает непрерывный обмен или усилие удерживать в работе два дела, а корабли и волны — меняющиеся обстоятельства. В раскладе карта может говорить о практической координации, переменном расписании или распределении ресурсов между конкурирующими нуждами. Гибкость полезна, когда сохраняет ритм и позволяет менять приоритеты по новым данным. Она не доказывает, что нагрузка безопасна: постоянное жонглирование может скрывать нестабильность или чрезмерные обязательства. Проверьте, что удаётся удержать, что остаётся без внимания и можно ли продолжать в таком темпе.",
+          "uk": "Постать жонглює двома пентаклями, з’єднаними петлею у формі знака нескінченності; позаду видно кораблі на помітно неспокійних хвилях. Рух людини контрастує з несталим морем. Це спостережувані деталі. У традиційному прочитанні петля означає безперервний обмін або зусилля тримати в грі дві справи, а кораблі й хвилі — мінливі обставини. У розкладі карта може говорити про практичну координацію, змінний розклад чи розподіл ресурсів між конкуруючими потребами. Гнучкість корисна, коли підтримує ритм і дає змогу змінювати пріоритети за новими даними. Вона не доводить, що навантаження безпечне: постійне жонглювання може приховувати нестабільність або надмір зобов’язань. Перевірте, що вдається втримати, що лишається поза увагою і чи можна продовжувати в такому темпі."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "flexible coordination",
+            "resourcefulness",
+            "rhythm under change"
+          ],
+          "ru": [
+            "гибкая координация",
+            "находчивость",
+            "ритм при переменах"
+          ],
+          "uk": [
+            "гнучка координація",
+            "винахідливість",
+            "ритм під час змін"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "overcommitment",
+            "scattered attention",
+            "unstable balance"
+          ],
+          "ru": [
+            "чрезмерные обязательства",
+            "рассеянность",
+            "неустойчивое равновесие"
+          ],
+          "uk": [
+            "надмірні зобов’язання",
+            "розпорошена увага",
+            "нестала рівновага"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "imbalance",
+            "overload",
+            "disorganization",
+            "simplification"
+          ],
+          "ru": [
+            "дисбаланс",
+            "перегрузка",
+            "неорганизованность",
+            "упрощение"
+          ],
+          "uk": [
+            "дисбаланс",
+            "перевантаження",
+            "неорганізованість",
+            "спрощення"
+          ]
+        },
+        "coreMeaning": {
+          "en": "The load may exceed available capacity, or priorities may be changing without a clear plan. Simplify, renegotiate and restore a workable rhythm.",
+          "ru": "Нагрузка может превышать возможности, а приоритеты — меняться без плана. Упростите задачи, пересогласуйте обязательства и восстановите посильный ритм.",
+          "uk": "Навантаження може перевищувати можливості, а пріоритети — змінюватися без плану. Спростіть завдання, перегляньте зобов’язання й відновіть посильний ритм."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Two can show a juggling act losing its rhythm: missed bills, conflicting deadlines, neglected rest or commitments that cannot all be met. It may also describe difficulty adapting when a familiar routine changes, or trying to keep every option alive out of fear of choosing. The answer is not always “multitask better.” Clarify what is essential, reduce simultaneous demands, renegotiate timing and make resource limits explicit. If a temporary disruption caused the imbalance, a short-term adjustment may be enough; if the structure repeatedly fails, redesign the arrangement rather than blaming yourself for not keeping everything in motion.",
+          "ru": "Перевёрнутая Двойка может указывать на сбитый ритм: пропущенные платежи, конфликтующие сроки, отсутствие отдыха или обязательства, которые невозможно выполнить одновременно. Она также говорит о трудности приспособиться к переменам или желании удержать все варианты из страха выбора. Ответ не всегда в том, чтобы лучше переключаться. Определите главное, сократите число параллельных дел, пересогласуйте сроки и обозначьте предел ресурсов. Если дисбаланс вызван временным сбоем, хватит краткосрочной корректировки; если схема регулярно не работает, перестройте её, а не вините себя за невозможность успевать всё.",
+          "uk": "Перевернута Двійка може вказувати на збитий ритм: пропущені платежі, суперечливі строки, брак відпочинку чи зобов’язання, які неможливо виконати одночасно. Вона також говорить про труднощі пристосування до змін або бажання втримати всі варіанти через страх вибору. Відповідь не завжди в тому, щоб краще перемикатися. Визначте головне, скоротіть кількість паралельних справ, перегляньте строки й окресліть межі ресурсів. Якщо дисбаланс спричинив тимчасовий збій, вистачить короткострокового коригування; якщо схема регулярно не працює, перебудуйте її, а не звинувачуйте себе в нездатності встигати все."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "recognizing capacity limits",
+            "willingness to simplify",
+            "clear renegotiation"
+          ],
+          "ru": [
+            "признание пределов сил",
+            "готовность упростить",
+            "ясный пересмотр договорённостей"
+          ],
+          "uk": [
+            "визнання меж можливостей",
+            "готовність спростити",
+            "чіткий перегляд домовленостей"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "denial of overload",
+            "reactive switching",
+            "avoiding necessary choices"
+          ],
+          "ru": [
+            "отрицание перегрузки",
+            "реактивные переключения",
+            "избегание нужного выбора"
+          ],
+          "uk": [
+            "заперечення перевантаження",
+            "реактивні перемикання",
+            "уникання потрібного вибору"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A standing figure juggles two pentacles.",
+            "A continuous loop shaped like an infinity sign links the coins.",
+            "Ships move across rough waves in the background."
+          ],
+          "ru": [
+            "Стоящая фигура жонглирует двумя пентаклями.",
+            "Монеты соединены непрерывной петлёй в форме знака бесконечности.",
+            "На заднем плане корабли идут по бурным волнам."
+          ],
+          "uk": [
+            "Постать жонглює двома пентаклями.",
+            "Монети з’єднані безперервною петлею у формі знака нескінченності.",
+            "На тлі кораблі рухаються бурхливими хвилями."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The loop can suggest repeated exchange and the effort of keeping two concerns in play; this is a traditional interpretation, not an object beyond the pictured line.",
+            "The turbulent sea suggests changing conditions behind the figure’s apparent agility, not proof that the balance is secure."
+          ],
+          "ru": [
+            "Петля может означать повторяющийся обмен и усилие удерживать два дела; это традиционное толкование, а не отдельный предмет на изображении.",
+            "Бурное море указывает на переменчивость обстоятельств за внешней ловкостью фигуры, но не доказывает устойчивость баланса."
+          ],
+          "uk": [
+            "Петля може означати повторний обмін і зусилля втримувати дві справи; це традиційне тлумачення, а не окремий предмет на зображенні.",
+            "Бурхливе море вказує на мінливість обставин за зовнішньою спритністю постаті, але не доводить стійкості балансу."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "ru": "Психологически Двойка Пентаклей описывает переключение внимания и небольшие корректировки при меняющихся требованиях. Гибкий ритм поддерживает самостоятельность, если приоритеты и пределы ясны. Под давлением постоянное переключение может стать избеганием, чрезмерным контролем или ощущением, что отдых небезопасен. Карта предлагает наблюдать за собой реалистично: отличать адаптацию от нагрузки сверх сил и помнить, что устойчивый баланс иногда требует отказаться от задачи, а не выполнять всё быстрее.",
+        "uk": "Психологічно Двійка Пентаклів описує перемикання уваги й невеликі коригування за мінливих вимог. Гнучкий ритм підтримує самостійність, якщо пріоритети й межі зрозумілі. Під тиском постійне перемикання може стати униканням, надмірним контролем чи відчуттям, що відпочивати небезпечно. Карта пропонує реалістично спостерігати за собою: відрізняти адаптацію від навантаження понад сили й пам’ятати, що сталий баланс іноді потребує відмови від завдання, а не швидшого виконання всього."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Several real responsibilities can be carried together when their demands are visible and their rhythm is manageable. Reassess priorities as circumstances shift instead of expecting perfect stillness.",
+            "ru": "Несколько реальных обязанностей можно совмещать, если видеть их нагрузку и поддерживать посильный ритм. Пересматривайте приоритеты при переменах, не ожидая полной неподвижности.",
+            "uk": "Кілька реальних обов’язків можна поєднувати, якщо бачити їхнє навантаження й підтримувати посильний ритм. Переглядайте пріоритети, коли обставини змінюються, не очікуючи цілковитого спокою."
+          },
+          "reversed": {
+            "en": "The juggling may no longer be sustainable: too many commitments, missed details or unstable resources threaten balance. Simplify the load and renegotiate what cannot be maintained.",
+            "ru": "Жонглирование обязанностями может стать неустойчивым: избыток обязательств, упущенные детали или нехватка ресурсов нарушают равновесие. Упростите нагрузку и пересмотрите невыполнимые договорённости.",
+            "uk": "Жонглювання обов’язками може стати несталим: надлишок зобов’язань, пропущені деталі чи брак ресурсів порушують рівновагу. Спростіть навантаження й перегляньте те, чого неможливо дотриматися."
+          },
+          "reflection": {
+            "en": "Which responsibility needs attention now, and what can wait or be shared?",
+            "ru": "Какая обязанность требует внимания сейчас, а что можно отложить или разделить?",
+            "uk": "Який обов’язок потребує уваги зараз, а що можна відкласти чи розподілити?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Relationships may need flexible coordination around schedules, care, work or shared resources. Keep agreements specific and make room for each person’s changing capacity.",
+            "ru": "Отношения могут требовать гибкого согласования расписаний, заботы, работы или общих ресурсов. Формулируйте договорённости конкретно и учитывайте меняющиеся силы каждого.",
+            "uk": "Стосунки можуть потребувати гнучкого узгодження розкладів, турботи, роботи чи спільних ресурсів. Формулюйте домовленості конкретно й зважайте на змінні можливості кожного."
+          },
+          "reversed": {
+            "en": "One person may be carrying too much while the other assumes the arrangement is fine. Name the imbalance and adjust duties before resentment becomes the routine.",
+            "ru": "Один человек может нести слишком много, пока другой считает всё в порядке. Назовите перекос и перераспределите обязанности, пока обида не стала привычной.",
+            "uk": "Одна людина може нести надмірний тягар, тоді як інша вважає, що все гаразд. Назвіть дисбаланс і перерозподіліть обов’язки, перш ніж образа стане звичкою."
+          },
+          "reflection": {
+            "en": "What practical agreement would make the relationship’s current rhythm fairer?",
+            "ru": "Какая практическая договорённость сделает нынешний ритм отношений справедливее?",
+            "uk": "Яка практична домовленість зробить теперішній ритм стосунків справедливішим?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.",
+            "ru": "Гибкость помогает согласовывать сроки, клиентов и меняющиеся обязанности. Отслеживайте нагрузку, определяйте приоритет и заранее сообщайте о компромиссах вместо обещаний без границ.",
+            "uk": "Гнучкість допомагає узгоджувати строки, клієнтів і мінливі обов’язки. Відстежуйте навантаження, визначайте пріоритет і завчасно повідомляйте про компроміси замість обіцянок без меж."
+          },
+          "reversed": {
+            "en": "Too many parallel tasks can fragment attention and lower quality. Renegotiate deadlines, delegate where appropriate or put lower-priority work on hold.",
+            "ru": "Избыток параллельных задач дробит внимание и снижает качество. Пересогласуйте сроки, делегируйте уместное или временно отложите менее важную работу.",
+            "uk": "Надмір паралельних завдань розпорошує увагу й знижує якість. Перегляньте строки, делегуйте доречне або тимчасово відкладіть менш важливу роботу."
+          },
+          "reflection": {
+            "en": "What is the actual capacity this week, and which commitment has priority?",
+            "ru": "Какова реальная нагрузка на этой неделе и какое обязательство приоритетно?",
+            "uk": "Яке реальне навантаження цього тижня і яке зобов’язання має пріоритет?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Switch between subjects or projects with a deliberate schedule. Short focused sessions and a visible task list can keep variety productive without losing continuity.",
+            "ru": "Переключайтесь между предметами или проектами по продуманному расписанию. Короткие сосредоточенные занятия и видимый список дел помогут сохранить продуктивность и непрерывность.",
+            "uk": "Перемикайтеся між предметами чи проєктами за продуманим розкладом. Короткі зосереджені заняття й видимий список завдань допоможуть зберегти продуктивність і послідовність."
+          },
+          "reversed": {
+            "en": "Frequent switching may become avoidance of the hardest material, while overloaded study plans create missed work. Reduce simultaneous goals and reserve uninterrupted time for one difficult task.",
+            "ru": "Частые переключения могут скрывать избегание сложного материала, а перегруженный план приводит к пропускам. Сократите число одновременных целей и выделите время на одну трудную задачу.",
+            "uk": "Часті перемикання можуть приховувати уникання складного матеріалу, а перевантажений план призводить до пропусків. Скоротіть кількість одночасних цілей і виділіть час на одне складне завдання."
+          },
+          "reflection": {
+            "en": "Which subject needs a protected block of focused attention?",
+            "ru": "Какому предмету нужен защищённый от отвлечений отрезок времени?",
+            "uk": "Якому предмету потрібен захищений від відволікань час для зосередження?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Balance changing expenses, income and reserves with a simple tracking routine. Flexibility is useful when the plan is visible; allocate resources deliberately rather than reacting to every fluctuation.",
+            "ru": "Согласуйте меняющиеся расходы, доходы и резерв с помощью простого учёта. Гибкость помогает, когда план виден: распределяйте средства осознанно, а не реагируйте на каждое колебание.",
+            "uk": "Узгоджуйте змінні витрати, доходи й резерв за допомогою простого обліку. Гнучкість корисна, коли план перед очима: розподіляйте кошти свідомо, а не реагуйте на кожне коливання."
+          },
+          "reversed": {
+            "en": "Bills, obligations or variable income may be out of balance. Review actual figures and due dates, reduce discretionary commitments and seek qualified help if the situation requires it.",
+            "ru": "Счета, обязательства или переменный доход могут быть несбалансированы. Проверьте реальные суммы и сроки, сократите необязательные траты и обратитесь к специалисту при необходимости.",
+            "uk": "Рахунки, зобов’язання чи мінливий дохід можуть бути незбалансовані. Перевірте фактичні суми й строки, скоротіть необов’язкові витрати та за потреби зверніться до фахівця."
+          },
+          "reflection": {
+            "en": "Which expense or obligation most changes the balance, and when is it due?",
+            "ru": "Какой расход или долг сильнее всего влияет на баланс и когда наступает срок?",
+            "uk": "Яка витрата чи обов’язок найбільше впливає на баланс і коли настає строк?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Practice moving between roles while protecting recovery time. Adaptability is not a demand to be endlessly available; a sustainable rhythm includes deliberate pauses.",
+            "ru": "Учитесь переключаться между ролями, сохраняя время на восстановление. Гибкость не означает постоянную доступность: устойчивый ритм включает запланированные паузы.",
+            "uk": "Вчіться перемикатися між ролями, зберігаючи час на відновлення. Гнучкість не означає постійну доступність: сталий ритм передбачає заплановані паузи."
+          },
+          "reversed": {
+            "en": "You may be treating exhaustion as proof of competence or resisting a needed simplification. Notice warning signs, release one commitment and rebuild a realistic cadence.",
+            "ru": "Вы можете считать истощение доказательством компетентности или избегать нужного упрощения. Заметьте сигналы перегруза, откажитесь от одного обязательства и восстановите реалистичный темп.",
+            "uk": "Ви можете вважати виснаження доказом компетентності чи опиратися потрібному спрощенню. Помітьте ознаки перевантаження, відмовтеся від одного зобов’язання й відновіть реалістичний темп."
+          },
+          "reflection": {
+            "en": "What can I set down so my energy has a recoverable rhythm?",
+            "ru": "От чего я могу отказаться, чтобы восстановить ритм и силы?",
+            "uk": "Від чого я можу відмовитися, щоб відновити ритм і сили?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+            "ru": "Сравните варианты по срокам, силам и тому, что каждый из них вытеснит. Выберите последовательность или гибкий план с точками проверки, а не считайте все приоритеты первыми.",
+            "uk": "Порівняйте варіанти за строками, можливостями й тим, що кожен із них витіснить. Оберіть послідовність чи гнучкий план із контрольними точками, а не вважайте всі пріоритети першими."
+          },
+          "reversed": {
+            "en": "Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+            "ru": "Усталость от решений или страх упустить возможность могут удерживать все варианты открытыми. Установите предел, отложите часть и оцените цену нерешительности.",
+            "uk": "Втома від рішень чи страх втратити нагоду можуть утримувати всі варіанти відкритими. Встановіть межу, відкладіть частину й оцініть ціну нерішучості."
+          },
+          "reflection": {
+            "en": "What will I stop, defer or delegate if I choose this?",
+            "ru": "Что я прекращу, отложу или передам другим, если выберу это?",
+            "uk": "Що я припиню, відкладу чи доручу іншому, якщо оберу це?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Balance practice, match review, rest and everyday duties with a repeatable weekly rhythm. Adapt strategy to evidence and changing conditions; consistency matters more than trying to maximize every session.",
+            "ru": "Согласуйте тренировку, разбор матчей, отдых и повседневные обязанности в повторяемом недельном ритме. Меняйте стратегию по данным и условиям; важна последовательность, а не максимум каждой сессии.",
+            "uk": "Узгодьте тренування, аналіз матчів, відпочинок і щоденні обов’язки в повторюваному тижневому ритмі. Змінюйте стратегію за даними й обставинами; важлива послідовність, а не максимум кожної сесії."
+          },
+          "reversed": {
+            "en": "Overcommitting to play, practice or analysis can crowd out sleep and responsibilities. Cut volume, protect recovery and review one strategic adjustment at a time rather than switching impulsively.",
+            "ru": "Избыток игр, тренировок или анализа вытесняет сон и обязанности. Сократите объём, защитите отдых и проверяйте по одному изменению стратегии, не меняя всё импульсивно.",
+            "uk": "Надмір ігор, тренувань чи аналізу витісняє сон і обов’язки. Скоротіть обсяг, захистіть відпочинок і перевіряйте по одній стратегічній зміні, не перемикаючись імпульсивно."
+          },
+          "reflection": {
+            "en": "How can I distribute attention between practice, analysis, rest and other duties this week?",
+            "ru": "Как распределить внимание между практикой, анализом, отдыхом и другими обязанностями на этой неделе?",
+            "uk": "Як розподілити увагу між практикою, аналізом, відпочинком та іншими обов’язками цього тижня?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-ace",
+          "kind": "progression",
+          "basis": {
+            "en": "The Ace offers a tangible resource or beginning; the Two asks how to coordinate and sustain it alongside other real demands.",
+            "ru": "Туз предлагает ресурс или начало; Двойка показывает, как согласовать и поддерживать его среди других реальных обязанностей.",
+            "uk": "Туз пропонує ресурс чи початок; Двійка показує, як узгодити й підтримувати його серед інших реальних вимог."
+          }
+        },
+        {
+          "targetCardId": "major-14-temperance",
+          "kind": "complement",
+          "basis": {
+            "en": "Both cards concern proportion and rhythm. Temperance emphasizes integration and measured blending; the Two of Pentacles emphasizes active adjustment amid competing practical demands.",
+            "ru": "Обе карты связаны с соразмерностью и ритмом. Умеренность подчёркивает соединение и меру, Двойка Пентаклей — активную настройку среди конкурирующих практических задач.",
+            "uk": "Обидві карти стосуються пропорції та ритму. Поміркованість наголошує на поєднанні й мірі, а Двійка Пентаклів — на активному пристосуванні серед практичних вимог."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "ru": [
+          "Внешняя ловкость может скрывать непосильную нагрузку; проверьте отдых, сроки и реальные ресурсы.",
+          "Гибкость не требует соглашаться на всё или считать деньги единственным ресурсом."
+        ],
+        "uk": [
+          "Зовнішня спритність може приховувати непосильне навантаження; перевірте відпочинок, строки й реальні ресурси.",
+          "Гнучкість не вимагає погоджуватися на все чи вважати гроші єдиним ресурсом."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
