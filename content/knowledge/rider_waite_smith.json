@@ -26478,6 +26478,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-six",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-six",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "six",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Six of Pentacles",
+        "ru": "Шестёрка Пентаклей",
+        "uk": "Шістка Пентаклів"
+      },
+      "archetype": {
+        "en": "The fair steward: resources move between people, and generosity is healthiest when dignity and reciprocity remain visible.",
+        "ru": "Справедливый распорядитель: ресурсы переходят от человека к человеку, а щедрость сохраняет достоинство и взаимность.",
+        "uk": "Справедливий розпорядник: ресурси переходять між людьми, а щедрість зберігає гідність і взаємність."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "generosity",
+            "assistance",
+            "fair exchange",
+            "stewardship"
+          ],
+          "ru": [
+            "щедрость",
+            "помощь",
+            "честный обмен",
+            "ответственное распределение"
+          ],
+          "uk": [
+            "щедрість",
+            "допомога",
+            "чесний обмін",
+            "відповідальний розподіл"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Giving or receiving practical help can restore balance when terms respect both sides.",
+          "ru": "Практическая помощь может восстановить равновесие, если условия уважают обе стороны.",
+          "uk": "Практична допомога може відновити рівновагу, якщо умови поважають обидві сторони."
+        },
+        "detailedMeaning": {
+          "en": "In the RWS scene, a richly dressed standing figure holds scales and gives coins to one of two kneeling figures; six pentacles appear above. The visible arrangement places resources and the means of weighing them in one person’s hands. Traditionally this is read as generosity, charity, patronage or an exchange seeking balance. It can be timely aid, fair compensation or wise stewardship, yet the posture also raises the question of unequal power: who decides what is enough, and what is expected in return? Read the card through the actual relationship and material facts, not as proof that every gift is benevolent or every recipient indebted.",
+          "ru": "На карте RWS богато одетая стоящая фигура держит весы и передаёт монеты одному из двух коленопреклонённых людей; над ними изображены шесть пентаклей. Ресурсы и инструмент их взвешивания находятся в руках одного персонажа. Традиционно сцену связывают с щедростью, благотворительностью, покровительством или стремлением к равновесию. Это может быть своевременная помощь, справедливая оплата или разумное управление, однако композиция напоминает о неравенстве власти: кто решает, сколько достаточно и чего ждут взамен? Толкуйте карту с учётом реальных отношений и обстоятельств, а не считайте каждый дар бескорыстным или каждого получателя должником.",
+          "uk": "На карті RWS багато вбрана постать стоїть із терезами й передає монети одній із двох людей, що стоять навколішки; над ними зображено шість пентаклів. Ресурси та інструмент їх зважування перебувають у руках однієї людини. Традиційно сцену пов’язують із щедрістю, доброчинністю, заступництвом або прагненням до рівноваги. Це може бути своєчасна допомога, справедлива оплата чи мудре управління, але композиція також порушує питання нерівної влади: хто визначає, скільки достатньо і чого чекають натомість? Тлумачте карту з огляду на реальні стосунки й обставини, а не вважайте кожен дар безкорисливим або кожного отримувача боржником."
+        },
+        "constructiveExpression": {
+          "en": "Giving and receiving with clear terms, respect and proportion.",
+          "ru": "Давать и принимать на ясных, уважительных и соразмерных условиях.",
+          "uk": "Давати й приймати на зрозумілих, шанобливих і співмірних умовах."
+        },
+        "strengths": {
+          "en": [
+            "generosity",
+            "resourcefulness",
+            "fair-mindedness"
+          ],
+          "ru": [
+            "щедрость",
+            "умение распоряжаться ресурсами",
+            "справедливость"
+          ],
+          "uk": [
+            "щедрість",
+            "уміння розпоряджатися ресурсами",
+            "справедливість"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "patronizing help",
+            "unequal exchange",
+            "hidden obligations"
+          ],
+          "ru": [
+            "покровительственный тон",
+            "неравный обмен",
+            "скрытые обязательства"
+          ],
+          "uk": [
+            "зверхня допомога",
+            "нерівний обмін",
+            "приховані зобов’язання"
+          ]
+        },
+        "reflection": {
+          "en": "What is being exchanged, and are its conditions fair to everyone involved?",
+          "ru": "Что именно обменивается и справедливы ли условия для всех участников?",
+          "uk": "Що саме обмінюється і чи справедливі умови для всіх учасників?"
+        },
+        "reversalMode": "mixed"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "conditional aid",
+            "inequity",
+            "dependence",
+            "difficulty receiving"
+          ],
+          "ru": [
+            "помощь с условиями",
+            "неравенство",
+            "зависимость",
+            "трудность принимать"
+          ],
+          "uk": [
+            "умовна допомога",
+            "нерівність",
+            "залежність",
+            "складність приймати"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Support or exchange may be distorted by control, unfair terms or reluctance to ask or receive.",
+          "ru": "Помощь или обмен могут искажаться контролем, несправедливыми условиями или нежеланием просить и принимать.",
+          "uk": "Допомогу чи обмін можуть спотворювати контроль, несправедливі умови або небажання просити й приймати."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Six may show resources withheld, favouritism, strings attached to a gift or a pattern in which one person controls another through money or access. It can also point to discomfort with receiving ordinary support, even when it is offered respectfully. The card does not decide which reading applies: examine the terms, power balance and what each person actually agreed to. A fair adjustment, a boundary or independent advice may be more useful than gratitude demanded as payment.",
+          "ru": "В перевёрнутом положении Шестёрка может указывать на удержание ресурсов, фаворитизм, скрытые условия подарка или контроль через деньги и доступ к возможностям. Она также может говорить о неловкости при получении обычной поддержки, даже если её предлагают уважительно. Сама карта не решает, какое толкование подходит: проверьте условия, баланс власти и реальные договорённости. Справедливая корректировка, граница или независимая консультация могут быть полезнее благодарности, которую требуют как плату.",
+          "uk": "У перевернутому положенні Шістка може вказувати на затримання ресурсів, фаворитизм, приховані умови подарунка або контроль через гроші й доступ до можливостей. Вона також може говорити про ніяковість під час отримання звичайної підтримки, навіть якщо її пропонують із повагою. Карта сама не визначає, яке тлумачення доречне: перевірте умови, баланс влади й реальні домовленості. Справедливе коригування, межа або незалежна консультація можуть бути кориснішими за вдячність, якої вимагають як плату."
+        },
+        "constructiveExpression": {
+          "en": "Correcting imbalance, asking for transparent terms and accepting only support that preserves choice.",
+          "ru": "Исправлять неравенство, прояснять условия и принимать лишь ту помощь, которая сохраняет свободу выбора.",
+          "uk": "Виправляти нерівність, з’ясовувати умови й приймати лише ту допомогу, що зберігає свободу вибору."
+        },
+        "strengths": {
+          "en": [
+            "recognizing inequity",
+            "setting limits",
+            "seeking transparent arrangements"
+          ],
+          "ru": [
+            "умение замечать несправедливость",
+            "установление границ",
+            "поиск прозрачных условий"
+          ],
+          "uk": [
+            "уміння помічати несправедливість",
+            "встановлення меж",
+            "пошук прозорих умов"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "resentment",
+            "dependence",
+            "coercive generosity"
+          ],
+          "ru": [
+            "обида",
+            "зависимость",
+            "щедрость как способ давления"
+          ],
+          "uk": [
+            "образа",
+            "залежність",
+            "щедрість як спосіб тиску"
+          ]
+        },
+        "reflection": {
+          "en": "Which part of this exchange feels unequal, and what boundary or clarification would help?",
+          "ru": "Какая часть обмена кажется неравной и какая граница или ясность помогут?",
+          "uk": "Яка частина обміну здається нерівною і яка межа чи ясність допоможе?"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A richly dressed standing figure holds a balance scale.",
+            "The figure gives coins to one of two kneeling people.",
+            "Six pentacles are arranged above the scene."
+          ],
+          "ru": [
+            "Богато одетая стоящая фигура держит весы.",
+            "Она передаёт монеты одному из двух людей, стоящих на коленях.",
+            "Над сценой расположены шесть пентаклей."
+          ],
+          "uk": [
+            "Багато вбрана постать стоїть із терезами.",
+            "Вона передає монети одній із двох людей, що стоять навколішки.",
+            "Над сценою розташовано шість пентаклів."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The scales traditionally evoke weighing, proportion or justice; the image alone does not establish that the distribution is fair.",
+            "The giver’s elevated position can suggest patronage and unequal power as well as generosity."
+          ],
+          "ru": [
+            "Весы традиционно связывают с оценкой, соразмерностью или справедливостью; само изображение не доказывает, что распределение честно.",
+            "Возвышенное положение дающего может означать покровительство и неравенство власти наряду со щедростью."
+          ],
+          "uk": [
+            "Терези традиційно пов’язують із зважуванням, співмірністю чи справедливістю; саме зображення не доводить, що розподіл чесний.",
+            "Вище положення того, хто дає, може означати заступництво й нерівність влади поряд зі щедрістю."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Six invites reflection on reciprocity, dependence and the emotional meaning of receiving. Gratitude need not erase a power imbalance, and self-worth is not measured by whether one can give more. A psychologically grounded reading notices consent, dignity and actual choice rather than assigning motives from the card alone.",
+        "ru": "Шестёрка предлагает подумать о взаимности, зависимости и чувствах, связанных с получением. Благодарность не отменяет неравенства власти, а ценность человека не определяется способностью давать больше. Психологически бережное толкование учитывает согласие, достоинство и реальный выбор, не приписывая мотивы только по карте.",
+        "uk": "Шістка пропонує замислитися про взаємність, залежність і почуття, пов’язані з отриманням. Вдячність не скасовує нерівності влади, а цінність людини не визначається здатністю давати більше. Дбайливе психологічне тлумачення враховує згоду, гідність і реальний вибір, не приписуючи мотивів лише за картою."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Resources circulate through generosity, fair exchange or timely assistance. Notice both the dignity of receiving and the responsibility attached to giving.",
+            "ru": "Ресурсы циркулируют благодаря щедрости, честному обмену или своевременной помощи. Важно сохранять достоинство получателя и помнить об ответственности дающего.",
+            "uk": "Ресурси циркулюють завдяки щедрості, чесному обміну чи своєчасній допомозі. Важливо зберігати гідність того, хто приймає, і пам’ятати про відповідальність того, хто дає."
+          },
+          "reversed": {
+            "en": "A gift may carry conditions, or help may be distributed unevenly. Clarify expectations and whether the arrangement preserves choice.",
+            "ru": "Подарок может быть связан с условиями, а помощь — распределяться несправедливо. Проясните ожидания и сохраняет ли договорённость свободу выбора.",
+            "uk": "Подарунок може мати умови, а допомога — розподілятися нерівно. З’ясуйте очікування та чи зберігає домовленість свободу вибору."
+          },
+          "reflection": {
+            "en": "What is being given or received, and are the terms transparent and respectful?",
+            "ru": "Что именно дают или получают, и прозрачны ли условия и уважительно ли они устроены?",
+            "uk": "Що саме дають або отримують, і чи прозорі умови та чи зберігають вони повагу?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Care may be expressed through practical generosity, listening and balanced support. Let help strengthen mutuality rather than create a score to repay.",
+            "ru": "Забота проявляется в практической щедрости, внимании и взаимной поддержке. Пусть помощь укрепляет близость, а не превращается в счёт для последующего возмещения.",
+            "uk": "Турбота виявляється у практичній щедрості, уважності та взаємній підтримці. Нехай допомога зміцнює близькість, а не стає рахунком до сплати."
+          },
+          "reversed": {
+            "en": "One person may give more, control access or feel unable to receive. Discuss needs and limits without treating affection as a debt.",
+            "ru": "Один человек может давать больше, контролировать доступ к ресурсам или не уметь принимать. Обсудите потребности и границы, не превращая любовь в долг.",
+            "uk": "Хтось може давати більше, контролювати доступ до ресурсів або не вміти приймати. Обговоріть потреби й межі, не перетворюючи любов на борг."
+          },
+          "reflection": {
+            "en": "Does support feel freely offered, fairly shared and safe to decline?",
+            "ru": "Предлагается ли поддержка свободно, распределяется ли справедливо и можно ли безопасно отказаться?",
+            "uk": "Чи пропонується підтримка вільно, чи справедливо вона розподілена і чи можна безпечно відмовитися?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Mentorship, fair compensation or a useful exchange of skills may open a path. Make contributions and expectations visible to everyone involved.",
+            "ru": "Наставничество, справедливая оплата или взаимный обмен навыками могут открыть возможности. Сделайте вклад и ожидания ясными для всех участников.",
+            "uk": "Наставництво, справедлива оплата чи обмін навичками можуть відкрити можливості. Зробіть внесок і очікування зрозумілими для всіх учасників."
+          },
+          "reversed": {
+            "en": "Favouritism, unpaid labour or strings attached to assistance may distort workplace exchange. Document terms and seek a fair channel for concerns.",
+            "ru": "Фаворитизм, неоплачиваемый труд или скрытые условия помощи искажают рабочий обмен. Зафиксируйте договорённости и выберите справедливый способ поднять вопрос.",
+            "uk": "Фаворитизм, неоплачувана праця чи приховані умови допомоги спотворюють робочий обмін. Зафіксуйте домовленості й оберіть справедливий спосіб порушити питання."
+          },
+          "reflection": {
+            "en": "Are rewards, opportunities and responsibilities distributed by clear criteria?",
+            "ru": "Распределяются ли вознаграждение, возможности и обязанности по ясным критериям?",
+            "uk": "Чи розподіляються винагорода, можливості й обов’язки за зрозумілими критеріями?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Tutoring, shared materials or a scholarship can make learning more accessible. Accept useful support while contributing where you reasonably can.",
+            "ru": "Репетиторство, общие материалы или стипендия могут сделать обучение доступнее. Принимайте полезную помощь и вносите посильный вклад.",
+            "uk": "Репетиторство, спільні матеріали чи стипендія можуть зробити навчання доступнішим. Приймайте корисну підтримку й долучайтеся у межах своїх можливостей."
+          },
+          "reversed": {
+            "en": "Access to help may depend on unclear rules, favouritism or an uncomfortable obligation. Ask about criteria, alternatives and boundaries.",
+            "ru": "Доступ к помощи может зависеть от неясных правил, фаворитизма или неудобных обязательств. Уточните критерии, альтернативы и границы.",
+            "uk": "Доступ до допомоги може залежати від незрозумілих правил, фаворитизму чи незручних зобов’язань. Уточніть критерії, альтернативи й межі."
+          },
+          "reflection": {
+            "en": "Which resource would remove a real learning barrier, and how can it be accessed fairly?",
+            "ru": "Какой ресурс устранит реальное препятствие в учёбе и как получить его на справедливых условиях?",
+            "uk": "Який ресурс усуне реальну перешкоду в навчанні й як отримати його на справедливих умовах?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "A budget, grant, donation or repayment may restore balance. Check the amount, timing and terms before relying on support.",
+            "ru": "Бюджет, грант, пожертвование или возврат долга могут восстановить равновесие. Проверьте сумму, сроки и условия, прежде чем полагаться на помощь.",
+            "uk": "Бюджет, грант, пожертва чи повернення боргу можуть відновити рівновагу. Перевірте суму, строки й умови, перш ніж покладатися на підтримку."
+          },
+          "reversed": {
+            "en": "Unequal obligations, withheld funds or dependence can make assistance costly. Keep records and seek independent advice for consequential arrangements.",
+            "ru": "Неравные обязательства, удержание средств или зависимость могут сделать помощь дорогой. Сохраняйте записи и ищите независимую консультацию по важным договорённостям.",
+            "uk": "Нерівні зобов’язання, затримані кошти чи залежність можуть зробити допомогу дорогою. Зберігайте записи й шукайте незалежну пораду щодо важливих домовленостей."
+          },
+          "reflection": {
+            "en": "What are the exact terms, and does the exchange leave each party with a fair choice?",
+            "ru": "Каковы точные условия и сохраняет ли обмен справедливый выбор для каждой стороны?",
+            "uk": "Які точні умови і чи залишає обмін справедливий вибір кожній стороні?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Practise giving without superiority and receiving without shame. Mutual aid can be a relationship of shared dignity, not a verdict on worth.",
+            "ru": "Учитесь помогать без превосходства и принимать без стыда. Взаимопомощь может сохранять достоинство обоих и не определять ценность человека.",
+            "uk": "Вчіться допомагати без зверхності й приймати без сорому. Взаємодопомога може зберігати гідність обох і не визначати цінність людини."
+          },
+          "reversed": {
+            "en": "Notice whether pride, guilt or fear of obligation blocks needed support. You may set limits or decline help that compromises safety.",
+            "ru": "Заметьте, не мешают ли гордость, вина или страх обязательств принять нужную поддержку. Вы вправе установить границы или отказаться от небезопасной помощи.",
+            "uk": "Помічайте, чи не заважають гордість, провина або страх зобов’язань прийняти потрібну підтримку. Ви можете встановити межі або відмовитися від небезпечної допомоги."
+          },
+          "reflection": {
+            "en": "Can I offer or accept help while keeping dignity, consent and boundaries intact?",
+            "ru": "Могу ли я дать или принять помощь, сохранив достоинство, согласие и границы?",
+            "uk": "Чи можу я дати або прийняти допомогу, зберігши гідність, згоду й межі?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Compare options by fairness, sustainability and who bears the cost. A generous choice is strongest when its terms are clear and affordable.",
+            "ru": "Сравните варианты по справедливости, устойчивости и распределению затрат. Щедрое решение надёжнее, если его условия ясны и посильны.",
+            "uk": "Порівняйте варіанти за справедливістю, сталістю й розподілом витрат. Щедре рішення надійніше, коли його умови зрозумілі й посильні."
+          },
+          "reversed": {
+            "en": "Do not accept a proposal solely from gratitude or pressure. Clarify repayment, influence and exit options before committing.",
+            "ru": "Не принимайте предложение только из благодарности или под давлением. До согласия проясните возврат, влияние и возможность выйти из договорённости.",
+            "uk": "Не приймайте пропозицію лише з вдячності чи під тиском. Перед згодою з’ясуйте повернення, вплив і можливість вийти з домовленості."
+          },
+          "reflection": {
+            "en": "Who benefits, who carries the burden, and can the arrangement be renegotiated?",
+            "ru": "Кто получает пользу, кто несёт нагрузку и можно ли пересмотреть договорённость?",
+            "uk": "Хто отримує користь, хто несе тягар і чи можна переглянути домовленість?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Coaching, shared knowledge or a team resource can improve practice. Acknowledge help and pass useful learning forward without promising a particular rank.",
+            "ru": "Тренерская помощь, обмен знаниями или командный ресурс могут улучшить подготовку. Признавайте вклад других и делитесь опытом, не обещая определённого рейтинга.",
+            "uk": "Тренерська допомога, обмін знаннями чи командний ресурс можуть покращити підготовку. Визнавайте внесок інших і діліться досвідом, не обіцяючи певного рейтингу."
+          },
+          "reversed": {
+            "en": "A coach, team or platform may allocate attention unfairly, or support may feel conditional. Clarify expectations and choose feedback that respects your limits.",
+            "ru": "Тренер, команда или площадка могут несправедливо распределять внимание, а поддержка — зависеть от условий. Проясните ожидания и выбирайте обратную связь с уважением к границам.",
+            "uk": "Тренер, команда чи платформа можуть несправедливо розподіляти увагу, а підтримка — залежати від умов. З’ясуйте очікування й обирайте відгук із повагою до меж."
+          },
+          "reflection": {
+            "en": "What resource or feedback would help, and is it offered on terms I freely accept?",
+            "ru": "Какой ресурс или отзыв поможет и принимаю ли я его условия добровольно?",
+            "uk": "Який ресурс чи відгук допоможе і чи добровільно я приймаю його умови?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-five",
+          "kind": "progression",
+          "basis": {
+            "en": "The Five names material or social need; the Six asks how resources and assistance move in response, including whether the exchange preserves dignity.",
+            "ru": "Пятёрка обозначает материальную или социальную нужду; Шестёрка показывает, как на неё отвечают ресурсами и помощью и сохраняется ли достоинство.",
+            "uk": "П’ятірка називає матеріальну чи соціальну потребу; Шістка показує, як на неї відповідають ресурсами й допомогою та чи зберігається гідність."
+          }
+        },
+        {
+          "targetCardId": "major-11-justice",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both cards raise fairness and proportion; Justice broadens the question to accountability and principle, while the Six depicts a direct exchange of resources.",
+            "ru": "Обе карты говорят о справедливости и соразмерности: Правосудие расширяет вопрос до принципа и ответственности, а Шестёрка показывает непосредственный обмен ресурсами.",
+            "uk": "Обидві карти порушують питання справедливості й співмірності: Правосуддя розширює його до принципу та відповідальності, а Шістка показує безпосередній обмін ресурсами."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not assume every gift is free of obligation or every recipient is powerless.",
+          "Do not treat financial hardship as a moral failing or promise a windfall."
+        ],
+        "ru": [
+          "Не считайте каждый дар свободным от обязательств, а каждого получателя — бесправным.",
+          "Не представляйте материальные трудности как моральный недостаток и не обещайте неожиданную прибыль."
+        ],
+        "uk": [
+          "Не вважайте кожен дар вільним від зобов’язань, а кожного отримувача — безправним.",
+          "Не подавайте матеріальні труднощі як моральну ваду й не обіцяйте раптового прибутку."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
