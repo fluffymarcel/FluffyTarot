@@ -24120,6 +24120,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-king",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-king",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "king",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "King of Swords",
+        "ru": "Король Мечей",
+        "uk": "Король Мечів"
+      },
+      "archetype": {
+        "en": "The accountable strategist: intellectual authority is earned through disciplined judgement, integrity and responsibility for consequences.",
+        "ru": "Ответственный стратег: интеллектуальный авторитет заслуживается дисциплиной суждения, честностью и ответственностью за последствия.",
+        "uk": "Відповідальний стратег: інтелектуальний авторитет здобувається дисципліною судження, доброчесністю й відповідальністю за наслідки."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "rational judgement",
+            "integrity",
+            "strategic leadership",
+            "clear communication"
+          ],
+          "ru": [
+            "рациональное суждение",
+            "честность",
+            "стратегическое руководство",
+            "ясная речь"
+          ],
+          "uk": [
+            "раціональне судження",
+            "доброчесність",
+            "стратегічне лідерство",
+            "чітке мовлення"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Use knowledge, evidence and principle to make fair decisions and accept responsibility for their effects.",
+          "ru": "Используйте знания, факты и принципы для справедливых решений и отвечайте за их последствия.",
+          "uk": "Використовуйте знання, факти й принципи для справедливих рішень і відповідайте за їхні наслідки."
+        },
+        "detailedMeaning": {
+          "en": "The King sits upright on a carved stone throne, holding a vertical sword and facing forward with composed attention. His crown and formal robes mark office and authority; the open sky and moving clouds keep the scene from feeling sealed or static. The sword stands for discernment and the power to decide, while the throne signals responsibility that extends beyond private preference. Waite associates the card with intellectual power, law and command. In a reading it can favor strategic understanding, candid communication and principled leadership when the facts are tested and the rule applied fairly. Yet rank does not make a person infallible: disciplined judgement can become rigidity, emotional distance or manipulation when authority stops listening, explaining itself or accepting review.",
+          "ru": "Король прямо сидит на резном каменном троне, держа вертикальный меч и глядя перед собой сдержанно и внимательно. Корона и официальная одежда обозначают должность и власть; открытое небо и движущиеся облака не делают сцену замкнутой или неподвижной. Меч символизирует проницательность и право решать, а трон — ответственность, выходящую за пределы личных предпочтений. Уэйт связывает карту с интеллектуальной силой, законом и управлением. В раскладе она поддерживает стратегическое понимание, ясную речь и принципиальное руководство, если факты проверены, а правило применяется справедливо. Но высокий статус не делает человека непогрешимым: дисциплина превращается в жёсткость, отстранённость или манипуляцию, когда власть перестаёт слушать, объяснять решения и принимать проверку.",
+          "uk": "Король рівно сидить на різьбленому кам’яному троні, тримаючи вертикальний меч і дивлячись уперед стримано та уважно. Корона й офіційний одяг позначають посаду та владу; відкрите небо й рухливі хмари не роблять сцену замкненою чи нерухомою. Меч символізує проникливість і право вирішувати, а трон — відповідальність, що виходить за межі особистих уподобань. Вейт пов’язує карту з інтелектуальною силою, законом і керуванням. У розкладі вона підтримує стратегічне розуміння, чітке мовлення й принципове лідерство, якщо факти перевірені, а правило застосовується справедливо. Та високий статус не робить людину непогрішною: дисципліна стає жорсткістю, відстороненістю чи маніпуляцією, коли влада перестає слухати, пояснювати рішення й приймати перевірку."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "measured analysis",
+            "principled authority",
+            "long-range planning"
+          ],
+          "ru": [
+            "взвешенный анализ",
+            "принципиальный авторитет",
+            "долгосрочное планирование"
+          ],
+          "uk": [
+            "зважений аналіз",
+            "принциповий авторитет",
+            "довгострокове планування"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "rigidity",
+            "emotional detachment",
+            "abuse of authority"
+          ],
+          "ru": [
+            "негибкость",
+            "эмоциональная отстранённость",
+            "злоупотребление властью"
+          ],
+          "uk": [
+            "негнучкість",
+            "емоційна відстороненість",
+            "зловживання владою"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "rigid certainty",
+            "manipulative authority",
+            "biased judgement",
+            "cold criticism"
+          ],
+          "ru": [
+            "жёсткая уверенность",
+            "манипулятивная власть",
+            "предвзятое суждение",
+            "холодная критика"
+          ],
+          "uk": [
+            "жорстка впевненість",
+            "маніпулятивна влада",
+            "упереджене судження",
+            "холодна критика"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Authority or expertise may be misused, or fear of error may paralyze decision-making. Reopen the reasoning to evidence and accountability.",
+          "ru": "Авторитет или знания могут использоваться во вред, а страх ошибки — парализовать решения. Верните рассуждение к фактам и ответственности.",
+          "uk": "Авторитет чи знання можуть використовуватися на шкоду, а страх помилки — паралізувати рішення. Поверніть міркування до фактів і відповідальності."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the King can represent a leader who treats rules as tools of control, presents opinion as settled fact or punishes disagreement. It may also describe an internal stance: harsh self-command, analysis used to avoid uncertainty or refusal to decide until certainty is impossible. In some contexts a former authority loses credibility because judgement was biased or self-serving. This card is not a blanket accusation; examine conduct, evidence and power in the actual question. Its corrective is transparent reasoning, proportionate standards, independent review and willingness to revise. Where the reversed King reflects hesitation, begin with the decision that can responsibly be made from the available facts.",
+          "ru": "Перевёрнутый Король может обозначать руководителя, который использует правила для контроля, выдаёт мнение за установленный факт или наказывает за несогласие. Это может быть и внутренний стиль: суровое самоограничение, анализ как способ избегать неопределённости или отказ решать, пока невозможна абсолютная уверенность. Иногда авторитет теряет доверие из-за предвзятости или личной выгоды. Это не безусловное обвинение: оцените поступки, факты и распределение власти в конкретном вопросе. Исправление — прозрачные доводы, соразмерные критерии, независимая проверка и готовность пересмотреть вывод. Если карта говорит о колебании, начните с решения, которое ответственно принять на имеющихся данных.",
+          "uk": "Перевернутий Король може означати керівника, який використовує правила для контролю, видає думку за встановлений факт або карає за незгоду. Це може бути й внутрішній стиль: суворий самоконтроль, аналіз як спосіб уникати невизначеності чи відмова вирішувати, доки неможлива абсолютна певність. Іноді авторитет втрачає довіру через упередженість або власну вигоду. Це не безумовне звинувачення: оцініть вчинки, факти й розподіл влади в конкретному питанні. Виправлення — прозорі аргументи, співмірні критерії, незалежна перевірка та готовність переглянути висновок. Якщо карта говорить про вагання, почніть із рішення, яке відповідально ухвалити на наявних даних."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "willingness to revise",
+            "fair standards",
+            "responsible restraint"
+          ],
+          "ru": [
+            "готовность пересмотреть вывод",
+            "справедливые критерии",
+            "ответственная сдержанность"
+          ],
+          "uk": [
+            "готовність переглянути висновок",
+            "справедливі критерії",
+            "відповідальна стриманість"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "intimidation",
+            "self-serving certainty",
+            "paralysis through overanalysis"
+          ],
+          "ru": [
+            "запугивание",
+            "самоуверенность ради выгоды",
+            "паралич от переанализа"
+          ],
+          "uk": [
+            "залякування",
+            "самовпевненість заради вигоди",
+            "параліч через надмірний аналіз"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A crowned king sits upright on a carved stone throne.",
+            "He holds a vertical sword and faces forward.",
+            "Formal robes, an open sky and moving clouds frame the figure."
+          ],
+          "ru": [
+            "Король в короне прямо сидит на резном каменном троне.",
+            "Он держит вертикальный меч и смотрит перед собой.",
+            "Фигуру обрамляют официальные одежды, открытое небо и движущиеся облака."
+          ],
+          "uk": [
+            "Король у короні рівно сидить на різьбленому кам’яному троні.",
+            "Він тримає вертикальний меч і дивиться вперед.",
+            "Постать обрамляють офіційне вбрання, відкрите небо й рухливі хмари."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The sword signals discrimination and decision-making; the throne makes authority and its responsibilities visible.",
+            "Composure suggests control of action, but does not prove that a judgement is just; that depends on how power is used."
+          ],
+          "ru": [
+            "Меч обозначает различение и решение; трон делает власть и её ответственность зримыми.",
+            "Сдержанность указывает на контроль действий, но не доказывает справедливость суждения: она зависит от применения власти."
+          ],
+          "uk": [
+            "Меч позначає розрізнення й ухвалення рішень; трон увиразнює владу та її відповідальність.",
+            "Стриманість свідчить про контроль дій, але не доводить справедливість судження: вона залежить від використання влади."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, the King represents the capacity to pause, organize evidence, choose a principle and carry a decision through. Mature emotional regulation allows feeling to inform judgement without ruling it; it is not numbness. Under strain, intellect may become a shield against vulnerability, a demand for control or a claim to be beyond correction. Psychological maturity here includes explaining one’s reasoning, considering unequal power and revising a conclusion when reality contradicts it.",
+        "ru": "Психологически Король воплощает способность остановиться, упорядочить факты, выбрать принцип и довести решение до конца. Зрелая эмоциональная регуляция позволяет чувствам участвовать в суждении, но не захватывать власть; это не бесчувственность. Под давлением интеллект может стать защитой от уязвимости, требованием контроля или убеждением в собственной непогрешимости. Зрелость включает объяснение своих доводов, учёт неравенства власти и пересмотр вывода, если факты ему противоречат.",
+        "uk": "Психологічно Король уособлює здатність зупинитися, упорядкувати факти, обрати принцип і довести рішення до кінця. Зріла емоційна регуляція дає почуттям долучатися до судження, не перебираючи владу; це не байдужість. Під тиском інтелект може стати захистом від вразливості, вимогою контролю чи вірою у власну непогрішність. Зрілість передбачає пояснення аргументів, увагу до нерівності влади й перегляд висновку, коли факти йому суперечать."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Set a clear principle, assess the facts and take responsibility for a fair decision. Authority is strongest when it explains its reasoning and remains answerable to those affected.",
+            "ru": "Определите принцип, оцените факты и возьмите ответственность за справедливое решение. Авторитет сильнее, когда объясняет основания и отвечает перед теми, кого затрагивает.",
+            "uk": "Визначте принцип, оцініть факти й візьміть відповідальність за справедливе рішення. Авторитет найсильніший, коли пояснює підстави й відповідає перед тими, кого стосується."
+          },
+          "reversed": {
+            "en": "Principle may harden into inflexibility, or authority may be used to intimidate, manipulate or silence. Check whether the rule is consistent, the evidence sound and dissent genuinely heard.",
+            "ru": "Принципи могут стать негибкими, а власть — средством запугивания, манипуляции или подавления. Проверьте последовательность правил, достоверность фактов и возможность возразить.",
+            "uk": "Принципи можуть стати негнучкими, а влада — засобом залякування, маніпуляції чи придушення. Перевірте послідовність правил, достовірність фактів і можливість заперечити."
+          },
+          "reflection": {
+            "en": "What facts support my judgement, and how will I remain accountable for its effects?",
+            "ru": "Какие факты подтверждают мой вывод и как я отвечу за его последствия?",
+            "uk": "Які факти підтверджують моє судження і як я відповідатиму за його наслідки?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Clarity about agreements and boundaries can support trust when paired with respect and warmth. Listen carefully, speak directly and make room for emotion alongside reason.",
+            "ru": "Ясные договорённости и границы укрепляют доверие, если сочетаются с уважением и теплом. Внимательно слушайте, говорите прямо и учитывайте чувства наряду с разумом.",
+            "uk": "Чіткі домовленості й межі підтримують довіру, якщо поєднані з повагою та теплом. Уважно слухайте, говоріть прямо й зважайте на почуття поруч із розумом."
+          },
+          "reversed": {
+            "en": "Debate can become a contest for control; emotional needs may be dismissed as irrational. Replace verdicts with a specific account of what happened and negotiate a fair boundary.",
+            "ru": "Спор может превратиться в борьбу за контроль, а чувства — объявляться неразумными. Замените приговор конкретным описанием ситуации и договоритесь о справедливой границе.",
+            "uk": "Суперечка може стати боротьбою за контроль, а почуття — оголошуватися нерозумними. Замініть вирок конкретним описом ситуації та домовтеся про справедливу межу."
+          },
+          "reflection": {
+            "en": "Can I state what is true without treating vulnerability as weakness?",
+            "ru": "Могу ли я говорить правду, не считая уязвимость слабостью?",
+            "uk": "Чи можу я говорити правду, не вважаючи вразливість слабкістю?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Lead through expertise, consistent standards and transparent reasoning. The King favors clear roles, sound policy and decisions that consider both immediate tasks and their broader effects.",
+            "ru": "Руководите через компетентность, последовательные правила и прозрачные основания. Король поддерживает ясные роли, обоснованную политику и учёт дальних последствий решений.",
+            "uk": "Керуйте завдяки компетентності, послідовним правилам і прозорим підставам. Король підтримує чіткі ролі, обґрунтовані правила та врахування ширших наслідків рішень."
+          },
+          "reversed": {
+            "en": "Authority can become punitive, politically manipulative or dismissive of expertise that challenges it. Document decisions, invite review and distinguish accountability from retaliation.",
+            "ru": "Власть может стать карательной, политически манипулятивной или глухой к неудобной экспертизе. Фиксируйте решения, допускайте проверку и отличайте ответственность от мести.",
+            "uk": "Влада може стати каральною, політично маніпулятивною чи глухою до незручної експертизи. Фіксуйте рішення, допускайте перевірку й відрізняйте відповідальність від помсти."
+          },
+          "reflection": {
+            "en": "What standard am I applying, and would I apply it consistently to everyone?",
+            "ru": "Какой стандарт я применяю и одинаков ли он для всех?",
+            "uk": "Який стандарт я застосовую і чи однаковий він для всіх?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Build a coherent method, examine evidence and explain how conclusions follow from it. Intellectual discipline supports mastery when it remains open to correction and competing evidence.",
+            "ru": "Выстройте последовательный метод, изучайте доказательства и объясняйте, как из них следуют выводы. Дисциплина помогает учёбе, если остаётся открытой исправлению и новым данным.",
+            "uk": "Вибудуйте послідовний метод, вивчайте докази й пояснюйте, як із них випливають висновки. Інтелектуальна дисципліна допомагає навчанню, якщо відкрита до виправлень і нових даних."
+          },
+          "reversed": {
+            "en": "Rigid certainty, excessive criticism or reliance on status can obstruct learning. Revisit the argument itself and treat correction as information rather than a threat to authority.",
+            "ru": "Категоричность, чрезмерная критика или ссылка на статус мешают учёбе. Пересмотрите сам довод и воспринимайте исправление как информацию, а не угрозу авторитету.",
+            "uk": "Категоричність, надмірна критика чи посилання на статус заважають навчанню. Перегляньте сам аргумент і сприймайте виправлення як інформацію, а не загрозу авторитету."
+          },
+          "reflection": {
+            "en": "Which evidence would challenge my conclusion, and have I examined it fairly?",
+            "ru": "Какие данные оспаривают мой вывод и рассмотрел ли я их беспристрастно?",
+            "uk": "Які дані ставлять під сумнів мій висновок і чи розглянув я їх неупереджено?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Use a long-range plan, compare written terms and define acceptable risk before committing. The card favors orderly stewardship, not a prediction of wealth or a substitute for financial advice.",
+            "ru": "Составьте долгосрочный план, сравните письменные условия и заранее определите приемлемый риск. Карта говорит об упорядоченном управлении, а не предсказывает богатство и не заменяет финансовую консультацию.",
+            "uk": "Складіть довгостроковий план, порівняйте письмові умови й заздалегідь визначте прийнятний ризик. Карта говорить про впорядковане управління, а не пророкує багатство й не замінює фінансової консультації."
+          },
+          "reversed": {
+            "en": "A rigid budget may ignore changing needs, while confident reasoning may rationalize a risky commitment. Recheck the numbers, obligations and independent advice before acting.",
+            "ru": "Жёсткий бюджет может не учитывать изменившиеся нужды, а самоуверенность — оправдывать риск. Проверьте цифры, обязательства и независимый совет до решения.",
+            "uk": "Жорсткий бюджет може не враховувати змінені потреби, а самовпевненість — виправдовувати ризик. Перевірте цифри, зобов’язання та незалежну пораду до рішення."
+          },
+          "reflection": {
+            "en": "What do the written terms and a realistic long-term estimate show?",
+            "ru": "Что показывают письменные условия и реалистичный долгосрочный расчёт?",
+            "uk": "Що показують письмові умови й реалістичний довгостроковий розрахунок?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Develop a personal code that joins clear thought with integrity and responsibility. Emotional steadiness is not emotional absence; it lets you respond without surrendering values to impulse.",
+            "ru": "Выработайте принципы, соединяющие ясное мышление с честностью и ответственностью. Эмоциональная устойчивость — не отсутствие чувств: она помогает не предавать ценности под влиянием импульса.",
+            "uk": "Виробіть принципи, що поєднують ясне мислення з доброчесністю й відповідальністю. Емоційна стійкість — не відсутність почуттів: вона допомагає не зраджувати цінності під впливом імпульсу."
+          },
+          "reversed": {
+            "en": "Detachment may hide discomfort, and self-discipline may become self-punishment. Notice whose standard you are enforcing and allow relevant feelings to inform, not dictate, judgement.",
+            "ru": "Отстранённость может скрывать дискомфорт, а дисциплина — стать самонаказанием. Заметьте, чьи стандарты вы отстаиваете, и позвольте чувствам информировать, но не диктовать решение.",
+            "uk": "Відстороненість може приховувати дискомфорт, а дисципліна — стати самопокаранням. Помітьте, чиї стандарти ви відстоюєте, і дозвольте почуттям інформувати, але не диктувати рішення."
+          },
+          "reflection": {
+            "en": "Does my discipline serve integrity, or has it become a way to avoid feeling?",
+            "ru": "Моя дисциплина служит честности или помогает избегать чувств?",
+            "uk": "Моя дисципліна служить доброчесності чи допомагає уникати почуттів?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Define the question, separate facts from assumptions, identify obligations and compare consequences across time. Choose a reasoned course and explain it in terms others can examine.",
+            "ru": "Сформулируйте вопрос, отделите факты от предположений, определите обязательства и сравните последствия во времени. Выберите обоснованный путь и объясните его так, чтобы доводы можно было проверить.",
+            "uk": "Сформулюйте питання, відокремте факти від припущень, визначте зобов’язання й порівняйте наслідки в часі. Оберіть обґрунтований шлях і поясніть його так, щоб аргументи можна було перевірити."
+          },
+          "reversed": {
+            "en": "A confident conclusion may be premature, self-serving or too rigid for changing evidence. Seek a credible dissenting view and revise when the facts warrant it.",
+            "ru": "Уверенный вывод может быть поспешным, корыстным или слишком жёстким для новых данных. Выслушайте добросовестное возражение и измените решение, если факты этого требуют.",
+            "uk": "Упевнений висновок може бути поспішним, корисливим або надто жорстким для нових даних. Вислухайте сумлінне заперечення й змініть рішення, якщо цього вимагають факти."
+          },
+          "reflection": {
+            "en": "What evidence or ethical duty must not be overlooked?",
+            "ru": "Какие факты или этическое обязательство нельзя упустить?",
+            "uk": "Які факти чи етичне зобов’язання не можна проґавити?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Set a long-term plan, study match history and make calls from evidence rather than ego. A coherent strategy and disciplined review can improve decision quality, but cannot guarantee rank or victory.",
+            "ru": "Составьте долгосрочный план, изучайте историю матчей и принимайте решения по данным, а не из самолюбия. Последовательная стратегия и разбор улучшают качество решений, но не гарантируют ранг или победу.",
+            "uk": "Складіть довгостроковий план, вивчайте історію матчів і вирішуйте за даними, а не з его. Послідовна стратегія та аналіз покращують рішення, але не гарантують ранг чи перемогу."
+          },
+          "reversed": {
+            "en": "Ego-driven calls, tilt disguised as certainty or punishing self-review can erode discipline. Identify repeatable evidence, adjust one strategic variable and take responsibility for team impact.",
+            "ru": "Решения из самолюбия, тильт под видом уверенности или карательный разбор разрушают дисциплину. Найдите повторяющиеся данные, измените один элемент стратегии и учитывайте влияние на команду.",
+            "uk": "Рішення з его, тільт під виглядом упевненості чи каральний аналіз руйнують дисципліну. Знайдіть повторювані дані, змініть один елемент стратегії та зважайте на вплив на команду."
+          },
+          "reflection": {
+            "en": "What does the match history support, and what one change can be reviewed next?",
+            "ru": "Что подтверждает история матчей и какое изменение проверить дальше?",
+            "uk": "Що підтверджує історія матчів і яку одну зміну перевірити далі?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-queen",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both court cards value discernment and fairness. The Queen foregrounds independent boundaries; the King emphasizes public responsibility and the consequences of authority.",
+            "ru": "Обе придворные карты ценят проницательность и справедливость. Королева подчёркивает личные границы, Король — общественную ответственность и последствия власти.",
+            "uk": "Обидві придворні карти цінують проникливість і справедливість. Королева підкреслює особисті межі, Король — суспільну відповідальність і наслідки влади."
+          }
+        },
+        {
+          "targetCardId": "minor-swords-knight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Knight moves fast on conviction; the King tests action against evidence, principle and long-term impact.",
+            "ru": "Рыцарь быстро действует по убеждению; Король проверяет действия фактами, принципами и долгосрочными последствиями.",
+            "uk": "Лицар швидко діє за переконанням; Король перевіряє дії фактами, принципами й довгостроковими наслідками."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Expertise and rank do not make a judgement infallible; invite scrutiny and disclose uncertainty.",
+          "Firm standards should be applied fairly, with attention to power and human impact."
+        ],
+        "ru": [
+          "Компетентность и должность не делают вывод безошибочным; допускайте проверку и признавайте неопределённость.",
+          "Твёрдые правила нужно применять справедливо, учитывая власть и последствия для людей."
+        ],
+        "uk": [
+          "Компетентність і посада не роблять висновок безпомилковим; допускайте перевірку й визнавайте невизначеність.",
+          "Тверді правила слід застосовувати справедливо, зважаючи на владу та вплив на людей."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
