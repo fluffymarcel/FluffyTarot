@@ -25692,6 +25692,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-four",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-four",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "four",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Four of Pentacles",
+        "ru": "Четвёрка Пентаклей",
+        "uk": "Четвірка Пентаклів"
+      },
+      "archetype": {
+        "en": "The guarded steward: stability comes from protecting resources wisely, but fear can turn care into possession and keep life from growing.",
+        "ru": "Осторожный хранитель: разумная защита ресурсов поддерживает устойчивость, но страх превращает заботу в собственничество и мешает росту.",
+        "uk": "Обережний зберігач: розумний захист ресурсів підтримує стійкість, але страх перетворює турботу на власницькість і перешкоджає зростанню."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "security",
+            "resource protection",
+            "financial discipline",
+            "boundaries"
+          ],
+          "ru": [
+            "безопасность",
+            "защита ресурсов",
+            "финансовая дисциплина",
+            "границы"
+          ],
+          "uk": [
+            "безпека",
+            "захист ресурсів",
+            "фінансова дисципліна",
+            "межі"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Protecting what has been earned or built may be prudent. Set clear limits and maintain resources while noticing when security becomes fear-driven control.",
+          "ru": "Разумно защищать заработанное и созданное. Установите ясные пределы и сохраняйте ресурсы, замечая, когда безопасность превращается в контроль из страха.",
+          "uk": "Розумно захищати зароблене й створене. Встановіть чіткі межі й бережіть ресурси, помічаючи, коли безпека перетворюється на контроль зі страху."
+        },
+        "detailedMeaning": {
+          "en": "The RWS figure wears a crown and sits with one pentacle held against the chest, another above the head and two beneath the feet. A city appears in the background. The posture encloses the coins and limits movement; these are visible features. Traditionally the coins are read as resources, status or what a person seeks to secure, while their placement suggests protection held across thought, feeling and material footing. This may be sensible stewardship: budgeting, preserving a hard-won position or setting a boundary. It can also show a grip so tight that nothing can circulate or develop. The city behind the figure hints at wider life and exchange, but the figure’s relation to the pentacles keeps attention close to possession and control. Ask whether the safeguards meet a real need and whether their cost is excessive.",
+          "ru": "Фигура на изображении Уэйта—Смит носит корону и сидит, прижимая один пентакль к груди; ещё один находится над головой, два — под ногами. На заднем плане виден город. Поза охватывает монеты и ограничивает движение — это наблюдаемые детали. Традиционно монеты связывают с ресурсами, статусом или тем, что человек стремится сохранить; их расположение может указывать на защиту в мыслях, чувствах и материальной опоре. Это бывает разумным управлением: бюджетом, сохранением достигнутого положения или границами. Но хватка может стать такой сильной, что ничто не движется и не развивается. Город напоминает о более широкой жизни и обмене, хотя фигура сосредоточена на владении и контроле. Спросите, отвечают ли меры реальной нужде и не слишком ли велика их цена.",
+          "uk": "Постать на зображенні Вейта—Сміт носить корону й сидить, притиснувши один пентакль до грудей; ще один розташований над головою, два — під ногами. На тлі видно місто. Поза охоплює монети й обмежує рух — це спостережувані деталі. Традиційно монети пов’язують із ресурсами, статусом чи тим, що людина прагне зберегти; їхнє розташування може вказувати на захист у думках, почуттях і матеріальній опорі. Це може бути розумним управлінням: бюджетом, збереженням здобутої позиції чи межами. Але хватка може стати такою міцною, що ніщо не рухається й не розвивається. Місто нагадує про ширше життя та обмін, хоча постать зосереджена на володінні й контролі. Запитайте, чи відповідають заходи реальній потребі та чи не завелика їхня ціна."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "careful stewardship",
+            "consistency",
+            "healthy boundaries"
+          ],
+          "ru": [
+            "бережное управление",
+            "последовательность",
+            "здоровые границы"
+          ],
+          "uk": [
+            "дбайливе управління",
+            "послідовність",
+            "здорові межі"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "possessiveness",
+            "fear of loss",
+            "stagnation through control"
+          ],
+          "ru": [
+            "собственничество",
+            "страх потери",
+            "застой из-за контроля"
+          ],
+          "uk": [
+            "власницькість",
+            "страх втрати",
+            "застій через контроль"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "release",
+            "insecurity",
+            "resource leakage",
+            "changing control"
+          ],
+          "ru": [
+            "освобождение",
+            "неуверенность",
+            "утечка ресурсов",
+            "пересмотр контроля"
+          ],
+          "uk": [
+            "звільнення",
+            "невпевненість",
+            "втрата ресурсів",
+            "перегляд контролю"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A relationship with possessions or security may be changing. This can mean loosening an excessive grip, but it can also reveal instability or poor protection; look at the actual context.",
+          "ru": "Отношение к вещам или безопасности может меняться. Это может означать ослабление чрезмерной хватки, но также выявить нестабильность или слабую защиту; учитывайте контекст.",
+          "uk": "Ставлення до речей чи безпеки може змінюватися. Це може означати послаблення надмірної хватки, але також виявити нестабільність чи слабкий захист; зважайте на контекст."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Four may describe a guarded posture beginning to soften: sharing, spending on necessary care or allowing a plan to change. In another situation, control slips because resources were not managed or insecurity drives reactive choices. It can also be continued possessiveness made visible by conflict. Reversal does not automatically promise generosity or loss. Check the facts: are essential needs protected, are resources leaking, and is withholding harming a relationship or project? Choose whether to release an unnecessary hold, repair the budget or establish a more realistic boundary.",
+          "ru": "Перевёрнутая Четвёрка может показывать, что закрытая позиция смягчается: человек готов делиться, тратить на необходимый уход или менять план. В другой ситуации контроль ослабевает из-за плохого управления ресурсами или реактивных решений на фоне неуверенности. Карта может также выявить собственничество через конфликт. Переворот не обещает ни щедрости, ни потери. Проверьте факты: защищены ли необходимые нужды, не утекают ли ресурсы и не вредит ли удерживание отношениям или проекту? Решите, что отпустить, какой бюджет восстановить или какую реалистичную границу установить.",
+          "uk": "Перевернута Четвірка може показувати, що закрита позиція пом’якшується: людина готова ділитися, витрачати на потрібний догляд чи змінювати план. В іншій ситуації контроль слабшає через погане управління ресурсами чи реактивні рішення на тлі невпевненості. Карта може також виявити власницькість через конфлікт. Перевернута позиція не обіцяє ні щедрості, ні втрати. Перевірте факти: чи захищені необхідні потреби, чи не витікають ресурси й чи не шкодить утримування стосункам або проєкту? Вирішіть, що відпустити, який бюджет відновити чи яку реалістичну межу встановити."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "willingness to share",
+            "realistic reassessment",
+            "flexibility about ownership"
+          ],
+          "ru": [
+            "готовность делиться",
+            "реалистичная переоценка",
+            "гибкость в отношении владения"
+          ],
+          "uk": [
+            "готовність ділитися",
+            "реалістична переоцінка",
+            "гнучкість щодо володіння"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "reactive spending",
+            "clinging despite harm",
+            "loss of necessary safeguards"
+          ],
+          "ru": [
+            "импульсивные траты",
+            "удерживание во вред себе",
+            "утрата нужной защиты"
+          ],
+          "uk": [
+            "імпульсивні витрати",
+            "чіпляння попри шкоду",
+            "втрата потрібного захисту"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "mixed"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A crowned seated figure holds one pentacle against the chest.",
+            "A second pentacle sits above the figure’s head and two are beneath the feet.",
+            "A town or city is visible behind the figure."
+          ],
+          "ru": [
+            "Сидящая фигура в короне прижимает один пентакль к груди.",
+            "Второй пентакль находится над головой, два лежат под ногами.",
+            "Позади виден город."
+          ],
+          "uk": [
+            "Постать у короні сидить і притискає один пентакль до грудей.",
+            "Другий пентакль розташований над головою, два лежать під ногами.",
+            "Позаду видно місто."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The coins’ placement can traditionally suggest guarding resources across personal, mental and material domains.",
+            "The enclosed posture contrasts with the city behind it and may suggest security that narrows exchange or movement."
+          ],
+          "ru": [
+            "Расположение монет традиционно связывают с охраной ресурсов в личной, умственной и материальной сферах.",
+            "Закрытая поза контрастирует с городом на заднем плане и может говорить о безопасности, ограничивающей обмен или движение."
+          ],
+          "uk": [
+            "Розташування монет традиційно пов’язують із захистом ресурсів в особистій, розумовій і матеріальній сферах.",
+            "Закрита поза контрастує з містом на тлі й може свідчити про безпеку, що обмежує обмін чи рух."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, the Four of Pentacles concerns the need for continuity and control when loss feels possible. Boundaries and financial discipline can restore agency, but fear may turn them into a closed system in which sharing, experimentation or intimacy feels unsafe. The card invites curiosity about the belief beneath the grip: what would loss mean, what is genuinely at risk, and what signs of safety already exist? A balanced response protects needs without making possession the only source of worth.",
+        "ru": "Психологически Четвёрка Пентаклей связана с потребностью в постоянстве и контроле, когда возможна потеря. Границы и финансовая дисциплина возвращают самостоятельность, но страх может создать закрытую систему, где делиться, пробовать новое или сближаться небезопасно. Карта предлагает исследовать убеждение за хваткой: что означала бы потеря, что действительно под угрозой и какие признаки безопасности уже есть? Равновесие защищает нужды, не делая владение единственным источником ценности.",
+        "uk": "Психологічно Четвірка Пентаклів пов’язана з потребою в неперервності й контролі, коли можлива втрата. Межі та фінансова дисципліна повертають самостійність, але страх може створити замкнену систему, де ділитися, експериментувати чи зближуватися небезпечно. Карта пропонує дослідити переконання за хваткою: що означала б втрата, що справді під загрозою і які ознаки безпеки вже є? Рівновага захищає потреби, не роблячи володіння єдиним джерелом цінності."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Protecting what you have built can be sensible: define what is enough, maintain sound limits and distinguish prudent care from fear-driven control. Stability is useful when it supports a life that can still move.",
+            "ru": "Защищать созданное разумно: определите достаточный уровень, поддерживайте здоровые границы и отличайте заботу от контроля из страха. Устойчивость полезна, если не мешает жить и меняться.",
+            "uk": "Захищати створене розумно: визначте достатній рівень, підтримуйте здорові межі й відрізняйте турботу від контролю зі страху. Стійкість корисна, якщо не заважає жити й змінюватися."
+          },
+          "reversed": {
+            "en": "Fear of loss may tighten into possessiveness, rigidity or refusal to share. Alternatively, insecurity may make it hard to keep a stable base. Examine what protection is actually needed and what it is costing.",
+            "ru": "Страх потери может перейти в собственничество, жёсткость или отказ делиться. Неуверенность также может мешать сохранить основу. Оцените, какая защита действительно нужна и какова её цена.",
+            "uk": "Страх втрати може перейти у власницькість, жорсткість чи відмову ділитися. Невпевненість також може заважати зберегти основу. Оцініть, який захист справді потрібен і якою є його ціна."
+          },
+          "reflection": {
+            "en": "What am I protecting, and what worthwhile change might this protection be preventing?",
+            "ru": "Что я защищаю и каким важным переменам эта защита может мешать?",
+            "uk": "Що я захищаю і яким важливим змінам цей захист може перешкоджати?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Clear boundaries around time, privacy or shared resources can create trust. Security becomes limiting if care turns into monitoring, ownership or withholding affection to control the bond.",
+            "ru": "Ясные границы времени, личного пространства или общих ресурсов укрепляют доверие. Безопасность ограничивает, когда забота превращается в контроль, собственничество или удерживание тепла.",
+            "uk": "Чіткі межі часу, особистого простору чи спільних ресурсів зміцнюють довіру. Безпека обмежує, коли турбота стає контролем, власницькістю чи утримуванням тепла."
+          },
+          "reversed": {
+            "en": "One or both people may cling to routines or possessions because change feels unsafe. Discuss what is genuinely shared, what belongs to each person and what flexibility is possible without coercion.",
+            "ru": "Один или оба партнёра могут держаться за привычки или вещи из страха перемен. Обсудите, что действительно общее, что принадлежит каждому и какая гибкость возможна без давления.",
+            "uk": "Один чи обоє партнерів можуть триматися за звички або речі через страх змін. Обговоріть, що справді спільне, що належить кожному та яка гнучкість можлива без примусу."
+          },
+          "reflection": {
+            "en": "Which boundary protects mutual trust, and which is being used to control?",
+            "ru": "Какая граница защищает взаимное доверие, а какая используется для контроля?",
+            "uk": "Яка межа захищає взаємну довіру, а яка використовується для контролю?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Maintain a reliable work base, protect time for focused delivery and manage tools or budgets carefully. Keep room for adaptation so stability does not become resistance to useful change.",
+            "ru": "Сохраняйте надёжную основу работы, защищайте время для сосредоточенного выполнения задач и бережно распоряжайтесь средствами. Оставляйте место переменам, чтобы устойчивость не стала сопротивлением.",
+            "uk": "Зберігайте надійну основу роботи, захищайте час для зосередженого виконання завдань і дбайливо розпоряджайтеся засобами. Залишайте місце змінам, щоб стійкість не стала опором."
+          },
+          "reversed": {
+            "en": "Job security, status or a familiar process may be guarded so tightly that new methods and collaboration are blocked. Check whether caution is protecting quality or simply preventing a necessary adjustment.",
+            "ru": "Статус, безопасность работы или знакомый процесс могут охраняться так ревностно, что новые методы и сотрудничество блокируются. Проверьте, защищает ли осторожность качество или мешает нужной корректировке.",
+            "uk": "Статус, безпека роботи чи знайомий процес можуть охоронятися так завзято, що нові методи й співпраця блокуються. Перевірте, чи обережність захищає якість, чи заважає потрібному коригуванню."
+          },
+          "reflection": {
+            "en": "What resource or boundary lets me do dependable work without closing off improvement?",
+            "ru": "Какой ресурс или граница помогут работать надёжно, не закрывая путь улучшениям?",
+            "uk": "Який ресурс чи межа допоможуть працювати надійно, не закриваючи шлях до вдосконалення?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Protect regular study time and consolidate what you have learned before adding more. A steady method can build confidence, especially when you can see the progress it preserves.",
+            "ru": "Защитите регулярное время для занятий и закрепите изученное, прежде чем добавлять новое. Последовательный метод укрепляет уверенность, особенно когда виден сохранённый прогресс.",
+            "uk": "Захистіть регулярний час для навчання й закріпіть вивчене, перш ніж додавати нове. Послідовний метод зміцнює впевненість, особливо коли видно збережений поступ."
+          },
+          "reversed": {
+            "en": "Fear of making mistakes may keep you inside familiar material, or guarding notes and credit may obstruct shared learning. Try a manageable challenge and exchange feedback without surrendering your work.",
+            "ru": "Страх ошибок может удерживать в знакомом материале, а охрана конспектов и заслуг — мешать совместному обучению. Возьмите посильный вызов и обменивайтесь отзывами, сохраняя авторство своей работы.",
+            "uk": "Страх помилок може утримувати у знайомому матеріалі, а охорона нотаток і заслуг — заважати спільному навчанню. Візьміть посильний виклик і обмінюйтеся відгуками, зберігаючи авторство своєї роботи."
+          },
+          "reflection": {
+            "en": "What knowledge should I consolidate, and where would a low-risk experiment help me grow?",
+            "ru": "Какие знания стоит закрепить и где малорискованный эксперимент поможет развиваться?",
+            "uk": "Які знання варто закріпити і де малоризикований експеримент допоможе розвиватися?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Budgeting, saving and protecting essential resources can provide a useful safety margin. Decide what security means in practical terms, and include maintenance, generosity and future needs in the plan.",
+            "ru": "Бюджет, накопления и защита необходимых ресурсов создают полезный запас. Определите безопасность практически, включив в план обслуживание, щедрость и будущие нужды.",
+            "uk": "Бюджет, заощадження й захист необхідних ресурсів створюють корисний запас. Визначте безпеку практично, врахувавши в плані обслуговування, щедрість і майбутні потреби."
+          },
+          "reversed": {
+            "en": "Anxiety can drive excessive hoarding or refusal to spend on necessary upkeep; instability may also reveal that current controls are insufficient. Review actual figures, obligations and priorities rather than relying on fear.",
+            "ru": "Тревога может вести к чрезмерному накоплению или отказу от нужного обслуживания; нестабильность также может показать слабость нынешнего контроля. Пересмотрите цифры, обязательства и приоритеты.",
+            "uk": "Тривога може вести до надмірного накопичення чи відмови від потрібного догляду; нестабільність також може виявити слабкість нинішнього контролю. Перегляньте цифри, зобов’язання та пріоритети."
+          },
+          "reflection": {
+            "en": "Which resources are essential to protect, and what spending is needed to maintain them?",
+            "ru": "Какие ресурсы важно сохранить и какие расходы нужны для их поддержания?",
+            "uk": "Які ресурси важливо зберегти і які витрати потрібні для їх підтримання?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Healthy self-respect includes boundaries and the ability to value what you have built. Let security support exploration rather than requiring every part of life to remain unchanged.",
+            "ru": "Здоровое самоуважение включает границы и умение ценить созданное. Пусть безопасность поддерживает исследование нового, а не требует неизменности во всём.",
+            "uk": "Здорова самоповага включає межі й уміння цінувати створене. Нехай безпека підтримує дослідження нового, а не вимагає незмінності в усьому."
+          },
+          "reversed": {
+            "en": "Identity may become tightly tied to possessions, status or being in control. Notice where fear of loss is shaping choices and practice letting go in a bounded, reversible way.",
+            "ru": "Самооценка может слишком зависеть от вещей, статуса или контроля. Заметьте, где решениями управляет страх потери, и попробуйте отпускать безопасно и постепенно.",
+            "uk": "Самооцінка може надто залежати від речей, статусу чи контролю. Помітьте, де рішеннями керує страх втрати, і спробуйте відпускати безпечно й поступово."
+          },
+          "reflection": {
+            "en": "What can I release a little without endangering what truly matters?",
+            "ru": "От чего я могу немного отказаться, не ставя под угрозу важное?",
+            "uk": "Від чого я можу трохи відмовитися, не наражаючи на небезпеку справді важливе?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Assess what must be protected, what is negotiable and what growth requires. Choose safeguards proportionate to the real risk, not every imagined possibility of loss.",
+            "ru": "Оцените, что нужно защитить, чем можно поступиться и что требуется для роста. Выбирайте меры соразмерно реальному риску, а не всем мыслимым угрозам.",
+            "uk": "Оцініть, що треба захистити, чим можна поступитися і що потрібно для зростання. Обирайте захист відповідно до реального ризику, а не всіх уявних загроз."
+          },
+          "reversed": {
+            "en": "Fear or attachment may keep a choice frozen, while weak safeguards may expose something important. Gather concrete information, define a limit and choose a small test before making an irreversible commitment.",
+            "ru": "Страх или привязанность могут заморозить выбор, а слабая защита — подвергнуть важное риску. Соберите факты, задайте предел и проверьте малый шаг до необратимого решения.",
+            "uk": "Страх чи прив’язаність можуть заморозити вибір, а слабкий захист — наражати важливе на ризик. Зберіть факти, визначте межу й перевірте невеликий крок до незворотного рішення."
+          },
+          "reflection": {
+            "en": "Which risk is real, what safeguard is sufficient, and what would I lose by waiting?",
+            "ru": "Какой риск реален, какой защиты достаточно и чем обойдётся ожидание?",
+            "uk": "Який ризик реальний, якого захисту досить і чого коштуватиме очікування?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Protect the practice rhythm and fundamentals that have produced reliable progress, while reserving time and energy for recovery. Use evidence before changing a strategy, but keep a small space for testing improvements.",
+            "ru": "Сохраняйте режим тренировок и основы, которые поддерживают прогресс, оставляя время и силы на отдых. Меняйте стратегию по данным, но оставьте место для проверки улучшений.",
+            "uk": "Зберігайте режим тренувань і основи, що підтримують поступ, залишаючи час і сили на відновлення. Змінюйте стратегію за даними, але залиште місце для перевірки покращень."
+          },
+          "reversed": {
+            "en": "Attachment to a reliable approach may turn into fear of experimentation; guarding rank or resources too tightly can stall learning. Try a controlled adjustment, review results and avoid risking everything at once.",
+            "ru": "Привязанность к надёжному подходу может стать страхом эксперимента; чрезмерная защита ранга или ресурсов останавливает обучение. Проверяйте изменения постепенно, не рискуя всем сразу.",
+            "uk": "Прив’язаність до надійного підходу може стати страхом експерименту; надмірний захист рангу чи ресурсів зупиняє навчання. Перевіряйте зміни поступово, не ризикуючи всім одразу."
+          },
+          "reflection": {
+            "en": "What progress should I preserve, and what low-risk change can I test next?",
+            "ru": "Какой прогресс важно сохранить и какое малорискованное изменение проверить?",
+            "uk": "Який поступ важливо зберегти і яку малоризиковану зміну перевірити?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-two",
+          "kind": "contrast",
+          "basis": {
+            "en": "The Two adapts resources among shifting demands; the Four concentrates on holding and protecting a stable base. Each asks whether the chosen balance serves real needs.",
+            "ru": "Двойка распределяет ресурсы между меняющимися задачами; Четвёрка сосредоточена на удержании и защите основы. Обе спрашивают, служит ли баланс реальным нуждам.",
+            "uk": "Двійка розподіляє ресурси між мінливими справами; Четвірка зосереджена на збереженні й захисті основи. Обидві запитують, чи служить баланс реальним потребам."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-six",
+          "kind": "contrast",
+          "basis": {
+            "en": "The Four emphasizes retaining resources and boundaries; the Six brings attention to exchange, giving and receiving. Together they ask what is fair to protect and what can circulate.",
+            "ru": "Четвёрка подчёркивает сохранение ресурсов и границы; Шестёрка — обмен, отдачу и получение. Вместе они задают вопрос, что справедливо сохранить, а что может обращаться.",
+            "uk": "Четвірка наголошує на збереженні ресурсів і межах; Шістка — на обміні, даванні й отриманні. Разом вони запитують, що справедливо зберегти, а що може циркулювати."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Prudence is not automatically greed, and sharing should not require abandoning essential boundaries.",
+          "Check whether control protects a real need or has become a barrier to growth, trust or necessary maintenance."
+        ],
+        "ru": [
+          "Бережливость не равна жадности, а щедрость не требует отказываться от необходимых границ.",
+          "Проверьте, защищает ли контроль реальную нужду или мешает росту, доверию и нужному уходу."
+        ],
+        "uk": [
+          "Ощадливість не дорівнює жадібності, а щедрість не вимагає відмови від необхідних меж.",
+          "Перевірте, чи захищає контроль реальну потребу, чи перешкоджає зростанню, довірі й потрібному догляду."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
