@@ -22989,6 +22989,375 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-page",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-page",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "page",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Page of Swords",
+        "ru": "Паж Мечей",
+        "uk": "Паж Мечів"
+      },
+      "archetype": {
+        "en": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "ru": "Внимательный ученик: любопытство собирает факты и задаёт точные вопросы, но вывод требует терпения.",
+        "uk": "Пильний учень: цікавість збирає факти й ставить влучні запитання, але висновок потребує терпіння."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "curiosity",
+            "observation",
+            "inquiry",
+            "mental agility"
+          ],
+          "ru": [
+            "любопытство",
+            "наблюдательность",
+            "исследование",
+            "подвижность ума"
+          ],
+          "uk": [
+            "цікавість",
+            "спостережливість",
+            "дослідження",
+            "жвавість розуму"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Stay mentally alert, gather information and question assumptions before acting or communicating.",
+          "ru": "Сохраняйте ясность ума, собирайте сведения и проверяйте предположения до действий и слов.",
+          "uk": "Зберігайте ясність розуму, збирайте відомості й перевіряйте припущення до дій і слів."
+        },
+        "detailedMeaning": {
+          "en": "A youthful figure stands on uneven ground with a sword held upright, body turned as if tracking movement beyond the frame; wind stirs the hair and clothes, and birds cross the clouded sky. The alert posture suggests readiness to notice and respond, not mastery already achieved. The Page favors investigation, learning, clear questions and quick mental adjustment. Yet vigilance can turn into suspicion, and speed into speaking before facts settle. Observe closely, verify sources, and remain willing to revise an early theory.",
+          "ru": "Юная фигура стоит на неровной земле с поднятым мечом; корпус развёрнут, словно она следит за движением за пределами сцены. Ветер треплет волосы и одежду, в облачном небе летят птицы. Поза выражает готовность замечать и отвечать, а не уже достигнутое мастерство. Паж связан с исследованием, учёбой, точными вопросами и быстрым умственным приспособлением. Но бдительность может стать подозрительностью, а скорость — поспешными словами. Наблюдайте внимательно, проверяйте источники и будьте готовы пересмотреть первую версию.",
+          "uk": "Юна постать стоїть на нерівній землі з піднятим мечем; корпус повернутий, наче вона стежить за рухом поза межами сцени. Вітер розвіває волосся й одяг, у хмарному небі летять птахи. Поза виражає готовність помічати й відповідати, а не вже здобуту майстерність. Паж пов’язаний із дослідженням, навчанням, точними запитаннями й швидким розумовим пристосуванням. Та пильність може стати підозрілістю, а швидкість — поспішними словами. Спостерігайте уважно, перевіряйте джерела й будьте готові переглянути першу версію."
+        },
+        "constructiveExpression": {
+          "en": "Ask a precise question, verify what you hear and give your conclusion time to mature.",
+          "ru": "Задайте точный вопрос, проверьте услышанное и дайте выводу созреть.",
+          "uk": "Поставте точне запитання, перевірте почуте й дайте висновку дозріти."
+        },
+        "strengths": {
+          "en": [
+            "curiosity",
+            "quick observation"
+          ],
+          "ru": [
+            "любознательность",
+            "быстрая наблюдательность"
+          ],
+          "uk": [
+            "допитливість",
+            "швидка спостережливість"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "premature conclusions",
+            "defensive communication"
+          ],
+          "ru": [
+            "преждевременные выводы",
+            "защитная манера общения"
+          ],
+          "uk": [
+            "передчасні висновки",
+            "захисна манера спілкування"
+          ]
+        },
+        "reflection": {
+          "en": "What evidence would confirm or change my first impression?",
+          "ru": "Какие факты подтвердят или изменят моё первое впечатление?",
+          "uk": "Які факти підтвердять чи змінять моє перше враження?"
+        },
+        "reversalMode": "distortion"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "gossip",
+            "scattered attention",
+            "defensiveness",
+            "unverified claims"
+          ],
+          "ru": [
+            "сплетни",
+            "рассеянность",
+            "защитность",
+            "непроверенные утверждения"
+          ],
+          "uk": [
+            "плітки",
+            "розпорошена увага",
+            "захисність",
+            "неперевірені твердження"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Information may be mishandled, attention scattered or questions used to provoke rather than understand.",
+          "ru": "Сведениями могут распоряжаться небрежно, внимание рассеяно, а вопросы задаются ради провокации.",
+          "uk": "Відомостями можуть розпоряджатися недбало, увага розпорошена, а запитання ставлять заради провокації."
+        },
+        "detailedMeaning": {
+          "en": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+          "ru": "Бдительность Пажа может превратиться в распространение слухов, слежку, спор ради остроумия или поспешное обнародование непроверенного вывода. И наоборот, тревога может заставить промолчать о важном вопросе или избегать учёбы после критики. Перевёрнутая карта предлагает аккуратнее обращаться с информацией: отделять наблюдение от догадки, беречь личные данные и открыто исправлять ошибки. Любопытство ценно, когда служит пониманию, а не вниманию или унижению другого.",
+          "uk": "Пильність Пажа може перетворитися на поширення чуток, стеження, суперечку заради дотепності чи поспішне оприлюднення неперевіреного висновку. Або тривога змушує промовчати про важливе запитання чи уникати навчання після критики. Перевернута карта радить уважніше поводитися з інформацією: відділяти спостереження від здогаду, берегти приватні дані й відкрито виправляти помилки. Цікавість цінна, коли служить розумінню, а не увазі чи приниженню іншого."
+        },
+        "constructiveExpression": {
+          "en": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+          "ru": "Остановитесь до распространения утверждения, проверьте источник и прямо обозначьте сомнение.",
+          "uk": "Зупиніться перед поширенням твердження, перевірте джерело й прямо позначте невпевненість."
+        },
+        "strengths": {
+          "en": [
+            "intellectual humility",
+            "careful listening"
+          ],
+          "ru": [
+            "интеллектуальная скромность",
+            "внимательное слушание"
+          ],
+          "uk": [
+            "інтелектуальна скромність",
+            "уважне слухання"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "misinformation",
+            "reactive speech"
+          ],
+          "ru": [
+            "дезинформация",
+            "реактивная речь"
+          ],
+          "uk": [
+            "дезінформація",
+            "реактивне мовлення"
+          ]
+        },
+        "reflection": {
+          "en": "Am I trying to understand, defend myself or provoke a reaction?",
+          "ru": "Я стремлюсь понять, защититься или вызвать реакцию?",
+          "uk": "Я прагну зрозуміти, захиститися чи викликати реакцію?"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+          ],
+          "ru": [
+            "Юная фигура стоит на неровной земле с поднятым мечом и оглядывается за пределы сцены; ветер треплет одежду, в облачном небе летят птицы."
+          ],
+          "uk": [
+            "Юна постать стоїть на нерівній землі з піднятим мечем і озирається поза межі сцени; вітер розвіває одяг, у хмарному небі летять птахи."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The raised blade and alert turn suggest readiness to think and respond; uneven ground and restless air caution that information may be unsettled and mastery still developing."
+          ],
+          "ru": [
+            "Поднятый клинок и внимательный поворот означают готовность мыслить и отвечать; неровная земля и ветер напоминают, что сведения нестабильны, а мастерство развивается."
+          ],
+          "uk": [
+            "Піднятий клинок і пильний поворот означають готовність мислити й відповідати; нерівна земля та вітер нагадують, що відомості нестабільні, а майстерність розвивається."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "ru": "Любопытство и бдительность помогают учиться, если человек способен пока не знать ответа. При неуверенности та же внимательность становится настороженностью, спором или поспешным выводом. Поддерживайте вопросы, проверку источников и исправление ошибок без стыда за неопытность.",
+        "uk": "Цікавість і пильність допомагають учитися, якщо людина здатна поки не знати відповіді. За невпевненості та сама уважність стає настороженістю, суперечкою чи поспішним висновком. Підтримуйте запитання, перевірку джерел і виправлення помилок без сорому за недосвідченість."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Observe carefully and gather facts before committing to an interpretation.",
+            "ru": "Наблюдайте внимательно и соберите факты до окончательного толкования.",
+            "uk": "Спостерігайте уважно й зберіть факти до остаточного тлумачення."
+          },
+          "reversed": {
+            "en": "A rumor or quick conclusion may be distorting the picture; verify before repeating it.",
+            "ru": "Слух или поспешный вывод искажает картину; проверьте, прежде чем повторять.",
+            "uk": "Чутка чи поспішний висновок спотворює картину; перевірте, перш ніж повторювати."
+          },
+          "reflection": {
+            "en": "What have I observed directly, and what have I inferred?",
+            "ru": "Что я наблюдал лично, а что лишь предположил?",
+            "uk": "Що я спостерігав особисто, а що лише припустив?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Curious questions can open understanding if they are asked with respect rather than cross-examination.",
+            "ru": "Любознательные вопросы углубят понимание, если это не допрос и не проверка на прочность.",
+            "uk": "Допитливі запитання поглиблять розуміння, якщо це не допит і не перевірка на міцність."
+          },
+          "reversed": {
+            "en": "Gossip, testing or monitoring can erode trust; speak directly and respect privacy.",
+            "ru": "Сплетни, проверки и слежка разрушают доверие; говорите прямо и уважайте личное пространство.",
+            "uk": "Плітки, перевірки й стеження руйнують довіру; говоріть прямо й поважайте приватність."
+          },
+          "reflection": {
+            "en": "Am I asking to understand, or to catch someone out?",
+            "ru": "Я спрашиваю, чтобы понять или уличить?",
+            "uk": "Я запитую, щоб зрозуміти чи викрити?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Investigate a new role or project, clarify expectations and keep useful notes.",
+            "ru": "Изучите новую должность или проект, уточните ожидания и фиксируйте важные сведения.",
+            "uk": "Дослідіть нову роль чи проєкт, уточніть очікування й занотовуйте важливе."
+          },
+          "reversed": {
+            "en": "Avoid forwarding unverified workplace claims; distinguish a question from an accusation.",
+            "ru": "Не распространяйте непроверенные рабочие слухи; отличайте вопрос от обвинения.",
+            "uk": "Не поширюйте неперевірені робочі чутки; відрізняйте запитання від звинувачення."
+          },
+          "reflection": {
+            "en": "Which detail should I verify with the person responsible?",
+            "ru": "Какую деталь следует уточнить у ответственного человека?",
+            "uk": "Яку деталь слід уточнити у відповідальної людини?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Ask foundational questions and compare sources; curiosity can accelerate learning when paired with method.",
+            "ru": "Задавайте базовые вопросы и сравнивайте источники; любопытству нужен метод.",
+            "uk": "Ставте базові запитання й порівнюйте джерела; цікавості потрібен метод."
+          },
+          "reversed": {
+            "en": "Scattered browsing may replace study; choose one reliable source and test what you learned.",
+            "ru": "Беспорядочный поиск подменяет учёбу; выберите надёжный источник и проверьте усвоенное.",
+            "uk": "Безладний пошук підміняє навчання; оберіть надійне джерело й перевірте засвоєне."
+          },
+          "reflection": {
+            "en": "What question would reveal the next gap in my understanding?",
+            "ru": "Какой вопрос выявит следующий пробел в понимании?",
+            "uk": "Яке запитання виявить наступну прогалину в розумінні?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Read terms closely and ask for missing information before agreeing to a purchase or contract.",
+            "ru": "Внимательно изучите условия и запросите недостающие сведения до покупки или договора.",
+            "uk": "Уважно прочитайте умови й запросіть відсутні відомості до покупки чи договору."
+          },
+          "reversed": {
+            "en": "A persuasive message may omit costs; verify the source and full terms before sharing or paying.",
+            "ru": "Убедительное предложение может скрывать расходы; проверьте источник и полные условия до оплаты.",
+            "uk": "Переконлива пропозиція може приховувати витрати; перевірте джерело й повні умови до оплати."
+          },
+          "reflection": {
+            "en": "What fee, condition or assumption have I not checked?",
+            "ru": "Какую комиссию, условие или предположение я не проверил?",
+            "uk": "Яку комісію, умову чи припущення я не перевірив?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Build a habit of questioning beliefs with curiosity instead of defensiveness.",
+            "ru": "Учитесь проверять убеждения с любопытством, а не в обороне.",
+            "uk": "Учіться перевіряти переконання з цікавістю, а не в обороні."
+          },
+          "reversed": {
+            "en": "Notice when constant vigilance exhausts you; choose where attention is genuinely useful.",
+            "ru": "Заметьте, когда постоянная настороженность истощает; выбирайте, куда направить внимание.",
+            "uk": "Помічайте, коли постійна настороженість виснажує; обирайте, куди спрямувати увагу."
+          },
+          "reflection": {
+            "en": "Which belief am I willing to examine without needing to win?",
+            "ru": "Какое убеждение я готов изучить без необходимости победить?",
+            "uk": "Яке переконання я готовий дослідити без потреби перемогти?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Gather relevant information and identify what remains unknown before selecting a path.",
+            "ru": "Соберите нужные сведения и отметьте неизвестное до выбора пути.",
+            "uk": "Зберіть потрібні відомості й позначте невідоме до вибору шляху."
+          },
+          "reversed": {
+            "en": "Do not let urgency or one striking detail substitute for a balanced review.",
+            "ru": "Не позволяйте срочности или одной яркой детали подменить взвешенный обзор.",
+            "uk": "Не дозволяйте терміновості чи одній яскравій деталі підмінити зважений огляд."
+          },
+          "reflection": {
+            "en": "What additional evidence would make this decision better grounded?",
+            "ru": "Какие дополнительные сведения укрепят это решение?",
+            "uk": "Які додаткові відомості краще обґрунтують це рішення?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Study opponents, review a replay, learn mechanics and test one strategy before changing everything.",
+            "ru": "Изучайте соперников, разбирайте повтор, осваивайте механику и проверяйте одну стратегию за раз.",
+            "uk": "Вивчайте суперників, розбирайте повтор, опановуйте механіки й перевіряйте одну стратегію за раз."
+          },
+          "reversed": {
+            "en": "Avoid impulsive plays and overconfidence from a small sample; gather match evidence and revise your hypothesis.",
+            "ru": "Не делайте импульсивных ходов и выводов по малой выборке; соберите данные матчей и пересмотрите гипотезу.",
+            "uk": "Уникайте імпульсивних дій і самовпевнених висновків із малої вибірки; зберіть дані матчів і перегляньте гіпотезу."
+          },
+          "reflection": {
+            "en": "What specific pattern can I observe and test in my next games?",
+            "ru": "Какую конкретную закономерность я могу наблюдать и проверить в следующих матчах?",
+            "uk": "Яку конкретну закономірність можу спостерігати й перевірити в наступних матчах?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-knight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Page gathers information and practices inquiry; the Knight turns thought into rapid action, which can advance a plan or outrun reflection.",
+            "ru": "Паж собирает сведения и учится исследовать; Рыцарь быстро действует, продвигая замысел или опережая размышление.",
+            "uk": "Паж збирає відомості й навчається досліджувати; Лицар швидко діє, просуваючи задум або випереджаючи обмірковування."
+          }
+        },
+        {
+          "targetCardId": "minor-swords-ace",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both prize clear thought: the Ace presents a sharp insight, while the Page develops the questioning and observation needed to reach and test it.",
+            "ru": "Обе карты ценят ясность: Туз даёт острую мысль, а Паж развивает вопросы и наблюдение, необходимые для её проверки.",
+            "uk": "Обидві карти цінують ясність: Туз дає гостру думку, а Паж розвиває запитання й спостереження, потрібні для її перевірки."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "ru": [
+          "Любопытство не даёт права вторгаться в частную жизнь, а впечатление не является доказательством. Проверяйте факты до обвинений и публикаций."
+        ],
+        "uk": [
+          "Цікавість не дає права втручатися в приватність, а враження не є доказом. Перевіряйте факти до звинувачень і поширення тверджень."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
