@@ -25299,6 +25299,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-three",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-three",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "three",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Three of Pentacles",
+        "ru": "Тройка Пентаклей",
+        "uk": "Трійка Пентаклів"
+      },
+      "archetype": {
+        "en": "The coordinated craft: a shared plan becomes durable through skill, cooperation and respect for each contributor’s expertise.",
+        "ru": "Согласованное мастерство: общий замысел становится прочным благодаря умению, сотрудничеству и уважению к знаниям каждого участника.",
+        "uk": "Узгоджена майстерність: спільний задум стає тривким завдяки вмінню, співпраці й повазі до знань кожного учасника."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "collaboration",
+            "craftsmanship",
+            "shared expertise",
+            "constructive feedback"
+          ],
+          "ru": [
+            "сотрудничество",
+            "мастерство",
+            "общая компетентность",
+            "полезная обратная связь"
+          ],
+          "uk": [
+            "співпраця",
+            "майстерність",
+            "спільна компетентність",
+            "конструктивний відгук"
+          ]
+        },
+        "coreMeaning": {
+          "en": "A plan can take shape through coordinated effort, practiced skill and respect for the people who know how to build it. Progress is made and reviewed together.",
+          "ru": "Замысел воплощается благодаря согласованным усилиям, отработанному навыку и уважению к тем, кто умеет его реализовать. Результат создаётся и проверяется совместно.",
+          "uk": "Задум утілюється завдяки узгодженим зусиллям, відпрацьованій навичці й повазі до тих, хто вміє його реалізувати. Результат створюють і перевіряють разом."
+        },
+        "detailedMeaning": {
+          "en": "Three figures stand in an architectural interior. A craftsperson works on the structure while two other figures attend to plans or discuss the work; three pentacles are incorporated into the carved architecture above them. These are visible features, not proof of the figures’ exact identities or intentions. Traditionally the scene is read as craft meeting design and shared purpose: the worker’s skill, the planners’ direction and the completed structure rely on one another. The card may indicate teamwork, apprenticeship, competent service or recognition of a well-made contribution. Its emphasis is not merely “being in a group,” but coordinating roles, standards and feedback so a sound plan can be implemented. Disregarded expertise, uneven effort or weak preparation can undermine the same undertaking.",
+          "ru": "В архитектурном интерьере стоят три фигуры. Мастер работает над сооружением, а две другие фигуры рассматривают планы или обсуждают работу; три пентакля встроены в резную архитектуру над ними. Это видимые детали, но они не доказывают точные личности или намерения персонажей. Традиционно сцену читают как соединение ремесла, замысла и общей цели: навык мастера, направление планировщиков и готовое сооружение зависят друг от друга. Карта может говорить о командной работе, ученичестве, компетентной услуге или признании качественного вклада. Речь не просто о «работе в группе», а о согласовании ролей, стандартов и обратной связи ради исполнения плана. Пренебрежение опытом, неравный труд или слабая подготовка могут помешать тому же делу.",
+          "uk": "В архітектурному інтер’єрі стоять три постаті. Майстер працює над спорудою, а дві інші постаті розглядають плани чи обговорюють роботу; три пентаклі вбудовані в різьблену архітектуру над ними. Це видимі деталі, але вони не доводять точних особистостей чи намірів персонажів. Традиційно сцену тлумачать як поєднання ремесла, задуму та спільної мети: навичка майстра, напрям планувальників і готова споруда залежать одне від одного. Карта може означати командну працю, учнівство, компетентну послугу чи визнання якісного внеску. Йдеться не просто про «роботу в групі», а про узгодження ролей, стандартів і відгуку для втілення плану. Зневага до досвіду, нерівна праця чи слабка підготовка можуть завадити цій справі."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "practical skill",
+            "cooperative planning",
+            "learning through feedback"
+          ],
+          "ru": [
+            "практический навык",
+            "совместное планирование",
+            "обучение через отзыв"
+          ],
+          "uk": [
+            "практична навичка",
+            "спільне планування",
+            "навчання через відгук"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "unequal contributions",
+            "unclear standards",
+            "disregard for expertise"
+          ],
+          "ru": [
+            "неравный вклад",
+            "неясные критерии",
+            "пренебрежение компетентностью"
+          ],
+          "uk": [
+            "нерівний внесок",
+            "нечіткі критерії",
+            "зневага до фаховості"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "not_applicable"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "poor coordination",
+            "uneven effort",
+            "weak preparation",
+            "unrecognized craft"
+          ],
+          "ru": [
+            "плохая координация",
+            "неравный вклад",
+            "слабая подготовка",
+            "непризнанное мастерство"
+          ],
+          "uk": [
+            "погана координація",
+            "нерівний внесок",
+            "слабка підготовка",
+            "невизнана майстерність"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Teamwork may be dysfunctional, preparation insufficient or skilled work overlooked. Clarify responsibilities and standards, then repair the process before judging the result.",
+          "ru": "Командная работа может быть нарушена, подготовка недостаточной, а мастерство — незамеченным. Уточните ответственность и критерии, затем исправьте процесс до оценки результата.",
+          "uk": "Командна робота може бути порушена, підготовка — недостатньою, а майстерність — непоміченою. Уточніть відповідальність і критерії, а тоді виправте процес до оцінки результату."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Three can show a project where participants work at cross-purposes, plans are incomplete or craft is not respected. A skilled person may receive little recognition, but the card can also ask whether preparation and communication made the contribution visible and usable. Sometimes feedback is absent; elsewhere it is delivered as status competition rather than a path to better work. Separate process faults from personal worth. Reconfirm the shared objective, document who owns each part, set a quality check and invite the relevant expertise. If the structure itself is weak, rebuild a manageable section before adding more effort.",
+          "ru": "Перевёрнутая Тройка может указывать на проект, где участники мешают друг другу, план неполон или мастерство не ценят. Умелый человек может остаться без признания, но карта также предлагает проверить, помогли ли подготовка и коммуникация сделать вклад заметным и применимым. Иногда обратной связи нет; иногда её используют как борьбу за статус, а не для улучшения работы. Отделите ошибки процесса от ценности человека. Подтвердите общую цель, закрепите ответственных за части работы, установите проверку качества и привлеките нужную компетентность. Если сама конструкция слаба, сначала укрепите посильный участок, а уже затем добавляйте усилия.",
+          "uk": "Перевернута Трійка може вказувати на проєкт, де учасники діють урозріз, план неповний або майстерність не цінують. Уміла людина може лишитися без визнання, але карта також пропонує перевірити, чи допомогли підготовка й комунікація зробити внесок помітним і корисним. Іноді відгуку немає; іноді його використовують як боротьбу за статус, а не для покращення роботи. Відокремте помилки процесу від цінності людини. Підтвердьте спільну мету, закріпіть відповідальних за частини роботи, встановіть перевірку якості й залучіть потрібну компетентність. Якщо сама конструкція слабка, спершу зміцніть посильну ділянку, а вже потім додавайте зусилля."
+        },
+        "constructiveExpression": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "strengths": {
+          "en": [
+            "openness to critique",
+            "recognition of invisible effort",
+            "clear role agreements"
+          ],
+          "ru": [
+            "готовность к критике",
+            "признание незаметного труда",
+            "ясные договорённости о ролях"
+          ],
+          "uk": [
+            "відкритість до критики",
+            "визнання непомітної праці",
+            "чіткі домовленості про ролі"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "blaming without diagnosis",
+            "resistance to feedback",
+            "performative teamwork"
+          ],
+          "ru": [
+            "обвинения без разбора",
+            "отказ от обратной связи",
+            "видимость командной работы"
+          ],
+          "uk": [
+            "звинувачення без аналізу",
+            "відмова від відгуку",
+            "імітація командної роботи"
+          ]
+        },
+        "reflection": {
+          "en": "en",
+          "ru": "ru",
+          "uk": "uk"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "Three figures appear within an architectural setting.",
+            "A craftsperson works on the structure while two others attend to plans or the work.",
+            "Three pentacles are incorporated into the carved architecture."
+          ],
+          "ru": [
+            "Три фигуры изображены в архитектурном интерьере.",
+            "Мастер работает над сооружением, а двое других заняты планами или обсуждением работы.",
+            "Три пентакля встроены в резную архитектуру."
+          ],
+          "uk": [
+            "Три постаті зображені в архітектурному інтер’єрі.",
+            "Майстер працює над спорудою, а двоє інших зосереджені на планах чи обговоренні роботи.",
+            "Три пентаклі вбудовані в різьблену архітектуру."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The scene can traditionally suggest that design, skilled labor and review cooperate in building something lasting.",
+            "The pentacles set into the structure link material value with completed craft; the picture alone does not specify the figures’ roles or contract."
+          ],
+          "ru": [
+            "Традиционно сцена говорит о взаимодействии замысла, мастерства и проверки при создании прочного результата.",
+            "Пентакли в архитектуре связывают материальную ценность с выполненным мастерством; изображение само не уточняет роли или договорённости фигур."
+          ],
+          "uk": [
+            "Традиційно сцена говорить про взаємодію задуму, майстерності й перевірки під час створення тривалого результату.",
+            "Пентаклі в архітектурі пов’язують матеріальну цінність із виконаною майстерністю; саме зображення не уточнює ролей чи домовленостей постатей."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Psychologically, this card recognizes the human need to make skill visible, receive useful feedback and belong to work with a shared purpose. Collaboration can expand what one person can build while teaching patience with different expertise. Its shadow includes outsourcing self-worth to praise, competing for credit or mistaking group presence for cooperation. Healthy mastery can accept review, acknowledge other contributors and take pride in quality without making status the measure of worth.",
+        "ru": "Психологически карта признаёт потребность видеть результаты мастерства, получать полезную обратную связь и участвовать в общем деле. Сотрудничество расширяет возможности и учит терпению к разным компетенциям. Теневая сторона — зависимость самооценки от похвалы, борьба за заслуги или путаница между присутствием в группе и сотрудничеством. Зрелое мастерство принимает проверку, признаёт вклад других и ценит качество без превращения статуса в меру собственной ценности.",
+        "uk": "Психологічно карта визнає потребу бачити результати майстерності, отримувати корисний відгук і брати участь у спільній справі. Співпраця розширює можливості та вчить терпіння до різних компетенцій. Тіньовий бік — залежність самооцінки від похвали, боротьба за заслуги чи плутанина між присутністю в групі та співпрацею. Зріла майстерність приймає перевірку, визнає внесок інших і цінує якість, не роблячи статус мірилом власної цінності."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A shared project can advance when each person brings a practiced skill, a clear role and respect for the plan. Competence is strengthened through coordination and constructive review.",
+            "ru": "Общее дело продвигается, когда каждый вносит отточенное умение, ясную роль и уважение к плану. Мастерство крепнет благодаря координации и полезной обратной связи.",
+            "uk": "Спільна справа просувається, коли кожен додає відпрацьоване вміння, чітку роль і повагу до плану. Майстерність зростає завдяки координації та конструктивному відгуку."
+          },
+          "reversed": {
+            "en": "Work may suffer from unclear roles, overlooked expertise or uneven contribution. Revisit the plan and quality standards; collaboration cannot compensate for missing preparation.",
+            "ru": "Работа может страдать из-за неясных ролей, игнорирования опыта или неравного вклада. Пересмотрите план и критерии качества: сотрудничество не заменит подготовку.",
+            "uk": "Робота може потерпати через нечіткі ролі, зневагу до досвіду чи нерівний внесок. Перегляньте план і критерії якості: співпраця не замінить підготовки."
+          },
+          "reflection": {
+            "en": "Who contributes what expertise, and how will we check the work together?",
+            "ru": "Кто какой опыт привносит и как мы вместе проверим результат?",
+            "uk": "Хто який досвід додає і як ми разом перевіримо результат?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A relationship benefits from shared effort on everyday plans, home tasks or a mutual goal. Recognize each person’s contribution and coordinate expectations rather than assuming agreement.",
+            "ru": "Отношения укрепляются благодаря совместным усилиям в быту, планах или общей цели. Замечайте вклад каждого и согласовывайте ожидания, а не считайте согласие само собой разумеющимся.",
+            "uk": "Стосунки міцнішають завдяки спільним зусиллям у побуті, планах чи спільній меті. Помічайте внесок кожного й узгоджуйте очікування, а не вважайте згоду очевидною."
+          },
+          "reversed": {
+            "en": "Unequal labor or criticism without listening can erode trust. Make responsibilities visible and agree on a fair standard together instead of ranking whose effort counts.",
+            "ru": "Неравный труд или критика без слушания подрывают доверие. Сделайте обязанности видимыми и вместе согласуйте справедливый стандарт, не соревнуясь, чей вклад важнее.",
+            "uk": "Нерівна праця чи критика без слухання підривають довіру. Зробіть обов’язки видимими й разом узгодьте справедливий стандарт, не змагаючись, чий внесок важливіший."
+          },
+          "reflection": {
+            "en": "What shared task would feel more balanced if the roles were explicit?",
+            "ru": "Какое общее дело стало бы справедливее при ясном распределении ролей?",
+            "uk": "Яка спільна справа стала б справедливішою за чіткого розподілу ролей?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A team, mentor or client can help turn a plan into a skilled deliverable. Clarify roles, milestones and review practices; recognition follows visible quality and reliable cooperation, not title alone.",
+            "ru": "Команда, наставник или заказчик помогают превратить план в качественный результат. Уточните роли, этапы и проверку; признание связано с видимым качеством и надёжным сотрудничеством, а не только с должностью.",
+            "uk": "Команда, наставник чи замовник допоможуть перетворити план на якісний результат. Уточніть ролі, етапи й перевірку; визнання пов’язане з помітною якістю та надійною співпрацею, а не лише з посадою."
+          },
+          "reversed": {
+            "en": "Conflicting instructions, poor coordination or undervaluing craft can leave work inconsistent. Ask for a single plan, document decisions and ensure expertise is heard before execution.",
+            "ru": "Противоречивые указания, слабая координация или недооценка мастерства приводят к непоследовательной работе. Согласуйте единый план, фиксируйте решения и выслушайте специалистов до начала.",
+            "uk": "Суперечливі вказівки, слабка координація чи недооцінка майстерності роблять роботу непослідовною. Узгодьте єдиний план, фіксуйте рішення й вислухайте фахівців до початку."
+          },
+          "reflection": {
+            "en": "What does each contributor own, and where is expert review needed?",
+            "ru": "За что отвечает каждый участник и где нужен экспертный разбор?",
+            "uk": "За що відповідає кожен учасник і де потрібна фахова перевірка?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Learning with skilled peers, an instructor or a mentor can turn theory into competent practice. Ask for specific feedback, repeat the technique and contribute your own perspective to the group.",
+            "ru": "Обучение с опытными сверстниками, преподавателем или наставником превращает теорию в навык. Просите конкретную обратную связь, повторяйте приём и делитесь своим взглядом с группой.",
+            "uk": "Навчання з досвідченими однолітками, викладачем чи наставником перетворює теорію на вміння. Просіть конкретний відгук, повторюйте прийом і додавайте власний погляд до роботи групи."
+          },
+          "reversed": {
+            "en": "Group work may hide unequal effort, unclear standards or reluctance to accept correction. Divide deliverables explicitly and use feedback to improve the work rather than defend status.",
+            "ru": "В групповой работе могут скрываться неравный вклад, неясные критерии или нежелание принимать исправления. Ясно разделите задачи и используйте отзыв для улучшения, а не защиты статуса.",
+            "uk": "У груповій роботі можуть ховатися нерівний внесок, нечіткі критерії чи небажання приймати виправлення. Чітко розподіліть завдання й використовуйте відгук для покращення, а не захисту статусу."
+          },
+          "reflection": {
+            "en": "What skill can I practice with feedback from someone more experienced?",
+            "ru": "Какой навык я могу отработать с обратной связью более опытного человека?",
+            "uk": "Яке вміння я можу відпрацювати з відгуком досвідченішої людини?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "A practical project may benefit from shared expertise, estimates and a clear division of costs. Review the plan and responsibilities before committing resources; collaboration alone does not guarantee value.",
+            "ru": "Практический проект может выиграть от общего опыта, смет и ясного разделения затрат. Проверьте план и ответственность до вложений: сотрудничество само по себе не гарантирует выгоды.",
+            "uk": "Практичний проєкт може виграти від спільного досвіду, кошторису й чіткого розподілу витрат. Перевірте план і відповідальність до вкладень: сама співпраця не гарантує цінності."
+          },
+          "reversed": {
+            "en": "Unclear ownership, incomplete estimates or uneven obligations can create costly conflict. Put contributions and terms in writing and obtain independent advice where needed.",
+            "ru": "Неясные права, неполные сметы или неравные обязательства приводят к затратным спорам. Зафиксируйте вклад и условия письменно, при необходимости обратитесь к независимому специалисту.",
+            "uk": "Нечіткі права, неповні кошториси чи нерівні зобов’язання спричиняють дорогі суперечки. Зафіксуйте внесок та умови письмово, за потреби зверніться до незалежного фахівця."
+          },
+          "reflection": {
+            "en": "Which costs, responsibilities and ownership terms need to be agreed before work begins?",
+            "ru": "Какие расходы, обязанности и права собственности нужно согласовать до начала работы?",
+            "uk": "Які витрати, обов’язки та права власності треба узгодити до початку роботи?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Developing a craft can be accelerated by practice, apprenticeship and useful critique. Treat expertise as something built over time and let reliable peers challenge weak parts of your method.",
+            "ru": "Мастерство развивается через практику, ученичество и полезную критику. Воспринимайте опыт как результат времени и позволяйте надёжным коллегам указывать на слабые места метода.",
+            "uk": "Майстерність розвивається через практику, учнівство й корисну критику. Сприймайте досвід як те, що зростає з часом, і дозвольте надійним колегам вказувати на слабкі місця методу."
+          },
+          "reversed": {
+            "en": "You may dismiss your own contribution, or cling to a familiar technique instead of learning. Seek specific feedback and distinguish a correctable flaw from a judgement of your worth.",
+            "ru": "Вы можете недооценивать собственный вклад или держаться за привычный приём вместо обучения. Просите конкретный отзыв и отличайте исправимую ошибку от оценки собственной ценности.",
+            "uk": "Ви можете недооцінювати власний внесок або триматися за звичний прийом замість навчання. Просіть конкретний відгук і відрізняйте виправну ваду від оцінки власної цінності."
+          },
+          "reflection": {
+            "en": "Whose feedback could help me improve one specific part of my craft?",
+            "ru": "Чей отзыв поможет мне улучшить конкретную часть мастерства?",
+            "uk": "Чий відгук допоможе мені покращити конкретну частину майстерності?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "For a complex choice, gather expertise, define success criteria and compare proposals against the shared plan. A good decision accounts for implementation and who will maintain the result.",
+            "ru": "Для сложного выбора привлеките компетентных людей, определите критерии успеха и сравните варианты с общим планом. Учитывайте исполнение и того, кто будет поддерживать результат.",
+            "uk": "Для складного вибору залучіть фахівців, визначте критерії успіху й порівняйте пропозиції зі спільним планом. Врахуйте виконання та того, хто підтримуватиме результат."
+          },
+          "reversed": {
+            "en": "Decisions may stall through competing expertise, missing preparation or disregard for people doing the work. Identify the unresolved question and invite the relevant practitioner before proceeding.",
+            "ru": "Решение может застопориться из-за споров экспертов, слабой подготовки или игнорирования исполнителей. Определите нерешённый вопрос и привлеките практика до продолжения.",
+            "uk": "Рішення може загальмувати через суперечки фахівців, брак підготовки чи зневагу до виконавців. Визначте невирішене питання й залучіть практика до продовження."
+          },
+          "reflection": {
+            "en": "Whose knowledge is missing, and how will we judge whether the plan works?",
+            "ru": "Чьих знаний не хватает и как мы поймём, что план сработал?",
+            "uk": "Чиїх знань бракує і як ми зрозуміємо, що план спрацював?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "In team gaming or a long project, combine roles, deliberate practice and honest replay review. Learn from experienced players while offering useful analysis yourself; coordinated effort can improve execution but cannot guarantee a rank or win.",
+            "ru": "В командной игре или долгом проекте сочетайте роли, целенаправленную практику и честный разбор повторов. Учитесь у опытных игроков и сами делитесь анализом; координация улучшает исполнение, но не гарантирует ранг или победу.",
+            "uk": "У командній грі чи довгому проєкті поєднуйте ролі, цілеспрямовану практику й чесний перегляд повторів. Учіться в досвідчених гравців і самі діліться аналізом; координація покращує виконання, але не гарантує рангу чи перемоги."
+          },
+          "reversed": {
+            "en": "A team may lack shared roles, constructive feedback or consistent practice; individual effort can be wasted if coordination is poor. Review one repeatable issue together and agree who will test each adjustment.",
+            "ru": "Команде могут недоставать распределения ролей, полезной обратной связи или постоянной практики; личные усилия теряются при плохой координации. Вместе разберите повторяющуюся ошибку и договоритесь, кто проверит изменение.",
+            "uk": "Команді може бракувати розподілу ролей, корисного відгуку чи сталої практики; особисті зусилля марнуються за поганої координації. Разом розберіть повторювану проблему й домовтеся, хто перевірить зміну."
+          },
+          "reflection": {
+            "en": "What can we learn from a replay together, and which role or skill should each person practice next?",
+            "ru": "Чему мы можем вместе научиться из повтора и какую роль или навык каждому стоит отработать?",
+            "uk": "Чого ми можемо разом навчитися з повтору і яку роль чи навичку кожному варто відпрацювати?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-ace",
+          "kind": "progression",
+          "basis": {
+            "en": "The Ace provides a tangible beginning; the Three shows the skill, planning and cooperation that can shape its potential into a completed undertaking.",
+            "ru": "Туз даёт конкретное начало; Тройка показывает навыки, планирование и сотрудничество, превращающие потенциал в завершённое дело.",
+            "uk": "Туз дає конкретний початок; Трійка показує навички, планування й співпрацю, що перетворюють потенціал на завершену справу."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-eight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Three coordinates craft with others and a shared design; the Eight deepens individual proficiency through repeated practice and attention to detail.",
+            "ru": "Тройка согласует мастерство с общим замыслом; Восьмёрка углубляет личное умение повторной практикой и вниманием к деталям.",
+            "uk": "Трійка узгоджує майстерність зі спільним задумом; Вісімка поглиблює особисте вміння повторною практикою й увагою до деталей."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Praise is useful feedback, not the only measure of competent work.",
+          "Teamwork requires clear contribution, communication and shared standards; a group is not automatically collaborative."
+        ],
+        "ru": [
+          "Похвала — полезная обратная связь, но не единственная мера качества.",
+          "Командная работа требует ясного вклада, общения и общих критериев; группа не обязательно сотрудничает."
+        ],
+        "uk": [
+          "Похвала — корисний відгук, але не єдина міра якості.",
+          "Командна робота потребує чіткого внеску, спілкування й спільних критеріїв; сама група ще не співпраця."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
