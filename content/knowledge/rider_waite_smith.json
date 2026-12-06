@@ -29232,6 +29232,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-queen",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-queen",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "queen",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Queen of Pentacles",
+        "ru": "Королева Пентаклей",
+        "uk": "Королева Пентаклів"
+      },
+      "archetype": {
+        "en": "The grounded nurturer: practical care, resourcefulness and comfort offered with healthy boundaries.",
+        "ru": "Заземлённая хранительница: практическая забота, находчивость и уют при здоровых границах.",
+        "uk": "Заземлена берегиня: практична турбота, винахідливість і затишок зі здоровими межами."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "practical care",
+            "resourcefulness",
+            "nurturing",
+            "embodied comfort"
+          ],
+          "ru": [
+            "практическая забота",
+            "находчивость",
+            "поддержка",
+            "телесный комфорт"
+          ],
+          "uk": [
+            "практична турбота",
+            "винахідливість",
+            "підтримка",
+            "тілесний комфорт"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Nourish what matters through practical attention, resourcefulness and respect for your own limits.",
+          "ru": "Поддерживайте важное практическим вниманием и находчивостью, уважая собственные пределы.",
+          "uk": "Підтримуйте важливе практичною увагою й винахідливістю, поважаючи власні межі."
+        },
+        "detailedMeaning": {
+          "en": "A crowned queen sits in a lush natural setting, holding a pentacle carefully in her lap. Flowers, leaves and a small rabbit near the lower edge enrich the scene; the throne is ornamented with natural forms. These visible details surround material attention with life and growth. In RWS tradition the Queen joins practical intelligence with nurturing care: she can make resources useful and comfort tangible. Her strength is not limitless service. Ask whether care is mutual, whether the body and home are tended, and whether the person providing support also receives it.",
+          "ru": "Королева в короне сидит среди пышной природы и бережно держит пентакль на коленях. Сцену украшают цветы, листья и небольшой кролик у нижнего края; трон оформлен природными мотивами. Эти детали соединяют материальную заботу с жизнью и ростом. В традиции RWS Королева сочетает практический ум с поддержкой: она умеет направлять ресурсы на ощутимое благополучие. Её сила не в бесконечном служении. Спросите, взаимна ли забота, получают ли внимание тело и дом и поддерживают ли самого заботящегося.",
+          "uk": "Королева в короні сидить серед пишної природи й дбайливо тримає пентакль на колінах. Сцену оздоблюють квіти, листя й невеликий кролик біля нижнього краю; трон прикрашений природними мотивами. Ці деталі поєднують матеріальну турботу з життям і зростанням. У традиції RWS Королева поєднує практичний розум із підтримкою: вона вміє спрямовувати ресурси на відчутний добробут. Її сила не в безмежному служінні. Запитайте, чи взаємна турбота, чи мають увагу тіло й дім і чи підтримують саму людину, яка піклується."
+        },
+        "constructiveExpression": {
+          "en": "Making care concrete while keeping resources, responsibility and rest in healthy balance.",
+          "ru": "Проявлять заботу на деле, сохраняя баланс ресурсов, ответственности и отдыха.",
+          "uk": "Виявляти турботу на практиці, зберігаючи баланс ресурсів, відповідальності й відпочинку."
+        },
+        "strengths": {
+          "en": [
+            "practical empathy",
+            "resourcefulness",
+            "reliability"
+          ],
+          "ru": [
+            "практичная эмпатия",
+            "находчивость",
+            "надёжность"
+          ],
+          "uk": [
+            "практична емпатія",
+            "винахідливість",
+            "надійність"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "overgiving",
+            "control through caretaking",
+            "neglecting self"
+          ],
+          "ru": [
+            "чрезмерная отдача",
+            "контроль через заботу",
+            "забвение себя"
+          ],
+          "uk": [
+            "надмірна віддача",
+            "контроль через турботу",
+            "забування про себе"
+          ]
+        },
+        "reflection": {
+          "en": "What care is useful now, and how can it remain mutual and sustainable?",
+          "ru": "Какая забота сейчас полезна и как сохранить её взаимной и посильной?",
+          "uk": "Яка турбота зараз корисна і як зберегти її взаємною та посильною?"
+        },
+        "reversalMode": "excess"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "overextension",
+            "material worry",
+            "smothering care",
+            "self-neglect"
+          ],
+          "ru": [
+            "перегрузка",
+            "тревога о достатке",
+            "удушающая забота",
+            "самозабвение"
+          ],
+          "uk": [
+            "перевантаження",
+            "тривога про достаток",
+            "надмірна опіка",
+            "нехтування собою"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Care can become depleted or controlling when limits, reciprocity and self-maintenance are neglected.",
+          "ru": "Забота истощает или становится контролирующей, если забыты границы, взаимность и собственные потребности.",
+          "uk": "Турбота виснажує чи стає контролюючою, коли забуто про межі, взаємність і власні потреби."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Queen may show overextension from caring for others, anxiety about providing enough or an urge to manage another person’s choices in the name of protection. She can also indicate disconnection from the body or practical surroundings. The remedy is not to stop caring, but to clarify consent and capacity: what can be shared, what must wait, and what support the caregiver needs. Material comfort should serve living people rather than become a standard they must constantly maintain.",
+          "ru": "Перевёрнутая Королева может означать истощение от заботы о других, тревогу о достатке или желание управлять чужими решениями под видом защиты. Она также может указывать на отрыв от тела и практических обстоятельств. Решение не в отказе от заботы, а в ясных границах согласия и сил: что можно разделить, что подождёт и какая поддержка нужна самому заботящемуся. Комфорт должен служить живым людям, а не становиться стандартом, который нужно постоянно поддерживать.",
+          "uk": "Перевернута Королева може означати виснаження через турботу про інших, тривогу про достаток чи бажання керувати чужими рішеннями під виглядом захисту. Вона також може вказувати на відрив від тіла й практичних обставин. Вихід не у відмові від турботи, а в ясних межах згоди й сил: що можна розділити, що зачекає і яка підтримка потрібна самій людині, що піклується. Комфорт має служити живим людям, а не бути стандартом, який треба постійно підтримувати."
+        },
+        "constructiveExpression": {
+          "en": "Restoring reciprocity, setting limits and tending to neglected physical or material needs.",
+          "ru": "Восстанавливать взаимность, устанавливать границы и уделять внимание забытым телесным и материальным потребностям.",
+          "uk": "Відновлювати взаємність, встановлювати межі й дбати про забуті тілесні та матеріальні потреби."
+        },
+        "strengths": {
+          "en": [
+            "noticing depletion",
+            "asking for shared responsibility",
+            "reconnecting with practical needs"
+          ],
+          "ru": [
+            "умение замечать истощение",
+            "просьба о разделении ответственности",
+            "возвращение к практическим нуждам"
+          ],
+          "uk": [
+            "уміння помічати виснаження",
+            "прохання про спільну відповідальність",
+            "повернення до практичних потреб"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "resentful giving",
+            "micromanagement",
+            "ignoring recovery"
+          ],
+          "ru": [
+            "отдача с обидой",
+            "микроменеджмент",
+            "игнорирование восстановления"
+          ],
+          "uk": [
+            "віддача з образою",
+            "надмірний контроль",
+            "ігнорування відновлення"
+          ]
+        },
+        "reflection": {
+          "en": "Where have I exceeded capacity, and what boundary or support would restore balance?",
+          "ru": "Где я превысил свои силы и какая граница или поддержка восстановит равновесие?",
+          "uk": "Де я перевищив свої сили і яка межа чи підтримка відновить рівновагу?"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A crowned queen sits holding a pentacle in her lap.",
+            "She is surrounded by foliage, flowers and a richly decorated throne.",
+            "A small rabbit appears near the lower edge of the scene."
+          ],
+          "ru": [
+            "Королева в короне сидит с пентаклем на коленях.",
+            "Её окружают листва, цветы и богато украшенный трон.",
+            "У нижнего края сцены виден небольшой кролик."
+          ],
+          "uk": [
+            "Королева в короні сидить із пентаклем на колінах.",
+            "Її оточують листя, квіти й оздоблений трон.",
+            "Біля нижнього краю сцени видно невеликого кролика."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The garden and living creatures traditionally connect material steadiness with fertility, care and responsiveness to nature.",
+            "The queen’s attentive hold on the coin suggests practical stewardship rather than abstract wealth alone."
+          ],
+          "ru": [
+            "Сад и животные традиционно связывают материальную устойчивость с плодородием, заботой и вниманием к природе.",
+            "Бережное отношение королевы к монете подчёркивает практическое управление, а не богатство само по себе."
+          ],
+          "uk": [
+            "Сад і тварини традиційно пов’язують матеріальну стійкість із родючістю, турботою й чутливістю до природи.",
+            "Уважне тримання монети підкреслює практичне господарювання, а не багатство саме по собі."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Queen represents care that engages with real conditions: time, food, shelter, energy and shared responsibility. This can make empathy tangible, yet habitual caregiving may hide personal needs or become a way to control uncertainty. A humane reading honours care while affirming that boundaries and receiving help are also forms of stewardship.",
+        "ru": "Королева олицетворяет заботу о реальных условиях: времени, питании, доме, силах и распределении обязанностей. Такая эмпатия практична, но привычка заботиться может скрывать собственные нужды или помогать контролировать неопределённость. Бережное толкование ценит заботу и признаёт границы и принятие помощи частью ответственности.",
+        "uk": "Королева уособлює турботу про реальні умови: час, їжу, оселю, сили й розподіл обов’язків. Така емпатія практична, але звичка піклуватися може приховувати власні потреби чи допомагати контролювати невизначеність. Дбайливе тлумачення цінує турботу й визнає межі та прийняття допомоги частиною відповідальності."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Practical care, resourcefulness and attention to everyday needs create a nourishing environment. Include your own needs in that care.",
+            "ru": "Практическая забота, находчивость и внимание к повседневным потребностям создают поддерживающую среду. Учитывайте и собственные нужды.",
+            "uk": "Практична турбота, винахідливість і увага до щоденних потреб створюють сприятливе середовище. Враховуйте й власні потреби."
+          },
+          "reversed": {
+            "en": "Care may become overextension, worry about material security or control disguised as help. Restore limits and shared responsibility.",
+            "ru": "Забота может превратиться в чрезмерную нагрузку, тревогу о достатке или контроль под видом помощи. Верните границы и общую ответственность.",
+            "uk": "Турбота може перетворитися на надмірне навантаження, тривогу про достаток чи контроль під виглядом допомоги. Відновіть межі й спільну відповідальність."
+          },
+          "reflection": {
+            "en": "What practical care is needed, and how can I provide it without abandoning myself?",
+            "ru": "Какая практическая забота нужна и как проявить её, не забывая о себе?",
+            "uk": "Яка практична турбота потрібна і як виявити її, не забуваючи про себе?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Affection may be shown by reliability, comfort and noticing small needs. Let care be mutual rather than silently keeping score.",
+            "ru": "Любовь проявляется через надёжность, уют и внимание к мелочам. Пусть забота будет взаимной, а не поводом вести молчаливый счёт.",
+            "uk": "Любов виявляється через надійність, затишок і увагу до дрібниць. Нехай турбота буде взаємною, а не приводом вести мовчазний рахунок."
+          },
+          "reversed": {
+            "en": "One partner may parent the other or give beyond capacity. Discuss needs plainly and divide domestic and emotional work.",
+            "ru": "Один партнёр может опекать другого или отдавать сверх своих сил. Обсудите потребности прямо и распределите бытовую и эмоциональную работу.",
+            "uk": "Один партнер може опікуватися іншим або віддавати понад сили. Обговоріть потреби прямо й розподіліть побутову та емоційну працю."
+          },
+          "reflection": {
+            "en": "Which daily act would feel caring to each of us, and is the work shared?",
+            "ru": "Какой повседневный поступ будет заботой для каждого и разделена ли эта работа?",
+            "uk": "Який щоденний вчинок буде турботою для кожного і чи розподілена ця праця?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A role involving practical judgment, people or resources can thrive through calm organization. Support others while valuing your expertise.",
+            "ru": "Работа с людьми, ресурсами и практическими решениями выигрывает от спокойной организации. Поддерживайте других и цените свой опыт.",
+            "uk": "Робота з людьми, ресурсами й практичними рішеннями виграє від спокійної організації. Підтримуйте інших і цінуйте власний досвід."
+          },
+          "reversed": {
+            "en": "Caregiving work may be undervalued or boundaries blurred. Clarify responsibilities, compensation and what support the team must provide.",
+            "ru": "Заботливый труд могут недооценивать, а границы — размываться. Проясните обязанности, оплату и поддержку со стороны команды.",
+            "uk": "Турботливу працю можуть недооцінювати, а межі — розмиватися. З’ясуйте обов’язки, оплату й підтримку з боку команди."
+          },
+          "reflection": {
+            "en": "What resource or responsibility am I managing, and is its value recognized?",
+            "ru": "Каким ресурсом или обязанностью я управляю и признаётся ли её ценность?",
+            "uk": "Яким ресурсом чи обов’язком я керую і чи визнають його цінність?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "A steady, sensory or hands-on approach may make learning stick. Build a supportive study environment with materials ready and realistic breaks.",
+            "ru": "Спокойный практический подход помогает усвоению. Создайте поддерживающую учебную среду с нужными материалами и реалистичными перерывами.",
+            "uk": "Спокійний практичний підхід допомагає засвоєнню. Створіть сприятливе навчальне середовище з потрібними матеріалами й реалістичними перервами."
+          },
+          "reversed": {
+            "en": "Helping everyone else study may displace your own work, or comfort may become avoidance. Protect a modest block for your learning.",
+            "ru": "Помощь всем вокруг может вытеснить собственную учёбу, а комфорт — стать избеганием. Выделите небольшое время для себя.",
+            "uk": "Допомога всім довкола може витіснити власне навчання, а комфорт — стати униканням. Виділіть невеликий час для себе."
+          },
+          "reflection": {
+            "en": "What environment helps me learn, and what boundary protects that time?",
+            "ru": "Какая среда помогает мне учиться и какая граница защитит это время?",
+            "uk": "Яке середовище допомагає мені навчатися і яка межа захистить цей час?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Careful budgeting, household planning and practical generosity support well-being. Plan for comfort without confusing nurturing with limitless spending.",
+            "ru": "Взвешенный бюджет, планирование быта и посильная щедрость поддерживают благополучие. Планируйте комфорт, не считая заботу безграничными тратами.",
+            "uk": "Зважений бюджет, планування побуту й посильна щедрість підтримують добробут. Плануйте комфорт, не вважаючи турботу безмежними витратами."
+          },
+          "reversed": {
+            "en": "Anxiety may drive excessive saving or spending to care for others. Review shared needs, reserves and limits using actual figures.",
+            "ru": "Тревога может вести к чрезмерным накоплениям или расходам на других. Оцените общие потребности, резерв и пределы по реальным цифрам.",
+            "uk": "Тривога може вести до надмірних заощаджень чи витрат на інших. Оцініть спільні потреби, резерв і межі за фактичними цифрами."
+          },
+          "reflection": {
+            "en": "What is genuinely needed for security and comfort, and what limit would protect both?",
+            "ru": "Что действительно нужно для безопасности и уюта и какой предел защитит и то и другое?",
+            "uk": "Що справді потрібно для безпеки й затишку та яка межа захистить обидва?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Ground yourself in bodily needs, rest, food and surroundings. Self-care can be practical maintenance, not a reward for productivity.",
+            "ru": "Опирайтесь на телесные потребности, отдых, питание и среду. Забота о себе — необходимое условие, а не награда за продуктивность.",
+            "uk": "Спирайтеся на тілесні потреби, відпочинок, харчування й середовище. Турбота про себе — необхідна умова, а не нагорода за продуктивність."
+          },
+          "reversed": {
+            "en": "You may be depleted by caretaking or judge yourself by domestic or material standards. Ask what care you can receive and what expectations to release.",
+            "ru": "Забота о других может истощать, а самооценка зависеть от быта или достатка. Подумайте, какую помощь можно принять и какие ожидания отпустить.",
+            "uk": "Турбота про інших може виснажувати, а самооцінка залежати від побуту чи достатку. Подумайте, яку допомогу можна прийняти й від яких очікувань відмовитися."
+          },
+          "reflection": {
+            "en": "What simple need have I postponed, and who could share the caring work?",
+            "ru": "Какую простую потребность я откладывал и кто мог бы разделить заботу?",
+            "uk": "Яку просту потребу я відкладав і хто міг би розділити турботу?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Choose what is sustainable in everyday life, not only attractive in theory. Consider upkeep, people affected and the resources available.",
+            "ru": "Выбирайте то, что устойчиво в быту, а не только привлекательно на словах. Учитывайте обслуживание, затронутых людей и ресурсы.",
+            "uk": "Оберіть те, що є сталим у повсякденні, а не лише привабливим у теорії. Врахуйте підтримку, людей і ресурси."
+          },
+          "reversed": {
+            "en": "A choice made to keep everyone comfortable may neglect your limits. State what you can offer and what must be shared or declined.",
+            "ru": "Решение ради всеобщего комфорта может игнорировать ваши пределы. Скажите, что вы можете предложить, а что нужно разделить или отклонить.",
+            "uk": "Рішення заради загального комфорту може ігнорувати ваші межі. Скажіть, що можете запропонувати, а що треба розділити чи відхилити."
+          },
+          "reflection": {
+            "en": "What choice nourishes the people involved without making one person carry everything?",
+            "ru": "Какой выбор поддержит участников, не возлагая всё на одного человека?",
+            "uk": "Який вибір підтримає учасників, не покладаючи все на одну людину?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A stable setup, regular meals, equipment care or supportive team habits can sustain performance. Build conditions that let skill develop.",
+            "ru": "Стабильная обстановка, питание, уход за снаряжением и поддержка команды помогают выступать устойчиво. Создайте условия для развития навыка.",
+            "uk": "Стабільне середовище, харчування, догляд за спорядженням і підтримка команди сприяють витривалості. Створіть умови для розвитку навички."
+          },
+          "reversed": {
+            "en": "The organizer or teammate may be carrying everyone’s logistics, or comfort may prevent needed practice. Share tasks and define one manageable goal.",
+            "ru": "Организатор или товарищ может нести всю бытовую нагрузку, а комфорт — мешать нужной практике. Разделите задачи и выберите посильную цель.",
+            "uk": "Організатор чи товариш може нести все побутове навантаження, а комфорт — заважати потрібній практиці. Розділіть завдання й оберіть посильну мету."
+          },
+          "reflection": {
+            "en": "What practical support would make practice sustainable for the whole team?",
+            "ru": "Какая практическая поддержка сделает подготовку устойчивой для всей команды?",
+            "uk": "Яка практична підтримка зробить підготовку сталою для всієї команди?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-queen",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "The Queen and Ten both attend to continuity and material care; the Queen focuses on immediate nurturing practice, while the Ten situates it in shared legacy.",
+            "ru": "Королева и Десятка заботятся о преемственности и материальном благополучии: Королева — о повседневной поддержке, Десятка — об общем наследии.",
+            "uk": "Королева й Десятка дбають про тяглість і матеріальний добробут: Королева — про щоденну підтримку, Десятка — про спільний спадок."
+          }
+        },
+        {
+          "targetCardId": "minor-cups-queen",
+          "kind": "complement",
+          "basis": {
+            "en": "The Queen of Pentacles makes care tangible through resources and routines; the Queen of Cups emphasizes emotional attunement and intuitive listening.",
+            "ru": "Королева Пентаклей проявляет заботу через ресурсы и быт; Королева Кубков — через эмоциональную чуткость и слушание.",
+            "uk": "Королева Пентаклів виявляє турботу через ресурси й побут; Королева Кубків — через емоційну чуйність і слухання."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not assume caregiving is always freely chosen or that women must provide it.",
+          "Avoid reducing the card to homemaking, wealth or a literal maternal figure."
+        ],
+        "ru": [
+          "Не считайте заботу всегда добровольной и не возлагайте её только на женщин.",
+          "Не сводите карту к быту, богатству или буквальному материнскому образу."
+        ],
+        "uk": [
+          "Не вважайте турботу завжди добровільною й не покладайте її лише на жінок.",
+          "Не зводьте карту до побуту, багатства чи буквального материнського образу."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
