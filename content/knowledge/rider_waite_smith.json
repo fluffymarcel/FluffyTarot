@@ -28053,6 +28053,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-ten",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-ten",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "ten",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Ten of Pentacles",
+        "ru": "Десятка Пентаклей",
+        "uk": "Десятка Пентаклів"
+      },
+      "archetype": {
+        "en": "The keeper of continuity: shared security, belonging and legacy shaped by choices across generations.",
+        "ru": "Хранитель преемственности: общая безопасность, принадлежность и наследие, формируемые выбором поколений.",
+        "uk": "Хранитель тяглості: спільна безпека, належність і спадок, сформовані вибором поколінь."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "legacy",
+            "family resources",
+            "continuity",
+            "belonging"
+          ],
+          "ru": [
+            "наследие",
+            "семейные ресурсы",
+            "преемственность",
+            "принадлежность"
+          ],
+          "uk": [
+            "спадок",
+            "родинні ресурси",
+            "тяглість",
+            "належність"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Durable security and shared prosperity can be built through family, community, stewardship and long-range commitments.",
+          "ru": "Долгосрочная безопасность и общий достаток могут создаваться семьёй, сообществом, ответственным управлением и планами на поколения.",
+          "uk": "Тривалу безпеку й спільний добробут можуть створювати родина, громада, відповідальне управління й плани на покоління."
+        },
+        "detailedMeaning": {
+          "en": "An older figure sits beneath an arch while a couple and child stand nearby; two dogs gather at the elder’s feet. Ten pentacles form a pattern across the arch and foreground. These visible generations and domestic details anchor the card in family, lineage and a shared material world. In RWS tradition it often signifies established security, inheritance, community roots and what endures beyond one person. The image can suggest belonging, but it does not prove that every family is safe or harmonious. Ask whose labour sustains the structure, who is welcomed, and whether the legacy reflects living values rather than status alone.",
+          "ru": "Пожилой человек сидит под аркой; рядом стоят пара и ребёнок, у ног старшего собрались две собаки. Десять пентаклей образуют узор на арке и переднем плане. Видимые поколения и домашние детали связывают карту с семьёй, родом и общим материальным миром. В традиции RWS она часто означает устойчивость, наследство, корни сообщества и то, что переживает отдельного человека. Изображение говорит о принадлежности, но не доказывает безопасность или гармонию каждой семьи. Спросите, чей труд поддерживает этот уклад, кого принимают и отражает ли наследие живые ценности, а не только статус.",
+          "uk": "Літня постать сидить під аркою; поруч стоять пара й дитина, біля ніг старшого зібралися два собаки. Десять пентаклів утворюють візерунок на арці й передньому плані. Видимі покоління та домашні деталі пов’язують карту з родиною, родом і спільним матеріальним світом. У традиції RWS вона часто означає стійкість, спадок, коріння громади й те, що переживає окрему людину. Зображення говорить про належність, але не доводить безпеки чи злагоди кожної родини. Запитайте, чия праця підтримує цей лад, кого приймають і чи відображає спадок живі цінності, а не лише статус."
+        },
+        "constructiveExpression": {
+          "en": "Stewarding resources and traditions so that security is shared, adaptable and meaningful.",
+          "ru": "Ответственно распоряжаться ресурсами и традициями, чтобы безопасность была общей и осмысленной.",
+          "uk": "Відповідально дбати про ресурси й традиції, щоб безпека була спільною та змістовною."
+        },
+        "strengths": {
+          "en": [
+            "long-term thinking",
+            "stewardship",
+            "community continuity"
+          ],
+          "ru": [
+            "долгосрочное мышление",
+            "ответственное управление",
+            "преемственность сообщества"
+          ],
+          "uk": [
+            "довгострокове мислення",
+            "відповідальне управління",
+            "тяглість громади"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "exclusion",
+            "rigid tradition",
+            "conflict over inheritance"
+          ],
+          "ru": [
+            "исключение",
+            "жёсткие традиции",
+            "споры о наследстве"
+          ],
+          "uk": [
+            "виключення",
+            "негнучкі традиції",
+            "суперечки щодо спадку"
+          ]
+        },
+        "reflection": {
+          "en": "What do I want to preserve, and how can its benefits be shared fairly?",
+          "ru": "Что я хочу сохранить и как справедливо разделить его пользу?",
+          "uk": "Що я хочу зберегти і як справедливо розділити його користь?"
+        },
+        "reversalMode": "mixed"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "family conflict",
+            "unstable foundations",
+            "exclusion",
+            "disrupted legacy"
+          ],
+          "ru": [
+            "семейный конфликт",
+            "шаткая основа",
+            "исключение",
+            "нарушенное наследие"
+          ],
+          "uk": [
+            "родинний конфлікт",
+            "нестійка основа",
+            "виключення",
+            "порушений спадок"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Shared security or belonging may be challenged by conflict, unequal access or structures that no longer serve the people within them.",
+          "ru": "Общей безопасности или принадлежности могут угрожать конфликт, неравный доступ или устаревший уклад.",
+          "uk": "Спільній безпеці чи належності можуть загрожувати конфлікт, нерівний доступ або застарілий лад."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Ten can point to family tension, disputes over resources, uncertain succession or pressure to preserve a reputation at personal cost. It may also describe a chosen family or institution building stability outside inherited structures. Do not assume betrayal or predict a legal outcome. Identify the actual issue—access, communication, ownership, values or boundaries—and seek appropriate practical advice where needed. A legacy can be revised; continuity does not require repeating every old arrangement.",
+          "ru": "Перевёрнутая Десятка может указывать на напряжение в семье, споры о ресурсах, неясную преемственность или давление сохранять репутацию ценой личного благополучия. Она также может описывать выбранную семью или организацию, создающую устойчивость вне унаследованных структур. Не предполагайте предательство и не предсказывайте юридический исход. Определите реальную проблему — доступ, общение, собственность, ценности или границы — и при необходимости получите практическую консультацию. Наследие можно пересмотреть; преемственность не требует повторять все старые правила.",
+          "uk": "Перевернута Десятка може вказувати на напруження в родині, суперечки щодо ресурсів, невизначене наступництво чи тиск зберігати репутацію ціною особистого добробуту. Вона також може описувати обрану родину або організацію, що створює стійкість поза успадкованими структурами. Не припускайте зради й не передбачайте юридичного результату. Визначте реальну проблему — доступ, спілкування, власність, цінності чи межі — і за потреби отримайте практичну пораду. Спадок можна переосмислити; тяглість не вимагає повторювати всі старі правила."
+        },
+        "constructiveExpression": {
+          "en": "Repairing shared foundations, clarifying agreements and choosing which traditions remain life-giving.",
+          "ru": "Восстанавливать общую основу, прояснять договорённости и выбирать поддерживающие традиции.",
+          "uk": "Відновлювати спільну основу, з’ясовувати домовленості й обирати традиції, що підтримують життя."
+        },
+        "strengths": {
+          "en": [
+            "naming structural problems",
+            "renegotiating roles",
+            "building chosen community"
+          ],
+          "ru": [
+            "умение обозначить системную проблему",
+            "пересмотр ролей",
+            "создание выбранного сообщества"
+          ],
+          "uk": [
+            "уміння назвати системну проблему",
+            "перегляд ролей",
+            "створення обраної спільноти"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "entrenched conflict",
+            "conditional belonging",
+            "fear of change"
+          ],
+          "ru": [
+            "укоренившийся конфликт",
+            "принадлежность с условиями",
+            "страх перемен"
+          ],
+          "uk": [
+            "вкорінений конфлікт",
+            "умовна належність",
+            "страх змін"
+          ]
+        },
+        "reflection": {
+          "en": "Which inherited rule or arrangement needs repair, and who should take part in that change?",
+          "ru": "Какое унаследованное правило или устройство требует пересмотра и кто должен участвовать?",
+          "uk": "Яке успадковане правило чи устрій потребує змін і хто має долучитися?"
+        },
+        "reversalMode": "distortion"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "An older seated person appears beneath a stone arch.",
+            "A couple and child stand within the same scene, with two dogs.",
+            "Ten pentacles are arranged across the arch and foreground."
+          ],
+          "ru": [
+            "Пожилой человек сидит под каменной аркой.",
+            "В той же сцене стоят пара и ребёнок, рядом две собаки.",
+            "Десять пентаклей расположены на арке и переднем плане."
+          ],
+          "uk": [
+            "Літня людина сидить під кам’яною аркою.",
+            "У тій самій сцені стоять пара й дитина, поруч два собаки.",
+            "Десять пентаклів розташовані на арці й передньому плані."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The multiple generations and domestic setting traditionally evoke lineage, shared life and continuity.",
+            "The arch frames a durable structure, while the distribution of figures invites questions about belonging and stewardship."
+          ],
+          "ru": [
+            "Несколько поколений и домашняя обстановка традиционно говорят о роде, общей жизни и преемственности.",
+            "Арка обрамляет устойчивую структуру, а расположение фигур заставляет задуматься о принадлежности и ответственности."
+          ],
+          "uk": [
+            "Кілька поколінь і домашнє середовище традиційно означають рід, спільне життя й тяглість.",
+            "Арка обрамлює стійку структуру, а розташування постатей спонукає думати про належність і відповідальність."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Ten brings identity into a network of family stories, community and material continuity. Belonging can be grounding, while inherited roles can constrain when they leave no room for consent or change. A careful reading distinguishes chosen commitment from pressure and recognizes that people may build meaningful legacy outside biological family or wealth.",
+        "ru": "Десятка связывает личность с семейными историями, сообществом и материальной преемственностью. Принадлежность может давать опору, но унаследованные роли ограничивают, если не оставляют места согласию и переменам. Взвешенное толкование различает добровольную ответственность и давление, признавая, что наследие создают не только кровная семья или богатство.",
+        "uk": "Десятка пов’язує особистість із родинними історіями, громадою й матеріальною тяглістю. Належність може бути опорою, але успадковані ролі обмежують, коли не залишають місця згоді та змінам. Зважене тлумачення розрізняє добровільну відповідальність і тиск та визнає, що спадок створюють не лише біологічна родина чи багатство."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Long-term stability, shared resources and a legacy built across generations or community. Ask whose values the structure serves.",
+            "ru": "Долгосрочная устойчивость, общие ресурсы и наследие поколений или сообщества. Важно понять, чьи ценности поддерживает этот уклад.",
+            "uk": "Довготривала стійкість, спільні ресурси й спадок поколінь або громади. Важливо з’ясувати, чиї цінності підтримує цей лад."
+          },
+          "reversed": {
+            "en": "Family structures, inheritance or security may be strained by conflict, exclusion or outdated expectations. Name the concrete point of instability.",
+            "ru": "Семейный уклад, наследство или безопасность могут страдать от конфликта, исключения или устаревших ожиданий. Назовите конкретный источник нестабильности.",
+            "uk": "Родинний лад, спадок чи безпека можуть потерпати через конфлікт, виключення або застарілі очікування. Назвіть конкретне джерело нестабільності."
+          },
+          "reflection": {
+            "en": "What kind of legacy is being built, and who is included in deciding its meaning?",
+            "ru": "Какое наследие создаётся и кто участвует в определении его смысла?",
+            "uk": "Який спадок створюється і хто бере участь у визначенні його змісту?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "A bond may be supported by family, shared home or plans for continuity. Celebrate belonging while making room for chosen family and individual needs.",
+            "ru": "Отношения могут опираться на семью, общий дом и планы на будущее. Цените принадлежность, оставляя место выбранной семье и личным потребностям.",
+            "uk": "Стосунки можуть спиратися на родину, спільний дім і плани на майбутнє. Цінуйте належність, залишаючи місце для обраної родини й особистих потреб."
+          },
+          "reversed": {
+            "en": "Relatives or traditions may impose expectations, or family resources may become a source of conflict. Set boundaries around involvement and money.",
+            "ru": "Родные или традиции могут навязывать ожидания, а семейные ресурсы — становиться причиной конфликта. Установите границы участия и денежных вопросов.",
+            "uk": "Рідні чи традиції можуть нав’язувати очікування, а родинні ресурси — ставати причиною конфлікту. Встановіть межі участі й фінансових питань."
+          },
+          "reflection": {
+            "en": "Which shared commitments nourish the relationship, and which feel inherited without consent?",
+            "ru": "Какие общие обязательства питают отношения, а какие будто унаследованы без согласия?",
+            "uk": "Які спільні зобов’язання живлять стосунки, а які ніби успадковані без згоди?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "An established organization, family enterprise or durable professional network may support continuity. Consider stewardship and how benefits are shared.",
+            "ru": "Сложившаяся организация, семейное дело или прочная сеть могут поддержать преемственность. Подумайте об управлении и распределении благ.",
+            "uk": "Устояна організація, родинна справа чи міцна мережа можуть підтримати тяглість. Подумайте про управління й розподіл благ."
+          },
+          "reversed": {
+            "en": "A legacy business or rigid institution may resist needed change, or succession may be unclear. Document roles, agreements and decision rights.",
+            "ru": "Семейное дело или жёсткая организация могут сопротивляться переменам, а преемственность — быть неясной. Зафиксируйте роли, договорённости и полномочия.",
+            "uk": "Родинна справа чи жорстка установа можуть опиратися змінам, а наступництво — бути незрозумілим. Зафіксуйте ролі, домовленості й повноваження."
+          },
+          "reflection": {
+            "en": "What must be preserved, and what needs to evolve for the work to remain viable?",
+            "ru": "Что важно сохранить и что нужно изменить, чтобы дело оставалось жизнеспособным?",
+            "uk": "Що важливо зберегти і що треба змінити, щоб справа залишалася життєздатною?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Knowledge, access or support may pass through family and community. Build durable foundations and share learning across generations.",
+            "ru": "Знания, возможности и поддержка могут передаваться через семью и сообщество. Создавайте прочную основу и делитесь опытом между поколениями.",
+            "uk": "Знання, можливості й підтримка можуть передаватися через родину та громаду. Створюйте міцну основу й діліться досвідом між поколіннями."
+          },
+          "reversed": {
+            "en": "Inherited expectations about study or achievement may not fit the learner. Clarify whose goals matter and identify accessible support.",
+            "ru": "Унаследованные ожидания об учёбе или успехе могут не подходить ученику. Проясните, чьи цели важны, и найдите доступную поддержку.",
+            "uk": "Успадковані очікування щодо навчання чи успіху можуть не підходити студентові. З’ясуйте, чиї цілі важливі, і знайдіть доступну підтримку."
+          },
+          "reflection": {
+            "en": "Which foundation am I building for myself, and what knowledge can I pass on?",
+            "ru": "Какую основу я создаю для себя и какими знаниями могу поделиться?",
+            "uk": "Яку основу я створюю для себе і якими знаннями можу поділитися?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Assets, savings or family resources may offer continuity when managed responsibly. Review ownership, obligations and access rather than assuming security.",
+            "ru": "Активы, накопления или семейные ресурсы могут дать устойчивость при ответственном управлении. Проверяйте права, обязательства и доступ, а не предполагайте безопасность.",
+            "uk": "Активи, заощадження чи родинні ресурси можуть дати стійкість за відповідального управління. Перевіряйте права, зобов’язання й доступ, а не припускайте безпеку."
+          },
+          "reversed": {
+            "en": "Inheritance disputes, debt, unclear ownership or unequal access can unsettle the family base. Seek qualified advice and written clarity for consequential matters.",
+            "ru": "Споры о наследстве, долги, неясная собственность или неравный доступ могут подорвать семейную опору. По важным вопросам ищите специалиста и письменную ясность.",
+            "uk": "Суперечки щодо спадку, борги, незрозуміла власність чи нерівний доступ можуть похитнути родинну основу. У важливих питаннях шукайте фахову пораду й письмову ясність."
+          },
+          "reflection": {
+            "en": "What is owned, shared or owed, and what documentation would clarify it?",
+            "ru": "Что принадлежит кому, чем делятся и что должны — и какие документы прояснят это?",
+            "uk": "Що кому належить, чим діляться і що винні — та які документи це прояснять?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "You can honour roots while choosing which traditions to carry forward. Stability may be created through care, not only inherited.",
+            "ru": "Можно чтить свои корни и выбирать, какие традиции продолжать. Устойчивость создаётся заботой, а не только наследуется.",
+            "uk": "Можна шанувати своє коріння й обирати, які традиції продовжувати. Стійкість створюється турботою, а не лише успадковується."
+          },
+          "reversed": {
+            "en": "A family story or success script may restrict identity. Examine what you value freely and what you follow to avoid disapproval.",
+            "ru": "Семейная история или сценарий успеха могут ограничивать личность. Различите собственные ценности и то, чему следуете из страха осуждения.",
+            "uk": "Родинна історія чи сценарій успіху можуть обмежувати особистість. Розрізніть власні цінності й те, чого дотримуєтеся через страх осуду."
+          },
+          "reflection": {
+            "en": "Which inheritance do I choose to keep, reshape or leave behind?",
+            "ru": "Какое наследие я выбираю сохранить, переосмыслить или оставить?",
+            "uk": "Який спадок я обираю зберегти, переосмислити чи залишити?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Look beyond immediate gain to durability, shared consequences and future maintainability. Include affected people in decisions that shape a common legacy.",
+            "ru": "Смотрите дальше ближайшей выгоды: оценивайте прочность, общие последствия и обслуживание в будущем. Вовлекайте тех, кого затронет общее решение.",
+            "uk": "Дивіться далі за найближчу вигоду: оцінюйте міцність, спільні наслідки й підтримку в майбутньому. Залучайте тих, кого зачепить спільне рішення."
+          },
+          "reversed": {
+            "en": "Tradition or family pressure may steer a choice away from your needs. Separate legal, financial and emotional questions before agreeing.",
+            "ru": "Традиции или давление семьи могут увести от собственных потребностей. Разделите юридические, финансовые и эмоциональные вопросы до согласия.",
+            "uk": "Традиції чи тиск родини можуть відвести від власних потреб. Розділіть юридичні, фінансові й емоційні питання до згоди."
+          },
+          "reflection": {
+            "en": "Who bears the consequences over time, and have they had a voice in the decision?",
+            "ru": "Кто будет нести последствия со временем и имел ли этот человек голос в решении?",
+            "uk": "Хто нестиме наслідки з часом і чи мав цей голос у рішенні?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A team, guild or long-running project can turn individual effort into shared continuity. Define values and preserve access for newcomers.",
+            "ru": "Команда, гильдия или долгий проект превращают личные усилия в общее наследие. Определите ценности и сохраняйте доступ для новичков.",
+            "uk": "Команда, гільдія чи тривалий проєкт перетворюють особисті зусилля на спільний спадок. Визначте цінності й зберігайте доступ для новачків."
+          },
+          "reversed": {
+            "en": "A ranking culture or group legacy may exclude people or make status the only measure. Review rules and support without promising results.",
+            "ru": "Культура рейтинга или групповое наследие могут исключать людей и превращать статус в единственную меру. Пересмотрите правила и поддержку без обещаний результата.",
+            "uk": "Культура рейтингу чи груповий спадок можуть виключати людей і робити статус єдиною міркою. Перегляньте правила й підтримку без обіцянок результату."
+          },
+          "reflection": {
+            "en": "What kind of group culture will remain after this season or competition ends?",
+            "ru": "Какая культура команды останется после завершения сезона или турнира?",
+            "uk": "Яка культура команди залишиться після завершення сезону чи змагання?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-nine",
+          "kind": "progression",
+          "basis": {
+            "en": "The Nine celebrates an individual life cultivated with care; the Ten extends attention to shared structures, generations and continuity beyond one person.",
+            "ru": "Девятка ценит индивидуальную жизнь, созданную заботой; Десятка переводит внимание на общие структуры, поколения и преемственность.",
+            "uk": "Дев’ятка цінує особисте життя, створене турботою; Десятка переносить увагу на спільні структури, покоління й тяглість."
+          }
+        },
+        {
+          "targetCardId": "major-04-the-emperor",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both can concern structure and continuity; the Emperor emphasizes authority and order, while the Ten situates stability in family and shared resources.",
+            "ru": "Обе карты связаны со структурой и преемственностью: Император подчёркивает власть и порядок, Десятка — семейные связи и общие ресурсы.",
+            "uk": "Обидві карти пов’язані зі структурою й тяглістю: Імператор підкреслює владу та порядок, Десятка — родинні зв’язки й спільні ресурси."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not assume every family structure is safe, inclusive or desirable.",
+          "Do not infer an inheritance, legal outcome or guaranteed prosperity from the card."
+        ],
+        "ru": [
+          "Не считайте каждую семейную структуру безопасной, инклюзивной или желанной.",
+          "Карта не позволяет предсказать наследство, юридический исход или гарантированный достаток."
+        ],
+        "uk": [
+          "Не вважайте кожен родинний устрій безпечним, інклюзивним чи бажаним.",
+          "Карта не дає підстав передбачати спадок, юридичний результат або гарантований добробут."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
