@@ -28839,6 +28839,399 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-pentacles-knight",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-pentacles-knight",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "rank": "knight",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Knight of Pentacles",
+        "ru": "Рыцарь Пентаклей",
+        "uk": "Лицар Пентаклів"
+      },
+      "archetype": {
+        "en": "The dependable steward: progress through patience, duty and care for practical details.",
+        "ru": "Надёжный хранитель: продвижение через терпение, долг и внимание к практическим деталям.",
+        "uk": "Надійний хранитель: поступ через терпіння, обов’язок і увагу до практичних деталей."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "reliability",
+            "patience",
+            "routine",
+            "responsibility"
+          ],
+          "ru": [
+            "надёжность",
+            "терпение",
+            "режим",
+            "ответственность"
+          ],
+          "uk": [
+            "надійність",
+            "терпіння",
+            "режим",
+            "відповідальність"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Slow, deliberate work and dependable follow-through create durable progress.",
+          "ru": "Медленная, обдуманная работа и надёжное выполнение создают устойчивый прогресс.",
+          "uk": "Повільна, обдумана праця й надійне виконання створюють сталий поступ."
+        },
+        "detailedMeaning": {
+          "en": "A mounted knight sits on a still, heavy horse in a cultivated landscape, holding a pentacle and looking toward it. Unlike the moving horses of other Knights, this one pauses. The planted fields suggest practical labour and care for what must grow. In RWS tradition the card values steadiness, reliability and duty: it can be the person who keeps a promise through routine rather than drama. Yet stillness can become rigidity. Ask whether the pace is appropriate, whether a method needs updating and whether responsibility is shared fairly.",
+          "ru": "Всадник сидит на неподвижной, крепкой лошади среди обработанного ландшафта, держа пентакль и глядя на него. В отличие от других Рыцарей, этот конь остановился. Возделанные поля говорят о практическом труде и заботе о том, что должно вырасти. В традиции RWS карта ценит последовательность, надёжность и долг: это человек, который сдерживает обещание через будничную работу, а не драму. Но неподвижность может стать негибкостью. Спросите, уместен ли темп, не пора ли обновить метод и справедливо ли разделена ответственность.",
+          "uk": "Вершник сидить на нерухомому, кремезному коні серед обробленого краєвиду, тримаючи пентакль і дивлячись на нього. На відміну від інших Лицарів, цей кінь зупинився. Оброблені поля говорять про практичну працю й турботу про те, що має вирости. У традиції RWS карта цінує послідовність, надійність і обов’язок: це людина, яка дотримується обіцянки буденною працею, а не драмою. Та нерухомість може стати негнучкістю. Запитайте, чи доречний темп, чи не час оновити метод і чи справедливо розподілена відповідальність."
+        },
+        "constructiveExpression": {
+          "en": "Following through steadily while remaining open to better methods and necessary rest.",
+          "ru": "Последовательно выполнять обязательства, оставаясь открытым к улучшению методов и отдыху.",
+          "uk": "Послідовно виконувати зобов’язання, залишаючись відкритим до кращих методів і відпочинку."
+        },
+        "strengths": {
+          "en": [
+            "dependability",
+            "practical judgment",
+            "persistence"
+          ],
+          "ru": [
+            "надёжность",
+            "практичность",
+            "настойчивость"
+          ],
+          "uk": [
+            "надійність",
+            "практичність",
+            "наполегливість"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "rigidity",
+            "stagnation",
+            "work without purpose"
+          ],
+          "ru": [
+            "негибкость",
+            "застой",
+            "работа без смысла"
+          ],
+          "uk": [
+            "негнучкість",
+            "застій",
+            "праця без сенсу"
+          ]
+        },
+        "reflection": {
+          "en": "What commitment can I honour consistently while still adapting to what I learn?",
+          "ru": "Какое обязательство я могу выполнять последовательно, учитывая новые сведения?",
+          "uk": "Яке зобов’язання я можу виконувати послідовно, враховуючи нові знання?"
+        },
+        "reversalMode": "excess"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "stagnation",
+            "procrastination",
+            "rigidity",
+            "overwork"
+          ],
+          "ru": [
+            "застой",
+            "откладывание",
+            "негибкость",
+            "переработка"
+          ],
+          "uk": [
+            "застій",
+            "зволікання",
+            "негнучкість",
+            "перевтома"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Carefulness may be masking delay or inflexible routine; effort needs a clearer purpose or a more workable pace.",
+          "ru": "Осторожность может скрывать промедление или негибкий режим; усилиям нужна ясная цель или более жизненный темп.",
+          "uk": "Обачність може приховувати зволікання чи негнучкий режим; зусиллям потрібна ясніша мета або реальніший темп."
+        },
+        "detailedMeaning": {
+          "en": "Reversed, the Knight can indicate being stuck in a routine, postponing action while waiting for perfect conditions, or working mechanically without a meaningful goal. In another context it can show stubbornness or resistance to a necessary update. It may also point to exhaustion from carrying too much responsibility. Identify whether the obstacle is avoidance, unrealistic workload or a system that needs repair. A small change in method, clear deadline or shared duty can restore momentum without discarding useful discipline.",
+          "ru": "Перевёрнутый Рыцарь может означать застревание в режиме, откладывание до идеальных условий или механическую работу без важной цели. В другом контексте он показывает упрямство или сопротивление нужным изменениям. Также карта может говорить об истощении от чрезмерной ответственности. Определите, что мешает: избегание, непосильная нагрузка или неисправная система. Небольшое изменение метода, ясный срок или разделение обязанностей вернут движение без отказа от полезной дисциплины.",
+          "uk": "Перевернутий Лицар може означати застрягання в режимі, відкладання до ідеальних умов або механічну працю без важливої мети. В іншому контексті він показує впертість чи опір потрібним змінам. Також карта може говорити про виснаження через надмірну відповідальність. Визначте перешкоду: уникання, непосильне навантаження чи систему, що потребує виправлення. Невелика зміна методу, чіткий строк або розподіл обов’язків повернуть рух без відмови від корисної дисципліни."
+        },
+        "constructiveExpression": {
+          "en": "Revising a stalled routine, dividing responsibilities and acting before certainty becomes an excuse.",
+          "ru": "Пересматривать застоявшийся режим, делить обязанности и действовать до превращения осторожности в оправдание.",
+          "uk": "Переглядати застійний режим, ділити обов’язки й діяти, доки обачність не стала виправданням."
+        },
+        "strengths": {
+          "en": [
+            "recognizing a bottleneck",
+            "building sustainable routines",
+            "sharing duties"
+          ],
+          "ru": [
+            "умение находить препятствие",
+            "создание устойчивого режима",
+            "разделение обязанностей"
+          ],
+          "uk": [
+            "уміння знаходити перешкоду",
+            "створення сталого режиму",
+            "розподіл обов’язків"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "inertia",
+            "rigid standards",
+            "neglecting recovery"
+          ],
+          "ru": [
+            "инертность",
+            "жёсткие стандарты",
+            "игнорирование восстановления"
+          ],
+          "uk": [
+            "інертність",
+            "жорсткі стандарти",
+            "ігнорування відновлення"
+          ]
+        },
+        "reflection": {
+          "en": "What am I waiting for, and what small action is possible before every condition is perfect?",
+          "ru": "Чего я жду и какое небольшое действие возможно до наступления идеальных условий?",
+          "uk": "Чого я чекаю і яка невелика дія можлива до настання ідеальних умов?"
+        },
+        "reversalMode": "excess"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A knight sits on a stationary horse.",
+            "He holds a pentacle and looks toward it.",
+            "Cultivated fields and a subdued landscape surround the pair."
+          ],
+          "ru": [
+            "Рыцарь сидит на стоящей лошади.",
+            "Он держит пентакль и смотрит на него.",
+            "Вокруг видны возделанные поля и спокойный пейзаж."
+          ],
+          "uk": [
+            "Лицар сидить на нерухомому коні.",
+            "Він тримає пентакль і дивиться на нього.",
+            "Навколо видно оброблені поля й спокійний краєвид."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The still horse and cultivated land traditionally suggest patience, practical labour and slow progress.",
+            "The knight’s attention to the coin emphasizes care for material duty; the image can also invite examination of inertia."
+          ],
+          "ru": [
+            "Неподвижный конь и обработанная земля традиционно означают терпение, практический труд и медленный прогресс.",
+            "Внимание рыцаря к монете подчёркивает заботу о материальном долге, но также позволяет задуматься об инертности."
+          ],
+          "uk": [
+            "Нерухомий кінь і оброблена земля традиційно означають терпіння, практичну працю й повільний поступ.",
+            "Увага лицаря до монети підкреслює турботу про матеріальний обов’язок, але також спонукає замислитися про інертність."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "The Knight reflects conscientiousness and the security of predictable effort. Those qualities can support trust, but a person may become fused with duty and feel guilty when resting or adapting. A psychologically sensitive reading asks whether consistency is chosen and sustainable, rather than assuming slowness is laziness or diligence is always healthy.",
+        "ru": "Рыцарь отражает добросовестность и опору на предсказуемые усилия. Это укрепляет доверие, но можно чрезмерно отождествиться с долгом и испытывать вину за отдых или перемены. Чуткое толкование спрашивает, выбрана ли последовательность и устойчива ли она, не считая медлительность ленью, а усердие — всегда здоровым.",
+        "uk": "Лицар відображає сумлінність і опору на передбачувані зусилля. Це зміцнює довіру, але можна надмірно ототожнитися з обов’язком і відчувати провину за відпочинок чи зміни. Дбайливе тлумачення запитує, чи обрана послідовність і чи є вона сталою, не вважаючи повільність лінощами, а старанність — завжди здоровою."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "Steady responsibility and patient follow-through can carry a practical task across the finish line. Reliability matters more than speed.",
+            "ru": "Последовательная ответственность и терпеливое выполнение помогают довести практическое дело до конца. Надёжность важнее скорости.",
+            "uk": "Послідовна відповідальність і терпляче виконання допомагають завершити практичну справу. Надійність важливіша за швидкість."
+          },
+          "reversed": {
+            "en": "Routine may have hardened into stagnation, or delay may be disguised as carefulness. Check whether the method still serves the goal.",
+            "ru": "Режим мог превратиться в застой, а промедление — маскироваться под осторожность. Проверьте, помогает ли прежний метод цели.",
+            "uk": "Режим міг перетворитися на застій, а зволікання — маскуватися під обачність. Перевірте, чи служить метод меті."
+          },
+          "reflection": {
+            "en": "What dependable next action can I complete, and what deserves a necessary adjustment?",
+            "ru": "Какой надёжный следующий шаг я могу завершить и что необходимо скорректировать?",
+            "uk": "Який надійний наступний крок я можу завершити і що потрібно скоригувати?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Commitment may show through consistent care, practical help and keeping promises. Make sure routine also leaves room for warmth and novelty.",
+            "ru": "Преданность проявляется через постоянную заботу, практическую помощь и выполнение обещаний. Оставляйте в привычном укладе место теплу и новизне.",
+            "uk": "Відданість виявляється через постійну турботу, практичну допомогу й дотримання обіцянок. Залишайте у звичному ладі місце для тепла й новизни."
+          },
+          "reversed": {
+            "en": "A bond may feel dutiful but emotionally unattended, or stubborn habits may block conversation. Name one change that would make care felt.",
+            "ru": "Отношения могут держаться на долге без эмоционального внимания, а упрямые привычки — мешать разговору. Назовите перемену, которая сделает заботу ощутимой.",
+            "uk": "Стосунки можуть триматися на обов’язку без емоційної уваги, а вперті звички — заважати розмові. Назвіть зміну, що зробить турботу відчутною."
+          },
+          "reflection": {
+            "en": "Which promise matters most now, and how can I keep it without becoming rigid?",
+            "ru": "Какое обещание сейчас важнее всего и как выполнить его, не становясь негибким?",
+            "uk": "Яка обіцянка зараз найважливіша і як дотримати її, не стаючи негнучким?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "Dependable execution, maintenance and patient progress can earn trust. Plan the workload carefully and communicate delays early.",
+            "ru": "Надёжное исполнение, обслуживание и терпеливый прогресс укрепляют доверие. Планируйте нагрузку и заранее сообщайте о задержках.",
+            "uk": "Надійне виконання, підтримка й терплячий поступ зміцнюють довіру. Плануйте навантаження й завчасно повідомляйте про затримки."
+          },
+          "reversed": {
+            "en": "Excessive routine may resist useful innovation, or perfectionism can slow delivery. Separate necessary standards from habit.",
+            "ru": "Чрезмерная рутина может мешать полезным переменам, а перфекционизм — задерживать результат. Отличайте необходимые стандарты от привычки.",
+            "uk": "Надмірна рутина може заважати корисним змінам, а перфекціонізм — затримувати результат. Відрізняйте потрібні стандарти від звички."
+          },
+          "reflection": {
+            "en": "What can be delivered reliably, and where would a simpler process improve the work?",
+            "ru": "Что можно выполнить надёжно и где более простой процесс улучшит работу?",
+            "uk": "Що можна виконати надійно і де простіший процес поліпшить роботу?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "A steady study schedule and completed assignments create durable understanding. Revisit foundations and practise consistently.",
+            "ru": "Регулярный график и завершённые задания формируют прочное понимание. Возвращайтесь к основам и занимайтесь систематически.",
+            "uk": "Регулярний графік і завершені завдання формують міцне розуміння. Повертайтеся до основ і навчайтеся послідовно."
+          },
+          "reversed": {
+            "en": "Study can become mechanical or be postponed under the cover of elaborate planning. Make the next session small, active and time-bound.",
+            "ru": "Учёба может стать механической или откладываться под видом сложного планирования. Сделайте следующее занятие коротким, активным и ограниченным по времени.",
+            "uk": "Навчання може стати механічним або відкладатися під виглядом складного планування. Зробіть наступне заняття коротким, активним і обмеженим у часі."
+          },
+          "reflection": {
+            "en": "What regular action will strengthen recall, and when will I check whether it works?",
+            "ru": "Какое регулярное действие укрепит память и когда я проверю его эффективность?",
+            "uk": "Яка регулярна дія зміцнить запам’ятовування і коли я перевірю її ефективність?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Budgeting, steady saving and reviewing obligations can protect stability. Prefer realistic plans over fast-return promises.",
+            "ru": "Бюджетирование, регулярные накопления и проверка обязательств поддерживают устойчивость. Реалистичный план надёжнее обещаний быстрой прибыли.",
+            "uk": "Бюджетування, регулярні заощадження й перевірка зобов’язань підтримують стійкість. Реалістичний план надійніший за обіцянки швидкого прибутку."
+          },
+          "reversed": {
+            "en": "Over-caution may prevent necessary spending, while neglecting routine bills can create avoidable trouble. Review facts and set reminders.",
+            "ru": "Чрезмерная осторожность может мешать нужным тратам, а забытые регулярные платежи — создавать проблемы. Проверьте цифры и настройте напоминания.",
+            "uk": "Надмірна обережність може заважати потрібним витратам, а забуті регулярні платежі — створювати проблеми. Перевірте дані й налаштуйте нагадування."
+          },
+          "reflection": {
+            "en": "Which recurring obligation needs attention, and what sustainable pace fits my resources?",
+            "ru": "Какое регулярное обязательство требует внимания и какой темп посилен моим ресурсам?",
+            "uk": "Яке регулярне зобов’язання потребує уваги і який темп відповідає моїм ресурсам?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Discipline is most useful when linked to a chosen value. Build consistency while allowing rest and adaptation.",
+            "ru": "Дисциплина полезна, когда связана с выбранной ценностью. Развивайте последовательность, оставляя место отдыху и адаптации.",
+            "uk": "Дисципліна корисна, коли пов’язана з обраною цінністю. Розвивайте послідовність, залишаючи місце для відпочинку й адаптації."
+          },
+          "reversed": {
+            "en": "You may equate worth with productivity or repeat a routine that no longer fits. Reconsider the purpose before demanding more effort.",
+            "ru": "Можно связать ценность с продуктивностью или повторять режим, который уже не подходит. Пересмотрите цель, прежде чем требовать от себя большего.",
+            "uk": "Можна пов’язати цінність із продуктивністю чи повторювати режим, що вже не підходить. Перегляньте мету, перш ніж вимагати від себе більшого."
+          },
+          "reflection": {
+            "en": "Which routine supports the person I want to become, and what can be released?",
+            "ru": "Какой режим поддерживает желаемое развитие и от чего можно отказаться?",
+            "uk": "Який режим підтримує бажаний розвиток і від чого можна відмовитися?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Choose a sustainable plan with clear duties, realistic timing and room for steady execution. Confirm practical details before committing.",
+            "ru": "Выберите устойчивый план с ясными обязанностями, реальными сроками и последовательным выполнением. До согласия проверьте детали.",
+            "uk": "Оберіть сталий план із чіткими обов’язками, реальними строками й послідовним виконанням. Перед згодою перевірте деталі."
+          },
+          "reversed": {
+            "en": "Do not let caution become refusal to adapt. If a plan is stalled, identify the specific bottleneck and revise it.",
+            "ru": "Не позволяйте осторожности превратиться в отказ от перемен. Если план застопорился, найдите конкретное узкое место и измените подход.",
+            "uk": "Не дозволяйте обережності перетворитися на відмову від змін. Якщо план зупинився, знайдіть конкретну перешкоду й змініть підхід."
+          },
+          "reflection": {
+            "en": "What part requires patience, and what part requires movement now?",
+            "ru": "В какой части нужна терпеливость, а в какой — действие уже сейчас?",
+            "uk": "У якій частині потрібне терпіння, а в якій — дія вже зараз?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "A repeatable practice schedule, preparation and review can support competitive growth. Protect recovery and track controllable actions, not rank alone.",
+            "ru": "Регулярная практика, подготовка и анализ поддерживают соревновательный рост. Берегите восстановление и отслеживайте управляемые действия, а не только рейтинг.",
+            "uk": "Регулярна практика, підготовка й аналіз підтримують змагальний розвиток. Бережіть відновлення й відстежуйте контрольовані дії, а не лише рейтинг."
+          },
+          "reversed": {
+            "en": "Grinding without breaks, repeating the same tactic or refusing feedback can lock in a plateau. Change one variable and observe.",
+            "ru": "Игра без отдыха, повторение одной тактики или отказ от обратной связи закрепляют плато. Измените один параметр и наблюдайте.",
+            "uk": "Гра без відпочинку, повторення однієї тактики чи відмова від відгуку закріплюють плато. Змініть один параметр і спостерігайте."
+          },
+          "reflection": {
+            "en": "What controllable habit will I sustain, and what result will tell me to adjust it?",
+            "ru": "Какую управляемую привычку я сохраню и какой результат подскажет изменить её?",
+            "uk": "Яку контрольовану звичку я підтримуватиму і який результат підкаже змінити її?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-pentacles-page",
+          "kind": "progression",
+          "basis": {
+            "en": "The Page approaches a practical opening as a learner; the Knight sustains the work through routine and accountable follow-through.",
+            "ru": "Паж встречает практическую возможность как ученик; Рыцарь поддерживает труд режимом и ответственностью.",
+            "uk": "Паж зустрічає практичну можливість як учень; Лицар підтримує працю режимом і відповідальним виконанням."
+          }
+        },
+        {
+          "targetCardId": "minor-pentacles-eight",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both value applied skill; the Eight focuses on deliberate craft practice, while the Knight emphasizes dependable duty and pace.",
+            "ru": "Обе карты ценят практический навык: Восьмёрка сосредоточена на ремесленной практике, Рыцарь — на надёжном долге и темпе.",
+            "uk": "Обидві карти цінують практичну навичку: Вісімка зосереджена на ремісничій практиці, Лицар — на надійному обов’язку й темпі."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "Do not equate busyness with virtue or imply a guaranteed professional outcome.",
+          "Consider burnout and unequal burdens when interpreting duty."
+        ],
+        "ru": [
+          "Не приравнивайте занятость к добродетели и не обещайте карьерный результат.",
+          "При толковании долга учитывайте истощение и неравную нагрузку."
+        ],
+        "uk": [
+          "Не прирівнюйте зайнятість до чесноти й не обіцяйте професійний результат.",
+          "Тлумачачи обов’язок, зважайте на виснаження й нерівне навантаження."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }

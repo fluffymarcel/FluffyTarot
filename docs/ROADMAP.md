@@ -35,7 +35,7 @@ Check marks mean the code or documentation is present; they do not imply an unru
 ## Phase 2 — Interpretation Engine: IN PROGRESS
 
 - [x] Define tradition-scoped knowledge schemas, provenance records, glossary, and a Rust validation boundary (catalog content remains outstanding).
-- [ ] Author and validate all 78 complete Rider-Waite-Smith records in EN/RU/UK, including both orientations and all required context lenses; 75/78 records authored, not yet a complete catalog.
+- [ ] Author and validate all 78 complete Rider-Waite-Smith records in EN/RU/UK, including both orientations and all required context lenses; 76/78 records authored, not yet a complete catalog.
 - [ ] Complete focused catalog tests; partial Rust validator tests for 78-card completeness, locale rejection, source and relation reference rejection, duplicate records, and serialization are authored but not executed. Coverage remains incomplete until the knowledge dataset exists.
 - [ ] Add open-ended question analysis, material clarification, position/orientation context, spread synthesis, and practical advice.
 
