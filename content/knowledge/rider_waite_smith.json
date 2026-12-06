@@ -22251,6 +22251,375 @@
         "ru": "not_native_reviewed",
         "uk": "not_native_reviewed"
       }
+    },
+    {
+      "recordId": "rider_waite_smith:minor-swords-nine",
+      "recordVersion": 1,
+      "traditionId": "rider_waite_smith",
+      "cardId": "minor-swords-nine",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": "nine",
+      "sources": [
+        "waite-pictorial-key-1910",
+        "waite-smith-illustrated-edition-commons"
+      ],
+      "interpretationOrigin": "furry_arcana_original",
+      "identity": {
+        "en": "Nine of Swords",
+        "ru": "Девятка Мечей",
+        "uk": "Дев’ятка Мечів"
+      },
+      "archetype": {
+        "en": "The wakeful mind: fear, regret and imagined outcomes demand care, perspective and, when needed, support beyond oneself.",
+        "ru": "Бодрствующий разум: страх, сожаление и воображаемые исходы требуют заботы, перспективы и, при необходимости, внешней поддержки.",
+        "uk": "Невтомний розум: страх, жаль і уявні наслідки потребують турботи, перспективи й, за потреби, зовнішньої підтримки."
+      },
+      "upright": {
+        "keywords": {
+          "en": [
+            "anxiety",
+            "nightmare",
+            "regret",
+            "mental pressure"
+          ],
+          "ru": [
+            "тревога",
+            "кошмар",
+            "сожаление",
+            "умственное напряжение"
+          ],
+          "uk": [
+            "тривога",
+            "кошмар",
+            "жаль",
+            "розумова напруга"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Distressing thoughts or fear press heavily; separate what is happening from what worry predicts, and seek support rather than carrying it alone.",
+          "ru": "Тяжёлые мысли и страх давят; отделите происходящее от пугающего прогноза и ищите поддержку, а не несите всё в одиночку.",
+          "uk": "Тяжкі думки й страх тиснуть; відділіть те, що відбувається, від тривожного прогнозу й шукайте підтримки, а не несіть усе самотужки."
+        },
+        "detailedMeaning": {
+          "en": "A figure sits upright in bed with face in hands; nine swords line the dark wall above, while the quilt bears a rose pattern and small astrological emblems. The image gives private anguish a stark setting: thoughts recur when the body should rest, and regret or fear may feel larger in isolation. It does not prove that the feared event will happen, nor that the problem is imaginary. Identify immediate facts, distinguish responsibility from self-punishment, and tell a trusted person what is weighing on you. Persistent or severe distress deserves support beyond a reading.",
+          "ru": "Фигура сидит на кровати, закрыв лицо руками; девять мечей выстроены на тёмной стене, на покрывале видны розы и небольшие астрологические знаки. Образ показывает мучительное одиночное переживание: мысли возвращаются, когда телу нужен отдых, а сожаление или страх растут в изоляции. Карта не доказывает, что пугающее событие произойдёт, и не означает, что проблема выдумана. Проверьте факты, отличите ответственность от самонаказания и расскажите надёжному человеку о своей тяжести. Длительное или сильное страдание требует поддержки помимо расклада.",
+          "uk": "Постать сидить на ліжку, закривши обличчя руками; дев’ять мечів вишикувані на темній стіні, на покривалі видно троянди й невеликі астрологічні знаки. Образ показує болісне переживання на самоті: думки повертаються, коли тілу потрібен відпочинок, а жаль чи страх зростають в ізоляції. Карта не доводить, що страшна подія станеться, і не означає, що проблема вигадана. Перевірте факти, відділіть відповідальність від самопокарання й розкажіть надійній людині про свій тягар. Тривале чи сильне страждання потребує підтримки поза розкладом."
+        },
+        "constructiveExpression": {
+          "en": "Bring the worry into words, check one concrete fact and ask for the kind of support you need tonight.",
+          "ru": "Назовите тревогу, проверьте один конкретный факт и попросите именно ту поддержку, которая нужна сейчас.",
+          "uk": "Назвіть тривогу, перевірте один конкретний факт і попросіть саме ту підтримку, яка потрібна тепер."
+        },
+        "strengths": {
+          "en": [
+            "willingness to face distress",
+            "capacity for honest reflection"
+          ],
+          "ru": [
+            "готовность признать страдание",
+            "способность к честной рефлексии"
+          ],
+          "uk": [
+            "готовність визнати страждання",
+            "здатність до чесної рефлексії"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "catastrophic rumination",
+            "shame and isolation"
+          ],
+          "ru": [
+            "катастрофическое прокручивание мыслей",
+            "стыд и изоляция"
+          ],
+          "uk": [
+            "катастрофічне прокручування думок",
+            "сором та ізоляція"
+          ]
+        },
+        "reflection": {
+          "en": "What is known right now, what am I imagining, and who can sit with me in this?",
+          "ru": "Что известно сейчас, что я воображаю и кто может побыть рядом?",
+          "uk": "Що відомо тепер, що я уявляю і хто може побути поруч?"
+        },
+        "reversalMode": "internalization"
+      },
+      "reversed": {
+        "keywords": {
+          "en": [
+            "sharing the burden",
+            "perspective",
+            "gradual release",
+            "deepening distress"
+          ],
+          "ru": [
+            "разделение тяжести",
+            "перспектива",
+            "постепенное освобождение",
+            "усиление страдания"
+          ],
+          "uk": [
+            "розділення тягаря",
+            "перспектива",
+            "поступове полегшення",
+            "посилення страждання"
+          ]
+        },
+        "coreMeaning": {
+          "en": "Worry may begin to loosen when spoken and examined, or distress may intensify if it remains hidden and unsupported.",
+          "ru": "Тревога может ослабнуть, если её проговорить и проверить, или усилиться, если скрывать её без поддержки.",
+          "uk": "Тривога може послабшати, якщо її проговорити й перевірити, або посилитися, якщо приховувати її без підтримки."
+        },
+        "detailedMeaning": {
+          "en": "Reversal can mark the first night of better perspective: a fear is shared, a specific concern is addressed or the person recognizes that a thought is not a forecast. It may instead show shame deepening, sleep and concentration worsening, or pressure to appear fine. Do not equate silence with recovery. Choose one safe confidant or qualified source of help, address practical causes where possible and allow progress to be uneven. If immediate safety is at risk, seek urgent local support.",
+          "ru": "Перевёрнутая карта может обозначить первую ночь с большей перспективой: страх высказан, конкретная проблема решается или человек замечает, что мысль — не предсказание. Но она может говорить и об усилении стыда, ухудшении сна и концентрации или давлении выглядеть благополучно. Молчание не равно восстановлению. Найдите безопасного собеседника или компетентную помощь, решайте практические причины и допускайте неровный прогресс. При непосредственной угрозе безопасности обратитесь за срочной местной помощью.",
+          "uk": "Перевернута карта може означати першу ніч із більшою перспективою: страх висловлено, конкретну проблему розв’язують або людина помічає, що думка — не передбачення. Та вона може говорити й про посилення сорому, погіршення сну та уваги або тиск удавати благополуччя. Мовчання не дорівнює відновленню. Знайдіть безпечного співрозмовника чи фахову допомогу, розв’язуйте практичні причини й допускайте нерівний поступ. За безпосередньої загрози безпеці зверніться по невідкладну місцеву допомогу."
+        },
+        "constructiveExpression": {
+          "en": "Share the burden with someone trustworthy, address one practical concern and avoid demanding instant relief.",
+          "ru": "Разделите тяжесть с надёжным человеком, решите одну практическую проблему и не требуйте мгновенного облегчения.",
+          "uk": "Розділіть тягар із надійною людиною, розв’яжіть одну практичну проблему й не вимагайте миттєвого полегшення."
+        },
+        "strengths": {
+          "en": [
+            "seeking perspective",
+            "willingness to disclose"
+          ],
+          "ru": [
+            "поиск перспективы",
+            "готовность открыться"
+          ],
+          "uk": [
+            "пошук перспективи",
+            "готовність відкритися"
+          ]
+        },
+        "challenges": {
+          "en": [
+            "concealing worsening distress",
+            "expecting a quick cure"
+          ],
+          "ru": [
+            "сокрытие усиливающегося страдания",
+            "ожидание быстрого исцеления"
+          ],
+          "uk": [
+            "приховування посиленого страждання",
+            "очікування швидкого зцілення"
+          ]
+        },
+        "reflection": {
+          "en": "Has the burden become lighter, or am I hiding how heavy it is?",
+          "ru": "Стало ли легче или я скрываю, насколько тяжело?",
+          "uk": "Чи стало легше, чи я приховую, наскільки важко?"
+        },
+        "reversalMode": "mixed"
+      },
+      "visualSymbolism": {
+        "observed": {
+          "en": [
+            "A person sits upright on a bed with face in hands; nine horizontal swords hang on the wall, and the quilt shows a rose and small astrological figures."
+          ],
+          "ru": [
+            "Человек сидит на кровати, закрыв лицо руками; девять горизонтальных мечей висят на стене, на покрывале — роза и небольшие астрологические фигуры."
+          ],
+          "uk": [
+            "Людина сидить на ліжку, закривши обличчя руками; дев’ять горизонтальних мечів висять на стіні, на покривалі — троянда й невеликі астрологічні фігури."
+          ]
+        },
+        "interpretations": {
+          "en": [
+            "The night setting and solitary posture make distress intimate; the swords stay on the wall rather than physically striking the figure, showing thought as pressure without proving the external danger unreal."
+          ],
+          "ru": [
+            "Ночная обстановка и одинокая поза делают страдание личным; мечи остаются на стене и не пронзают фигуру, показывая давление мыслей, но не доказывая отсутствия внешней угрозы."
+          ],
+          "uk": [
+            "Нічна обстановка й самотня поза роблять страждання особистим; мечі лишаються на стіні й не пронизують постать, показуючи тиск думок, але не доводячи відсутності зовнішньої загрози."
+          ]
+        }
+      },
+      "psychology": {
+        "en": "Worry can loop between threat, imagined consequences and self-blame, especially in isolation or at night. Some concerns reflect genuine danger or material problems and need practical intervention; others are predictions that can be examined. The card is not a diagnosis. Supportive listening, rest, evidence-checking and qualified care can help, with no promise of an instant fix.",
+        "ru": "Тревога может ходить по кругу между угрозой, воображаемыми последствиями и самообвинением, особенно ночью и в изоляции. Некоторые опасения связаны с реальной угрозой или материальными проблемами и требуют практических мер; другие являются прогнозами, которые можно проверить. Карта не ставит диагноз. Поддерживающее слушание, отдых, проверка фактов и профессиональная помощь полезны, но не обещают мгновенного решения.",
+        "uk": "Тривога може ходити колом між загрозою, уявними наслідками й самозвинуваченням, особливо вночі та в ізоляції. Деякі побоювання пов’язані з реальною загрозою чи матеріальними проблемами й потребують практичних дій; інші є прогнозами, які можна перевірити. Карта не встановлює діагнозу. Підтримувальне слухання, відпочинок, перевірка фактів і фахова допомога корисні, але не обіцяють миттєвого розв’язання."
+      },
+      "contexts": {
+        "general": {
+          "upright": {
+            "en": "A worry is pressing hard; separate immediate facts from feared outcomes and do not face it alone.",
+            "ru": "Тревога сильно давит; отделите факты от страшных исходов и не оставайтесь с этим в одиночестве.",
+            "uk": "Тривога сильно тисне; відділіть факти від страшних наслідків і не лишайтеся з цим наодинці."
+          },
+          "reversed": {
+            "en": "Talking or checking evidence may ease the loop, though hidden distress may still need care.",
+            "ru": "Разговор или проверка фактов могут ослабить круг мыслей, но скрытая боль всё ещё требует заботы.",
+            "uk": "Розмова чи перевірка фактів можуть послабити коло думок, але прихований біль іще потребує турботи."
+          },
+          "reflection": {
+            "en": "What is the next small thing that would make tonight safer or calmer?",
+            "ru": "Что небольшое сделает этот вечер безопаснее или спокойнее?",
+            "uk": "Що невелике зробить цей вечір безпечнішим чи спокійнішим?"
+          }
+        },
+        "relationships": {
+          "upright": {
+            "en": "Regret or fear of loss may dominate; distinguish a needed conversation from imagined rejection.",
+            "ru": "Сожаление или страх потери могут захватить мысли; отличите нужный разговор от воображаемого отказа.",
+            "uk": "Жаль чи страх втрати можуть опанувати думки; відрізніть потрібну розмову від уявної відмови."
+          },
+          "reversed": {
+            "en": "Sharing a concern can reduce isolation; seek listening and accountability rather than instant reassurance.",
+            "ru": "Разговор о тревоге уменьшит изоляцию; ищите выслушивания и ответственности, а не мгновенных заверений.",
+            "uk": "Розмова про тривогу зменшить ізоляцію; шукайте уважного слухання й відповідальності, а не миттєвих запевнень."
+          },
+          "reflection": {
+            "en": "What can I ask directly instead of replaying the feared answer?",
+            "ru": "О чём спросить прямо вместо прокручивания страшного ответа?",
+            "uk": "Про що запитати прямо замість прокручування страшної відповіді?"
+          }
+        },
+        "career": {
+          "upright": {
+            "en": "A looming review or mistake may keep you awake; identify what can be corrected and what needs a conversation.",
+            "ru": "Предстоящая оценка или ошибка не даёт покоя; выясните, что исправить и что обсудить.",
+            "uk": "Майбутнє оцінювання чи помилка не дає спокою; з’ясуйте, що виправити й що обговорити."
+          },
+          "reversed": {
+            "en": "Ask a trusted colleague or supervisor for clear priorities; do not let imagined criticism replace actual feedback.",
+            "ru": "Попросите коллегу или руководителя прояснить приоритеты; не подменяйте отзыв воображаемой критикой.",
+            "uk": "Попросіть колегу чи керівника прояснити пріоритети; не підмінюйте відгук уявною критикою."
+          },
+          "reflection": {
+            "en": "What can I repair at work, and what am I only anticipating?",
+            "ru": "Что я могу исправить на работе и чего лишь ожидаю?",
+            "uk": "Що я можу виправити на роботі, а чого лише очікую?"
+          }
+        },
+        "education": {
+          "upright": {
+            "en": "Exam worry can turn one gap into a forecast of total failure; identify actual topics and ask for help.",
+            "ru": "Тревога перед экзаменом превращает один пробел в прогноз провала; уточните темы и попросите помощи.",
+            "uk": "Тривога перед іспитом перетворює одну прогалину на прогноз провалу; уточніть теми й попросіть допомоги."
+          },
+          "reversed": {
+            "en": "A study partner or instructor may help distinguish preparation needs from self-punishing thoughts.",
+            "ru": "Партнёр по учёбе или преподаватель поможет отделить подготовку от самонаказующих мыслей.",
+            "uk": "Партнер із навчання чи викладач допоможе відділити підготовку від думок самопокарання."
+          },
+          "reflection": {
+            "en": "Which specific concept needs review, rather than another hour of worrying?",
+            "ru": "Какую конкретную тему повторить вместо ещё одного часа тревоги?",
+            "uk": "Яку конкретну тему повторити замість ще однієї години тривоги?"
+          }
+        },
+        "finances": {
+          "upright": {
+            "en": "Unpaid bills or uncertainty can create real strain; list due dates and seek qualified advice where needed.",
+            "ru": "Неоплаченные счета и неопределённость создают реальное напряжение; запишите сроки и попросите совета.",
+            "uk": "Несплачені рахунки й невизначеність створюють реальну напругу; запишіть строки й попросіть поради."
+          },
+          "reversed": {
+            "en": "A clear statement or payment plan may reduce uncertainty, though hardship may still require outside assistance.",
+            "ru": "Выписка или план платежей уменьшат неопределённость, но трудности всё ещё могут требовать помощи.",
+            "uk": "Виписка чи план платежів зменшать невизначеність, але труднощі все ще можуть потребувати допомоги."
+          },
+          "reflection": {
+            "en": "What financial fact can I verify, and who can advise me safely?",
+            "ru": "Какой финансовый факт проверить и кто даст надёжный совет?",
+            "uk": "Який фінансовий факт перевірити і хто надасть надійну пораду?"
+          }
+        },
+        "personalDevelopment": {
+          "upright": {
+            "en": "Notice guilt without turning reflection into endless punishment; distinguish repairable harm from impossible control.",
+            "ru": "Замечайте вину, не превращая размышления в бесконечное наказание; отделите исправимый вред от неподконтрольного.",
+            "uk": "Помічайте провину, не перетворюючи роздуми на нескінченне покарання; відділіть виправну шкоду від непідконтрольного."
+          },
+          "reversed": {
+            "en": "Let another perspective challenge self-condemnation, while taking responsibility for concrete actions.",
+            "ru": "Позвольте взгляду со стороны оспорить самоосуждение, сохраняя ответственность за поступки.",
+            "uk": "Дозвольте погляду збоку заперечити самозасудження, зберігаючи відповідальність за вчинки."
+          },
+          "reflection": {
+            "en": "What would accountability look like without self-cruelty?",
+            "ru": "Как выглядит ответственность без жестокости к себе?",
+            "uk": "Який вигляд має відповідальність без жорстокості до себе?"
+          }
+        },
+        "decisions": {
+          "upright": {
+            "en": "Fear of making the wrong choice may keep the mind cycling; identify the decision deadline and needed facts.",
+            "ru": "Страх ошибки запускает круг мыслей; определите срок решения и недостающие факты.",
+            "uk": "Страх помилки запускає коло думок; визначте строк рішення й відсутні факти."
+          },
+          "reversed": {
+            "en": "A concern shared with someone trustworthy may reveal perspective, but do not outsource your decision entirely.",
+            "ru": "Разговор с надёжным человеком откроет перспективу, но не отдавайте ему весь выбор.",
+            "uk": "Розмова з надійною людиною відкриє перспективу, але не віддавайте їй весь вибір."
+          },
+          "reflection": {
+            "en": "Which part of this decision needs action, and which part needs tolerating uncertainty?",
+            "ru": "Какую часть решения нужно выполнить, а с какой неопределённостью — смириться?",
+            "uk": "Яку частину рішення слід виконати, а з якою невизначеністю — впоратися?"
+          }
+        },
+        "goalsCompetition": {
+          "upright": {
+            "en": "Fear of losing rank or repeated mistakes may fuel overthinking and tilt; review one replay after rest and choose one controllable adjustment.",
+            "ru": "Страх потерять рейтинг и повторные ошибки усиливают тильт; после отдыха разберите один повтор и выберите одну поправимую вещь.",
+            "uk": "Страх втратити рейтинг і повторні помилки посилюють тільт; після відпочинку розберіть один повтор і оберіть одну контрольовану зміну."
+          },
+          "reversed": {
+            "en": "Talking through performance pressure or changing the practice routine may help; a rank outcome is never guaranteed.",
+            "ru": "Обсуждение давления или смена режима практики помогут; результат рейтинга не гарантирован.",
+            "uk": "Обговорення тиску чи зміна режиму практики допоможуть; результат рейтингу не гарантований."
+          },
+          "reflection": {
+            "en": "What mistake can I learn from, and what fear needs support rather than another queue?",
+            "ru": "Какую ошибку разобрать и какому страху нужна поддержка, а не новый матч?",
+            "uk": "Яку помилку розібрати і якому страху потрібна підтримка, а не новий матч?"
+          }
+        }
+      },
+      "relations": [
+        {
+          "targetCardId": "minor-swords-eight",
+          "kind": "progression",
+          "basis": {
+            "en": "The Eight feels constrained by narrow options; the Nine shows thought pressing inward through worry, regret or feared consequences, while support can change how both are carried.",
+            "ru": "Восьмёрка ощущает узкий выбор; Девятка показывает, как тревога и сожаление давят изнутри, хотя поддержка меняет то, как это переживается.",
+            "uk": "Вісімка відчуває обмежений вибір; Дев’ятка показує, як тривога й жаль тиснуть зсередини, хоча підтримка змінює спосіб переживання."
+          }
+        },
+        {
+          "targetCardId": "minor-cups-five",
+          "kind": "shared_archetype",
+          "basis": {
+            "en": "Both meet distress: the Nine centers recurring thought and fear, while the Five foregrounds grief over loss and the task of noticing remaining support.",
+            "ru": "Обе карты встречают страдание: Девятка сосредоточена на тревожных мыслях, Пятёрка — на горе утраты и сохранившейся опоре.",
+            "uk": "Обидві карти зустрічають страждання: Дев’ятка зосереджена на тривожних думках, П’ятірка — на горі втрати й опорі, що лишилася."
+          }
+        }
+      ],
+      "cautions": {
+        "en": [
+          "This card is not a mental-health diagnosis and does not prove that fears are imaginary. Do not shame distress; seek appropriate support for severe, persistent or safety-related concerns."
+        ],
+        "ru": [
+          "Карта не является диагнозом и не доказывает, что страхи выдуманы. Не стыдите за страдание; при сильных, длительных переживаниях или угрозе безопасности нужна помощь."
+        ],
+        "uk": [
+          "Карта не є діагнозом і не доводить, що страхи вигадані. Не соромте за страждання; за сильних, тривалих переживань чи загрози безпеці потрібна допомога."
+        ]
+      },
+      "translationReview": {
+        "en": "not_native_reviewed",
+        "ru": "not_native_reviewed",
+        "uk": "not_native_reviewed"
+      }
     }
   ]
 }
