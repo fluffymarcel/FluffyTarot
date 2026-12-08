@@ -39,6 +39,7 @@ impl<R: RandomSource> DrawService<R> {
             .duration_since(std::time::UNIX_EPOCH).map_err(|_| DrawError::Snapshot)?
             .as_millis().try_into().map_err(|_| DrawError::Snapshot)?;
         let snapshot = ReadingSnapshot { schema_version: 1, reading_id, deck_id: deck.id.clone(), deck_version: deck.version,
+            visual_deck: None,
             spread_id: spread.id.clone(), spread_version: spread.version, created_at_utc_unix_ms,
             drawing_algorithm_version: "fisher-yates-rejection-v1".into(), original_question: String::new(), drawn_cards };
         snapshot.validate_for_spread(spread).map_err(|_| DrawError::Snapshot)?;
@@ -59,11 +60,11 @@ mod tests {
 
     struct Sequence(VecDeque<u64>);
     impl RandomSource for Sequence { fn fill(&mut self, bytes: &mut [u8]) -> Result<(), DrawError> {
-        let value=self.0.pop_front().unwrap_or(0).to_ne_bytes(); bytes.copy_from_slice(&value[..bytes.len()]); Ok(())
+        let value=self.0.pop_front().unwrap_or(u64::MAX).to_ne_bytes(); bytes.copy_from_slice(&value[..bytes.len()]); Ok(())
     }}
     fn setup(count: usize) -> (CardCatalog, DeckDefinition, SpreadDefinition) {
         let catalog=CardCatalog::standard();
-        let deck=DeckDefinition { id:"test-deck".into(), version:1, name=[("en".into(),"Test".into())].into(), creator:"test".into(), tradition:"RWS".into(), card_ids:catalog.cards.iter().map(|c|c.id.clone()).collect(), artwork_refs:Default::default(), artwork_license_ref:None };
+        let deck=DeckDefinition { id:"test-deck".into(), version:1, name:[("en".into(),"Test".into())].into(), creator:"test".into(), tradition:"RWS".into(), card_ids:catalog.cards.iter().map(|c|c.id.clone()).collect(), artwork_refs:Default::default(), artwork_license_ref:None };
         let texts = |en: String, ru: String, uk: String| -> super::super::LocalizedText {
             [("en".into(), en), ("ru".into(), ru), ("uk".into(), uk)].into()
         };
@@ -124,6 +125,6 @@ mod tests {
     }
 
     #[test] fn bounded_sampler_rejects_threshold_values_without_modulo_bias() {
-        let threshold=7u64.wrapping_neg()%7; let mut rng=Sequence([threshold-1,threshold+6].into()); let mut draw=DrawService::with_random_source(rng); assert_eq!(draw.index(7).unwrap(),(threshold+6)%7);
+        let threshold=7u64.wrapping_neg()%7; let rng=Sequence([threshold-1,threshold+6].into()); let mut draw=DrawService::with_random_source(rng); assert_eq!(draw.index(7).unwrap(),((threshold+6)%7) as usize);
     }
 }

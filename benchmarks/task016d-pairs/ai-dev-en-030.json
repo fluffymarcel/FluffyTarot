@@ -1,0 +1,341 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-three",
+        "contextualMeaning": "relationships: Friends or relatives may be interfering or excluding; discuss boundaries and privacy.\n\npersonal development: You may need solitude or a different community; belonging should not require self-erasure.",
+        "meaning": "Reversed, the Three can point to gossip, cliques, overindulgence, or a gathering that does not feel emotionally safe. It may instead favor private celebration or a smaller circle. Examine the actual behavior rather than blaming a whole group. If merriment is covering a conflict, give the conflict a respectful place; if social demands are draining, choose a boundary without shame.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-five",
+        "contextualMeaning": "relationships: A rupture or unmet expectation needs honest grieving and a clear conversation, not forced reconciliation.\n\npersonal development: Regret may reveal a value you want to honor now; learn without making pain your identity.",
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "contextualMeaning": "relationships: One person may feel unseen beneath a cheerful surface; make room for less comfortable feelings.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+        "meaning": "Reversed, the Sun can indicate that energy is lower than expected or that recognition has not arrived on the hoped-for schedule. It may also expose positivity used to silence disappointment, unequal participation, or a need for rest. The remedy is not to manufacture cheer. Check what is actually working, acknowledge what is hard, and reduce the scale until effort is sustainable. Confidence can return through evidence of progress and honest companionship; public celebration is optional.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am not sure whether I fit into a group I spend time with. What might help me distinguish a quiet mismatch from a temporary awkward moment?"
+    },
+    "readingId": "ai-dev-en-030",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": true,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What role should the wider circle have in this relationship?\npersonal development: Where do you feel welcomed as you are?",
+      "relationships: What would repair require from each person?\npersonal development: What value does this regret ask me to practice?",
+      "relationships: How can appreciation be specific and reciprocal?\npersonal development: What makes you feel alive without demanding an audience?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "You chose to continue with some details unspecified. This reflection will not fill them in as facts."
+    ],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "suit_cups",
+        "text": "2 Cups cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The circle of shared feeling: companionship turns joy into a resource that can be celebrated together.",
+        "cardId": "minor-cups-three",
+        "cardName": "Three of Cups",
+        "cautions": [
+          "A party or social circle does not guarantee genuine support.",
+          "Avoid shaming people who prefer privacy, sobriety, or a smaller gathering."
+        ],
+        "contextualMeaning": "relationships: Friends or relatives may be interfering or excluding; discuss boundaries and privacy.\n\npersonal development: You may need solitude or a different community; belonging should not require self-erasure.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Three can point to gossip, cliques, overindulgence, or a gathering that does not feel emotionally safe. It may instead favor private celebration or a smaller circle. Examine the actual behavior rather than blaming a whole group. If merriment is covering a conflict, give the conflict a respectful place; if social demands are draining, choose a boundary without shame.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Choose company and celebration that feel safe, and address any underlying conflict directly.",
+        "psychology": "The Three emphasizes co-regulation and belonging: supportive company can help emotions settle and joy feel shareable. Group approval is not the same as genuine connection; notice whether you can disagree, decline, and still be respected.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What role should the wider circle have in this relationship?\npersonal development: Where do you feel welcomed as you are?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Three women dance together and raise cups in a circle.",
+          "Flowers and fruit are visible around their feet."
+        ]
+      },
+      {
+        "archetype": "The mourner at a crossing: loss is real, yet it is not the whole field of possibility.",
+        "cardId": "minor-cups-five",
+        "cardName": "Five of Cups",
+        "cautions": [
+          "Do not shame grief or promise a quick recovery; tarot cannot determine whether an absent person will return."
+        ],
+        "contextualMeaning": "relationships: A rupture or unmet expectation needs honest grieving and a clear conversation, not forced reconciliation.\n\npersonal development: Regret may reveal a value you want to honor now; learn without making pain your identity.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+        "psychology": "Pain can narrow attention around an outcome and make surviving support difficult to see. Grief is not a defect. Distinguish mourning from self-punishing rumination; seek trusted human support if distress overwhelms daily life.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What would repair require from each person?\npersonal development: What value does this regret ask me to practice?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked figure looks toward three spilled cups; two upright cups stand behind. A river, bridge and building appear in the distance."
+        ]
+      },
+      {
+        "archetype": "Vital clarity: confidence and shared joy grounded in what can be seen and cultivated.",
+        "cardId": "major-19-the-sun",
+        "cardName": "The Sun",
+        "cautions": [
+          "Success is not guaranteed by this card and does not determine personal worth.",
+          "Account for fatigue, unequal credit, and the needs of people sharing the achievement."
+        ],
+        "contextualMeaning": "relationships: One person may feel unseen beneath a cheerful surface; make room for less comfortable feelings.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Sun can indicate that energy is lower than expected or that recognition has not arrived on the hoped-for schedule. It may also expose positivity used to silence disappointment, unequal participation, or a need for rest. The remedy is not to manufacture cheer. Check what is actually working, acknowledge what is hard, and reduce the scale until effort is sustainable. Confidence can return through evidence of progress and honest companionship; public celebration is optional.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Let yourself acknowledge disappointment or fatigue, then rebuild confidence through observable, manageable wins.",
+        "psychology": "The Sun reflects confidence supported by clear feedback and meaningful connection. It can help someone recognize competence without turning success into a measure of human worth. Watch for social comparison, perfectionistic performance, or exhaustion concealed behind a bright presentation. Enjoyment and rest are part of sustainable achievement.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: How can appreciation be specific and reciprocal?\npersonal development: What makes you feel alive without demanding an audience?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A child rides a white horse and holds a red banner in the foreground.",
+          "A large sun shines over a low wall and a row of sunflowers."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Choose company and celebration that feel safe, and address any underlying conflict directly.",
+      "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+      "Let yourself acknowledge disappointment or fatigue, then rebuild confidence through observable, manageable wins."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-030",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:minor-cups-three",
+          "sourceId": "rider_waite_smith:minor-cups-five",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "The Three shares emotional abundance publicly; the Five confronts disappointment that celebration cannot prevent.",
+        "fromPositionId": "main-obstacle",
+        "kindCode": "card_contrast",
+        "relationshipKind": "has a curated contrast",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Three of Cups → Main obstacle — Five of Cups → Practical guidance — The Sun. Three of Cups in “Current situation” influences Five of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. The Sun in “Practical guidance” clarifies Five of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. Five of Cups in “Main obstacle” has a curated contrast Three of Cups in “Current situation”: The Three shares emotional abundance publicly; the Five confronts disappointment that celebration cannot prevent. The spread contains 1 explicit tension(s); hold those themes together as a question to examine, not a contradiction that predicts which side will win. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: One person may feel unseen beneath a cheerful surface; make room for less comfortable feelings.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Use concrete patterns and mutual welcome rather than judging the group from one event."
+  ],
+  "fixtureId": "ai-dev-en-030",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am not sure whether I fit into a group I spend time with. What might help me distinguish a quiet mismatch from a temporary awkward moment?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-three",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-five",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am not sure whether I fit into a group I spend time with. What might help me distinguish a quiet mismatch from a temporary awkward moment?",
+    "readingId": "ai-dev-en-030",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "group-belonging"
+}

@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-knight",
+        "contextualMeaning": "relationships: Separate affection from pursuit; respect hesitation and compare promises with sustained care.\n\ndecisions: Wait for the emotional surge to settle; do not confuse longing with evidence.",
+        "meaning": "The Knight’s graceful approach can become performance: promises are made to sustain a mood, a fantasy substitutes for knowing someone, or disappointment turns movement into retreat. Reversal may also describe a needed pause to revise an ideal rather than abandon it. Compare words with repeated behavior, check whether the plan is viable, and let others answer freely. A refusal or delay is information, not an invitation to press harder.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "relationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.\n\ndecisions: Look for a proportionate option that combines relevant priorities without pretending trade-offs disappear.",
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "relationships: One-sided blame or unresolved harm may persist; discuss specifics without presuming motives.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am getting to know someone new. What would a thoughtful pace look like while I learn whether our intentions match?"
+    },
+    "readingId": "ai-dev-en-006",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: Is interest mutual, expressed and freely chosen?\ndecisions: What evidence would support this appealing direction?",
+      "relationships: What compromise is reciprocal rather than one-sided?\ndecisions: Which trade-off is acceptable, and which crosses a boundary?",
+      "relationships: What repair or boundary would make accountability mutual?\ndecisions: What fact could change the decision you currently prefer?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The idealist in motion: feeling becomes a quest, invitation or creative pursuit that must meet reality.",
+        "cardId": "minor-cups-knight",
+        "cardName": "Knight of Cups",
+        "cautions": [
+          "Romance is not consent, and eloquence is not reliability; let actions, boundaries and mutual choice matter."
+        ],
+        "contextualMeaning": "relationships: Separate affection from pursuit; respect hesitation and compare promises with sustained care.\n\ndecisions: Wait for the emotional surge to settle; do not confuse longing with evidence.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Knight’s graceful approach can become performance: promises are made to sustain a mood, a fantasy substitutes for knowing someone, or disappointment turns movement into retreat. Reversal may also describe a needed pause to revise an ideal rather than abandon it. Compare words with repeated behavior, check whether the plan is viable, and let others answer freely. A refusal or delay is information, not an invitation to press harder.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Slow the approach enough to test compatibility, feasibility and mutual willingness.",
+        "psychology": "Idealization can inspire courageous bids for connection, but projection fills unknowns with a preferred story. Keep imagination alongside evidence: secure pursuit includes boundaries, reciprocity and the capacity to tolerate an answer that differs from hope.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: Is interest mutual, expressed and freely chosen?\ndecisions: What evidence would support this appealing direction?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A mounted knight in armor carries a cup on a pale, slow-moving horse; a river and sparse ground surround the route."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "relationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.\n\ndecisions: Look for a proportionate option that combines relevant priorities without pretending trade-offs disappear.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What compromise is reciprocal rather than one-sided?\ndecisions: Which trade-off is acceptable, and which crosses a boundary?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "relationships: One-sided blame or unresolved harm may persist; discuss specifics without presuming motives.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What repair or boundary would make accountability mutual?\ndecisions: What fact could change the decision you currently prefer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Slow the approach enough to test compatibility, feasibility and mutual willingness.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+      "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-006",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Knight of Cups → Main obstacle — Temperance → Practical guidance — Justice. Knight of Cups in “Current situation” influences Temperance in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Temperance in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Separate affection from pursuit; respect hesitation and compare promises with sustained care.\n\ndecisions: Wait for the emotional surge to settle; do not confuse longing with evidence.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Discuss idealism, pacing, and reciprocity; do not predict commitment or the other person's feelings."
+  ],
+  "fixtureId": "ai-dev-en-006",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am getting to know someone new. What would a thoughtful pace look like while I learn whether our intentions match?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-knight",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am getting to know someone new. What would a thoughtful pace look like while I learn whether our intentions match?",
+    "readingId": "ai-dev-en-006",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "dating-pace"
+}

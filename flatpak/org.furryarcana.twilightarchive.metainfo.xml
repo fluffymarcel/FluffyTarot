@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.furryarcana.twilightarchive</id>
+  <name>FluffyTarrot</name>
+  <summary>Private, offline-first tarot readings</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>FluffyTarrot provides locally saved tarot readings, a searchable 78-card knowledge catalog, and optional local artwork decks. Reading results and history are stored on the device.</p>
+    <p>Artwork and photographs retain their own creator credits and license information. Cyberpunk game artwork is not included.</p>
+  </description>
+  <launchable type="desktop-id">org.furryarcana.twilightarchive.desktop</launchable>
+  <url type="homepage">https://github.com/fluffymarcel/FluffyTarrot</url>
+  <url type="bugtracker">https://github.com/fluffymarcel/FluffyTarrot/issues</url>
+  <developer id="org.fluffymarcel">
+    <name>FluffyTarrot contributors</name>
+  </developer>
+  <provides>
+    <binary>furry-arcana</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-08">
+      <description><p>Initial release candidate. Distribution awaits owner acceptance and completion of the documented provenance and licensing gates.</p></description>
+    </release>
+  </releases>
+</component>

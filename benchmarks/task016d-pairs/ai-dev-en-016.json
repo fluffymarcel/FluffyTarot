@@ -1,0 +1,328 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "education",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-05-the-hierophant",
+        "contextualMeaning": "education: Rote compliance may replace learning, or distrust may keep useful instruction at a distance; question and test ideas.\n\ndecisions: Do not follow a rule only to avoid disapproval; clarify who bears the consequences of compliance.",
+        "meaning": "Reversed, the Hierophant can mark a mismatch between a living need and a prescribed form. It may invite independent study or principled dissent, but reflexive rejection is no more thoughtful than unquestioning obedience. It can also point to an institution whose rules protect its own status instead of the people it serves. Identify the teaching's source, examine its effects, and choose what to keep with care.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-two",
+        "contextualMeaning": "education: You may be weighing two subjects or methods; compare evidence and personal priorities.\n\ndecisions: Keep both options visible, identify tradeoffs and set a date to choose.",
+        "meaning": "A seated, blindfolded figure crosses two swords over their chest, with still water, distant land and a crescent moon behind. The crossed blades create a barrier; the blindfold can mean chosen withdrawal from competing arguments, but also a refusal to look. The card does not say that indecision is always wrong: time may be needed to gather facts or feel safe. Yet a stalemate has costs. Identify the smallest piece of information or conversation that can loosen it, and set a time to revisit the choice.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "education: Low confidence may obscure learning already achieved; review concrete evidence and ask for guidance.\n\ndecisions: Do not mistake wishful thinking for evidence; let new information reshape the hope you act on.",
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am choosing between a structured program and learning independently. How can I compare what each path offers?"
+    },
+    "readingId": "ai-dev-en-016",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": true,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "education: What part of this method teaches understanding, not only compliance?\ndecisions: Does this principle apply here, or is it being repeated without examination?",
+      "education: What criterion matters most for this learning choice?\ndecisions: What would make the choice sufficiently informed?",
+      "education: What do you understand now that once felt out of reach?\ndecisions: Which option leaves room for both hope and a practical fallback?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "You chose to continue with some details unspecified. This reflection will not fill them in as facts."
+    ],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The interpreter and steward of shared teaching: learning through a community, practice, and inherited forms.",
+        "cardId": "major-05-the-hierophant",
+        "cardName": "The Hierophant",
+        "cautions": [
+          "Tradition is context, not automatic proof of truth or moral authority.",
+          "Do not treat a teacher, institution, or group as beyond accountability."
+        ],
+        "contextualMeaning": "education: Rote compliance may replace learning, or distrust may keep useful instruction at a distance; question and test ideas.\n\ndecisions: Do not follow a rule only to avoid disapproval; clarify who bears the consequences of compliance.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-05-the-hierophant",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:major-05-the-hierophant",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-05-the-hierophant",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Hierophant can mark a mismatch between a living need and a prescribed form. It may invite independent study or principled dissent, but reflexive rejection is no more thoughtful than unquestioning obedience. It can also point to an institution whose rules protect its own status instead of the people it serves. Identify the teaching's source, examine its effects, and choose what to keep with care.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Separate useful teaching from coercive convention and seek communities that permit honest questions.",
+        "psychology": "Psychologically, this card concerns the need to belong, learn, and make life intelligible through shared values. A mentor or ritual can provide continuity, but the shadow is outsourcing conscience to authority or measuring worth by conformity. It may also reflect the strain of being excluded from a group. Ask which commitments are freely chosen, which are inherited, and whether each supports dignity and mutual care.",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "education: What part of this method teaches understanding, not only compliance?\ndecisions: Does this principle apply here, or is it being repeated without examination?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A robed religious figure sits between two pillars, raising one hand in blessing and holding a three-cross staff.",
+          "Two smaller figures kneel before the throne; crossed keys lie on the floor, and the central figure wears a triple crown."
+        ]
+      },
+      {
+        "archetype": "The guarded pause: two claims compete while a person protects themselves from a choice they cannot yet see clearly.",
+        "cardId": "minor-swords-two",
+        "cardName": "Two of Swords",
+        "cautions": [
+          "Do not treat indecision as proof of weakness or assume a blindfolded person lacks information by choice; safety and access matter."
+        ],
+        "contextualMeaning": "education: You may be weighing two subjects or methods; compare evidence and personal priorities.\n\ndecisions: Keep both options visible, identify tradeoffs and set a date to choose.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A seated, blindfolded figure crosses two swords over their chest, with still water, distant land and a crescent moon behind. The crossed blades create a barrier; the blindfold can mean chosen withdrawal from competing arguments, but also a refusal to look. The card does not say that indecision is always wrong: time may be needed to gather facts or feel safe. Yet a stalemate has costs. Identify the smallest piece of information or conversation that can loosen it, and set a time to revisit the choice.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Protect a deliberate pause, then gather the missing perspective and make a time-bound choice.",
+        "psychology": "Avoidance can regulate overwhelming conflict temporarily, but prolonged suspension increases mental load. Blind spots may come from missing information, fear of consequences or pressure to keep peace. Reduce the problem to values, evidence and a manageable next question.",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "education: What criterion matters most for this learning choice?\ndecisions: What would make the choice sufficiently informed?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A blindfolded seated figure crosses two swords over the chest; behind are calm water, land and a crescent moon."
+        ]
+      },
+      {
+        "archetype": "The quiet renewal that restores trust, perspective, and generous exchange after strain.",
+        "cardId": "major-17-the-star",
+        "cardName": "The Star",
+        "cautions": [
+          "Hope is not a guarantee that circumstances will improve on their own.",
+          "Do not shame someone whose recovery is slow or whose trust remains cautious."
+        ],
+        "contextualMeaning": "education: Low confidence may obscure learning already achieved; review concrete evidence and ask for guidance.\n\ndecisions: Do not mistake wishful thinking for evidence; let new information reshape the hope you act on.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint.",
+        "psychology": "The Star supports realistic hope: the ability to imagine a future while acknowledging present limits. It can help after disruption by redirecting attention toward sources of care, belonging, and meaning. If hope feels inaccessible, that is information about depletion, not a personal failure. Seek human support when distress is persistent; a card cannot assess mental health.",
+        "questionLink": "For your education and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "education: What do you understand now that once felt out of reach?\ndecisions: Which option leaves room for both hope and a practical fallback?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude figure kneels with one foot in water and one on land, pouring from two vessels.",
+          "A large eight-pointed star and seven smaller stars occupy the sky; a bird sits in a tree."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Separate useful teaching from coercive convention and seek communities that permit honest questions.",
+      "Protect a deliberate pause, then gather the missing perspective and make a time-bound choice.",
+      "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "education",
+    "readingId": "ai-dev-en-016",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Hierophant → Main obstacle — Two of Swords → Practical guidance — The Star. The Hierophant in “Current situation” influences Two of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. The Star in “Practical guidance” clarifies Two of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is education: Low confidence may obscure learning already achieved; review concrete evidence and ask for guidance.\n\ndecisions: Do not mistake wishful thinking for evidence; let new information reshape the hope you act on.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Compare structure, autonomy, feedback, and cost without declaring one route universally superior."
+  ],
+  "fixtureId": "ai-dev-en-016",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am choosing between a structured program and learning independently. How can I compare what each path offers?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-05-the-hierophant",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-two",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am choosing between a structured program and learning independently. How can I compare what each path offers?",
+    "readingId": "ai-dev-en-016",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "education-path"
+}

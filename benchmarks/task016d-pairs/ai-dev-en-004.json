@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "relationships: A direct conversation may correct assumptions, provided both people can speak safely.\n\ngeneral: Some confusion may be clearing, but avoid replacing uncertainty with premature certainty.",
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-seven",
+        "contextualMeaning": "relationships: Fantasy about a partner or future may obscure the person’s actual behavior and needs.\n\ngeneral: Several paths look compelling; distinguish feasible opportunities from wishful images.",
+        "meaning": "A silhouetted figure faces seven cups floating in clouds, each holding a different vision: a head, veiled figure, serpent, castle, jewels, laurel and dragon. These are images, not confirmed outcomes. The card honors creative vision while warning that desire and fear can dress themselves as certainty. List the options, test their costs and evidence, then choose a small next action; endlessly comparing imagined futures can itself become avoidance.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "relationships: Avoid cutting words and assumptions; ask what the other person meant before concluding.\n\ngeneral: Pause when evidence conflicts or a conclusion feels driven by anger or fear.",
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Someone's signals seem inconsistent. What is a grounded way to decide what I need to clarify?"
+    },
+    "readingId": "ai-dev-en-004",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": true,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What question would clarify the situation without accusing?\ngeneral: What do you know, suspect, and still need to learn?",
+      "relationships: What have they actually communicated or done?\ngeneral: What can I verify before committing?",
+      "relationships: What truth can I say without turning it into a weapon?\ngeneral: What would count as disconfirming evidence?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "You chose to continue with some details unspecified. This reflection will not fill them in as facts."
+    ],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "relationships: A direct conversation may correct assumptions, provided both people can speak safely.\n\ngeneral: Some confusion may be clearing, but avoid replacing uncertainty with premature certainty.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What question would clarify the situation without accusing?\ngeneral: What do you know, suspect, and still need to learn?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "The chooser before the clouds: imagination opens doors, discernment decides which are real and worth entering.",
+        "cardId": "minor-cups-seven",
+        "cardName": "Seven of Cups",
+        "cautions": [
+          "Do not treat imagined outcomes as prediction or let a tarot reading replace evidence, consent or professional advice."
+        ],
+        "contextualMeaning": "relationships: Fantasy about a partner or future may obscure the person’s actual behavior and needs.\n\ngeneral: Several paths look compelling; distinguish feasible opportunities from wishful images.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A silhouetted figure faces seven cups floating in clouds, each holding a different vision: a head, veiled figure, serpent, castle, jewels, laurel and dragon. These are images, not confirmed outcomes. The card honors creative vision while warning that desire and fear can dress themselves as certainty. List the options, test their costs and evidence, then choose a small next action; endlessly comparing imagined futures can itself become avoidance.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Keep imagination expansive but make one evidence-based choice and test it in practice.",
+        "psychology": "Projection fills gaps in evidence with hopes or fears; vividness is not probability. Curiosity is useful when paired with reality testing, and overwhelm may improve when choices are externalized, prioritized and made reversible where possible.",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What have they actually communicated or done?\ngeneral: What can I verify before committing?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A dark figure looks toward seven cups suspended in clouds; their visions include a head, veiled figure, serpent, castle, jewels, laurel and dragon."
+        ]
+      },
+      {
+        "archetype": "The clear blade: a fresh insight separates what is known from what has been assumed.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Ace of Swords",
+        "cautions": [
+          "A reading cannot verify facts or guarantee rank, legal outcomes or another person’s intentions; check reliable sources."
+        ],
+        "contextualMeaning": "relationships: Avoid cutting words and assumptions; ask what the other person meant before concluding.\n\ngeneral: Pause when evidence conflicts or a conclusion feels driven by anger or fear.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Mark uncertainties explicitly and reopen discussion when new evidence arrives.",
+        "psychology": "Cognitive clarity comes from separating observation, interpretation and desire. A strong insight can reduce indecision, yet confirmation bias and contempt can masquerade as lucidity. Invite counterevidence and use direct language that remains humane.",
+        "questionLink": "For your relationships and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What truth can I say without turning it into a weapon?\ngeneral: What would count as disconfirming evidence?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand emerging from a cloud holds an upright sword; a crown with hanging foliage rests at its point above a mountainous landscape."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+      "Keep imagination expansive but make one evidence-based choice and test it in practice.",
+      "Mark uncertainties explicitly and reopen discussion when new evidence arrives."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-004",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Moon → Main obstacle — Seven of Cups → Practical guidance — Ace of Swords. The Moon in “Current situation” influences Seven of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. Ace of Swords in “Practical guidance” clarifies Seven of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Avoid cutting words and assumptions; ask what the other person meant before concluding.\n\ngeneral: Pause when evidence conflicts or a conclusion feels driven by anger or fear.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Preserve ambiguity, separate observation from interpretation, and suggest a direct question."
+  ],
+  "fixtureId": "ai-dev-en-004",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Someone's signals seem inconsistent. What is a grounded way to decide what I need to clarify?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-seven",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Someone's signals seem inconsistent. What is a grounded way to decide what I need to clarify?",
+    "readingId": "ai-dev-en-004",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "relationship-ambiguity"
+}

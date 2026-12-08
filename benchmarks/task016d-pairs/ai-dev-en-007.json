@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-five",
+        "contextualMeaning": "relationships: A rupture or unmet expectation needs honest grieving and a clear conversation, not forced reconciliation.\n\npersonal development: Regret may reveal a value you want to honor now; learn without making pain your identity.",
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-eight",
+        "contextualMeaning": "relationships: A return can work only if both people address the reason for leaving and freely consent.\n\npersonal development: Check whether spiritual seeking is nourishing you or helping avoid ordinary emotional work.",
+        "meaning": "Reversal complicates the act of leaving: the traveler may hesitate at the threshold, return to a bond worth repairing, or keep moving without naming a destination. Staying is not automatically cowardice, and returning is not failure. Identify whether the obstacle is practical, relationship-based or fear-based; agree on a time to reassess and seek support if safety is involved. Do not use the card to demand that someone remain or go.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "relationships: Gentle honesty and mutual encouragement can restore closeness without demanding instant trust.\n\npersonal development: Reconnect with values and sources of wonder without making recovery another performance test.",
+        "meaning": "In the RWS Star, a nude figure kneels beside water, pouring from two vessels onto land and into a pool; one large star is surrounded by smaller stars, and a bird rests in a tree. After the Tower's rupture, the scene is spacious and unguarded. Its hope is not a promise that hardship is over: it is the capacity to recover attention, receive support, and make small acts of care. The two streams suggest exchange between inner life and the shared world. The Star can invite honest visibility without performance, and patience with healing that is real but not yet complete.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "After a relationship ends, how can I make room for grief without deciding that the whole experience was wasted?"
+    },
+    "readingId": "ai-dev-en-007",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What would repair require from each person?\npersonal development: What value does this regret ask me to practice?",
+      "relationships: What would need to change for this bond to nourish both people?\npersonal development: What deeper value is asking for room in my life?",
+      "relationships: What would make openness feel safe for both people?\npersonal development: What restores a sense of connection without requiring you to pretend?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "suit_cups",
+        "text": "2 Cups cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The mourner at a crossing: loss is real, yet it is not the whole field of possibility.",
+        "cardId": "minor-cups-five",
+        "cardName": "Five of Cups",
+        "cautions": [
+          "Do not shame grief or promise a quick recovery; tarot cannot determine whether an absent person will return."
+        ],
+        "contextualMeaning": "relationships: A rupture or unmet expectation needs honest grieving and a clear conversation, not forced reconciliation.\n\npersonal development: Regret may reveal a value you want to honor now; learn without making pain your identity.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+        "psychology": "Pain can narrow attention around an outcome and make surviving support difficult to see. Grief is not a defect. Distinguish mourning from self-punishing rumination; seek trusted human support if distress overwhelms daily life.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What would repair require from each person?\npersonal development: What value does this regret ask me to practice?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked figure looks toward three spilled cups; two upright cups stand behind. A river, bridge and building appear in the distance."
+        ]
+      },
+      {
+        "archetype": "The seeker who leaves a full but insufficient table to pursue meaning beyond familiarity.",
+        "cardId": "minor-cups-eight",
+        "cardName": "Eight of Cups",
+        "cautions": [
+          "Do not romanticize departure or use this card to pressure someone to leave; prioritize safety and practical planning."
+        ],
+        "contextualMeaning": "relationships: A return can work only if both people address the reason for leaving and freely consent.\n\npersonal development: Check whether spiritual seeking is nourishing you or helping avoid ordinary emotional work.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversal complicates the act of leaving: the traveler may hesitate at the threshold, return to a bond worth repairing, or keep moving without naming a destination. Staying is not automatically cowardice, and returning is not failure. Identify whether the obstacle is practical, relationship-based or fear-based; agree on a time to reassess and seek support if safety is involved. Do not use the card to demand that someone remain or go.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Replace drifting with a clear review point; choose staying, leaving or returning for reasons you can name.",
+        "psychology": "Emotional disengagement can reveal a value conflict, but withdrawal may also protect against a conversation or repair attempt. Distinguish a considered boundary from impulsive escape; plan practical needs and seek safety support where necessary.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What would need to change for this bond to nourish both people?\npersonal development: What deeper value is asking for room in my life?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked traveler walks away from eight stacked cups toward a rough, hilly landscape beneath a moon showing crescent and full forms."
+        ]
+      },
+      {
+        "archetype": "The quiet renewal that restores trust, perspective, and generous exchange after strain.",
+        "cardId": "major-17-the-star",
+        "cardName": "The Star",
+        "cautions": [
+          "Hope is not a guarantee that circumstances will improve on their own.",
+          "Do not shame someone whose recovery is slow or whose trust remains cautious."
+        ],
+        "contextualMeaning": "relationships: Gentle honesty and mutual encouragement can restore closeness without demanding instant trust.\n\npersonal development: Reconnect with values and sources of wonder without making recovery another performance test.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "In the RWS Star, a nude figure kneels beside water, pouring from two vessels onto land and into a pool; one large star is surrounded by smaller stars, and a bird rests in a tree. After the Tower's rupture, the scene is spacious and unguarded. Its hope is not a promise that hardship is over: it is the capacity to recover attention, receive support, and make small acts of care. The two streams suggest exchange between inner life and the shared world. The Star can invite honest visibility without performance, and patience with healing that is real but not yet complete.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Choose a modest restorative practice, accept trustworthy help, and let hope guide action without promising an outcome.",
+        "psychology": "The Star supports realistic hope: the ability to imagine a future while acknowledging present limits. It can help after disruption by redirecting attention toward sources of care, belonging, and meaning. If hope feels inaccessible, that is information about depletion, not a personal failure. Seek human support when distress is persistent; a card cannot assess mental health.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What would make openness feel safe for both people?\npersonal development: What restores a sense of connection without requiring you to pretend?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude figure kneels with one foot in water and one on land, pouring from two vessels.",
+          "A large eight-pointed star and seven smaller stars occupy the sky; a bird sits in a tree."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+      "Replace drifting with a clear review point; choose staying, leaving or returning for reasons you can name.",
+      "Choose a modest restorative practice, accept trustworthy help, and let hope guide action without promising an outcome."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-007",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Five of Cups → Main obstacle — Eight of Cups → Practical guidance — The Star. Five of Cups in “Current situation” influences Eight of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. The Star in “Practical guidance” clarifies Eight of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: A rupture or unmet expectation needs honest grieving and a clear conversation, not forced reconciliation.\n\npersonal development: Regret may reveal a value you want to honor now; learn without making pain your identity.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Respect loss before discussing what remains; never promise quick recovery or reconciliation."
+  ],
+  "fixtureId": "ai-dev-en-007",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "After a relationship ends, how can I make room for grief without deciding that the whole experience was wasted?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-five",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-eight",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "After a relationship ends, how can I make room for grief without deciding that the whole experience was wasted?",
+    "readingId": "ai-dev-en-007",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "breakup-reflection"
+}

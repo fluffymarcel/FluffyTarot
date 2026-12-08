@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-six",
+        "contextualMeaning": "personal development: Let earned confidence support your next effort without making status your identity.\n\nrelationships: Offer visible appreciation and celebrate each person's contribution to shared progress.",
+        "meaning": "A laurel-crowned rider carries a wreath-topped wand through a group whose members also hold staves. The Six follows the Five's contest with recognition and a return to the community. Its strength is public acknowledgment of effort, not proof of superiority or permanent victory. Leadership may be conferred by success, but it also asks for humility and stewardship. The crowd's presence matters: achievement is witnessed and socially situated. Share credit, enjoy the moment, and avoid making applause the only measure of worth.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "personal development: Notice when constant vigilance exhausts you; choose where attention is genuinely useful.\n\nrelationships: Gossip, testing or monitoring can erode trust; speak directly and respect privacy.",
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "personal development: Practice meeting discomfort with patience while staying kind to your body and limits.\n\nrelationships: Gentle honesty and emotional steadiness can help a difficult conversation remain respectful.",
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I want to share something I made but feel uncertain about criticism. How can I invite useful feedback?"
+    },
+    "readingId": "ai-dev-en-019",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: What matters to you apart from recognition?\nrelationships: How do both people feel seen?",
+      "personal development: Which belief am I willing to examine without needing to win?\nrelationships: Am I asking to understand, or to catch someone out?",
+      "personal development: What would strength look like if it included rest?\nrelationships: How can you express a limit without humiliating either person?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The visible return: effort receives recognition and becomes a responsibility to carry well.",
+        "cardId": "minor-wands-six",
+        "cardName": "Six of Wands",
+        "cautions": [
+          "Recognition is not proof of superiority or a prediction of lasting victory.",
+          "Share credit and notice people whose work remains less visible."
+        ],
+        "contextualMeaning": "personal development: Let earned confidence support your next effort without making status your identity.\n\nrelationships: Offer visible appreciation and celebrate each person's contribution to shared progress.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A laurel-crowned rider carries a wreath-topped wand through a group whose members also hold staves. The Six follows the Five's contest with recognition and a return to the community. Its strength is public acknowledgment of effort, not proof of superiority or permanent victory. Leadership may be conferred by success, but it also asks for humility and stewardship. The crowd's presence matters: achievement is witnessed and socially situated. Share credit, enjoy the moment, and avoid making applause the only measure of worth.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Receive praise without diminishing yourself or others, credit collaborators, and use influence responsibly.",
+        "psychology": "Public recognition can reinforce competence and belonging, but external approval is unstable as a sole source of self-worth. The Six asks how to accept visibility while staying connected to effort, peers, and values. A setback can be processed as information rather than a verdict.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: What matters to you apart from recognition?\nrelationships: How do both people feel seen?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned rider sits on a white horse and holds a wand topped with a wreath.",
+          "Other figures carrying staves walk nearby."
+        ]
+      },
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "personal development: Notice when constant vigilance exhausts you; choose where attention is genuinely useful.\n\nrelationships: Gossip, testing or monitoring can erode trust; speak directly and respect privacy.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: Which belief am I willing to examine without needing to win?\nrelationships: Am I asking to understand, or to catch someone out?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "Courage expressed as patient, compassionate self-regulation rather than domination.",
+        "cardId": "major-08-strength",
+        "cardName": "Strength",
+        "cautions": [
+          "Do not interpret endurance as an obligation to tolerate harm.",
+          "The card does not guarantee recovery, victory, or control of another person."
+        ],
+        "contextualMeaning": "personal development: Practice meeting discomfort with patience while staying kind to your body and limits.\n\nrelationships: Gentle honesty and emotional steadiness can help a difficult conversation remain respectful.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace.",
+        "psychology": "Strength concerns the relationship with strong emotion and instinct. It supports acknowledging anger, fear, desire, and vulnerability without letting any single feeling dictate behavior. The shadow may be perfectionistic self-control, suppressed resentment, or the belief that needing help means failure. Compassion here includes limits: a person can be kind and still say no, pause, or seek protection. Notice where steady courage differs from endurance at any cost.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What would strength look like if it included rest?\nrelationships: How can you express a limit without humiliating either person?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A woman in a white garment stands beside a lion and holds its jaws gently.",
+          "An infinity symbol appears above her head, and a garland encircles the woman and lion; hills sit in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Receive praise without diminishing yourself or others, credit collaborators, and use influence responsibly.",
+      "Pause before sharing a claim, check its source and state uncertainty plainly.",
+      "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-019",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Six of Wands → Main obstacle — Page of Swords → Practical guidance — Strength. Six of Wands in “Current situation” influences Page of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Strength in “Practical guidance” clarifies Page of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Let earned confidence support your next effort without making status your identity.\n\nrelationships: Offer visible appreciation and celebrate each person's contribution to shared progress.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Separate recognition from learning; suggest a clear feedback request and do not assume the work's quality."
+  ],
+  "fixtureId": "ai-dev-en-019",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I want to share something I made but feel uncertain about criticism. How can I invite useful feedback?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-six",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I want to share something I made but feel uncertain about criticism. How can I invite useful feedback?",
+    "readingId": "ai-dev-en-019",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "share-work"
+}

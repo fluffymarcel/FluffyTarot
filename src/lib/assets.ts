@@ -35,6 +35,7 @@ export interface AssetLicense {
   name: string;
   url: string | null;
   commercialRedistribution: boolean | null;
+  authorizedUses?: Array<'in_app_display' | 'public_github_repository' | 'application_releases'>;
   allowedModifications: string[];
   proofReference: string | null;
 }
@@ -68,7 +69,10 @@ export type ProductionAsset = AssetRecord & {
   originalPublicationUrl: string;
   localAssetPath: string;
   visibleCredit: string;
-  license: AssetLicense & { commercialRedistribution: true; proofReference: string };
+  license: AssetLicense & {
+    authorizedUses: Array<'in_app_display' | 'public_github_repository' | 'application_releases'>;
+    proofReference: string;
+  };
   humanAuthorshipStatus: 'verified_from_primary_source';
   depictedPartyConsent: 'documented' | 'not_applicable';
   contributors: Array<AssetContributor & { profileUrl: string; identityStatus: 'verified_from_primary_source' }>;
@@ -101,21 +105,28 @@ export function isProductionAsset(value: unknown): value is ProductionAsset {
     || asset.contributors.some((contributor) => contributor.role === 'photographer');
   const primaryCreatorRole: AssetRole = isPhotograph ? 'photographer' : 'artist';
   const primaryCreator = asset.contributors.find((contributor) => contributor.role === primaryCreatorRole);
-  const primaryCreditName = primaryCreator?.handle?.trim() || primaryCreator?.publicName?.trim();
+  const primaryCreditNames = new Set(
+    [primaryCreator?.publicName, primaryCreator?.handle]
+      .map((name) => name?.trim())
+      .filter((name): name is string => Boolean(name)),
+  );
+  const visibleCredit = asset.visibleCredit;
   if (
     !primaryCreator
     || primaryCreator.identityStatus !== 'verified_from_primary_source'
     || !isWebUrl(primaryCreator.profileUrl)
-    || !primaryCreditName
-    || asset.visibleCredit !== `Credits to: ${primaryCreditName}`
+    || !visibleCredit
+    || ![...primaryCreditNames].some((name) => visibleCredit === `Credits to: ${name}`)
   ) return false;
 
   const license = asset.license;
   if (
     !license
     || !['license_granted', 'permission_granted', 'public_domain_verified'].includes(license.status)
-    || license.commercialRedistribution !== true
     || !license.proofReference?.trim()
+    || !license.authorizedUses?.includes('in_app_display')
+    || !license.authorizedUses?.includes('public_github_repository')
+    || !license.authorizedUses?.includes('application_releases')
   ) return false;
 
   return asset.contributors.every((contributor) =>

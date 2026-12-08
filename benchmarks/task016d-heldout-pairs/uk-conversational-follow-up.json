@@ -1,0 +1,309 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "Відійдіть від метушні, щоб визначити запитання, яке справді потребує уваги.",
+        "meaning": "Самітник свідомо бере час для роздумів, бо деяким питанням потрібна тиша. Вивчення й осмислення можуть прояснити чесний напрям. Ліхтар освітлює найближчу ділянку, а не все одразу, тому порада може бути обмеженою. Карта також запитує, чи можна ділитися досвідом, не перетворюючи розуміння на зверхність, і чи допоможе дистанція повернутися до життя з більшою ясністю.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "minor-swords-two",
+        "contextualMeaning": "Нові факти чи тиск виявлять вибір; відділіть докази від терміновості.",
+        "meaning": "Пов’язка може спасти, принісши ясність і вразливість водночас. Іноді вибір відкладали, доки наслідки не звузили варіанти; іноді нові відомості справді розв’язують глухий кут. Перевернута карта також означає перевантаження від спроби врахувати всі голоси одразу. Відділіть термінове від важливого, з’ясуйте, чиї інтереси представлені, й не вважайте нав’язаний строк доказом єдиного шляху.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "Спокійніша перспектива можлива завдяки невеликим відновлювальним діям і реалістичній відкритості.",
+        "meaning": "На Зірці РУА оголена постать стоїть навколішки біля води й ллє з двох посудин на землю та у водойму; велику зорю оточують менші, а на дереві сидить птах. Після розлому Вежі сцена простора й відкрита. Надія тут не обіцяє, що труднощі минули: вона допомагає повернути увагу, прийняти підтримку й робити невеликі турботливі кроки. Два потоки нагадують про обмін між внутрішнім життям і спільним світом. Зірка запрошує до щирої відкритості без вистави й терпіння до відновлення, яке почалося, але ще не завершилося.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": "Користувач розглядає нове особисте захоплення.",
+      "originalQuestion": "А якщо я спробую і передумаю?"
+    },
+    "readingId": "uk-conversational-follow-up",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "Яке запитання варто обміркувати в тиші?",
+      "Що я захищаю очікуванням?",
+      "Яке невелике джерело оновлення доступне сьогодні?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 1."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Зосереджений шукач, який відходить від метушні, осмислює досвід і дбайливо несе здобуте розуміння.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "Самітник",
+        "cautions": [
+          "Усамітнення не доводить мудрості й не завжди відновлює сили.",
+          "Карта не вимагає відмовлятися від безпечних стосунків чи фахової допомоги."
+        ],
+        "contextualMeaning": "Відійдіть від метушні, щоб визначити запитання, яке справді потребує уваги.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Самітник свідомо бере час для роздумів, бо деяким питанням потрібна тиша. Вивчення й осмислення можуть прояснити чесний напрям. Ліхтар освітлює найближчу ділянку, а не все одразу, тому порада може бути обмеженою. Карта також запитує, чи можна ділитися досвідом, не перетворюючи розуміння на зверхність, і чи допоможе дистанція повернутися до життя з більшою ясністю.",
+        "orientation": "upright",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Знайдіть час для роздумів, за потреби порадьтеся й поверніться з чітким кроком.",
+        "psychology": "Самітник підтримує самостійні роздуми: можливість почути власне виважене судження й учитися з досвіду. Тіньова сторона — уникання під виглядом незалежності або віра, що розуміння відділяє від звичайних потреб. Усамітнення відновлює сили, але не єдиний шлях до ясності. Помітьте, чи додає дистанція чесності й стійкості та чи може довірена людина розширити погляд.",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "Яке запитання варто обміркувати в тиші?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Бородата постать у плащі стоїть сама на засніженій височині, тримаючи посох і піднятий ліхтар.",
+          "У ліхтарі видно шестикутну зірку; світле тло переважно відкрите."
+        ]
+      },
+      {
+        "archetype": "Захищена пауза: два міркування змагаються, поки людина оберігається від неясного вибору.",
+        "cardId": "minor-swords-two",
+        "cardName": "Двійка Мечів",
+        "cautions": [
+          "Не вважайте нерішучість слабкістю й не припускайте, що людина не знає через упертість; важливі безпека й доступ до фактів."
+        ],
+        "contextualMeaning": "Нові факти чи тиск виявлять вибір; відділіть докази від терміновості.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Пов’язка може спасти, принісши ясність і вразливість водночас. Іноді вибір відкладали, доки наслідки не звузили варіанти; іноді нові відомості справді розв’язують глухий кут. Перевернута карта також означає перевантаження від спроби врахувати всі голоси одразу. Відділіть термінове від важливого, з’ясуйте, чиї інтереси представлені, й не вважайте нав’язаний строк доказом єдиного шляху.",
+        "orientation": "reversed",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Розкладіть факти й цінності письмово; попросіть часу чи поради замість вибору в паніці.",
+        "psychology": "Уникання тимчасово знижує напругу, але тривала пауза збільшує розумове навантаження. Сліпі зони виникають через брак відомостей, страх наслідків чи тиск зберігати мир. Зведіть питання до цінностей, фактів і посильного наступного кроку.",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "Що я захищаю очікуванням?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Сидяча постать із пов’язкою схрещує два мечі біля грудей; позаду спокійна вода, берег і молодий місяць."
+        ]
+      },
+      {
+        "archetype": "Тихе оновлення, що повертає довіру, перспективу й щедрий обмін після напруження.",
+        "cardId": "major-17-the-star",
+        "cardName": "Зірка",
+        "cautions": [
+          "Надія не гарантує, що обставини поліпшаться самі собою.",
+          "Не соромте людину за повільне відновлення чи обережність у довірі."
+        ],
+        "contextualMeaning": "Спокійніша перспектива можлива завдяки невеликим відновлювальним діям і реалістичній відкритості.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "На Зірці РУА оголена постать стоїть навколішки біля води й ллє з двох посудин на землю та у водойму; велику зорю оточують менші, а на дереві сидить птах. Після розлому Вежі сцена простора й відкрита. Надія тут не обіцяє, що труднощі минули: вона допомагає повернути увагу, прийняти підтримку й робити невеликі турботливі кроки. Два потоки нагадують про обмін між внутрішнім життям і спільним світом. Зірка запрошує до щирої відкритості без вистави й терпіння до відновлення, яке почалося, але ще не завершилося.",
+        "orientation": "upright",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Оберіть невеликий відновлювальний крок, прийміть надійну допомогу й дозвольте надії спрямувати дію без гарантій результату.",
+        "psychology": "Зірка підтримує реалістичну надію — здатність уявляти майбутнє, визнаючи теперішні межі. Після потрясіння вона допомагає звернути увагу на джерела турботи, приналежності й сенсу. Якщо надія недоступна, це свідчить про виснаження, а не про особисту невдачу. За тривалого важкого стану зверніться по людську підтримку: карта не оцінює психічне здоров'я.",
+        "questionLink": "У контексті «загальне» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "Яке невелике джерело оновлення доступне сьогодні?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Оголена постать стоїть навколішки, однією ногою у воді, іншою на суші, і ллє з двох посудин.",
+          "На небі видно велику восьмипроменеву зорю та сім менших; на дереві сидить птах."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Знайдіть час для роздумів, за потреби порадьтеся й поверніться з чітким кроком.",
+      "Розкладіть факти й цінності письмово; попросіть часу чи поради замість вибору в паніці.",
+      "Оберіть невеликий відновлювальний крок, прийміть надійну допомогу й дозвольте надії спрямувати дію без гарантій результату."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "uk-conversational-follow-up",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Самітник → Головна перешкода — Двійка Мечів → Практична порада — Зірка. карта «Самітник» у позиції «Поточна ситуація» впливає на карту «Двійка Мечів» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Зірка» у позиції «Практична порада» прояснює карту «Двійка Мечів» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: Відійдіть від метушні, щоб визначити запитання, яке справді потребує уваги.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "conversational-follow-up",
+    "personal-project",
+    "reversibility"
+  ],
+  "fixtureId": "uk-conversational-follow-up",
+  "followUpContext": "Користувач розглядає нове особисте захоплення.",
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "А якщо я спробую і передумаю?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-two",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "А якщо я спробую і передумаю?",
+    "readingId": "uk-conversational-follow-up",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "uk-conversational-follow-up"
+}

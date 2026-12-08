@@ -26,12 +26,26 @@ pub struct ReadingSnapshot {
     pub reading_id: String,
     pub deck_id: String,
     pub deck_version: u32,
+    /// Optional visual preference metadata; absent on snapshots created before deck selection.
+    #[serde(default = "legacy_visual_deck")]
+    pub visual_deck: Option<VisualDeckIdentity>,
     pub spread_id: String,
     pub spread_version: u32,
     pub created_at_utc_unix_ms: u64,
     pub drawing_algorithm_version: String,
     pub original_question: String,
     pub drawn_cards: Vec<DrawnCard>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VisualDeckIdentity {
+    pub id: String,
+    pub version: u32,
+}
+
+fn legacy_visual_deck() -> Option<VisualDeckIdentity> {
+    Some(VisualDeckIdentity { id: "heartspun_tarot".into(), version: 1 })
 }
 
 impl ReadingSnapshot {
@@ -43,6 +57,7 @@ impl ReadingSnapshot {
             || self.deck_version == 0
             || self.spread_version == 0
             || self.drawing_algorithm_version.trim().is_empty()
+            || self.visual_deck.as_ref().is_some_and(|deck| deck.id.trim().is_empty() || deck.version == 0)
         {
             return Err(ReadingValidationError::MissingIdentity);
         }
@@ -148,13 +163,14 @@ mod tests {
             reading_id: "reading-1".into(),
             deck_id: "standard-deck".into(),
             deck_version: 1,
+            visual_deck: None,
             spread_id: "test-spread".into(),
             spread_version: 2,
             created_at_utc_unix_ms: 1,
             drawing_algorithm_version: "fisher-yates-rejection-v1".into(),
             original_question: String::new(),
             drawn_cards: vec![DrawnCard {
-                card_id: CardId::new("major-00-the-fool".into()).unwrap(),
+                card_id: CardId::new("major-00-the-fool").unwrap(),
                 position_id: "central-theme".into(),
                 position_index: 0,
                 orientation: CardOrientation::Upright,
@@ -171,5 +187,19 @@ mod tests {
         let mut wrong_position = saved;
         wrong_position.drawn_cards[0].position_id = "other-position".into();
         assert_eq!(wrong_position.validate_for_spread(&spread(2)), Err(ReadingValidationError::SpreadMismatch));
+    }
+
+    #[test]
+    fn visual_deck_metadata_round_trips_and_legacy_snapshots_remain_readable() {
+        let mut saved = snapshot();
+        saved.visual_deck = Some(VisualDeckIdentity { id: "heartspun_tarot".into(), version: 1 });
+        let serialized = serde_json::to_value(&saved).unwrap();
+        let restored: ReadingSnapshot = serde_json::from_value(serialized.clone()).unwrap();
+        assert_eq!(restored, saved);
+
+        let mut legacy = serialized;
+        legacy.as_object_mut().unwrap().remove("visualDeck");
+        let restored_legacy: ReadingSnapshot = serde_json::from_value(legacy).unwrap();
+        assert_eq!(restored_legacy.visual_deck, legacy_visual_deck());
     }
 }

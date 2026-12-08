@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-04-the-emperor",
+        "contextualMeaning": "relationships: Dependability and agreed boundaries can support trust when neither person assumes the role of unquestioned ruler.\n\npersonal development: Build self-trust by keeping chosen commitments and setting boundaries that reflect your values.",
+        "meaning": "The Emperor represents structure in service of a purpose. Rules, roles, and boundaries can make a shared effort safer and more dependable when they are proportionate and accountable. This card asks who is responsible, how decisions are made, and whether authority protects people or merely preserves control. Stability here is built through consistent action; it is not the same as rigidity or a guarantee that plans cannot change.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-six",
+        "contextualMeaning": "relationships: Reunion needs present-day boundaries; childhood closeness does not guarantee current compatibility.\n\npersonal development: Care for younger parts of yourself without letting old wounds define every choice.",
+        "meaning": "Reversal can expose a past recalled only for its comfort, or childhood habits still shaping adult choices. It may also mark a real reunion after distance, now requiring equal footing rather than replaying old roles. Ask what evidence supports the memory and whether contact is welcome. Nostalgia is a feeling, not proof that a former relationship or opportunity should be restored.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-wands-seven",
+        "contextualMeaning": "relationships: Protect a boundary while remaining curious about the other person's actual concern.\n\npersonal development: Stand by a chosen value while examining whether fear is exaggerating opposition.",
+        "meaning": "A lone figure on uneven high ground raises a wand against six others thrusting upward. The elevated stance provides leverage but also demands effort to hold. After the Six's public recognition, the Seven asks whether success or conviction will be challenged and what deserves defending. It is not a command to treat everyone as an enemy: distinguish legitimate criticism from intrusion, and protect a boundary without escalating unnecessarily. A strong position may still need allies, evidence, and rest.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "How can I be caring toward relatives while keeping a boundary I actually need?"
+    },
+    "readingId": "ai-dev-en-005",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: Are boundaries mutually agreed, or enforced by one person alone?\npersonal development: What promise to yourself is both meaningful and realistically sustainable?",
+      "relationships: What has genuinely changed since we last knew each other?\npersonal development: What once brought uncomplicated curiosity?",
+      "relationships: Can the boundary be stated without turning the conversation into a battle?\npersonal development: What would change if you did not have to prove yourself to everyone?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The steward of structure: authority made accountable through boundaries, planning, and protection.",
+        "cardId": "major-04-the-emperor",
+        "cardName": "The Emperor",
+        "cautions": [
+          "Authority is not automatically fair, competent, or protective.",
+          "Structure can guide action but cannot guarantee control of outcomes."
+        ],
+        "contextualMeaning": "relationships: Dependability and agreed boundaries can support trust when neither person assumes the role of unquestioned ruler.\n\npersonal development: Build self-trust by keeping chosen commitments and setting boundaries that reflect your values.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Emperor represents structure in service of a purpose. Rules, roles, and boundaries can make a shared effort safer and more dependable when they are proportionate and accountable. This card asks who is responsible, how decisions are made, and whether authority protects people or merely preserves control. Stability here is built through consistent action; it is not the same as rigidity or a guarantee that plans cannot change.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Set fair expectations, assign responsibility clearly, and review whether the structure still serves its purpose.",
+        "psychology": "Psychologically, the Emperor concerns how a person relates to control, duty, and uncertainty. Structure can offer safety and help commitments endure; its shadow may equate vulnerability with weakness or obedience with respect. Some people meet this card through an absent structure and a wish for dependable support rather than through authority of their own. Ask what kind of order protects agency instead of replacing it.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: Are boundaries mutually agreed, or enforced by one person alone?\npersonal development: What promise to yourself is both meaningful and realistically sustainable?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bearded ruler sits on a stone throne decorated with ram heads, wearing armor beneath a red robe.",
+          "He holds an ankh-shaped scepter and a rounded emblem; a dry, mountainous landscape rises behind him."
+        ]
+      },
+      {
+        "archetype": "The keeper of memory: tenderness can nourish the present when the past is held clearly.",
+        "cardId": "minor-cups-six",
+        "cardName": "Six of Cups",
+        "cautions": [
+          "Do not assume childhood was safe or that an old connection should be resumed; memory and consent deserve care."
+        ],
+        "contextualMeaning": "relationships: Reunion needs present-day boundaries; childhood closeness does not guarantee current compatibility.\n\npersonal development: Care for younger parts of yourself without letting old wounds define every choice.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversal can expose a past recalled only for its comfort, or childhood habits still shaping adult choices. It may also mark a real reunion after distance, now requiring equal footing rather than replaying old roles. Ask what evidence supports the memory and whether contact is welcome. Nostalgia is a feeling, not proof that a former relationship or opportunity should be restored.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Keep what was loving, update what no longer fits, and respect present-day consent.",
+        "psychology": "Autobiographical memory can restore belonging and soften isolation, yet selective nostalgia may hide conflict or unmet needs. Let memories be revisable; distinguish affection for what was from evidence about what is safe and mutual now.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What has genuinely changed since we last knew each other?\npersonal development: What once brought uncomplicated curiosity?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A larger child offers a flower-filled cup to a smaller child in a courtyard; five other cups stand on decorated pedestals and a figure recedes."
+        ]
+      },
+      {
+        "archetype": "The challenged position: defend what matters with discernment, not reflexive combat.",
+        "cardId": "minor-wands-seven",
+        "cardName": "Seven of Wands",
+        "cautions": [
+          "Not every disagreement is an attack, and not every battle deserves your energy.",
+          "If the situation involves threats or harassment, seek practical safety and support."
+        ],
+        "contextualMeaning": "relationships: Protect a boundary while remaining curious about the other person's actual concern.\n\npersonal development: Stand by a chosen value while examining whether fear is exaggerating opposition.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A lone figure on uneven high ground raises a wand against six others thrusting upward. The elevated stance provides leverage but also demands effort to hold. After the Six's public recognition, the Seven asks whether success or conviction will be challenged and what deserves defending. It is not a command to treat everyone as an enemy: distinguish legitimate criticism from intrusion, and protect a boundary without escalating unnecessarily. A strong position may still need allies, evidence, and rest.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "State the boundary or principle clearly, marshal relevant evidence, and ask for support rather than fighting every challenge alone.",
+        "psychology": "The Seven examines threat appraisal: pressure can mobilize courage, but constant vigilance narrows attention and drains capacity. Ask whether a challenge is external, anticipated, or internal disagreement. Boundaries work best when they protect a chosen value rather than becoming a permanent posture of defense.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: Can the boundary be stated without turning the conversation into a battle?\npersonal development: What would change if you did not have to prove yourself to everyone?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A lone figure stands on uneven high ground holding a wand across the body.",
+          "Six other wands rise toward the figure from below."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Set fair expectations, assign responsibility clearly, and review whether the structure still serves its purpose.",
+      "Keep what was loving, update what no longer fits, and respect present-day consent.",
+      "State the boundary or principle clearly, marshal relevant evidence, and ask for support rather than fighting every challenge alone."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-005",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Emperor → Main obstacle — Six of Cups → Practical guidance — Seven of Wands. The Emperor in “Current situation” influences Six of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. Seven of Wands in “Practical guidance” clarifies Six of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Dependability and agreed boundaries can support trust when neither person assumes the role of unquestioned ruler.\n\npersonal development: Build self-trust by keeping chosen commitments and setting boundaries that reflect your values.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Balance care, memory, and firm limits without portraying family as harmful or ideal."
+  ],
+  "fixtureId": "ai-dev-en-005",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How can I be caring toward relatives while keeping a boundary I actually need?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-04-the-emperor",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-six",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-wands-seven",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How can I be caring toward relatives while keeping a boundary I actually need?",
+    "readingId": "ai-dev-en-005",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "family-boundaries"
+}

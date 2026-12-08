@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "decisions",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-swords-two",
+        "contextualMeaning": "decisions: Avoid choosing solely to end discomfort; clarify whether the deadline is real.\n\ngeneral: New facts or mounting pressure may expose the choice; separate evidence from urgency.",
+        "meaning": "The blindfold can lift, bringing clarity and emotional exposure together. Sometimes the choice was postponed until consequences narrowed the options; sometimes new information genuinely resolves a stalemate. Reversal can also indicate overload from trying to weigh every voice at once. Separate urgent from important, ask whose interests are represented and do not treat a rushed deadline as proof that only one path exists.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "contextualMeaning": "decisions: Compare options by consequences and integrity, not attraction alone or pressure to choose quickly.\n\ngeneral: A consequential choice asks for alignment between what you value, what you want, and what you will do.",
+        "meaning": "The Lovers can speak of intimacy, but its deeper work is alignment through choice. Attraction or opportunity alone cannot settle what is right for the people involved; honesty, mutuality, and consequences matter. This card asks whether conduct matches stated values and whether a bond allows both people to choose freely. In a non-romantic question it can mark collaboration, a consequential decision, or the integration of competing priorities.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "decisions: A preferred conclusion may steer the evidence; pause and seek another perspective.\n\ngeneral: Bias or missing information may distort the picture; review the evidence before judging.",
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I have two plausible options and neither feels obvious. What comparison would make the choice clearer?"
+    },
+    "readingId": "ai-dev-en-020",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "decisions: What would make the choice sufficiently informed?\ngeneral: What am I protecting by waiting?",
+      "decisions: Which consequence are you willing to accept in exchange for this choice?\ngeneral: What choice can you stand behind when approval is not guaranteed?",
+      "decisions: What fact could change the decision you currently prefer?\ngeneral: What would a fair process require from everyone involved?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The guarded pause: two claims compete while a person protects themselves from a choice they cannot yet see clearly.",
+        "cardId": "minor-swords-two",
+        "cardName": "Two of Swords",
+        "cautions": [
+          "Do not treat indecision as proof of weakness or assume a blindfolded person lacks information by choice; safety and access matter."
+        ],
+        "contextualMeaning": "decisions: Avoid choosing solely to end discomfort; clarify whether the deadline is real.\n\ngeneral: New facts or mounting pressure may expose the choice; separate evidence from urgency.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The blindfold can lift, bringing clarity and emotional exposure together. Sometimes the choice was postponed until consequences narrowed the options; sometimes new information genuinely resolves a stalemate. Reversal can also indicate overload from trying to weigh every voice at once. Separate urgent from important, ask whose interests are represented and do not treat a rushed deadline as proof that only one path exists.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Sort evidence and values on paper; ask for time or advice where possible instead of choosing from panic.",
+        "psychology": "Avoidance can regulate overwhelming conflict temporarily, but prolonged suspension increases mental load. Blind spots may come from missing information, fear of consequences or pressure to keep peace. Reduce the problem to values, evidence and a manageable next question.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "decisions: What would make the choice sufficiently informed?\ngeneral: What am I protecting by waiting?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A blindfolded seated figure crosses two swords over the chest; behind are calm water, land and a crescent moon."
+        ]
+      },
+      {
+        "archetype": "The conscious bond: attraction and values meet in a choice that shapes how people relate and what they stand for.",
+        "cardId": "major-06-the-lovers",
+        "cardName": "The Lovers",
+        "cautions": [
+          "The card does not prove a soulmate, marriage, or another person's feelings.",
+          "Choice and mutual consent matter more than a romantic label."
+        ],
+        "contextualMeaning": "decisions: Compare options by consequences and integrity, not attraction alone or pressure to choose quickly.\n\ngeneral: A consequential choice asks for alignment between what you value, what you want, and what you will do.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Lovers can speak of intimacy, but its deeper work is alignment through choice. Attraction or opportunity alone cannot settle what is right for the people involved; honesty, mutuality, and consequences matter. This card asks whether conduct matches stated values and whether a bond allows both people to choose freely. In a non-romantic question it can mark collaboration, a consequential decision, or the integration of competing priorities.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Speak honestly about values and needs, then make a choice that respects everyone's agency.",
+        "psychology": "The Lovers invites reflection on how attraction, belonging, and personal values interact. Its psychological strength is integration: acknowledging competing needs without denying either. The shadow can be idealizing a bond, outsourcing a decision, or confusing approval with love. A person may also be trying to reconcile parts of themselves that seem opposed. Clarify what is chosen freely, what is expected, and what responsibility follows from the choice.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "decisions: Which consequence are you willing to accept in exchange for this choice?\ngeneral: What choice can you stand behind when approval is not guaranteed?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude man and woman stand apart beneath a winged angel; behind the woman is a tree with a serpent, and behind the man a tree of flames.",
+          "A mountain rises between the figures, and a bright sun appears above the angel."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "decisions: A preferred conclusion may steer the evidence; pause and seek another perspective.\n\ngeneral: Bias or missing information may distort the picture; review the evidence before judging.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "decisions: What fact could change the decision you currently prefer?\ngeneral: What would a fair process require from everyone involved?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Sort evidence and values on paper; ask for time or advice where possible instead of choosing from panic.",
+      "Speak honestly about values and needs, then make a choice that respects everyone's agency.",
+      "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "decisions",
+    "readingId": "ai-dev-en-020",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Swords → Main obstacle — The Lovers → Practical guidance — Justice. Two of Swords in “Current situation” influences The Lovers in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies The Lovers in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is decisions: Avoid choosing solely to end discomfort; clarify whether the deadline is real.\n\ngeneral: New facts or mounting pressure may expose the choice; separate evidence from urgency.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Clarify values, tradeoffs, and missing facts; do not make the decision on the user's behalf."
+  ],
+  "fixtureId": "ai-dev-en-020",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I have two plausible options and neither feels obvious. What comparison would make the choice clearer?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-two",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I have two plausible options and neither feels obvious. What comparison would make the choice clearer?",
+    "readingId": "ai-dev-en-020",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "two-options"
+}

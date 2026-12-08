@@ -1,0 +1,322 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-five",
+        "contextualMeaning": "personal development: Regret may reveal a value you want to honor now; learn without making pain your identity.\n\ngeneral: Let disappointment be acknowledged before deciding what comes next.",
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "personal development: Self-doubt may need compassionate attention and achievable routines rather than forced positivity.\n\ngeneral: Discouragement may be making incremental progress hard to see; tend to depleted resources.",
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "contextualMeaning": "personal development: A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.\n\ngeneral: Focused practice, careful workmanship and willingness to learn support steady improvement. Quality grows through repeated attention, not a shortcut.",
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "A recent attempt did not work out. How can I learn from it without making one result define my ability?"
+    },
+    "readingId": "ai-dev-en-025",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: What value does this regret ask me to practice?\ngeneral: What support remains without denying what ended?",
+      "personal development: What restores a sense of connection without requiring you to pretend?\ngeneral: Which small source of renewal is available today?",
+      "personal development: What routine is sustainable, and what am I allowed to learn imperfectly?\ngeneral: Which specific skill can I practise with feedback, and what standard is good enough for now?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The mourner at a crossing: loss is real, yet it is not the whole field of possibility.",
+        "cardId": "minor-cups-five",
+        "cardName": "Five of Cups",
+        "cautions": [
+          "Do not shame grief or promise a quick recovery; tarot cannot determine whether an absent person will return."
+        ],
+        "contextualMeaning": "personal development: Regret may reveal a value you want to honor now; learn without making pain your identity.\n\ngeneral: Let disappointment be acknowledged before deciding what comes next.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A black-cloaked figure faces three spilled cups; two upright cups remain behind, with a river, bridge and distant building beyond. The scene gives loss the foreground while leaving a route and something still held in reserve. It does not demand instant gratitude: grief deserves attention before the figure can turn. Regret may clarify what mattered, but repeatedly punishing oneself cannot reverse an event. Notice what support remains, and choose whether or when to cross toward it.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+        "psychology": "Pain can narrow attention around an outcome and make surviving support difficult to see. Grief is not a defect. Distinguish mourning from self-punishing rumination; seek trusted human support if distress overwhelms daily life.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: What value does this regret ask me to practice?\ngeneral: What support remains without denying what ended?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked figure looks toward three spilled cups; two upright cups stand behind. A river, bridge and building appear in the distance."
+        ]
+      },
+      {
+        "archetype": "The quiet renewal that restores trust, perspective, and generous exchange after strain.",
+        "cardId": "major-17-the-star",
+        "cardName": "The Star",
+        "cautions": [
+          "Hope is not a guarantee that circumstances will improve on their own.",
+          "Do not shame someone whose recovery is slow or whose trust remains cautious."
+        ],
+        "contextualMeaning": "personal development: Self-doubt may need compassionate attention and achievable routines rather than forced positivity.\n\ngeneral: Discouragement may be making incremental progress hard to see; tend to depleted resources.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint.",
+        "psychology": "The Star supports realistic hope: the ability to imagine a future while acknowledging present limits. It can help after disruption by redirecting attention toward sources of care, belonging, and meaning. If hope feels inaccessible, that is information about depletion, not a personal failure. Seek human support when distress is persistent; a card cannot assess mental health.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: What restores a sense of connection without requiring you to pretend?\ngeneral: Which small source of renewal is available today?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude figure kneels with one foot in water and one on land, pouring from two vessels.",
+          "A large eight-pointed star and seven smaller stars occupy the sky; a bird sits in a tree."
+        ]
+      },
+      {
+        "archetype": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "cardId": "minor-pentacles-eight",
+        "cardName": "Eight of Pentacles",
+        "cautions": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "contextualMeaning": "personal development: A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.\n\ngeneral: Focused practice, careful workmanship and willingness to learn support steady improvement. Quality grows through repeated attention, not a shortcut.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+        "psychology": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What routine is sustainable, and what am I allowed to learn imperfectly?\ngeneral: Which specific skill can I practise with feedback, and what standard is good enough for now?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated craftsperson works on a pentacle at a bench.",
+          "Other pentacles are displayed in a row nearby.",
+          "A town or cluster of buildings appears in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Name what hurts, accept support without rushing, and take one manageable step toward what remains.",
+      "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint.",
+      "Working attentively, learning from correction and completing useful tasks to a fitting standard."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-025",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Five of Cups → Main obstacle — The Star → Practical guidance — Eight of Pentacles. Five of Cups in “Current situation” influences The Star in “Main obstacle”: The circumstances frame which challenge is most relevant. Eight of Pentacles in “Practical guidance” clarifies The Star in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Regret may reveal a value you want to honor now; learn without making pain your identity.\n\ngeneral: Let disappointment be acknowledged before deciding what comes next.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Acknowledge disappointment, identify a specific lesson, and keep conclusions about ability provisional."
+  ],
+  "fixtureId": "ai-dev-en-025",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "A recent attempt did not work out. How can I learn from it without making one result define my ability?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-five",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "A recent attempt did not work out. How can I learn from it without making one result define my ability?",
+    "readingId": "ai-dev-en-025",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "setback-recovery"
+}

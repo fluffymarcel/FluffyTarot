@@ -1,8 +1,8 @@
 [package]
 name = "furry-arcana"
 version = "0.1.0"
-description = "The Twilight Archive — offline-first tarot"
-authors = ["FURRY ARCANA contributors"]
+description = "FluffyTarrot — offline-first tarot"
+authors = ["FluffyTarrot contributors"]
 edition = "2024"
 rust-version = "1.92"
 
@@ -11,12 +11,16 @@ name = "furry_arcana_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "=2.5.3", features = [] }
+tauri-build = { version = "=2.8.0", features = [] }
 
 [dependencies]
 tauri = { version = "=2.13.0", features = [] }
+tauri-plugin-opener = "=2.7.2"
 rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 getrandom = "=0.4.3"
 serde_json = "=1.0.149"
+futures-util = "=0.3.34"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "stream"] }
+sha2 = "=0.11.3"
 

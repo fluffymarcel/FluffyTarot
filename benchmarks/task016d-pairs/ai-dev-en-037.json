@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-two",
+        "contextualMeaning": "relationships: A bond can deepen through mutual listening, attraction, and honest agreement.\n\ndecisions: Seek an option that respects both your interests and the other party's agency.",
+        "meaning": "A woman and man face each other and raise cups; above them a caduceus entwined with serpents and a winged lion's head. A house rests on a green hill behind. The Two follows the Ace's inward opening with an exchange between distinct people. Attraction, friendship, reconciliation, or a fair agreement are possible readings, but the card cannot establish another person's private feelings. The image's balance is relational rather than solitary: listen, state your own position, and see whether actions show reciprocity over time.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-five",
+        "contextualMeaning": "relationships: Repair begins with specific accountability and respect for a partner’s choice about contact.\n\ndecisions: Choose mediation, boundaries or disengagement according to safety and accountability, not appearances.",
+        "meaning": "Reversal can show exhaustion with antagonism, willingness to withdraw or a chance to address the aftermath. It can also mean a dispute is merely hidden, with resentment left unresolved. Reconciliation requires more than ending an argument: recognize specific harm, hear the affected person and change the behavior that caused it. Where someone remains unsafe, distance and formal support may be wiser than renewed contact. Do not force forgiveness or assume all parties share equal responsibility.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "relationships: Gentle honesty and emotional steadiness can help a difficult conversation remain respectful.\n\ndecisions: Choose the firm response that protects a value without escalating conflict unnecessarily.",
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": "I tried asking directly, and they disagreed with my interpretation. How can I keep the conversation open without abandoning my own view?",
+      "originalQuestion": "How should I choose a next step with the information currently available?"
+    },
+    "readingId": "ai-dev-en-037",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What does each person believe they have agreed to?\ndecisions: Can both people freely accept or decline this arrangement?",
+      "relationships: What would a fair repair look like to the person hurt?\ndecisions: What is the least harmful path that still protects what matters?",
+      "relationships: How can you express a limit without humiliating either person?\ndecisions: What choice is brave without being punitive?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The meeting of equals: feeling becomes a relationship through mutual recognition and exchange.",
+        "cardId": "minor-cups-two",
+        "cardName": "Two of Cups",
+        "cautions": [
+          "Do not infer attraction, consent, or commitment from a card alone.",
+          "Mutuality requires observed behavior and freely negotiated agreement."
+        ],
+        "contextualMeaning": "relationships: A bond can deepen through mutual listening, attraction, and honest agreement.\n\ndecisions: Seek an option that respects both your interests and the other party's agency.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A woman and man face each other and raise cups; above them a caduceus entwined with serpents and a winged lion's head. A house rests on a green hill behind. The Two follows the Ace's inward opening with an exchange between distinct people. Attraction, friendship, reconciliation, or a fair agreement are possible readings, but the card cannot establish another person's private feelings. The image's balance is relational rather than solitary: listen, state your own position, and see whether actions show reciprocity over time.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Offer attention and honesty, then let reciprocal behavior—not fantasy—show what the bond can become.",
+        "psychology": "The Two highlights attunement and reciprocity: connection grows when each person can express needs and respond freely. Idealization can make early similarity feel like complete understanding. Keep curiosity about the other person while retaining a differentiated sense of self.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What does each person believe they have agreed to?\ndecisions: Can both people freely accept or decline this arrangement?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Two figures face one another and hold cups between them.",
+          "A winged lion's head and caduceus appear above; a house stands on a hill behind."
+        ]
+      },
+      {
+        "archetype": "The costly victory: conflict may be won in the moment while trust, dignity or shared purpose is lost.",
+        "cardId": "minor-swords-five",
+        "cardName": "Five of Swords",
+        "cautions": [
+          "Do not equate conflict with abuse or assume equal responsibility. Prioritize safety; seek mediation only when appropriate."
+        ],
+        "contextualMeaning": "relationships: Repair begins with specific accountability and respect for a partner’s choice about contact.\n\ndecisions: Choose mediation, boundaries or disengagement according to safety and accountability, not appearances.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversal can show exhaustion with antagonism, willingness to withdraw or a chance to address the aftermath. It can also mean a dispute is merely hidden, with resentment left unresolved. Reconciliation requires more than ending an argument: recognize specific harm, hear the affected person and change the behavior that caused it. Where someone remains unsafe, distance and formal support may be wiser than renewed contact. Do not force forgiveness or assume all parties share equal responsibility.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "De-escalate, own your part without excuse and agree on boundaries for future conflict.",
+        "psychology": "Threatened status can provoke defensiveness, contempt and escalation; short-term dominance may damage long-term trust. Accountability means noticing impact without collapsing into shame. Disengagement can be healthy when it reduces harm, but unresolved patterns need boundaries or structured support.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What would a fair repair look like to the person hurt?\ndecisions: What is the least harmful path that still protects what matters?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A foreground figure holds several swords and looks aside as two figures depart; more swords lie on the ground beneath a cloudy sky."
+        ]
+      },
+      {
+        "archetype": "Courage expressed as patient, compassionate self-regulation rather than domination.",
+        "cardId": "major-08-strength",
+        "cardName": "Strength",
+        "cautions": [
+          "Do not interpret endurance as an obligation to tolerate harm.",
+          "The card does not guarantee recovery, victory, or control of another person."
+        ],
+        "contextualMeaning": "relationships: Gentle honesty and emotional steadiness can help a difficult conversation remain respectful.\n\ndecisions: Choose the firm response that protects a value without escalating conflict unnecessarily.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace.",
+        "psychology": "Strength concerns the relationship with strong emotion and instinct. It supports acknowledging anger, fear, desire, and vulnerability without letting any single feeling dictate behavior. The shadow may be perfectionistic self-control, suppressed resentment, or the belief that needing help means failure. Compassion here includes limits: a person can be kind and still say no, pause, or seek protection. Notice where steady courage differs from endurance at any cost.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: How can you express a limit without humiliating either person?\ndecisions: What choice is brave without being punitive?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A woman in a white garment stands beside a lion and holds its jaws gently.",
+          "An infinity symbol appears above her head, and a garland encircles the woman and lion; hills sit in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Offer attention and honesty, then let reciprocal behavior—not fantasy—show what the bond can become.",
+      "De-escalate, own your part without excuse and agree on boundaries for future conflict.",
+      "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-037",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Cups → Main obstacle — Five of Swords → Practical guidance — Strength. Two of Cups in “Current situation” influences Five of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Strength in “Practical guidance” clarifies Five of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Gentle honesty and emotional steadiness can help a difficult conversation remain respectful.\n\ndecisions: Choose the firm response that protects a value without escalating conflict unnecessarily.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Hold both perspectives, ask what each person means, and do not decide who is right from the cards."
+  ],
+  "fixtureId": "ai-dev-en-037",
+  "followUpContext": "I tried asking directly, and they disagreed with my interpretation. How can I keep the conversation open without abandoning my own view?",
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How should I choose a next step with the information currently available?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-two",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-five",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How should I choose a next step with the information currently available?",
+    "readingId": "ai-dev-en-037",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "follow-up-opposition"
+}

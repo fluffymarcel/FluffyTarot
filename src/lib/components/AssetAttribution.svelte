@@ -1,7 +1,21 @@
 <script lang="ts">
   import { isProductionAsset, type AssetRecord } from '../assets';
+  import type { Locale, CardOrientation } from '../reading-types';
+  import { t } from '../i18n';
+  import { openExternalUrl } from '../external-links';
+  import CardFrame from './CardFrame.svelte';
+  import type { CardFrameId } from '../visual-assets';
 
-  let { asset }: { asset: AssetRecord } = $props();
+  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', frame = 'classic-antique' }: {
+    asset: AssetRecord;
+    src: string;
+    alt: string;
+    locale: Locale;
+    orientation: CardOrientation;
+    showAuthor?: boolean;
+    artworkTitle?: string;
+    frame?: CardFrameId;
+  } = $props();
 
   let productionAsset = $derived(isProductionAsset(asset) ? asset : null);
   let primaryCreator = $derived.by(() => {
@@ -9,59 +23,58 @@
     const role = productionAsset.category.toLowerCase().includes('photo') ? 'photographer' : 'artist';
     return productionAsset.contributors.find((contributor) => contributor.role === role) ?? null;
   });
+  let expanded = $state(false);
+  let linkError = $state(false);
+
+  async function follow(event: MouseEvent, url: string): Promise<void> {
+    event.preventDefault();
+    event.stopPropagation();
+    linkError = false;
+    try { await openExternalUrl(url); }
+    catch { linkError = true; }
+  }
 </script>
 
-{#if productionAsset && primaryCreator}
+{#if productionAsset}
   <figure class="credited-asset">
-    <img src={productionAsset.localAssetPath} alt={productionAsset.title} loading="lazy" />
-    <a class="image-credit" href={primaryCreator.profileUrl} target="_blank" rel="noreferrer">{productionAsset.visibleCredit}</a>
-    <figcaption>
-      <details>
-        <summary>Attribution and licensing details</summary>
-        <p>Artwork: {productionAsset.title}</p>
-        <p>Required visible credit: {productionAsset.visibleCredit}</p>
-        <p>Source platform: {productionAsset.platform}</p>
-        <p>License: {productionAsset.license.name} ({productionAsset.license.status.replaceAll('_', ' ')})</p>
-        <p>Permission status: {productionAsset.permissionStatus}</p>
-        <ul aria-label="Image contributors">
-          {#each productionAsset.contributors as contributor}
-            <li>
-              <span>{contributor.role.replaceAll('_', ' ')}:</span>
-              <a href={contributor.profileUrl} target="_blank" rel="noreferrer">{contributor.handle ?? contributor.publicName}</a>
-              {#if contributor.platform}<span> · {contributor.platform}</span>{/if}
-            </li>
-          {/each}
-        </ul>
-        <a class="original-source" href={productionAsset.originalPublicationUrl} target="_blank" rel="noreferrer">View original publication</a>
-      </details>
-    </figcaption>
+    <div class="image-frame" class:reversed={orientation === 'reversed'}>
+      <CardFrame {frame}><img {src} {alt} loading="lazy" decoding="async" /></CardFrame>
+      {#if showAuthor && primaryCreator?.profileUrl}
+        <a class="image-author" href={primaryCreator.profileUrl} onclick={(event) => void follow(event, primaryCreator.profileUrl!)}>{primaryCreator.publicName}</a>
+      {/if}
+      <button class="chevron" type="button" aria-label={expanded ? t(locale, 'hideArtworkInfo') : t(locale, 'artworkInfo')} aria-expanded={expanded} onclick={() => (expanded = !expanded)}><span aria-hidden="true">⌄</span></button>
+    </div>
+    {#if expanded}
+      <figcaption class="details-panel">
+        <p><span>{t(locale, 'illustration')}:</span> {artworkTitle || productionAsset.title}</p>
+        {#if primaryCreator}<p><span>{t(locale, 'artist')}:</span> {#if primaryCreator.profileUrl}<a href={primaryCreator.profileUrl} onclick={(event) => void follow(event, primaryCreator.profileUrl!)}>{primaryCreator.handle ?? primaryCreator.publicName}</a>{:else}{primaryCreator.handle ?? primaryCreator.publicName}{/if}</p>{/if}
+        <p><span>{t(locale, 'source')}:</span>{#if productionAsset.discoverySourceUrl}<a href={productionAsset.discoverySourceUrl} onclick={(event) => void follow(event, productionAsset.discoverySourceUrl!)}>{t(locale, 'officialGallery')}</a>{/if}{#if productionAsset.originalPublicationUrl}{#if productionAsset.discoverySourceUrl} · {/if}<a href={productionAsset.originalPublicationUrl} onclick={(event) => void follow(event, productionAsset.originalPublicationUrl!)}>{t(locale, 'originalPublication')}</a>{/if}</p>
+        <p><span>{t(locale, 'license')}:</span>{#if productionAsset.license.url}<a href={productionAsset.license.url} onclick={(event) => void follow(event, productionAsset.license.url!)}>{productionAsset.license.name}</a>{:else}{productionAsset.license.name}{/if}</p>
+        {#if productionAsset.license.allowedModifications.length}<p><span>{t(locale, 'artworkChanges')}:</span> {productionAsset.license.allowedModifications.join(' ')}</p>{/if}
+      </figcaption>
+    {/if}
+    {#if linkError}<p class="link-error" role="status">{t(locale, 'externalLinkError')}</p>{/if}
   </figure>
 {:else}
-  <p class="asset-unavailable" role="status">This image is not approved for production display.</p>
+  <p class="asset-unavailable" role="status">{t(locale, 'assetUnavailable')}</p>
 {/if}
 
 <style>
-  .credited-asset { position: relative; margin: 0; }
-  img { display: block; max-width: 100%; height: auto; }
-  .image-credit {
-    position: absolute;
-    inset-block-end: 0.5rem;
-    inset-inline-start: 0.5rem;
-    z-index: 1;
-    max-width: calc(100% - 1rem);
-    padding: 0.25rem 0.45rem;
-    border-radius: 0.2rem;
-    background: rgb(0 0 0 / 68%);
-    color: #fff;
-    font-size: clamp(0.675rem, 1.5vw, 0.875rem);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.12em;
-  }
-  .image-credit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  figcaption { padding-block: 0.6rem; font-size: 0.875rem; }
-  ul { margin: 0 0 0.35rem; padding: 0; list-style: none; }
-  .original-source { display: inline-block; }
-  .asset-unavailable { margin: 0; }
+  .credited-asset { margin: 0; }
+  .image-frame { position: relative; isolation: isolate; }
+  :global(.card-frame img) { position:relative; z-index:0; display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .image-frame.reversed :global(.card-frame img) { transform: rotate(180deg); }
+  .image-author { position: absolute; inset-inline-start: .65rem; inset-block-end: .65rem; z-index: 2; max-width: calc(100% - 3.5rem); padding: .28rem .55rem; border: 1px solid rgb(255 255 255 / 32%); border-radius: 999px; background: rgb(20 16 31 / 68%); color: #fff; font: 500 .8rem/1.35 system-ui, sans-serif; text-decoration: none; backdrop-filter: blur(8px); text-shadow: 0 1px 2px #000; }
+  .image-author:hover { background: rgb(20 16 31 / 86%); text-decoration: underline; text-underline-offset: .18em; }
+  .chevron { position: absolute; inset-inline-end: .55rem; inset-block-end: .55rem; z-index: 3; width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 42%); border-radius: 50%; background: rgb(20 16 31 / 70%); color: #fff; cursor: pointer; backdrop-filter: blur(8px); }
+  .chevron span { display: block; font: 600 1.15rem/1 system-ui, sans-serif; transition: transform .15s ease; }
+  .chevron[aria-expanded="true"] span { transform: rotate(180deg); }
+  .chevron:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .details-panel { margin: 0; padding: .75rem .9rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 .8rem .8rem; background: var(--surface); color: var(--ink); font-size: .95rem; line-height: 1.5; }
+  .details-panel p { margin: .15rem 0 .45rem; }
+  .details-panel p:last-child { margin-bottom: .1rem; }
+  .details-panel p > span { color: var(--muted); }
+  .details-panel a { color: var(--accent-text); text-underline-offset: .15em; }
+  .link-error { margin: .35rem 0 0; color: var(--danger); font-size: .9rem; }
+  .asset-unavailable { margin: 0; color: var(--muted); }
 </style>

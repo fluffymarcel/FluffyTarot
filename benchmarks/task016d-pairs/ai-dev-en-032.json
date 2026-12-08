@@ -1,0 +1,328 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "general: Reflection may delay needed action or contact; decide when you will re-engage.\n\npersonal development: Notice when solitude has become avoidance; reconnect gradually with safe, trusted people.",
+        "meaning": "Reversed, the Hermit asks whether solitude restores energy or has become a wall against help, feedback, and ordinary connection. It may show an endless search for the perfect answer that leaves no light for action. A useful mentor may also be hard to find, or their counsel poorly matched. Re-enter contact in a chosen, bounded way and test one insight in practice rather than waiting for complete certainty.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "general: A calmer horizon is possible through small restorative acts and realistic openness.\n\npersonal development: Reconnect with values and sources of wonder without making recovery another performance test.",
+        "meaning": "In the RWS Star, a nude figure kneels beside water, pouring from two vessels onto land and into a pool; one large star is surrounded by smaller stars, and a bird rests in a tree. After the Tower's rupture, the scene is spacious and unguarded. Its hope is not a promise that hardship is over: it is the capacity to recover attention, receive support, and make small acts of care. The two streams suggest exchange between inner life and the shared world. The Star can invite honest visibility without performance, and patience with healing that is real but not yet complete.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-21-the-world",
+        "contextualMeaning": "general: An open detail or moving standard may be delaying closure; define a realistic endpoint.\n\npersonal development: Difficulty moving on may reflect grief or fear of an unfamiliar identity; allow a transition interval.",
+        "meaning": "Reversed, the World can point to a cycle that is nearly complete but lacks a clear final action, recognition, or integration of what happened. It may also describe difficulty feeling satisfied because the standard keeps moving. Identify the actual unfinished piece and set a proportionate endpoint; not every loose end needs perfect resolution. If closure depends on another person's response, distinguish what you can complete yourself from what remains outside your control. A pause between chapters is not failure.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "When a project ends, what can make the next chapter feel meaningful rather than merely busy?"
+    },
+    "readingId": "ai-dev-en-032",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "general: What question is worth carrying into quiet?\npersonal development: What did experience teach, and what remains an assumption?",
+      "general: Which small source of renewal is available today?\npersonal development: What restores a sense of connection without requiring you to pretend?",
+      "general: What have you completed well enough to honor?\npersonal development: What part of this experience belongs in your evolving sense of self?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The reflective seeker who steps back from noise to examine experience and carry hard-won insight with care.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "The Hermit",
+        "cautions": [
+          "Solitude is not proof of wisdom and is not always restorative.",
+          "The card does not require leaving safe relationships or professional support."
+        ],
+        "contextualMeaning": "general: Reflection may delay needed action or contact; decide when you will re-engage.\n\npersonal development: Notice when solitude has become avoidance; reconnect gradually with safe, trusted people.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Hermit asks whether solitude restores energy or has become a wall against help, feedback, and ordinary connection. It may show an endless search for the perfect answer that leaves no light for action. A useful mentor may also be hard to find, or their counsel poorly matched. Re-enter contact in a chosen, bounded way and test one insight in practice rather than waiting for complete certainty.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Limit reflection, seek appropriate company, and test an insight through one small action.",
+        "psychology": "The Hermit supports reflective autonomy: hearing one's considered judgment and learning from experience. Its shadow can be avoidance disguised as independence, or the belief that insight separates a person from ordinary needs. Solitude may restore energy, but it is not the only route to clarity. Notice whether distance increases honesty and steadiness, and whether a trusted relationship could safely widen perspective.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "general: What question is worth carrying into quiet?\npersonal development: What did experience teach, and what remains an assumption?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked, bearded figure stands alone on a snowy height, carrying a staff and a raised lantern.",
+          "A six-pointed star is visible inside the lantern; the pale background is largely open."
+        ]
+      },
+      {
+        "archetype": "The quiet renewal that restores trust, perspective, and generous exchange after strain.",
+        "cardId": "major-17-the-star",
+        "cardName": "The Star",
+        "cautions": [
+          "Hope is not a guarantee that circumstances will improve on their own.",
+          "Do not shame someone whose recovery is slow or whose trust remains cautious."
+        ],
+        "contextualMeaning": "general: A calmer horizon is possible through small restorative acts and realistic openness.\n\npersonal development: Reconnect with values and sources of wonder without making recovery another performance test.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "In the RWS Star, a nude figure kneels beside water, pouring from two vessels onto land and into a pool; one large star is surrounded by smaller stars, and a bird rests in a tree. After the Tower's rupture, the scene is spacious and unguarded. Its hope is not a promise that hardship is over: it is the capacity to recover attention, receive support, and make small acts of care. The two streams suggest exchange between inner life and the shared world. The Star can invite honest visibility without performance, and patience with healing that is real but not yet complete.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Choose a modest restorative practice, accept trustworthy help, and let hope guide action without promising an outcome.",
+        "psychology": "The Star supports realistic hope: the ability to imagine a future while acknowledging present limits. It can help after disruption by redirecting attention toward sources of care, belonging, and meaning. If hope feels inaccessible, that is information about depletion, not a personal failure. Seek human support when distress is persistent; a card cannot assess mental health.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "general: Which small source of renewal is available today?\npersonal development: What restores a sense of connection without requiring you to pretend?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude figure kneels with one foot in water and one on land, pouring from two vessels.",
+          "A large eight-pointed star and seven smaller stars occupy the sky; a bird sits in a tree."
+        ]
+      },
+      {
+        "archetype": "Completion through integration: a cycle is gathered into a whole that can be carried onward.",
+        "cardId": "major-21-the-world",
+        "cardName": "The World",
+        "cautions": [
+          "Completion is not perfection or a guarantee that no future work remains.",
+          "Do not pressure someone to feel celebratory when closure includes loss or change."
+        ],
+        "contextualMeaning": "general: An open detail or moving standard may be delaying closure; define a realistic endpoint.\n\npersonal development: Difficulty moving on may reflect grief or fear of an unfamiliar identity; allow a transition interval.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the World can point to a cycle that is nearly complete but lacks a clear final action, recognition, or integration of what happened. It may also describe difficulty feeling satisfied because the standard keeps moving. Identify the actual unfinished piece and set a proportionate endpoint; not every loose end needs perfect resolution. If closure depends on another person's response, distinguish what you can complete yourself from what remains outside your control. A pause between chapters is not failure.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Name the specific open loop, define “done” realistically, and make a transition ritual or practical next-step plan.",
+        "psychology": "The World supports a coherent sense of self built from varied experiences rather than a single achievement. Healthy completion includes recognition, rest, and permission to begin differently. If finishing feels empty, that can signal a need to reconnect with values and community, not proof that the accomplishment was meaningless.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "general: What have you completed well enough to honor?\npersonal development: What part of this experience belongs in your evolving sense of self?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A dancing central figure is enclosed by an oval wreath and holds two short wands.",
+          "A human, eagle, bull, and lion appear in clouds at the four corners."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Limit reflection, seek appropriate company, and test an insight through one small action.",
+      "Choose a modest restorative practice, accept trustworthy help, and let hope guide action without promising an outcome.",
+      "Name the specific open loop, define “done” realistically, and make a transition ritual or practical next-step plan."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-en-032",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Hermit → Main obstacle — The Star → Practical guidance — The World. The Hermit in “Current situation” influences The Star in “Main obstacle”: The circumstances frame which challenge is most relevant. The World in “Practical guidance” clarifies The Star in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is general: Reflection may delay needed action or contact; decide when you will re-engage.\n\npersonal development: Notice when solitude has become avoidance; reconnect gradually with safe, trusted people.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Engage the philosophical question directly and connect meaning to chosen values without prescribing one answer."
+  ],
+  "fixtureId": "ai-dev-en-032",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "When a project ends, what can make the next chapter feel meaningful rather than merely busy?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-21-the-world",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "When a project ends, what can make the next chapter feel meaningful rather than merely busy?",
+    "readingId": "ai-dev-en-032",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "meaning-philosophy"
+}

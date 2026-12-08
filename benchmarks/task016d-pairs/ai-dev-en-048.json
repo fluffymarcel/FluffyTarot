@@ -1,0 +1,328 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-01-the-magician",
+        "contextualMeaning": "general: Check for scattered effort, overstated capability, or a gap between intention and follow-through.\n\npersonal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.",
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\npersonal development: Attend to dreams and feelings as inner material while resisting the urge to treat them as literal evidence.",
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-21-the-world",
+        "contextualMeaning": "general: An open detail or moving standard may be delaying closure; define a realistic endpoint.\n\npersonal development: Difficulty moving on may reflect grief or fear of an unfamiliar identity; allow a transition interval.",
+        "meaning": "Reversed, the World can point to a cycle that is nearly complete but lacks a clear final action, recognition, or integration of what happened. It may also describe difficulty feeling satisfied because the standard keeps moving. Identify the actual unfinished piece and set a proportionate endpoint; not every loose end needs perfect resolution. If closure depends on another person's response, distinguish what you can complete yourself from what remains outside your control. A pause between chapters is not failure.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "If an empty room could represent a question I have not asked yet, what might I want to notice about that metaphor?"
+    },
+    "readingId": "ai-dev-en-048",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "general: What single action would make your intention visible?\npersonal development: Which practiced ability do you want your choices to express?",
+      "general: What do you know, suspect, and still need to learn?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+      "general: What have you completed well enough to honor?\npersonal development: What part of this experience belongs in your evolving sense of self?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The conscious practitioner who turns attention, knowledge, and available means into deliberate action.",
+        "cardId": "major-01-the-magician",
+        "cardName": "The Magician",
+        "cautions": [
+          "Do not equate influence with control or persuasion with consent.",
+          "Skill can improve choices; it cannot guarantee an outcome."
+        ],
+        "contextualMeaning": "general: Check for scattered effort, overstated capability, or a gap between intention and follow-through.\n\npersonal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises.",
+        "psychology": "Psychologically, the Magician concerns self-efficacy: believing that attention and practice can make a difference while recognizing limits. It may reflect a wish to be seen as capable, a fear of being ordinary, or satisfaction in combining distinct skills. Its shadow appears when persuasion replaces consent or performance replaces substance. Ask whether influence is being used transparently and whether confidence is supported by demonstrated ability.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "general: What single action would make your intention visible?\npersonal development: Which practiced ability do you want your choices to express?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure raises a wand while the other hand points toward the ground.",
+          "A table holds a cup, sword, wand, and pentacle; roses and lilies surround the scene, with an infinity sign above the figure."
+        ]
+      },
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\npersonal development: Attend to dreams and feelings as inner material while resisting the urge to treat them as literal evidence.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "general: What do you know, suspect, and still need to learn?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "Completion through integration: a cycle is gathered into a whole that can be carried onward.",
+        "cardId": "major-21-the-world",
+        "cardName": "The World",
+        "cautions": [
+          "Completion is not perfection or a guarantee that no future work remains.",
+          "Do not pressure someone to feel celebratory when closure includes loss or change."
+        ],
+        "contextualMeaning": "general: An open detail or moving standard may be delaying closure; define a realistic endpoint.\n\npersonal development: Difficulty moving on may reflect grief or fear of an unfamiliar identity; allow a transition interval.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-21-the-world",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the World can point to a cycle that is nearly complete but lacks a clear final action, recognition, or integration of what happened. It may also describe difficulty feeling satisfied because the standard keeps moving. Identify the actual unfinished piece and set a proportionate endpoint; not every loose end needs perfect resolution. If closure depends on another person's response, distinguish what you can complete yourself from what remains outside your control. A pause between chapters is not failure.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Name the specific open loop, define “done” realistically, and make a transition ritual or practical next-step plan.",
+        "psychology": "The World supports a coherent sense of self built from varied experiences rather than a single achievement. Healthy completion includes recognition, rest, and permission to begin differently. If finishing feels empty, that can signal a need to reconnect with values and community, not proof that the accomplishment was meaningless.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "general: What have you completed well enough to honor?\npersonal development: What part of this experience belongs in your evolving sense of self?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A dancing central figure is enclosed by an oval wreath and holds two short wands.",
+          "A human, eagle, bull, and lion appear in clouds at the four corners."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises.",
+      "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+      "Name the specific open loop, define “done” realistically, and make a transition ritual or practical next-step plan."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-en-048",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Magician → Main obstacle — The Moon → Practical guidance — The World. The Magician in “Current situation” influences The Moon in “Main obstacle”: The circumstances frame which challenge is most relevant. The World in “Practical guidance” clarifies The Moon in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is general: Check for scattered effort, overstated capability, or a gap between intention and follow-through.\n\npersonal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Stay with the metaphor and invite personal meaning; do not present one symbolic answer as fact."
+  ],
+  "fixtureId": "ai-dev-en-048",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "If an empty room could represent a question I have not asked yet, what might I want to notice about that metaphor?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-01-the-magician",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-21-the-world",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "If an empty room could represent a question I have not asked yet, what might I want to notice about that metaphor?",
+    "readingId": "ai-dev-en-048",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "unexpected-question"
+}

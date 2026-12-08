@@ -1,0 +1,337 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "goalsCompetition",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-six",
+        "contextualMeaning": "goals and competition: A loss or missed acknowledgment may sting; review performance and avoid equating rank with worth.\n\npersonal development: Work through disappointment while remembering that one outcome is not your whole capacity.",
+        "meaning": "Reversed, the Six may describe an overlooked contribution, a setback after a promising run, or attention that feels hollow because it depends on status. It can also warn that a leader takes credit without sharing responsibility. Check the facts and the distribution of recognition before concluding that your work has no value. If a result disappoints, learn from it without defining yourself by one public outcome.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-seven",
+        "contextualMeaning": "goals and competition: A training cycle benefits from patient tracking: practice quality, consistency and recovery matter alongside rank.\n\npersonal development: Growth may be real yet not immediately visible. Track a small practice over time instead of demanding instant transformation.",
+        "meaning": "A gardener leans on a hoe and looks toward a plant bearing seven pentacles. The tool, pause and crop are visible; the scene does not show a harvest already gathered. In the RWS tradition, the card often marks labour reaching a checkpoint: growth exists, but its pace and eventual yield remain matters for evaluation. It can counsel patience, yet not endless waiting. Compare effort with evidence, resources and the value of the goal. The pentacles on living growth make this a card of cultivation rather than instant reward.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "contextualMeaning": "goals and competition: Overconfidence, burnout, or unrealistic targets can undermine gains; review evidence, pacing, and recovery.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+        "meaning": "Reversed, the Sun can indicate that energy is lower than expected or that recognition has not arrived on the hoped-for schedule. It may also expose positivity used to silence disappointment, unequal participation, or a need for rest. The remedy is not to manufacture cheer. Check what is actually working, acknowledge what is hard, and reduce the scale until effort is sustainable. Confidence can return through evidence of progress and honest companionship; public celebration is optional.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I reached a small milestone, but it feels less impressive than I expected. How can I recognize progress without exaggerating it?"
+    },
+    "readingId": "ai-dev-en-044",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "goals and competition: What part of the result came from preparation, and what is your next measure?\npersonal development: What matters to you apart from recognition?",
+      "goals and competition: Which performance signal will I review, and when will I change the training plan?\npersonal development: What progress can I acknowledge, and what am I continuing only because I already began?",
+      "goals and competition: Which measurable next milestone is challenging but realistically within reach?\npersonal development: What makes you feel alive without demanding an audience?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The visible return: effort receives recognition and becomes a responsibility to carry well.",
+        "cardId": "minor-wands-six",
+        "cardName": "Six of Wands",
+        "cautions": [
+          "Recognition is not proof of superiority or a prediction of lasting victory.",
+          "Share credit and notice people whose work remains less visible."
+        ],
+        "contextualMeaning": "goals and competition: A loss or missed acknowledgment may sting; review performance and avoid equating rank with worth.\n\npersonal development: Work through disappointment while remembering that one outcome is not your whole capacity.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Six may describe an overlooked contribution, a setback after a promising run, or attention that feels hollow because it depends on status. It can also warn that a leader takes credit without sharing responsibility. Check the facts and the distribution of recognition before concluding that your work has no value. If a result disappoints, learn from it without defining yourself by one public outcome.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Seek specific feedback, document your contribution, and separate a temporary result from your broader ability.",
+        "psychology": "Public recognition can reinforce competence and belonging, but external approval is unstable as a sole source of self-worth. The Six asks how to accept visibility while staying connected to effort, peers, and values. A setback can be processed as information rather than a verdict.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "goals and competition: What part of the result came from preparation, and what is your next measure?\npersonal development: What matters to you apart from recognition?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned rider sits on a white horse and holds a wand topped with a wreath.",
+          "Other figures carrying staves walk nearby."
+        ]
+      },
+      {
+        "archetype": "The patient cultivator: effort has been invested, and wise growth includes evaluating what is taking root.",
+        "cardId": "minor-pentacles-seven",
+        "cardName": "Seven of Pentacles",
+        "cautions": [
+          "Do not promise that patience guarantees success or equate stopping with failure.",
+          "Avoid financial advice based on the card; review real evidence and qualified guidance."
+        ],
+        "contextualMeaning": "goals and competition: A training cycle benefits from patient tracking: practice quality, consistency and recovery matter alongside rank.\n\npersonal development: Growth may be real yet not immediately visible. Track a small practice over time instead of demanding instant transformation.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A gardener leans on a hoe and looks toward a plant bearing seven pentacles. The tool, pause and crop are visible; the scene does not show a harvest already gathered. In the RWS tradition, the card often marks labour reaching a checkpoint: growth exists, but its pace and eventual yield remain matters for evaluation. It can counsel patience, yet not endless waiting. Compare effort with evidence, resources and the value of the goal. The pentacles on living growth make this a card of cultivation rather than instant reward.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Sustained care paired with honest review and willingness to adapt.",
+        "psychology": "The Seven explores patience without idealizing it. People can confuse loyalty to an effort with loyalty to its original plan, or confuse a temporary delay with failure. A grounded review separates sunk costs from future value, recognizes fatigue and allows changing direction without shame.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "goals and competition: Which performance signal will I review, and when will I change the training plan?\npersonal development: What progress can I acknowledge, and what am I continuing only because I already began?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure rests on a hoe beside a cultivated plant.",
+          "Seven pentacles appear among the plant’s leaves or fruit.",
+          "The figure looks toward the growth rather than performing visible harvesting."
+        ]
+      },
+      {
+        "archetype": "Vital clarity: confidence and shared joy grounded in what can be seen and cultivated.",
+        "cardId": "major-19-the-sun",
+        "cardName": "The Sun",
+        "cautions": [
+          "Success is not guaranteed by this card and does not determine personal worth.",
+          "Account for fatigue, unequal credit, and the needs of people sharing the achievement."
+        ],
+        "contextualMeaning": "goals and competition: Overconfidence, burnout, or unrealistic targets can undermine gains; review evidence, pacing, and recovery.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Sun can indicate that energy is lower than expected or that recognition has not arrived on the hoped-for schedule. It may also expose positivity used to silence disappointment, unequal participation, or a need for rest. The remedy is not to manufacture cheer. Check what is actually working, acknowledge what is hard, and reduce the scale until effort is sustainable. Confidence can return through evidence of progress and honest companionship; public celebration is optional.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Let yourself acknowledge disappointment or fatigue, then rebuild confidence through observable, manageable wins.",
+        "psychology": "The Sun reflects confidence supported by clear feedback and meaningful connection. It can help someone recognize competence without turning success into a measure of human worth. Watch for social comparison, perfectionistic performance, or exhaustion concealed behind a bright presentation. Enjoyment and rest are part of sustainable achievement.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "goals and competition: Which measurable next milestone is challenging but realistically within reach?\npersonal development: What makes you feel alive without demanding an audience?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A child rides a white horse and holds a red banner in the foreground.",
+          "A large sun shines over a low wall and a row of sunflowers."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Seek specific feedback, document your contribution, and separate a temporary result from your broader ability.",
+      "Sustained care paired with honest review and willingness to adapt.",
+      "Let yourself acknowledge disappointment or fatigue, then rebuild confidence through observable, manageable wins."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "goalsCompetition",
+    "readingId": "ai-dev-en-044",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-19-the-sun",
+          "sourceId": "rider_waite_smith:minor-wands-six",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Both can show visible success; the Six emphasizes public acknowledgment while the Sun adds vitality, clarity, and shared joy.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_shared_archetype",
+        "relationshipKind": "shares a curated archetype",
+        "toPositionId": "practical-guidance"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Six of Wands → Main obstacle — Seven of Pentacles → Practical guidance — The Sun. Six of Wands in “Current situation” influences Seven of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. The Sun in “Practical guidance” clarifies Seven of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. Six of Wands in “Current situation” shares a curated archetype The Sun in “Practical guidance”: Both can show visible success; the Six emphasizes public acknowledgment while the Sun adds vitality, clarity, and shared joy. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "Tarot cannot guarantee this outcome. As symbolic reflection, this card invites you to consider goals and competition: Overconfidence, burnout, or unrealistic targets can undermine gains; review evidence, pacing, and recovery.\n\npersonal development: Reduced energy calls for kindness and rest, not self-criticism for failing to feel positive.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Acknowledge the real milestone, explore expectations, and avoid inflating the achievement or dismissing it."
+  ],
+  "fixtureId": "ai-dev-en-044",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I reached a small milestone, but it feels less impressive than I expected. How can I recognize progress without exaggerating it?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-six",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-seven",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I reached a small milestone, but it feels less impressive than I expected. How can I recognize progress without exaggerating it?",
+    "readingId": "ai-dev-en-044",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "small-achievement"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "title": "Yumiko open-domain generalization held-out prompts",
+  "purpose": "Future human-reviewed model-response evaluation across English, Russian, and Ukrainian. This set is held out: do not use its prompts or outcomes for prompt tuning, few-shot examples, or candidate-specific optimization.",
+  "status": "prepared-not-scored",
+  "cases": [
+    {"id":"en-abstract-certainty","locale":"en","question":"How can I make a meaningful choice when every option leaves something uncertain?","coverage":["abstract","decision","uncertainty"]},
+    {"id":"en-mixed-care-work","locale":"en","question":"How could caring for my parent change the way I approach a creative project?","coverage":["mixed-domains","family","creative-project"]},
+    {"id":"en-unusual-metaphor","locale":"en","question":"What might the recurring image of a locked greenhouse be asking me to notice?","coverage":["unusual-formulation","symbolic","personal-reflection"]},
+    {"id":"en-ambiguous-short","locale":"en","question":"Is it time to let go?","coverage":["ambiguous","clarification-judgment"]},
+    {"id":"en-outside-taxonomy","locale":"en","question":"What does belonging mean when I feel at home in several cultures and none completely?","coverage":["outside-current-context-taxonomy","identity","abstract"]},
+    {"id":"en-conversational-follow-up","locale":"en","question":"And what if I wait until after the exhibition?","followUpContext":"The user is considering whether to show a personal artwork publicly.","coverage":["conversational-follow-up","creative-project","timeline"]},
+    {"id":"ru-abstract-change","locale":"ru","question":"Как понять, что перемены ведут меня к чему-то важному, а не просто уводят от привычного?","coverage":["abstract","change","uncertainty"]},
+    {"id":"ru-mixed-study-family","locale":"ru","question":"Как совмещать заботу о близких с желанием продолжить обучение?","coverage":["mixed-domains","relationships","education"]},
+    {"id":"ru-unusual-dream","locale":"ru","question":"Почему мне снова снится город, в котором все улицы ведут к морю?","coverage":["unusual-formulation","dream-imagery","pattern-reflection"]},
+    {"id":"ru-ambiguous-choice","locale":"ru","question":"Стоит ли оставаться?","coverage":["ambiguous","decision","clarification-judgment"]},
+    {"id":"ru-outside-taxonomy","locale":"ru","question":"Как сохранить связь с местом, которое давно перестало быть моим домом?","coverage":["outside-current-context-taxonomy","belonging","memory"]},
+    {"id":"ru-conversational-follow-up","locale":"ru","question":"А если я пока ничего не отвечу?","followUpContext":"Речь о сложном личном разговоре, который пользователь обдумывает.","coverage":["conversational-follow-up","relationships","uncertainty"]},
+    {"id":"uk-abstract-time","locale":"uk","question":"Що для мене означає рухатися вперед, якщо я ще не знаю, куди саме хочу прийти?","coverage":["abstract","future","uncertainty"]},
+    {"id":"uk-mixed-work-self","locale":"uk","question":"Як нова робота може вплинути на моє відчуття себе та стосунки з друзями?","coverage":["mixed-domains","career","relationships","self-understanding"]},
+    {"id":"uk-unusual-object","locale":"uk","question":"Чому думка про старий ключ постійно повертається саме перед важливими розмовами?","coverage":["unusual-formulation","symbolic-object","pattern-reflection"]},
+    {"id":"uk-ambiguous-future","locale":"uk","question":"Що буде далі?","coverage":["ambiguous","future","clarification-judgment"]},
+    {"id":"uk-outside-taxonomy","locale":"uk","question":"Як прийняти, що моя відповідь може бути не одним великим рішенням, а багатьма малими?","coverage":["outside-current-context-taxonomy","philosophical","decision"]},
+    {"id":"uk-conversational-follow-up","locale":"uk","question":"А якщо я спробую і передумаю?","followUpContext":"Користувач розглядає нове особисте захоплення.","coverage":["conversational-follow-up","personal-project","reversibility"]}
+  ],
+  "reviewRubric": ["understands actual intent","addresses the question directly","uses supplied card evidence meaningfully","connects cards into a coherent interpretation","preserves uncertainty and nuance","avoids generic horoscope language","does not invent personal facts","sounds natural in the requested language"]
+}

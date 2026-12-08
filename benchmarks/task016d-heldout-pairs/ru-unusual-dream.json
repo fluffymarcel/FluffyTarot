@@ -1,0 +1,309 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "ru",
+    "positions": [
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "Отойдите от шума, чтобы понять, какой вопрос действительно требует внимания.",
+        "meaning": "Отшельник сознательно берёт время для размышления, потому что некоторым вопросам нужна тишина. Изучение и осмысление могут прояснить честное направление. Фонарь освещает ближайший участок, а не всё сразу, поэтому наставление бывает ограниченным. Карта также спрашивает, можно ли делиться опытом, не превращая понимание в превосходство, и поможет ли дистанция вернуться к жизни с большей ясностью.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Текущая ситуация»."
+      },
+      {
+        "cardId": "minor-swords-two",
+        "contextualMeaning": "Новые факты или давление проявят выбор; отделите доказательства от срочности.",
+        "meaning": "Повязка может спасть, принося ясность и уязвимость одновременно. Иногда выбор откладывали, пока последствия не сузили варианты; иногда новые сведения действительно разрешают тупик. Перевёрнутая карта также означает перегрузку от попытки учесть все голоса сразу. Отделите срочное от важного, выясните, чьи интересы представлены, и не считайте навязанный срок доказательством единственного пути.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Главное препятствие»."
+      },
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "Более спокойная перспектива возможна благодаря небольшим восстанавливающим действиям и реалистичной открытости.",
+        "meaning": "На Звезде РУА обнажённая фигура стоит на колене у воды и льёт из двух сосудов на землю и в водоём; большую звезду окружают малые, а на дереве сидит птица. После разлома Башни сцена просторна и открыта. Надежда здесь не обещает, что трудности закончились: она помогает вернуть внимание, принять поддержку и совершать небольшие заботливые действия. Два потока напоминают об обмене между внутренней жизнью и общим миром. Звезда приглашает к искренней открытости без спектакля и к терпению с восстановлением, которое началось, но ещё не завершилось.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Практический совет»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Почему мне снова снится город, в котором все улицы ведут к морю?"
+    },
+    "readingId": "ru-unusual-dream",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "прочие личные обстоятельства"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "Какой вопрос стоит обдумать в тишине?",
+      "Что я защищаю ожиданием?",
+      "Какой небольшой источник обновления доступен сегодня?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "ru",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "В раскладе перевёрнутых карт: 1."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "В раскладе Старших арканов: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Вдумчивый искатель, который отходит от шума, осмысляет опыт и бережно несёт добытое понимание.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "Отшельник",
+        "cautions": [
+          "Уединение не доказывает мудрость и не всегда восстанавливает силы.",
+          "Карта не требует отказываться от безопасных отношений или помощи специалиста."
+        ],
+        "contextualMeaning": "Отойдите от шума, чтобы понять, какой вопрос действительно требует внимания.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Отшельник сознательно берёт время для размышления, потому что некоторым вопросам нужна тишина. Изучение и осмысление могут прояснить честное направление. Фонарь освещает ближайший участок, а не всё сразу, поэтому наставление бывает ограниченным. Карта также спрашивает, можно ли делиться опытом, не превращая понимание в превосходство, и поможет ли дистанция вернуться к жизни с большей ясностью.",
+        "orientation": "upright",
+        "positionGuidance": "Связывайте карту с описанным контекстом, не добавляя неизвестных фактов.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Текущая ситуация",
+        "practicalAdvice": "Найдите время для размышления, при необходимости посоветуйтесь и вернитесь с ясным шагом.",
+        "psychology": "Отшельник поддерживает самостоятельное размышление: возможность услышать собственное взвешенное суждение и учиться на опыте. Теневая сторона — избегание под видом независимости или вера, что понимание отделяет от обычных потребностей. Уединение восстанавливает силы, но не является единственным путём к ясности. Заметьте, приносит ли дистанция честность и устойчивость и может ли доверенный человек расширить взгляд.",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Текущая ситуация».",
+        "reflection": "Какой вопрос стоит обдумать в тишине?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Бородатая фигура в плаще стоит одна на заснеженной высоте, держа посох и поднятый фонарь.",
+          "Внутри фонаря видна шестиконечная звезда; светлый фон почти пуст."
+        ]
+      },
+      {
+        "archetype": "Защищённая пауза: два довода спорят, пока человек оберегает себя от неясного выбора.",
+        "cardId": "minor-swords-two",
+        "cardName": "Двойка Мечей",
+        "cautions": [
+          "Не считайте нерешительность слабостью и не предполагайте, что человек не знает из упрямства; важны безопасность и доступ к фактам."
+        ],
+        "contextualMeaning": "Новые факты или давление проявят выбор; отделите доказательства от срочности.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Повязка может спасть, принося ясность и уязвимость одновременно. Иногда выбор откладывали, пока последствия не сузили варианты; иногда новые сведения действительно разрешают тупик. Перевёрнутая карта также означает перегрузку от попытки учесть все голоса сразу. Отделите срочное от важного, выясните, чьи интересы представлены, и не считайте навязанный срок доказательством единственного пути.",
+        "orientation": "reversed",
+        "positionGuidance": "Опишите возможное затруднение без обвинения пользователя и без фатальных выводов.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Главное препятствие",
+        "practicalAdvice": "Разложите факты и ценности письменно; попросите время или совет вместо выбора в панике.",
+        "psychology": "Избегание временно снижает напряжение, но затянутая пауза увеличивает умственную нагрузку. Слепые зоны возникают из-за нехватки сведений, страха последствий или давления сохранять мир. Сведите вопрос к ценностям, фактам и посильному следующему шагу.",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Главное препятствие».",
+        "reflection": "Что я защищаю ожиданием?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Сидящая фигура с повязкой скрещивает два меча у груди; позади спокойная вода, берег и молодой месяц."
+        ]
+      },
+      {
+        "archetype": "Тихое обновление, возвращающее доверие, перспективу и щедрый обмен после напряжения.",
+        "cardId": "major-17-the-star",
+        "cardName": "Звезда",
+        "cautions": [
+          "Надежда не гарантирует, что обстоятельства улучшатся сами собой.",
+          "Не стыдите человека за медленное восстановление или осторожность в доверии."
+        ],
+        "contextualMeaning": "Более спокойная перспектива возможна благодаря небольшим восстанавливающим действиям и реалистичной открытости.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "На Звезде РУА обнажённая фигура стоит на колене у воды и льёт из двух сосудов на землю и в водоём; большую звезду окружают малые, а на дереве сидит птица. После разлома Башни сцена просторна и открыта. Надежда здесь не обещает, что трудности закончились: она помогает вернуть внимание, принять поддержку и совершать небольшие заботливые действия. Два потока напоминают об обмене между внутренней жизнью и общим миром. Звезда приглашает к искренней открытости без спектакля и к терпению с восстановлением, которое началось, но ещё не завершилось.",
+        "orientation": "upright",
+        "positionGuidance": "Предлагайте вариант, а не приказ; сосредоточьтесь на посильных действиях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практический совет",
+        "practicalAdvice": "Выберите небольшой восстанавливающий шаг, примите надёжную помощь и позвольте надежде направлять действие без гарантий результата.",
+        "psychology": "Звезда поддерживает реалистичную надежду — способность представлять будущее, признавая нынешние пределы. После потрясения она помогает обратить внимание на источники заботы, принадлежности и смысла. Если надежда недоступна, это говорит об истощении, а не о личной неудаче. При длительном тяжёлом состоянии обратитесь за человеческой поддержкой: карта не оценивает психическое здоровье.",
+        "questionLink": "В контексте «общее» подумайте, на что эта карта указывает в позиции «Практический совет».",
+        "reflection": "Какой небольшой источник обновления доступен сегодня?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Обнажённая фигура стоит на колене, одной ногой в воде, другой на суше, и льёт из двух сосудов.",
+          "На небе видны большая восьмиконечная звезда и семь меньших; на дереве сидит птица."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Найдите время для размышления, при необходимости посоветуйтесь и вернитесь с ясным шагом.",
+      "Разложите факты и ценности письменно; попросите время или совет вместо выбора в панике.",
+      "Выберите небольшой восстанавливающий шаг, примите надёжную помощь и позвольте надежде направлять действие без гарантий результата."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ru-unusual-dream",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обстоятельства задают контекст для главной сложности.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "влияет на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Совет рассматривается в ответ на сложность, а не отдельно от неё.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "проясняет",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "В сохранённом порядке позиции расклада проходят так: Текущая ситуация — Отшельник → Главное препятствие — Двойка Мечей → Практический совет — Звезда. карта «Отшельник» в позиции «Текущая ситуация» влияет на карту «Двойка Мечей» в позиции «Главное препятствие»: Обстоятельства задают контекст для главной сложности. карта «Звезда» в позиции «Практический совет» проясняет карту «Двойка Мечей» в позиции «Главное препятствие»: Совет рассматривается в ответ на сложность, а не отдельно от неё. Вопрос допускает несколько прочтений; воспринимайте это как общее размышление и уточните фокус, если он не подходит.",
+    "spreadVersion": 1,
+    "summary": "Самый ясный ответ по картам: Отойдите от шума, чтобы понять, какой вопрос действительно требует внимания.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "unusual-formulation",
+    "dream-imagery",
+    "pattern-reflection"
+  ],
+  "fixtureId": "ru-unusual-dream",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "ru",
+  "question": "Почему мне снова снится город, в котором все улицы ведут к морю?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-two",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Почему мне снова снится город, в котором все улицы ведут к морю?",
+    "readingId": "ru-unusual-dream",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "ru-unusual-dream"
+}

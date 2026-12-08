@@ -4,7 +4,7 @@
 
 The intended first interpretation profile is `rider_waite_smith`. It is a tradition profile attached to stable `CardId` values; it does not change card identity, spread semantics, or deck artwork. The catalog is designed to distinguish observed image details, source-backed historical statements, later interpretive conventions, and original FURRY ARCANA explanations.
 
-The JSON contracts and Rust validation boundary are established. The canonical catalog is being authored in batches; as of this update, Major Arcana 0–13 are complete across required fields and all three locales (14 of 78). The full catalog is incomplete. No card is considered complete until its upright and reversed material, all eight context lenses, provenance, and EN/RU/UK entries are present. Translation review is explicitly tracked and must not be marked native-reviewed without that review. See [the completion matrix](../content/knowledge/COMPLETION.md).
+The JSON contracts and Rust validation boundary are established. The canonical catalog contains 78/78 RWS records in EN/RU/UK, and the static content/schema-shape audit is complete. Full JSON Schema validation, Rust tests and builds remain unverified. No card is considered complete until its upright and reversed material, all eight context lenses, provenance, and EN/RU/UK entries are present. Translation review is explicitly tracked and must not be marked native-reviewed without that review. See [the completion matrix](../content/knowledge/COMPLETION.md).
 
 ## Provenance rules
 

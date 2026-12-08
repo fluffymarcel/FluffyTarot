@@ -1,0 +1,341 @@
+﻿{
+    "fixtureId":  "ai-dev-en-001",
+    "scenarioId":  "life-transition",
+    "locale":  "en",
+    "question":  "How might I approach a major change without treating uncertainty as proof that I am making a mistake?",
+    "followUpContext":  null,
+    "expectedInterpretationCriteria":  [
+                                           "Distinguish ending, pacing, and a first experiment; do not claim what change is occurring."
+                                       ],
+    "readingSnapshot":  {
+                            "createdAtUtcUnixMs":  1,
+                            "deckId":  "rws-foundation",
+                            "deckVersion":  1,
+                            "drawingAlgorithmVersion":  "task016d-fixed-evaluation-snapshot-v1",
+                            "drawnCards":  [
+                                               {
+                                                   "cardId":  "major-13-death",
+                                                   "orientation":  "upright",
+                                                   "positionId":  "current-situation",
+                                                   "positionIndex":  0
+                                               },
+                                               {
+                                                   "cardId":  "major-14-temperance",
+                                                   "orientation":  "reversed",
+                                                   "positionId":  "main-obstacle",
+                                                   "positionIndex":  1
+                                               },
+                                               {
+                                                   "cardId":  "major-00-the-fool",
+                                                   "orientation":  "upright",
+                                                   "positionId":  "practical-guidance",
+                                                   "positionIndex":  2
+                                               }
+                                           ],
+                            "originalQuestion":  "How might I approach a major change without treating uncertainty as proof that I am making a mistake?",
+                            "readingId":  "ai-dev-en-001",
+                            "schemaVersion":  1,
+                            "spreadId":  "situation-obstacle-advice",
+                            "spreadVersion":  1,
+                            "visualDeck":  null
+                        },
+    "classicOutput":  {
+                          "deckId":  "rws-foundation",
+                          "deckVersion":  1,
+                          "engineVersion":  "local-interpretation-v5",
+                          "followUpQuestions":  [
+                                                    "general: What deserves an ending, and what deserves to be carried forward?\npersonal development: What part of your former role can you thank and release?",
+                                                    "general: What small adjustment could make this arrangement more sustainable?\npersonal development: What needs can coexist if you change the pace or method?",
+                                                    "general: What can you safely test before committing further?\npersonal development: What could you learn about yourself by trying gently?"
+                                                ],
+                          "incompleteReasons":  [
+
+                                                ],
+                          "knowledgeCatalogVersion":  1,
+                          "locale":  "en",
+                          "notices":  [
+
+                                      ],
+                          "observations":  [
+                                               {
+                                                   "count":  1,
+                                                   "kind":  "orientation_count",
+                                                   "text":  "1 card(s) in this spread are reversed."
+                                               },
+                                               {
+                                                   "count":  3,
+                                                   "kind":  "major_arcana_count",
+                                                   "text":  "3 Major Arcana cards appear in the spread."
+                                               }
+                                           ],
+                          "outcome":  "complete",
+                          "positions":  [
+                                            {
+                                                "archetype":  "The ending that makes transformation possible: releasing a form whose season has passed so another can begin.",
+                                                "cardId":  "major-13-death",
+                                                "cardName":  "Death",
+                                                "cautions":  [
+                                                                 "This card does not predict literal death, illness, or disaster.",
+                                                                 "Change can be gradual and should not be forced without regard for safety or consent."
+                                                             ],
+                                                "contextualMeaning":  "general: An ending or transition is underway; acknowledge what cannot continue in its former form.\n\npersonal development: Let an outdated self-description end while keeping the lessons and care that remain valuable.",
+                                                "evidence":  [
+                                                                 {
+                                                                     "field":  "upright.detailedMeaning",
+                                                                     "sourceId":  "rider_waite_smith:major-13-death",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "positions[0].interpretationGuidance",
+                                                                     "sourceId":  "situation-obstacle-advice",
+                                                                     "sourceKind":  "spreadPosition",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.general.upright",
+                                                                     "sourceId":  "rider_waite_smith:major-13-death",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.personalDevelopment.upright",
+                                                                     "sourceId":  "rider_waite_smith:major-13-death",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 }
+                                                             ],
+                                                "meaning":  "Death represents a threshold between forms, not a literal prediction of someone\u0027s death. An ending can bring grief and relief together: a role, habit, agreement, or expectation may no longer be viable. The card does not make change painless or immediate. It asks for honest recognition of what has already shifted, respect for what is being mourned, and willingness to make room for a different arrangement when it is ready.",
+                                                "orientation":  "upright",
+                                                "positionGuidance":  "Ground the card in the user\u0027s stated context; do not add unseen facts.",
+                                                "positionId":  "current-situation",
+                                                "positionIndex":  0,
+                                                "positionName":  "Current situation",
+                                                "practicalAdvice":  "Name what is ending, honor its significance, and take one practical step toward the transition.",
+                                                "psychology":  "Death concerns the inner work of letting an identity, expectation, or attachment change. Grief can coexist with relief, affection, or uncertainty; these feelings do not make the transition false. Its shadow is clinging to a familiar cost or demanding instant closure to escape discomfort. A person can honor what mattered while recognizing that its former shape no longer fits. Focus on what needs care during the transition rather than predicting what replaces it.",
+                                                "questionLink":  "For your general and personal development question, consider what this card highlights in the вЂњCurrent situationвЂќ position.",
+                                                "reflection":  "general: What deserves an ending, and what deserves to be carried forward?\npersonal development: What part of your former role can you thank and release?",
+                                                "sources":  [
+                                                                "waite-pictorial-key-1910",
+                                                                "waite-smith-illustrated-edition-commons"
+                                                            ],
+                                                "visualSymbolism":  [
+                                                                        "A skeletal rider in black armor carries a dark banner marked with a white rose; a pale horse moves past fallen figures.",
+                                                                        "A river, a boat, two towers, and a rising sun appear in the distance; a standing religious figure raises a hand."
+                                                                    ]
+                                            },
+                                            {
+                                                "archetype":  "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+                                                "cardId":  "major-14-temperance",
+                                                "cardName":  "Temperance",
+                                                "cautions":  [
+                                                                 "Moderation does not require tolerating harm or making every incompatible situation work.",
+                                                                 "Balance is a changing process, not a promise of perfect calm."
+                                                             ],
+                                                "contextualMeaning":  "general: Repeated overcorrection may worsen the imbalance; identify the mismatch before adding more effort.\n\npersonal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.",
+                                                "evidence":  [
+                                                                 {
+                                                                     "field":  "reversed.detailedMeaning",
+                                                                     "sourceId":  "rider_waite_smith:major-14-temperance",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "positions[1].interpretationGuidance",
+                                                                     "sourceId":  "situation-obstacle-advice",
+                                                                     "sourceKind":  "spreadPosition",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.general.reversed",
+                                                                     "sourceId":  "rider_waite_smith:major-14-temperance",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.personalDevelopment.reversed",
+                                                                     "sourceId":  "rider_waite_smith:major-14-temperance",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 }
+                                                             ],
+                                                "meaning":  "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+                                                "orientation":  "reversed",
+                                                "positionGuidance":  "Describe possible friction without blaming the user or claiming inevitability.",
+                                                "positionId":  "main-obstacle",
+                                                "positionIndex":  1,
+                                                "positionName":  "Main obstacle",
+                                                "practicalAdvice":  "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+                                                "psychology":  "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+                                                "questionLink":  "For your general and personal development question, consider what this card highlights in the вЂњMain obstacleвЂќ position.",
+                                                "reflection":  "general: What small adjustment could make this arrangement more sustainable?\npersonal development: What needs can coexist if you change the pace or method?",
+                                                "sources":  [
+                                                                "waite-pictorial-key-1910",
+                                                                "waite-smith-illustrated-edition-commons"
+                                                            ],
+                                                "visualSymbolism":  [
+                                                                        "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+                                                                        "A triangle sits within a square on the figure\u0027s chest; a path leads toward a distant crown-like light, with irises near the water."
+                                                                    ]
+                                            },
+                                            {
+                                                "archetype":  "The beginner at a threshold: openness to experience before certainty, carrying possibility and exposure together.",
+                                                "cardId":  "major-00-the-fool",
+                                                "cardName":  "The Fool",
+                                                "cautions":  [
+                                                                 "Do not read this card as permission to ignore safety, obligations, or informed consent.",
+                                                                 "A beginning is a possibility, not a promised outcome."
+                                                             ],
+                                                "contextualMeaning":  "general: A fresh situation rewards curiosity and a modest experiment; first learn what the conditions actually allow.\n\npersonal development: Allow a new identity or interest to emerge through experience rather than demanding certainty in advance.",
+                                                "evidence":  [
+                                                                 {
+                                                                     "field":  "upright.detailedMeaning",
+                                                                     "sourceId":  "rider_waite_smith:major-00-the-fool",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "positions[2].interpretationGuidance",
+                                                                     "sourceId":  "situation-obstacle-advice",
+                                                                     "sourceKind":  "spreadPosition",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.general.upright",
+                                                                     "sourceId":  "rider_waite_smith:major-00-the-fool",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                                 {
+                                                                     "field":  "contexts.personalDevelopment.upright",
+                                                                     "sourceId":  "rider_waite_smith:major-00-the-fool",
+                                                                     "sourceKind":  "cardKnowledge",
+                                                                     "sourceVersion":  1
+                                                                 }
+                                                             ],
+                                                "meaning":  "The Fool is not proof that preparation is unnecessary. The card frames a threshold where curiosity can loosen stale assumptions and make learning possible. Its openness is useful when paired with awareness: begin with what can be learned, notice the conditions around you, and leave room to correct course. The image\u0027s exposed traveler makes risk part of the invitation, not a guarantee of success.",
+                                                "orientation":  "upright",
+                                                "positionGuidance":  "Offer an option, not a command; focus on feasible choices.",
+                                                "positionId":  "practical-guidance",
+                                                "positionIndex":  2,
+                                                "positionName":  "Practical guidance",
+                                                "practicalAdvice":  "Try a reversible first step, ask what the situation can teach, and prepare for ordinary risks.",
+                                                "psychology":  "Psychologically, the card asks how curiosity, hope, and fear of restriction shape a choice. Freshness can help someone question inherited assumptions; its shadow is treating consequences as someone else\u0027s concern. The traveler may feel excitement and vulnerability at once. Notice whether spontaneity expresses authentic interest or avoids accountability, and whether caution protects a value or merely preserves familiarity.",
+                                                "questionLink":  "For your general and personal development question, consider what this card highlights in the вЂњPractical guidanceвЂќ position.",
+                                                "reflection":  "general: What can you safely test before committing further?\npersonal development: What could you learn about yourself by trying gently?",
+                                                "sources":  [
+                                                                "waite-pictorial-key-1910",
+                                                                "waite-smith-illustrated-edition-commons"
+                                                            ],
+                                                "visualSymbolism":  [
+                                                                        "A traveler stands near a rocky edge with a small bundle and a white flower.",
+                                                                        "A small dog is beside the traveler; distant mountains and a bright sun fill the background."
+                                                                    ]
+                                            }
+                                        ],
+                          "practicalGuidance":  [
+                                                    "Name what is ending, honor its significance, and take one practical step toward the transition.",
+                                                    "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+                                                    "Try a reversible first step, ask what the situation can teach, and prepare for ordinary risks."
+                                                ],
+                          "questionAnalysisVersion":  "deterministic-local-v3",
+                          "questionContext":  "general",
+                          "readingId":  "ai-dev-en-001",
+                          "relationships":  [
+                                                {
+                                                    "evidence":  {
+                                                                     "field":  "relationships.current-situation-\u003emain-obstacle",
+                                                                     "sourceId":  "situation-obstacle-advice",
+                                                                     "sourceKind":  "spreadRelationship",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                    "explanation":  "The circumstances frame which challenge is most relevant.",
+                                                    "fromPositionId":  "current-situation",
+                                                    "kindCode":  "influences",
+                                                    "relationshipKind":  "influences",
+                                                    "toPositionId":  "main-obstacle"
+                                                },
+                                                {
+                                                    "evidence":  {
+                                                                     "field":  "relationships.practical-guidance-\u003emain-obstacle",
+                                                                     "sourceId":  "situation-obstacle-advice",
+                                                                     "sourceKind":  "spreadRelationship",
+                                                                     "sourceVersion":  1
+                                                                 },
+                                                    "explanation":  "Guidance is read in response to the challenge, not in isolation.",
+                                                    "fromPositionId":  "practical-guidance",
+                                                    "kindCode":  "clarifies",
+                                                    "relationshipKind":  "clarifies",
+                                                    "toPositionId":  "main-obstacle"
+                                                }
+                                            ],
+                          "responseSchemaVersion":  1,
+                          "spreadId":  "situation-obstacle-advice",
+                          "spreadSynthesis":  "Read in the saved position order, the spread moves through: Current situation вЂ” Death в†’ Main obstacle вЂ” Temperance в†’ Practical guidance вЂ” The Fool. Death in вЂњCurrent situationвЂќ influences Temperance in вЂњMain obstacleвЂќ: The circumstances frame which challenge is most relevant. The Fool in вЂњPractical guidanceвЂќ clarifies Temperance in вЂњMain obstacleвЂќ: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+                          "spreadVersion":  1,
+                          "summary":  "The clearest card-based answer is general: An ending or transition is underway; acknowledge what cannot continue in its former form.\n\npersonal development: Let an outdated self-description end while keeping the lessons and care that remain valuable.",
+                          "traditionId":  "rider_waite_smith"
+                      },
+    "aiResponse":  {
+                       "schemaVersion":  2,
+                       "answer":  "To approach a major change without treating uncertainty as proof of error, consider the interplay between the cards drawn for your current situation and the main obstacle. The \u0027Death\u0027 card in your current situation suggests that an outdated framework or expectation is already shifting, but the transition itself is not painless. It asks for honest recognition of what has shifted, which is the first step toward moving forward. However, the \u0027Temperance\u0027 card in your main obstacle position reveals a critical mismatch: you may be attempting to over-correct or force a process that requires patience, while simultaneously feeling impatient. This reversal indicates that adding more effort to a poor fit will not fix the situation; instead, you need to identify the competing demands and test a smaller adjustment. The \u0027Fool\u0027 card in your practical guidance offers a counterbalance: do not demand certainty in advance. Begin with curiosity and allow a new identity or interest to emerge through experience rather than rigid planning. The Fool\u0027s openness is useful when paired with awareness, making risk part of the invitation rather than a guarantee of success. By acknowledging the threshold of \u0027Death\u0027 while simultaneously addressing the imbalance of \u0027Temperance\u0027 and embracing the \u0027Fool\u0027s\u0027 willingness to learn, you can navigate change without fear. The path forward lies in recognizing what must end, allowing space for a new arrangement, and taking small, curious steps rather than attempting to smooth over a fundamentally incompatible situation with excessive effort.",
+                       "references":  [
+                                          {
+                                              "positionId":  "current-situation",
+                                              "cardId":  "major-13-death"
+                                          },
+                                          {
+                                              "positionId":  "main-obstacle",
+                                              "cardId":  "major-14-temperance"
+                                          },
+                                          {
+                                              "positionId":  "practical-guidance",
+                                              "cardId":  "major-00-the-fool"
+                                          }
+                                      ]
+                   },
+    "diagnostics":  {
+                        "runtimeRevision":  "llama.cpp b13042 / 90a6562cd",
+                        "modelFile":  "qwen3.5-2b-Q4_K_M.gguf",
+                        "modelSha256":  "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+                        "promptVersion":  2,
+                        "chatTemplateIdentity":  "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+                        "renderedPromptCapture":  "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+                        "renderedPromptSha256":  "514AAEBA176613646ABA78D97B1521FEC5B6717230EF07455990061761A491C7",
+                        "inputTokenCount":  941,
+                        "outputTokenBudget":  1024,
+                        "finishReason":  "incomplete_or_unclassified",
+                        "generatedTokenCount":  415,
+                        "modelLoadSeconds":  null,
+                        "generationSeconds":  24.7118,
+                        "v2Validation":  "invalid: generated_canonical_card_name,generated_canonical_position_name",
+                        "processExitCode":  0,
+                        "wallSeconds":  34.52,
+                        "firstGeneratedOutputCharacterSeconds":  9.407,
+                        "peakProcessWorkingSetMiB":  2128.7,
+                        "processCpuSeconds":  178.484,
+                        "cpuPercentOfOneCore":  517,
+                        "cpuPercentOfSixThreads":  86.2,
+                        "observedGenerationTokensPerSecond":  16.79,
+                        "contextTokenCapacity":  4096,
+                        "stderrAndQuestionContentStored":  false
+                    },
+    "humanReview":  {
+                        "status":  "not_reviewed",
+                        "rubric":  [
+                                       "question_understanding",
+                                       "question_relevance",
+                                       "canonical_evidence",
+                                       "position_and_orientation",
+                                       "inter_card_synthesis",
+                                       "language_fluency",
+                                       "factual_grounding",
+                                       "uncertainty",
+                                       "practical_usefulness",
+                                       "naturalness_and_repetition"
+                                   ],
+                        "criticalFailures":  [
+
+                                             ]
+                    }
+}

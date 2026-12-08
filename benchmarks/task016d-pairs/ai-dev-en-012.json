@@ -1,0 +1,327 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-three",
+        "contextualMeaning": "career: Conflicting instructions, poor coordination or undervaluing craft can leave work inconsistent. Ask for a single plan, document decisions and ensure expertise is heard before execution.\n\nrelationships: Unequal labor or criticism without listening can erode trust. Make responsibilities visible and agree on a fair standard together instead of ranking whose effort counts.",
+        "meaning": "Reversed, the Three can show a project where participants work at cross-purposes, plans are incomplete or craft is not respected. A skilled person may receive little recognition, but the card can also ask whether preparation and communication made the contribution visible and usable. Sometimes feedback is absent; elsewhere it is delivered as status competition rather than a path to better work. Separate process faults from personal worth. Reconfirm the shared objective, document who owns each part, set a quality check and invite the relevant expertise. If the structure itself is weak, rebuild a manageable section before adding more effort.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-wands-three",
+        "contextualMeaning": "career: A launched initiative can reach wider partners if ownership and follow-up are clear.\n\nrelationships: Shared plans can grow through honest coordination and respect for different timelines.",
+        "meaning": "A figure stands on a rise with three wands planted nearby, watching ships cross the water. Unlike the Two, which surveys before choosing, the Three depicts an initiative already sent outward. Ships make exchange, distance, and delayed feedback part of the image. The card favors collaboration and the patience to monitor what has been set in motion. Expansion is not automatic success: timing, other people's decisions, and changing conditions matter. Keep a view of the horizon while tending the work at hand.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "contextualMeaning": "career: Conflicting incentives or unspoken expectations can undermine collaboration; put terms and values on the table.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+        "meaning": "Reversed, the Lovers asks where agreement has become assumed rather than spoken, or where a decision is postponed to avoid disappointing someone. A relationship may feel unequal, but the card does not prove betrayal or another person's motives. It may instead describe an inner conflict between short-term approval and long-term values. Name the mismatch, confirm what is actually shared, and allow a difficult but honest choice to become visible.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am considering a creative collaboration. What should we agree on before investing a lot of effort?"
+    },
+    "readingId": "ai-dev-en-012",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What does each contributor own, and where is expert review needed?\nrelationships: What shared task would feel more balanced if the roles were explicit?",
+      "career: Which partner or dependency needs a follow-up?\nrelationships: What shared expectation needs a timeline?",
+      "career: Which partnership terms need explicit agreement before you commit?\nrelationships: What does each person freely agree to, and what remains unresolved?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "This reflection is not financial advice. Verify costs, risks and terms; consult a qualified financial professional for consequential choices.",
+      "Use this reading as reflection, not as the sole basis for a high-stakes decision."
+    ],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The coordinated craft: a shared plan becomes durable through skill, cooperation and respect for each contributor’s expertise.",
+        "cardId": "minor-pentacles-three",
+        "cardName": "Three of Pentacles",
+        "cautions": [
+          "Praise is useful feedback, not the only measure of competent work.",
+          "Teamwork requires clear contribution, communication and shared standards; a group is not automatically collaborative."
+        ],
+        "contextualMeaning": "career: Conflicting instructions, poor coordination or undervaluing craft can leave work inconsistent. Ask for a single plan, document decisions and ensure expertise is heard before execution.\n\nrelationships: Unequal labor or criticism without listening can erode trust. Make responsibilities visible and agree on a fair standard together instead of ranking whose effort counts.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Three can show a project where participants work at cross-purposes, plans are incomplete or craft is not respected. A skilled person may receive little recognition, but the card can also ask whether preparation and communication made the contribution visible and usable. Sometimes feedback is absent; elsewhere it is delivered as status competition rather than a path to better work. Separate process faults from personal worth. Reconfirm the shared objective, document who owns each part, set a quality check and invite the relevant expertise. If the structure itself is weak, rebuild a manageable section before adding more effort.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, this card recognizes the human need to make skill visible, receive useful feedback and belong to work with a shared purpose. Collaboration can expand what one person can build while teaching patience with different expertise. Its shadow includes outsourcing self-worth to praise, competing for credit or mistaking group presence for cooperation. Healthy mastery can accept review, acknowledge other contributors and take pride in quality without making status the measure of worth.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What does each contributor own, and where is expert review needed?\nrelationships: What shared task would feel more balanced if the roles were explicit?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Three figures appear within an architectural setting.",
+          "A craftsperson works on the structure while two others attend to plans or the work.",
+          "Three pentacles are incorporated into the carved architecture."
+        ]
+      },
+      {
+        "archetype": "The envoy looking outward as an initiated effort meets a wider world.",
+        "cardId": "minor-wands-three",
+        "cardName": "Three of Wands",
+        "cautions": [
+          "Ships and horizons are imagery, not a promise of travel or success.",
+          "External timelines may change; coordinate rather than assume."
+        ],
+        "contextualMeaning": "career: A launched initiative can reach wider partners if ownership and follow-up are clear.\n\nrelationships: Shared plans can grow through honest coordination and respect for different timelines.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure stands on a rise with three wands planted nearby, watching ships cross the water. Unlike the Two, which surveys before choosing, the Three depicts an initiative already sent outward. Ships make exchange, distance, and delayed feedback part of the image. The card favors collaboration and the patience to monitor what has been set in motion. Expansion is not automatic success: timing, other people's decisions, and changing conditions matter. Keep a view of the horizon while tending the work at hand.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Coordinate with partners, track signals from the wider environment, and keep a realistic timeline.",
+        "psychology": "The Three of Wands reflects the capacity to tolerate delayed reinforcement: you have acted, but the environment has not answered yet. Stay engaged without trying to control every external response. If waiting fuels anxiety, define what can be monitored and when you will reassess.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Which partner or dependency needs a follow-up?\nrelationships: What shared expectation needs a timeline?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure stands on a rocky rise holding a staff beside two other planted wands.",
+          "Three ships move across water below the figure."
+        ]
+      },
+      {
+        "archetype": "The conscious bond: attraction and values meet in a choice that shapes how people relate and what they stand for.",
+        "cardId": "major-06-the-lovers",
+        "cardName": "The Lovers",
+        "cautions": [
+          "The card does not prove a soulmate, marriage, or another person's feelings.",
+          "Choice and mutual consent matter more than a romantic label."
+        ],
+        "contextualMeaning": "career: Conflicting incentives or unspoken expectations can undermine collaboration; put terms and values on the table.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Lovers asks where agreement has become assumed rather than spoken, or where a decision is postponed to avoid disappointing someone. A relationship may feel unequal, but the card does not prove betrayal or another person's motives. It may instead describe an inner conflict between short-term approval and long-term values. Name the mismatch, confirm what is actually shared, and allow a difficult but honest choice to become visible.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Clarify agreements, identify the value in conflict, and avoid promising what you cannot freely sustain.",
+        "psychology": "The Lovers invites reflection on how attraction, belonging, and personal values interact. Its psychological strength is integration: acknowledging competing needs without denying either. The shadow can be idealizing a bond, outsourcing a decision, or confusing approval with love. A person may also be trying to reconcile parts of themselves that seem opposed. Clarify what is chosen freely, what is expected, and what responsibility follows from the choice.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which partnership terms need explicit agreement before you commit?\nrelationships: What does each person freely agree to, and what remains unresolved?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude man and woman stand apart beneath a winged angel; behind the woman is a tree with a serpent, and behind the man a tree of flames.",
+          "A mountain rises between the figures, and a bright sun appears above the angel."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "Coordinate with partners, track signals from the wider environment, and keep a realistic timeline.",
+      "Clarify agreements, identify the value in conflict, and avoid promising what you cannot freely sustain."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-012",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Three of Pentacles → Main obstacle — Three of Wands → Practical guidance — The Lovers. Three of Pentacles in “Current situation” influences Three of Wands in “Main obstacle”: The circumstances frame which challenge is most relevant. The Lovers in “Practical guidance” clarifies Three of Wands in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The cards cannot establish a fact or make this high-stakes choice for you. As a symbolic reflection, the clearest theme is career: Conflicting incentives or unspoken expectations can undermine collaboration; put terms and values on the table.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Name complementary contributions, shared expectations, and an explicit agreement; avoid assuming compatibility."
+  ],
+  "fixtureId": "ai-dev-en-012",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am considering a creative collaboration. What should we agree on before investing a lot of effort?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-three",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-wands-three",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am considering a creative collaboration. What should we agree on before investing a lot of effort?",
+    "readingId": "ai-dev-en-012",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "creative-collaboration"
+}

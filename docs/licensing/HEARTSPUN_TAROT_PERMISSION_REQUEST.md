@@ -1,6 +1,6 @@
-# Permission Request Draft — The Heartspun Tarot
+# Superseded Permission Request Draft — The Heartspun Tarot
 
-**Status:** Draft only; this request has not been sent. Do not send without the project owner's explicit authorization.
+**Status:** Superseded by the project owner's Task 016 report of oral confirmation from Erin Haldane for the limited FluffyTarrot app-display and resized/recompressed derivative scope. This draft was not sent. No permission date or separate written instrument was supplied. Do not send the outdated request as written; see [the scoped catalog record](../ASSET_CATALOG.md#heartspun-tarot-production-integration).
 
 **To:** Erin Haldane, through the contact method on the [official contact page](https://www.erinhaldane.com/contact)
 

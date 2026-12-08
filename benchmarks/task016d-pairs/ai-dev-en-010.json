@@ -1,0 +1,342 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-00-the-fool",
+        "contextualMeaning": "career: Avoid accepting vague terms on enthusiasm alone, or delaying a viable trial until every doubt disappears.\n\ndecisions: Do not confuse a dramatic leap with courage or endless postponement with careful judgment.",
+        "meaning": "Reversed, the Fool can describe two different imbalances: leaping without checking basic conditions, or waiting for impossible certainty before moving. The surrounding question helps distinguish them. A plan may need a safety check, or fear may be disguising itself as endless preparation. This is a prompt to restore proportion, not a verdict that the opportunity is foolish or doomed.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-two",
+        "contextualMeaning": "career: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "contextualMeaning": "career: Competing targets or an unrealistic pace may stall delivery; renegotiate scope and order.\n\ndecisions: Urgency is not direction; separate controllable obstacles from fixed conditions.",
+        "meaning": "Reversed, the Chariot asks whether momentum has been lost or maintained at an unsustainable cost. Conflicting priorities, poor coordination, or attempts to control every variable can keep someone busy without moving forward. A pause may be strategic if it restores alignment. Identify the obstacle you can influence, remove avoidable friction, and revise the route instead of calling delay personal failure.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am weighing a job change but have not decided. Which practical questions should I answer before moving?"
+    },
+    "readingId": "ai-dev-en-010",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: Which small work trial would reveal whether this path suits you?\ndecisions: Which option keeps responsibility and room to adjust?",
+      "career: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+      "career: Which priority should be protected when demands conflict?\ndecisions: What can you influence, and what requires a different route?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The beginner at a threshold: openness to experience before certainty, carrying possibility and exposure together.",
+        "cardId": "major-00-the-fool",
+        "cardName": "The Fool",
+        "cautions": [
+          "Do not read this card as permission to ignore safety, obligations, or informed consent.",
+          "A beginning is a possibility, not a promised outcome."
+        ],
+        "contextualMeaning": "career: Avoid accepting vague terms on enthusiasm alone, or delaying a viable trial until every doubt disappears.\n\ndecisions: Do not confuse a dramatic leap with courage or endless postponement with careful judgment.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Fool can describe two different imbalances: leaping without checking basic conditions, or waiting for impossible certainty before moving. The surrounding question helps distinguish them. A plan may need a safety check, or fear may be disguising itself as endless preparation. This is a prompt to restore proportion, not a verdict that the opportunity is foolish or doomed.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Pause long enough to check essentials; if fear is the obstacle, test the path with a low-cost step.",
+        "psychology": "Psychologically, the card asks how curiosity, hope, and fear of restriction shape a choice. Freshness can help someone question inherited assumptions; its shadow is treating consequences as someone else's concern. The traveler may feel excitement and vulnerability at once. Notice whether spontaneity expresses authentic interest or avoids accountability, and whether caution protects a value or merely preserves familiarity.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: Which small work trial would reveal whether this path suits you?\ndecisions: Which option keeps responsibility and room to adjust?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A traveler stands near a rocky edge with a small bundle and a white flower.",
+          "A small dog is beside the traveler; distant mountains and a bright sun fill the background."
+        ]
+      },
+      {
+        "archetype": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "cardId": "minor-pentacles-two",
+        "cardName": "Two of Pentacles",
+        "cautions": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "contextualMeaning": "career: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure juggles two pentacles.",
+          "A continuous loop shaped like an infinity sign links the coins.",
+          "Ships move across rough waves in the background."
+        ]
+      },
+      {
+        "archetype": "The directed traveler: coordinating opposing forces through choice, discipline, and sustained attention.",
+        "cardId": "major-07-the-chariot",
+        "cardName": "The Chariot",
+        "cautions": [
+          "The card does not guarantee victory, rank, travel, or control over others.",
+          "Persistence is useful only while its cost and direction remain worth choosing."
+        ],
+        "contextualMeaning": "career: Competing targets or an unrealistic pace may stall delivery; renegotiate scope and order.\n\ndecisions: Urgency is not direction; separate controllable obstacles from fixed conditions.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Chariot asks whether momentum has been lost or maintained at an unsustainable cost. Conflicting priorities, poor coordination, or attempts to control every variable can keep someone busy without moving forward. A pause may be strategic if it restores alignment. Identify the obstacle you can influence, remove avoidable friction, and revise the route instead of calling delay personal failure.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Pause, select a priority, check capacity, then resume by an adjustable route.",
+        "psychology": "The Chariot concerns agency amid competing demands. It can reflect confidence in directing attention or fear that any pause means losing control. Its shadow is suppressing internal conflict and calling the strain discipline. Notice what motivates the drive, whether its pace is sustainable, and whether asking for help would improve coordination rather than diminish ownership.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which priority should be protected when demands conflict?\ndecisions: What can you influence, and what requires a different route?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "An armored driver stands in a square-sided chariot beneath a star-patterned canopy.",
+          "A black sphinx and a white sphinx sit before it; a city and river appear behind."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Pause long enough to check essentials; if fear is the obstacle, test the path with a low-cost step.",
+      "en",
+      "Pause, select a priority, check capacity, then resume by an adjustable route."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-010",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-00-the-fool",
+          "sourceId": "rider_waite_smith:major-07-the-chariot",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "The Fool enters the journey; the Chariot chooses and maintains a direction within it.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "card_progression",
+        "relationshipKind": "has a curated progression relation",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Fool → Main obstacle — Two of Pentacles → Practical guidance — The Chariot. The Fool in “Current situation” influences Two of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. The Chariot in “Practical guidance” clarifies Two of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The Chariot in “Practical guidance” has a curated progression relation The Fool in “Current situation”: The Fool enters the journey; the Chariot chooses and maintains a direction within it. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: Competing targets or an unrealistic pace may stall delivery; renegotiate scope and order.\n\ndecisions: Urgency is not direction; separate controllable obstacles from fixed conditions.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Treat change as an option to examine; ask about resources, tradeoffs, and a reversible next step."
+  ],
+  "fixtureId": "ai-dev-en-010",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am weighing a job change but have not decided. Which practical questions should I answer before moving?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-00-the-fool",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-two",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am weighing a job change but have not decided. Which practical questions should I answer before moving?",
+    "readingId": "ai-dev-en-010",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "job-change"
+}

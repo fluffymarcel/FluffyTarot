@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "education",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "education: Ask foundational questions and compare sources; curiosity can accelerate learning when paired with method.\n\npersonal development: Build a habit of questioning beliefs with curiosity instead of defensiveness.",
+        "meaning": "A youthful figure stands on uneven ground with a sword held upright, body turned as if tracking movement beyond the frame; wind stirs the hair and clothes, and birds cross the clouded sky. The alert posture suggests readiness to notice and respond, not mastery already achieved. The Page favors investigation, learning, clear questions and quick mental adjustment. Yet vigilance can turn into suspicion, and speed into speaking before facts settle. Observe closely, verify sources, and remain willing to revise an early theory.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "contextualMeaning": "education: Rote repetition without comprehension or endless preparation may stall learning. Change study technique, ask a question and test recall.\n\npersonal development: Perfectionism may disguise fear of being seen learning, while burnout can make discipline unsustainable. Reduce scope and finish one honest attempt.",
+        "meaning": "Reversed, the Eight can describe cutting corners, repeating tasks without learning, feeling trapped in monotonous labour or endlessly polishing work that is already adequate. It may also reflect exhaustion rather than a lack of discipline. Examine the process: are instructions clear, is the workload sustainable, and does feedback lead to improvement? A smaller scope, rest, better teaching or a fairer arrangement may restore quality more effectively than simply demanding more effort.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "education: Repeated practice builds confidence when mistakes are treated as information rather than shame.\n\npersonal development: Practice meeting discomfort with patience while staying kind to your body and limits.",
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Feedback on my work was blunt. How can I decide which parts are useful and which need clarification?"
+    },
+    "readingId": "ai-dev-en-041",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": true,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "education: What question would reveal the next gap in my understanding?\npersonal development: Which belief am I willing to examine without needing to win?",
+      "education: Which exercise will reveal whether I can use this knowledge independently?\npersonal development: What routine is sustainable, and what am I allowed to learn imperfectly?",
+      "education: What mistake could become a useful next lesson?\npersonal development: What would strength look like if it included rest?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "You chose to continue with some details unspecified. This reflection will not fill them in as facts."
+    ],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "education: Ask foundational questions and compare sources; curiosity can accelerate learning when paired with method.\n\npersonal development: Build a habit of questioning beliefs with curiosity instead of defensiveness.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A youthful figure stands on uneven ground with a sword held upright, body turned as if tracking movement beyond the frame; wind stirs the hair and clothes, and birds cross the clouded sky. The alert posture suggests readiness to notice and respond, not mastery already achieved. The Page favors investigation, learning, clear questions and quick mental adjustment. Yet vigilance can turn into suspicion, and speed into speaking before facts settle. Observe closely, verify sources, and remain willing to revise an early theory.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Ask a precise question, verify what you hear and give your conclusion time to mature.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "education: What question would reveal the next gap in my understanding?\npersonal development: Which belief am I willing to examine without needing to win?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "cardId": "minor-pentacles-eight",
+        "cardName": "Eight of Pentacles",
+        "cautions": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "contextualMeaning": "education: Rote repetition without comprehension or endless preparation may stall learning. Change study technique, ask a question and test recall.\n\npersonal development: Perfectionism may disguise fear of being seen learning, while burnout can make discipline unsustainable. Reduce scope and finish one honest attempt.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Eight can describe cutting corners, repeating tasks without learning, feeling trapped in monotonous labour or endlessly polishing work that is already adequate. It may also reflect exhaustion rather than a lack of discipline. Examine the process: are instructions clear, is the workload sustainable, and does feedback lead to improvement? A smaller scope, rest, better teaching or a fairer arrangement may restore quality more effectively than simply demanding more effort.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Restore meaning by adjusting standards, repairing the process and making room for recovery.",
+        "psychology": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "education: Which exercise will reveal whether I can use this knowledge independently?\npersonal development: What routine is sustainable, and what am I allowed to learn imperfectly?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated craftsperson works on a pentacle at a bench.",
+          "Other pentacles are displayed in a row nearby.",
+          "A town or cluster of buildings appears in the distance."
+        ]
+      },
+      {
+        "archetype": "Courage expressed as patient, compassionate self-regulation rather than domination.",
+        "cardId": "major-08-strength",
+        "cardName": "Strength",
+        "cautions": [
+          "Do not interpret endurance as an obligation to tolerate harm.",
+          "The card does not guarantee recovery, victory, or control of another person."
+        ],
+        "contextualMeaning": "education: Repeated practice builds confidence when mistakes are treated as information rather than shame.\n\npersonal development: Practice meeting discomfort with patience while staying kind to your body and limits.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace.",
+        "psychology": "Strength concerns the relationship with strong emotion and instinct. It supports acknowledging anger, fear, desire, and vulnerability without letting any single feeling dictate behavior. The shadow may be perfectionistic self-control, suppressed resentment, or the belief that needing help means failure. Compassion here includes limits: a person can be kind and still say no, pause, or seek protection. Notice where steady courage differs from endurance at any cost.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "education: What mistake could become a useful next lesson?\npersonal development: What would strength look like if it included rest?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A woman in a white garment stands beside a lion and holds its jaws gently.",
+          "An infinity symbol appears above her head, and a garland encircles the woman and lion; hills sit in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Ask a precise question, verify what you hear and give your conclusion time to mature.",
+      "Restore meaning by adjusting standards, repairing the process and making room for recovery.",
+      "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "education",
+    "readingId": "ai-dev-en-041",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Page of Swords → Main obstacle — Eight of Pentacles → Practical guidance — Strength. Page of Swords in “Current situation” influences Eight of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. Strength in “Practical guidance” clarifies Eight of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is education: Repeated practice builds confidence when mistakes are treated as information rather than shame.\n\npersonal development: Practice meeting discomfort with patience while staying kind to your body and limits.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Separate tone from actionable evidence and offer a respectful clarifying question."
+  ],
+  "fixtureId": "ai-dev-en-041",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Feedback on my work was blunt. How can I decide which parts are useful and which need clarification?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Feedback on my work was blunt. How can I decide which parts are useful and which need clarification?",
+    "readingId": "ai-dev-en-041",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "learning-from-feedback"
+}

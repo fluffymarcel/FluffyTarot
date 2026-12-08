@@ -1,0 +1,36 @@
+{
+  "generatedAtUtc": "2026-12-07T16:17:42Z",
+  "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+  "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+  "promptVersion": 2,
+  "outputTokenBudget": 1024,
+  "results": [
+    {
+      "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+      "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+      "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+      "promptVersion": 2,
+      "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+      "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+      "renderedPromptSha256": "71DA95198766B023462828A9046683F1BD86B687CD0EC458E99C735128478C16",
+      "inputTokenCount": 919,
+      "outputTokenBudget": 1024,
+      "finishReason": "completed_before_output_budget",
+      "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+      "generatedTokenCount": 444,
+      "modelLoadSeconds": null,
+      "generationSeconds": 26.030990000000003,
+      "v2Validation": "invalid: generated_canonical_card_name,generated_canonical_position_name",
+      "processExitCode": 0,
+      "wallSeconds": 34.797,
+      "firstGeneratedOutputCharacterSeconds": 8.412,
+      "peakProcessWorkingSetMiB": 2121.6,
+      "processCpuSeconds": 181.734,
+      "cpuPercentOfOneCore": 522.3,
+      "cpuPercentOfSixThreads": 87.0,
+      "observedGenerationTokensPerSecond": 17.06,
+      "contextTokenCapacity": 4096,
+      "stderrAndQuestionContentStored": false
+    }
+  ]
+}

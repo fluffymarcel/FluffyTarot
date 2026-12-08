@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\ndecisions: If facts are missing, delay irreversible choices where feasible and seek the information that matters most.",
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "general: A rumor or quick conclusion may be distorting the picture; verify before repeating it.\n\ndecisions: Do not let urgency or one striking detail substitute for a balanced review.",
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "general: Review facts and effects carefully; choose a proportionate response and own your part.\n\ndecisions: Compare evidence, duties, and consequences, and be ready to explain your reasoning.",
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Something happened that I cannot interpret yet. How can I stay curious without turning guesses into a story?"
+    },
+    "readingId": "ai-dev-en-031",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "general: What do you know, suspect, and still need to learn?\ndecisions: What is the cost of waiting for one more reliable piece of information?",
+      "general: What have I observed directly, and what have I inferred?\ndecisions: What additional evidence would make this decision better grounded?",
+      "general: What would a fair process require from everyone involved?\ndecisions: What fact could change the decision you currently prefer?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\ndecisions: If facts are missing, delay irreversible choices where feasible and seek the information that matters most.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "general: What do you know, suspect, and still need to learn?\ndecisions: What is the cost of waiting for one more reliable piece of information?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "general: A rumor or quick conclusion may be distorting the picture; verify before repeating it.\n\ndecisions: Do not let urgency or one striking detail substitute for a balanced review.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "general: What have I observed directly, and what have I inferred?\ndecisions: What additional evidence would make this decision better grounded?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "general: Review facts and effects carefully; choose a proportionate response and own your part.\n\ndecisions: Compare evidence, duties, and consequences, and be ready to explain your reasoning.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "general: What would a fair process require from everyone involved?\ndecisions: What fact could change the decision you currently prefer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+      "Pause before sharing a claim, check its source and state uncertainty plainly.",
+      "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-en-031",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Moon → Main obstacle — Page of Swords → Practical guidance — Justice. The Moon in “Current situation” influences Page of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Page of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\ndecisions: If facts are missing, delay irreversible choices where feasible and seek the information that matters most.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Make uncertainty explicit, separate observations from hypotheses, and suggest what evidence could clarify matters."
+  ],
+  "fixtureId": "ai-dev-en-031",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Something happened that I cannot interpret yet. How can I stay curious without turning guesses into a story?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Something happened that I cannot interpret yet. How can I stay curious without turning guesses into a story?",
+    "readingId": "ai-dev-en-031",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "ambiguous-event"
+}

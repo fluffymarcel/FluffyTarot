@@ -1,28 +1,35 @@
-# FURRY ARCANA
+# FluffyTarrot
 
-**The Twilight Archive · Сумеречный Архив**
+FluffyTarrot is an offline-first tarot reading desktop app built with Tauri, Rust, Svelte, and SQLite. It includes the complete 78-card Rider-Waite-Smith knowledge catalog and locally bundled 78-card Rider–Waite–Smith and Heartspun artwork decks, secure saved readings, and searchable card meanings.
 
-An offline-first tarot desktop app for Windows and Linux, built around a reliable 78-card system, contextual readings, independent deck content, and Nox, a silver-fox archivist. Its reading engine is intended to work without AI or a network connection. This repository is the Phase 0 foundation; readings, persistence, and card artwork are not implemented yet.
+## Credits
 
-## Project status
+See the [FluffyTarrot Credits](CREDITS.md) page for artwork creators and original sources.
 
-The repository contains a Tauri 2 + Rust shell, a Svelte 5 + TypeScript + Vite interface, and the initial 78-card Rust domain catalog with validation rules. Secure drawing, interpretations, persistence, chats, onboarding, and AI are not implemented yet. SQLite is planned through bundled `rusqlite`; no deck artwork is shipped. See [the roadmap](docs/ROADMAP.md) for actual progress and limitations.
+Code is offered under the MIT License; artwork rights are separate. Heartspun and original 1909 Rider–Waite–Smith artwork are available as independent visual decks. A separate original CSS/SVG card-frame selector never changes deck artwork. Research candidates are not permissions. Cyberpunk game artwork is not bundled; any related deck remains rights-pending. Review [Credits](CREDITS.md), [Third-Party Notices](THIRD_PARTY_NOTICES.md), the [asset catalog](docs/ASSET_CATALOG.md), and the [attribution policy](docs/ASSET_ATTRIBUTION_POLICY.md) before redistributing a build.
 
 ## Development
 
-Install Node.js LTS, pnpm, Rust stable with the MSVC toolchain, and the Windows C++ Build Tools and WebView2 runtime (Windows). Linux development also needs the system libraries listed in the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Install Node.js, pnpm, Rust, and the platform prerequisites listed in the [Tauri guide](https://v2.tauri.app/start/prerequisites/).
 
 ```powershell
 pnpm install
 pnpm tauri dev
 ```
 
-The repository targets a Windows portable ZIP and installer, plus Linux AppImage and DEB packages. These release formats have not yet been built or verified.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for current implementation status and [Task 014 release readiness](docs/RELEASE_READINESS_TASK_014.md) for portable-build limits and owner acceptance steps.
 
-## Artwork and licenses
+The intended Windows package is a portable ZIP and requires the Microsoft Edge WebView2 Evergreen Runtime. The Linux package is an x86_64 AppImage built against WebKitGTK 4.1; test it on each intended host distribution. Neither package is verified until its build and runtime acceptance are complete.
 
-Code is offered under the MIT License. Artwork licenses are separate. Research candidates in `docs/ASSET_RESEARCH.md` are not approved for redistribution. See `docs/ASSET_CREDITS.md` and `content/asset-catalog.json` before adding any artwork.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the application boundaries.
 
-## Contributing
+## Local verification
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [the architecture](docs/ARCHITECTURE.md), and [project instructions](AGENTS.md).
+```powershell
+pnpm check
+pnpm build
+cargo check --locked --manifest-path src-tauri/Cargo.toml
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+```
+
+The Rust and frontend checks are automated locally. Tauri desktop packaging and owner acceptance scenarios are tracked separately in the roadmap; a successful build does not imply runtime acceptance.

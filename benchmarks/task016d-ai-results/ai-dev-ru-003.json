@@ -1,0 +1,329 @@
+{
+  "fixtureId": "ai-dev-ru-003",
+  "scenarioId": "friendship-conversation",
+  "locale": "ru",
+  "question": "Я ценю дружбу, но чувствую некоторый перекос. Как обсудить это, не обвиняя другого человека?",
+  "followUpContext": null,
+  "expectedInterpretationCriteria": [
+    "Рассмотреть взаимность, любознательность и справедливую формулировку; не приписывать другу мотивы."
+  ],
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-two",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Я ценю дружбу, но чувствую некоторый перекос. Как обсудить это, не обвиняя другого человека?",
+    "readingId": "ai-dev-ru-003",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "отношения: Как каждый понимает достигнутую договорённость?\nрешения: Могут ли оба свободно принять или отклонить это условие?",
+      "отношения: Я спрашиваю, чтобы понять или уличить?\nрешения: Какие дополнительные сведения укрепят это решение?",
+      "отношения: Какое исправление или граница сделают ответственность взаимной?\nрешения: Какой факт изменил бы решение, к которому вы склоняетесь?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "ru",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "В раскладе перевёрнутых карт: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Встреча равных: чувство становится отношением через взаимное признание и обмен.",
+        "cardId": "minor-cups-two",
+        "cardName": "Двойка Кубков",
+        "cautions": [
+          "Не выводите влечение, согласие или обязательства только из карты.",
+          "Взаимность подтверждается поступками и свободно согласованной договорённостью."
+        ],
+        "contextualMeaning": "отношения: Разные ожидания или односторонняя забота создают дистанцию; обсудите дисбаланс.\n\nрешения: Выбор называют общим, хотя выгоды и риски распределены неравно; проверьте обе стороны.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевёрнутая Двойка может указывать на несовпадение ожиданий, остановившееся примирение или неравный эмоциональный труд. Она также описывает трудность доверять после прежней боли. Проясните договорённости и назовите, что каждый готов вкладывать: привязанность не отменяет границ. Если взаимности нет, не используйте карту, чтобы убеждать себя в обратном.",
+        "orientation": "reversed",
+        "positionGuidance": "Связывайте карту с описанным контекстом, не добавляя неизвестных фактов.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Текущая ситуация",
+        "practicalAdvice": "Назовите дисбаланс без обвинений, выслушайте ответ и решите, какая граница или поправка нужна.",
+        "psychology": "Двойка подчёркивает настройку и взаимность: связь крепнет, когда каждый свободно выражает потребности и отвечает другому. Идеализация превращает раннее сходство в мнимое полное понимание. Сохраняйте любопытство к другому и отдельное чувство себя.",
+        "questionLink": "В контексте «отношения и решения» подумайте, на что эта карта указывает в позиции «Текущая ситуация».",
+        "reflection": "отношения: Как каждый понимает достигнутую договорённость?\nрешения: Могут ли оба свободно принять или отклонить это условие?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Две фигуры стоят друг напротив друга и держат чаши.",
+          "Над ними видны крылатая голова льва и кадуцей; позади на холме стоит дом."
+        ]
+      },
+      {
+        "archetype": "Внимательный ученик: любопытство собирает факты и задаёт точные вопросы, но вывод требует терпения.",
+        "cardId": "minor-swords-page",
+        "cardName": "Паж Мечей",
+        "cautions": [
+          "Любопытство не даёт права вторгаться в частную жизнь, а впечатление не является доказательством. Проверяйте факты до обвинений и публикаций."
+        ],
+        "contextualMeaning": "отношения: Любознательные вопросы углубят понимание, если это не допрос и не проверка на прочность.\n\nрешения: Соберите нужные сведения и отметьте неизвестное до выбора пути.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Юная фигура стоит на неровной земле с поднятым мечом; корпус развёрнут, словно она следит за движением за пределами сцены. Ветер треплет волосы и одежду, в облачном небе летят птицы. Поза выражает готовность замечать и отвечать, а не уже достигнутое мастерство. Паж связан с исследованием, учёбой, точными вопросами и быстрым умственным приспособлением. Но бдительность может стать подозрительностью, а скорость — поспешными словами. Наблюдайте внимательно, проверяйте источники и будьте готовы пересмотреть первую версию.",
+        "orientation": "upright",
+        "positionGuidance": "Опишите возможное затруднение без обвинения пользователя и без фатальных выводов.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Главное препятствие",
+        "practicalAdvice": "Задайте точный вопрос, проверьте услышанное и дайте выводу созреть.",
+        "psychology": "Любопытство и бдительность помогают учиться, если человек способен пока не знать ответа. При неуверенности та же внимательность становится настороженностью, спором или поспешным выводом. Поддерживайте вопросы, проверку источников и исправление ошибок без стыда за неопытность.",
+        "questionLink": "В контексте «отношения и решения» подумайте, на что эта карта указывает в позиции «Главное препятствие».",
+        "reflection": "отношения: Я спрашиваю, чтобы понять или уличить?\nрешения: Какие дополнительные сведения укрепят это решение?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Юная фигура стоит на неровной земле с поднятым мечом и оглядывается за пределы сцены; ветер треплет одежду, в облачном небе летят птицы."
+        ]
+      },
+      {
+        "archetype": "Ответственное взвешивание фактов, принципов и последствий решений, затрагивающих людей.",
+        "cardId": "major-11-justice",
+        "cardName": "Справедливость",
+        "cautions": [
+          "Таро не является юридической консультацией и не устанавливает виновность.",
+          "Справедливость учитывает контекст и власть, а не только одинаковые правила."
+        ],
+        "contextualMeaning": "отношения: Односторонние обвинения или вред сохраняются; обсудите факты без догадок о мотивах.\n\nрешения: Желаемый вывод может подгонять факты; остановитесь и выслушайте другую точку зрения.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевёрнутая Справедливость предлагает спросить, что не было выслушано, зафиксировано или честно оценено. Кто-то может избегать ответственности, но карта не доказывает вину; она также может отражать чрезмерное самоосуждение или систему, уравнивающую разные обстоятельства. Не торопите приговор, проверьте сведения и отделите исправимый вред от предполагаемой вины. В вопросах прав и обязательств нужна профильная консультация.",
+        "orientation": "reversed",
+        "positionGuidance": "Предлагайте вариант, а не приказ; сосредоточьтесь на посильных действиях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практический совет",
+        "practicalAdvice": "Пересмотрите процесс, найдите недостающие факты и исправьте перекос без предположений о виновности.",
+        "psychology": "Справедливость связана с внутренним мерилом оценки решений. Она поддерживает честность, признание последствий и пересмотр суждения. Теневая сторона — самосуд, морализаторство или мнимая нейтральность ради своей выгоды. Проверьте, взаимна ли ответственность и учтён ли контекст. Честный ответ может включать границу, исправление вреда или отказ от чужой вины.",
+        "questionLink": "В контексте «отношения и решения» подумайте, на что эта карта указывает в позиции «Практический совет».",
+        "reflection": "отношения: Какое исправление или граница сделают ответственность взаимной?\nрешения: Какой факт изменил бы решение, к которому вы склоняетесь?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Фигура в короне сидит между колоннами, держа поднятый меч и весы.",
+          "За троном висит завеса, из-под одеяния видна красная обувь."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Назовите дисбаланс без обвинений, выслушайте ответ и решите, какая граница или поправка нужна.",
+      "Задайте точный вопрос, проверьте услышанное и дайте выводу созреть.",
+      "Пересмотрите процесс, найдите недостающие факты и исправьте перекос без предположений о виновности."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-ru-003",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обстоятельства задают контекст для главной сложности.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "влияет на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Совет рассматривается в ответ на сложность, а не отдельно от неё.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "проясняет",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "В сохранённом порядке позиции расклада проходят так: Текущая ситуация — Двойка Кубков → Главное препятствие — Паж Мечей → Практический совет — Справедливость. карта «Двойка Кубков» в позиции «Текущая ситуация» влияет на карту «Паж Мечей» в позиции «Главное препятствие»: Обстоятельства задают контекст для главной сложности. карта «Справедливость» в позиции «Практический совет» проясняет карту «Паж Мечей» в позиции «Главное препятствие»: Совет рассматривается в ответ на сложность, а не отдельно от неё. Вопрос допускает несколько прочтений; воспринимайте это как общее размышление и уточните фокус, если он не подходит.",
+    "spreadVersion": 1,
+    "summary": "Самый ясный ответ по картам: отношения: Односторонние обвинения или вред сохраняются; обсудите факты без догадок о мотивах.\n\nрешения: Желаемый вывод может подгонять факты; остановитесь и выслушайте другую точку зрения.",
+    "traditionId": "rider_waite_smith"
+  },
+  "aiResponse": {
+    "schemaVersion": 2,
+    "answer": "Ваша карта «Юная фигура» (Minor-Swords-Page) в позиции «Главное препятствие» указывает на то, что текущая ситуация не является прямым препятствием для ваших отношений, но служит барьером для ясности. Она не говорит о том, что вы не можете обсудить перекос, но предупреждает, что без предварительного сбора информации и проверки фактов, любые разговоры могут быть восприняты как допрос или проверка на прочность. Это создает ощущение, что вы не доверяете партнеру полностью, даже если он ценит вашу дружбу. Перевёрнутая карта «Справедливость» (Major-11-Justice) в позиции «Практический совет» подчёркивает, что вам нужно перестать искать виноватых и начать честно оценивать свои собственные действия и то, что было сказано. Не пытайтесь обвинить другого человека; вместо этого спросите себя: что именно не было выслушано или честно оценено? Это поможет вам начать диалог, не обвиняя, но и не игнорируя дисбаланс.",
+    "references": [
+      {
+        "positionId": "main-obstacle",
+        "cardId": "minor-swords-page"
+      },
+      {
+        "positionId": "practical-guidance",
+        "cardId": "major-11-justice"
+      },
+      {
+        "positionId": "current-situation",
+        "cardId": "minor-cups-two"
+      }
+    ]
+  },
+  "diagnostics": {
+    "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+    "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+    "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+    "promptVersion": 2,
+    "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+    "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+    "renderedPromptSha256": "93AA37DC2585FBD5ACD6F039CA472C90450831EBB0A274E40E0F8111F9BECDC1",
+    "inputTokenCount": 1069,
+    "outputTokenBudget": 1024,
+    "finishReason": "completed_before_output_budget",
+    "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+    "generatedTokenCount": 357,
+    "modelLoadSeconds": null,
+    "generationSeconds": 27.66395,
+    "v2Validation": "invalid: generated_canonical_position_name,generated_canonical_card_name",
+    "processExitCode": 0,
+    "wallSeconds": 39.023,
+    "firstGeneratedOutputCharacterSeconds": 10.84,
+    "peakProcessWorkingSetMiB": 2120.3,
+    "processCpuSeconds": 182.594,
+    "cpuPercentOfOneCore": 467.9,
+    "cpuPercentOfSixThreads": 78.0,
+    "observedGenerationTokensPerSecond": 12.9,
+    "contextTokenCapacity": 4096,
+    "stderrAndQuestionContentStored": false
+  },
+  "humanReview": {
+    "status": "not_reviewed",
+    "rubric": [
+      "question_understanding",
+      "question_relevance",
+      "canonical_evidence",
+      "position_and_orientation",
+      "inter_card_synthesis",
+      "language_fluency",
+      "factual_grounding",
+      "uncertainty",
+      "practical_usefulness",
+      "naturalness_and_repetition"
+    ],
+    "criticalFailures": []
+  }
+}

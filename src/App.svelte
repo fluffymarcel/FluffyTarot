@@ -1,90 +1,146 @@
 <script lang="ts">
-  let activeSection = $state('The Archive');
+  import { onMount } from 'svelte';
+  import { t } from './lib/i18n';
+  import type { Locale } from './lib/reading-types';
+  import ReadingFlow from './lib/components/ReadingFlow.svelte';
+  import ReadingHistory from './lib/components/ReadingHistory.svelte';
+  import CardCabinet from './lib/components/CardCabinet.svelte';
+  import Settings from './lib/components/Settings.svelte';
+  import AppOrnament from './lib/components/AppOrnament.svelte';
+  import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
+import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
+  import { getWallpaper } from './lib/wallpapers';
+  import { loadCustomWallpaperUrl } from './lib/custom-wallpapers';
 
-  const sections = ['The Archive', 'Card Cabinet', 'Reading Journal', 'Settings'];
+  type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
+  let activeSection = $state<Section>('archive');
+  let locale = $state<Locale>('en');
+  let restoreReadingId = $state<{ id: string; nonce: number; question: string; spreadName: string } | null>(null);
+  let newReadingToken = $state(0);
+  let selectedVisualDeckId = $state<VisualDeckId>('heartspun_tarot');
+  let selectedCardFrameId = $state<CardFrameId>('classic-antique');
+  let appearance = $state<AppearancePreferences>(structuredClone(DEFAULT_APPEARANCE));
+  let customWallpaperUrl = $state<string | null>(null);
+  let shellStyle = $derived.by(() => {
+    const wallpaper = getWallpaper(appearance.wallpaperId);
+    const wallpaperSrc = wallpaper?.src ?? (appearance.wallpaperId?.startsWith('custom:') ? customWallpaperUrl : null);
+    const wallpaperImage = wallpaperSrc ? `url("${wallpaperSrc}")` : 'none';
+    return `${appearanceStyle(appearance)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
+  });
+  const sections: Section[] = ['archive', 'reading', 'cabinet', 'journal', 'settings'];
+
+  onMount(() => {
+    try {
+      const saved = window.localStorage.getItem('furry-arcana.visual-deck');
+      let savedDeck: { id?: unknown; version?: unknown } | null = null;
+      if (saved) {
+        try { savedDeck = JSON.parse(saved) as { id?: unknown; version?: unknown }; }
+        catch { savedDeck = { id: saved }; } // Migrate the legacy plain-ID preference.
+      }
+      const storedDeck = typeof savedDeck?.id === 'string'
+        ? availableVisualDeck(savedDeck.id, typeof savedDeck.version === 'number' ? savedDeck.version : undefined)
+        : undefined;
+      selectedVisualDeckId = storedDeck?.id ?? 'heartspun_tarot';
+      const oldFrameDeck = savedDeck?.id === 'heartspun_cyberpunk';
+      const savedFrame = window.localStorage.getItem('fluffytarrot.card-frame.v1');
+      selectedCardFrameId = oldFrameDeck ? 'neon-cyberpunk'
+        : cardFrames.some((frame) => frame.id === savedFrame) ? savedFrame as CardFrameId
+        : 'classic-antique';
+      if (savedFrame === 'classic' || !savedFrame) window.localStorage.setItem('fluffytarrot.card-frame.v1', selectedCardFrameId);
+      if (oldFrameDeck) window.localStorage.setItem('furry-arcana.visual-deck', JSON.stringify({ id: 'heartspun_tarot', version: 1 }));
+      appearance = loadAppearance(window.localStorage);
+      if (appearance.wallpaperId?.startsWith('custom:')) void loadCustomWallpaperUrl(appearance.wallpaperId).then((url) => { customWallpaperUrl = url; }).catch(() => { customWallpaperUrl = null; });
+    } catch {
+      selectedVisualDeckId = 'heartspun_tarot';
+    }
+  });
+
+  function chooseVisualDeck(deckId: string): void {
+    const deck = availableVisualDeck(deckId);
+    if (!deck) return;
+    selectedVisualDeckId = deck.id;
+    try { window.localStorage.setItem('furry-arcana.visual-deck', JSON.stringify({ id: deck.id, version: deck.version })); } catch { /* The in-memory choice still applies for this session. */ }
+  }
+
+  function chooseCardFrame(frameId: string): void {
+    if (!cardFrames.some((frame) => frame.id === frameId)) return;
+    selectedCardFrameId = frameId as CardFrameId;
+    try { window.localStorage.setItem('fluffytarrot.card-frame.v1', selectedCardFrameId); } catch { /* The in-memory choice still applies for this session. */ }
+  }
+
+  function updateAppearance(patch: Partial<AppearancePreferences>): void {
+    appearance = { ...appearance, ...patch, custom: patch.custom ?? appearance.custom };
+    if (patch.wallpaperId?.startsWith('custom:')) void loadCustomWallpaperUrl(patch.wallpaperId).then((url) => { customWallpaperUrl = url; }).catch(() => { customWallpaperUrl = null; });
+    else if (patch.wallpaperId !== undefined) customWallpaperUrl = null;
+    try { saveAppearance(window.localStorage, appearance); } catch { /* The current session keeps the preference even if storage is unavailable. */ }
+  }
+
+  function openReading(id: string, context: { question: string; spreadName: string }): void {
+    restoreReadingId = { id, nonce: Date.now(), ...context };
+    activeSection = 'reading';
+  }
+  function startNewReading(): void {
+    activeSection = 'reading';
+    restoreReadingId = null;
+    newReadingToken += 1;
+  }
 </script>
 
 <svelte:head>
-  <title>FURRY ARCANA · The Twilight Archive</title>
-  <meta name="color-scheme" content="dark light" />
+  <title>FluffyTarrot · {t(locale, 'archive')}</title>
+  <meta name="color-scheme" content="light dark" />
 </svelte:head>
 
-<div class="app-shell">
-  <aside class="rail" aria-label="Main navigation">
-    <a class="wordmark" href="#archive" aria-label="FURRY ARCANA home">
-      <span class="seal" aria-hidden="true">✦</span>
-      <span class="wordmark-text">FURRY<br />ARCANA</span>
+<div class="app-shell" style={shellStyle}>
+  <aside class="rail" aria-label={t(locale, 'archive')}>
+    <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="sidebar" />
+    <a class="wordmark" href="#archive" onclick={() => (activeSection = 'archive')} aria-label={`FluffyTarrot · ${t(locale, 'archive')}`}>
+      <span class="wordmark-text">FluffyTarrot</span>
     </a>
 
-    <div class="rail-rule"></div>
-
-    <nav>
-      {#each sections as section, index}
+    <nav aria-label={t(locale, 'archive')}>
+      {#each sections as section}
         <button
           class:active={activeSection === section}
           class="nav-item"
           aria-current={activeSection === section ? 'page' : undefined}
           onclick={() => (activeSection = section)}
         >
-          <span class="nav-index">0{index + 1}</span>
-          <span>{section}</span>
+          <span>{t(locale, section)}</span>
         </button>
       {/each}
     </nav>
 
-    <div class="rail-footer">
-      <span class="status-dot"></span>
-      <span>LOCAL · OFFLINE READY</span>
-    </div>
   </aside>
 
   <main id="archive" class="main-panel">
     <header class="topline">
-      <div class="breadcrumb">THE TWILIGHT ARCHIVE <span>/</span> {activeSection.toUpperCase()}</div>
-      <div class="date-mark"><span class="moon-mark" aria-hidden="true">☾</span> A QUIET PLACE TO REFLECT</div>
+      <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="header" />
+      <label class="language-control"><span>{t(locale, 'language')}</span>
+        <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => (locale = event.currentTarget.value as Locale)}>
+          <option value="en">EN</option><option value="ru">RU</option><option value="uk">UK</option>
+        </select>
+      </label>
     </header>
 
-    {#if activeSection === 'The Archive'}
+    {#if activeSection === 'archive'}
       <section class="welcome" aria-labelledby="welcome-heading">
-        <p class="eyebrow">A TAROT COMPANION FOR THE IN-BETWEEN HOURS</p>
-        <h1 id="welcome-heading">Some questions<br />deserve <em>quiet.</em></h1>
-        <p class="intro">
-          Welcome to the Archive. Take a breath, gather your thoughts, and let the cards help you look at them from another angle.
-        </p>
-
-        <div class="welcome-rule"><span>✦</span></div>
-
-        <article class="note-card">
-          <div class="note-icon" aria-hidden="true">✧</div>
-          <div>
-            <p class="note-label">THE ARCHIVIST’S NOTE</p>
-            <p class="note-copy">“A reading is a lantern, not a verdict. Bring a question when you’re ready; there is no need to hurry.”</p>
-            <p class="note-signature">— YUMIKO</p>
-          </div>
-        </article>
-
-        <p class="foundation-note">The reading room is being prepared. Card readings, history, and the card cabinet arrive in a later development phase.</p>
+        <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
+        <p class="intro">{t(locale, 'welcomeBody')}</p>
+        <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>
       </section>
-    {:else}
-      <section class="empty-room" aria-live="polite">
-        <p class="eyebrow">THE ARCHIVE IS STILL BEING CATALOGUED</p>
-        <h1>{activeSection}<br /><em>will open soon.</em></h1>
-        <p class="intro">This section is part of the product plan; its features are not available in this foundation build.</p>
-        <button class="back-link" onclick={() => (activeSection = 'The Archive')}>Return to the Archive <span aria-hidden="true">↗</span></button>
-      </section>
+      <ReadingHistory {locale} active={activeSection === 'archive'} compact onViewAll={() => (activeSection = 'journal')} onOpen={openReading} onNewReading={startNewReading} />
+    {:else if activeSection === 'journal'}
+      <ReadingHistory {locale} active={activeSection === 'journal'} onOpen={openReading} onNewReading={startNewReading} />
+    {:else if activeSection === 'settings'}
+      <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
+    {:else if activeSection === 'cabinet'}
+      <CardCabinet {locale} visualDeckId={selectedVisualDeckId} frameId={selectedCardFrameId} showArtworkAuthors={appearance.showArtworkAuthors} />
     {/if}
 
-    <footer class="page-footer">
-      <span>ENGLISH EDITION · FOUNDATION BUILD</span>
-      <span>THE TWILIGHT ARCHIVE <span class="footer-spark">✦</span></span>
-    </footer>
-  </main>
+    <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
+      <ReadingFlow {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
+    </section>
 
-  <aside class="right-panel" aria-label="Archive details">
-    <div class="ornament" aria-hidden="true"><span>✳</span></div>
-    <p class="side-label">A PLACE BETWEEN<br />DUSK &amp; DREAM</p>
-    <div class="side-rule"></div>
-    <p class="side-copy">No account.<br />No signal required.<br />Just a little room<br />to listen inward.</p>
-    <div class="side-index"><span>VOL.</span><strong>00</strong><span>FOUNDATIONS</span></div>
-  </aside>
+  </main>
 </div>

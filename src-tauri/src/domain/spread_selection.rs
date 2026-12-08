@@ -94,6 +94,18 @@ impl SpreadSelectionService {
                 score += 4;
                 reasons.push(SpreadRecommendationReason::QuestionCategoryMatch);
             }
+            // Prefer a spread designed for an explicit goal over broad spreads that
+            // happen to share a secondary tag such as personal_growth.
+            if criteria.question_categories.iter().any(|category| category == "goals")
+                && spread.metadata.suitable_question_categories.iter().any(|tag| tag == "goals")
+            {
+                score += 2;
+            }
+            if criteria.question_categories.iter().any(|category| category == "gaming_progress")
+                && spread.metadata.suitable_question_categories.iter().any(|tag| tag == "gaming_progress")
+            {
+                score += 3;
+            }
             if criteria.preferred_difficulty == Some(spread.metadata.difficulty) {
                 score += 2;
                 reasons.push(SpreadRecommendationReason::PreferredDifficultyMatch);

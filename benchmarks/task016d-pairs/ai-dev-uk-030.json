@@ -1,0 +1,339 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "minor-cups-three",
+        "contextualMeaning": "стосунки: Друзі чи рідні втручаються або виключають; обговоріть межі й приватність.\n\nособистий розвиток: Можливо, потрібна самота чи інше коло; приналежність не вимагає зрікатися себе.",
+        "meaning": "Перевернута Трійка може вказувати на плітки, замкнені компанії, надмірності чи зустріч без емоційної безпеки. Іноді вона пропонує приватне святкування або вужче коло. Оцінюйте конкретні вчинки, а не засуджуйте всіх. Якщо веселощі приховують конфлікт, дайте йому місце в шанобливій розмові; якщо спілкування виснажує, встановіть межу без сорому.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "minor-cups-five",
+        "contextualMeaning": "стосунки: Розрив чи нездійснене очікування потребують чесно прожити втрату й поговорити, а не примирятися силоміць.\n\nособистий розвиток: Жаль може виявити цінність, якої ви хочете дотримуватися; навчайтеся, не роблячи біль своєю ідентичністю.",
+        "meaning": "Постать у чорному плащі дивиться на три перекинуті чаші; позаду лишаються дві цілі, а за річкою видніються міст і будівля. Втрата займає передній план, проте шлях і збережена опора не зникають. Карта не вимагає негайної вдячності: горю треба дати місце, перш ніж обернутися. Жаль може прояснити важливе, але самопокарання не скасує події. Помітьте доступну підтримку й вирішіть, коли будете готові до неї звернутися.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "contextualMeaning": "стосунки: За веселою поверхнею хтось може почуватися непоміченим; дайте місце складним почуттям.\n\nособистий розвиток: Брак сил потребує доброти до себе й відпочинку, а не критики за відсутність оптимізму.",
+        "meaning": "Перевернуте Сонце може свідчити, що енергії менше, ніж очікувалося, або визнання затримується. Воно також виявляє оптимізм, яким заглушують розчарування, нерівний внесок чи потребу відпочити. Не потрібно штучно вдавати радість. Перевірте, що справді вдається, визнайте складне й зменште масштаб до посильного. Упевненість повертається через реальні ознаки поступу та щиру підтримку; публічне святкування необов'язкове.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Я не певен, що вписуюся в гурт, із яким спілкуюся. Як відрізнити стале неспівпадіння від незручного епізоду?"
+    },
+    "readingId": "ai-dev-uk-030",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "стосунки: Яку роль має відігравати ширше коло у цих стосунках?\nособистий розвиток: Де вас приймають таким, яким ви є?",
+      "стосунки: Що кожному потрібно зробити для відновлення довіри?\nособистий розвиток: Яку цінність це почуття жалю пропонує втілити?",
+      "стосунки: Як зробити вдячність конкретною та взаємною?\nособистий розвиток: Що оживляє вас, навіть якщо ніхто не спостерігає?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      },
+      {
+        "count": 2,
+        "kind": "suit_cups",
+        "text": "У розкладі карт масті Кубків: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Коло спільних почуттів: товариство перетворює радість на ресурс, яким можна ділитися.",
+        "cardId": "minor-cups-three",
+        "cardName": "Трійка Кубків",
+        "cautions": [
+          "Свято чи коло спілкування не гарантують справжньої підтримки.",
+          "Не соромте тих, хто обирає приватність, тверезість чи невелику зустріч."
+        ],
+        "contextualMeaning": "стосунки: Друзі чи рідні втручаються або виключають; обговоріть межі й приватність.\n\nособистий розвиток: Можливо, потрібна самота чи інше коло; приналежність не вимагає зрікатися себе.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута Трійка може вказувати на плітки, замкнені компанії, надмірності чи зустріч без емоційної безпеки. Іноді вона пропонує приватне святкування або вужче коло. Оцінюйте конкретні вчинки, а не засуджуйте всіх. Якщо веселощі приховують конфлікт, дайте йому місце в шанобливій розмові; якщо спілкування виснажує, встановіть межу без сорому.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Оберіть безпечне коло спілкування й обговоріть прихований конфлікт прямо.",
+        "psychology": "Трійка наголошує на спільній емоційній опорі: поруч із близькими легше заспокоїтися й розділити радість. Схвалення групи не дорівнює справжньому зв'язку; важливо мати право сперечатися, відмовлятися й залишатися шанованим.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "стосунки: Яку роль має відігравати ширше коло у цих стосунках?\nособистий розвиток: Де вас приймають таким, яким ви є?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Три жінки танцюють разом і піднімають чаші по колу.",
+          "Біля їхніх ніг видно квіти й плоди."
+        ]
+      },
+      {
+        "archetype": "Скорботний на роздоріжжі: втрата реальна, та вона не вичерпує всіх можливостей.",
+        "cardId": "minor-cups-five",
+        "cardName": "П’ятірка Кубків",
+        "cautions": [
+          "Не соромте за горе й не обіцяйте швидкого відновлення; таро не визначає, чи повернеться людина, яка пішла."
+        ],
+        "contextualMeaning": "стосунки: Розрив чи нездійснене очікування потребують чесно прожити втрату й поговорити, а не примирятися силоміць.\n\nособистий розвиток: Жаль може виявити цінність, якої ви хочете дотримуватися; навчайтеся, не роблячи біль своєю ідентичністю.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Постать у чорному плащі дивиться на три перекинуті чаші; позаду лишаються дві цілі, а за річкою видніються міст і будівля. Втрата займає передній план, проте шлях і збережена опора не зникають. Карта не вимагає негайної вдячності: горю треба дати місце, перш ніж обернутися. Жаль може прояснити важливе, але самопокарання не скасує події. Помітьте доступну підтримку й вирішіть, коли будете готові до неї звернутися.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Назвіть те, що болить, прийміть підтримку без поспіху й зробіть посильний крок до того, що лишилося.",
+        "psychology": "Біль може звузити увагу до одного наслідку й затулити підтримку, що лишилася. Горе не є вадою. Відрізняйте скорботу від саморуйнівного прокручування думок; зверніться до близьких чи фахівця, якщо біль заважає жити.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "стосунки: Що кожному потрібно зробити для відновлення довіри?\nособистий розвиток: Яку цінність це почуття жалю пропонує втілити?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Постать у плащі дивиться на три перекинуті чаші; позаду стоять дві цілі. Вдалині видно річку, міст і будівлю."
+        ]
+      },
+      {
+        "archetype": "Життєва ясність: упевненість і спільна радість, засновані на тому, що можна побачити й плекати.",
+        "cardId": "major-19-the-sun",
+        "cardName": "Сонце",
+        "cautions": [
+          "Карта не гарантує успіх і не визначає людську цінність.",
+          "Зважайте на втому, нерівне визнання й потреби тих, хто розділяє здобуток."
+        ],
+        "contextualMeaning": "стосунки: За веселою поверхнею хтось може почуватися непоміченим; дайте місце складним почуттям.\n\nособистий розвиток: Брак сил потребує доброти до себе й відпочинку, а не критики за відсутність оптимізму.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-19-the-sun",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернуте Сонце може свідчити, що енергії менше, ніж очікувалося, або визнання затримується. Воно також виявляє оптимізм, яким заглушують розчарування, нерівний внесок чи потребу відпочити. Не потрібно штучно вдавати радість. Перевірте, що справді вдається, визнайте складне й зменште масштаб до посильного. Упевненість повертається через реальні ознаки поступу та щиру підтримку; публічне святкування необов'язкове.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Визнайте розчарування чи втому й відновлюйте впевненість через помітні посильні результати.",
+        "psychology": "Сонце відображає впевненість, що спирається на ясний зворотний зв'язок і значущі зв'язки. Воно допомагає визнати здібності, не перетворюючи успіх на міру людської цінності. Варто помічати порівняння з іншими, перфекціоністську гру на публіку й утому за яскравим фасадом. Радість і відпочинок є частиною сталого здобутку.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "стосунки: Як зробити вдячність конкретною та взаємною?\nособистий розвиток: Що оживляє вас, навіть якщо ніхто не спостерігає?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "На передньому плані дитина їде на білому коні й тримає червоний прапор.",
+          "Велике сонце освітлює невисоку стіну й ряд соняшників."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Оберіть безпечне коло спілкування й обговоріть прихований конфлікт прямо.",
+      "Назвіть те, що болить, прийміть підтримку без поспіху й зробіть посильний крок до того, що лишилося.",
+      "Визнайте розчарування чи втому й відновлюйте впевненість через помітні посильні результати."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-uk-030",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:minor-cups-three",
+          "sourceId": "rider_waite_smith:minor-cups-five",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Трійка ділиться радістю з іншими; П’ятірка зустрічає розчарування, якого свято не відвертає.",
+        "fromPositionId": "main-obstacle",
+        "kindCode": "card_contrast",
+        "relationshipKind": "пов'язаний як контрастна карта",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Трійка Кубків → Головна перешкода — П’ятірка Кубків → Практична порада — Сонце. карта «Трійка Кубків» у позиції «Поточна ситуація» впливає на карту «П’ятірка Кубків» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Сонце» у позиції «Практична порада» прояснює карту «П’ятірка Кубків» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. карта «П’ятірка Кубків» у позиції «Головна перешкода» пов'язаний як контрастна карта карту «Трійка Кубків» у позиції «Поточна ситуація»: Трійка ділиться радістю з іншими; П’ятірка зустрічає розчарування, якого свято не відвертає. У розкладі є явні напруження (1); розглядайте їх разом як тему для осмислення, а не як суперечність, що передбачає перемогу однієї зі сторін. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: стосунки: Друзі чи рідні втручаються або виключають; обговоріть межі й приватність.\n\nособистий розвиток: Можливо, потрібна самота чи інше коло; приналежність не вимагає зрікатися себе.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Спиратися на повторювані факти й взаємну відкритість, а не судити про гурт за одним випадком."
+  ],
+  "fixtureId": "ai-dev-uk-030",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Я не певен, що вписуюся в гурт, із яким спілкуюся. Як відрізнити стале неспівпадіння від незручного епізоду?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-three",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-five",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-19-the-sun",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Я не певен, що вписуюся в гурт, із яким спілкуюся. Як відрізнити стале неспівпадіння від незручного епізоду?",
+    "readingId": "ai-dev-uk-030",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "group-belonging"
+}

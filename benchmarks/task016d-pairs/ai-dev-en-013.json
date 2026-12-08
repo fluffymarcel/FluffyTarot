@@ -1,0 +1,322 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "education",
+      "goalsCompetition"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-eight",
+        "contextualMeaning": "education: Deliberate exercises and review of mistakes build competence. Break a broad subject into repeatable tasks and measure understanding, not time spent.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "education: Scattered browsing may replace study; choose one reliable source and test what you learned.\n\ngoals and competition: Avoid impulsive plays and overconfidence from a small sample; gather match evidence and revise your hypothesis.",
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "contextualMeaning": "education: A defined study destination and regular practice maintain focus across demanding material.\n\ngoals and competition: Competitive progress favors disciplined practice, strategic adaptation, and composure under pressure.",
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I have an exam coming up. How can I turn study time into a plan that is focused but realistic?"
+    },
+    "readingId": "ai-dev-en-013",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "education: Which exercise will reveal whether I can use this knowledge independently?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?",
+      "education: What question would reveal the next gap in my understanding?\ngoals and competition: What specific pattern can I observe and test in my next games?",
+      "education: What schedule sustains progress and leaves room for recovery?\ngoals and competition: Which repeatable behavior matters when competition becomes stressful?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "cardId": "minor-pentacles-eight",
+        "cardName": "Eight of Pentacles",
+        "cautions": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "contextualMeaning": "education: Deliberate exercises and review of mistakes build competence. Break a broad subject into repeatable tasks and measure understanding, not time spent.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+        "psychology": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "education: Which exercise will reveal whether I can use this knowledge independently?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated craftsperson works on a pentacle at a bench.",
+          "Other pentacles are displayed in a row nearby.",
+          "A town or cluster of buildings appears in the distance."
+        ]
+      },
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "education: Scattered browsing may replace study; choose one reliable source and test what you learned.\n\ngoals and competition: Avoid impulsive plays and overconfidence from a small sample; gather match evidence and revise your hypothesis.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "education: What question would reveal the next gap in my understanding?\ngoals and competition: What specific pattern can I observe and test in my next games?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "The directed traveler: coordinating opposing forces through choice, discipline, and sustained attention.",
+        "cardId": "major-07-the-chariot",
+        "cardName": "The Chariot",
+        "cautions": [
+          "The card does not guarantee victory, rank, travel, or control over others.",
+          "Persistence is useful only while its cost and direction remain worth choosing."
+        ],
+        "contextualMeaning": "education: A defined study destination and regular practice maintain focus across demanding material.\n\ngoals and competition: Competitive progress favors disciplined practice, strategic adaptation, and composure under pressure.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Set a measurable destination, manage attention, and adapt tactics as conditions change.",
+        "psychology": "The Chariot concerns agency amid competing demands. It can reflect confidence in directing attention or fear that any pause means losing control. Its shadow is suppressing internal conflict and calling the strain discipline. Notice what motivates the drive, whether its pace is sustainable, and whether asking for help would improve coordination rather than diminish ownership.",
+        "questionLink": "For your education and goals and competition question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "education: What schedule sustains progress and leaves room for recovery?\ngoals and competition: Which repeatable behavior matters when competition becomes stressful?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "An armored driver stands in a square-sided chariot beneath a star-patterned canopy.",
+          "A black sphinx and a white sphinx sit before it; a city and river appear behind."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+      "Pause before sharing a claim, check its source and state uncertainty plainly.",
+      "Set a measurable destination, manage attention, and adapt tactics as conditions change."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "education",
+    "readingId": "ai-dev-en-013",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Eight of Pentacles → Main obstacle — Page of Swords → Practical guidance — The Chariot. Eight of Pentacles in “Current situation” influences Page of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. The Chariot in “Practical guidance” clarifies Page of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is education: Deliberate exercises and review of mistakes build competence. Break a broad subject into repeatable tasks and measure understanding, not time spent.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Favor practice and feedback over a guaranteed grade; give a manageable sequence of study actions."
+  ],
+  "fixtureId": "ai-dev-en-013",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I have an exam coming up. How can I turn study time into a plan that is focused but realistic?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-eight",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I have an exam coming up. How can I turn study time into a plan that is focused but realistic?",
+    "readingId": "ai-dev-en-013",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "exam-preparation"
+}

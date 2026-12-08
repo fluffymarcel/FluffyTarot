@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "decisions",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "рішення: Не форсуйте рішення, доки бракує важливих даних або формулювання нечіткі.\n\nзагальне: Зупиніться, якщо факти суперечать одне одному чи висновок продиктований гнівом або страхом.",
+        "meaning": "Обіцянка ясного розрізнення затуманена: висновок може бути передчасним, повідомлення — хибно зрозумілим, а факти — вибірково дібраними на захист позиції. Ясність може затримуватися, доки не названо припущення. Сповільніться, попросіть перечитати висновок і виправте неточні формулювання. Не перетворюйте часткову правду на зброю; за серйозних наслідків зверніться по фахову пораду.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "рішення: Ненадовго відкладіть вибір, якщо інший погляд чи факт справді його змінить.\n\nзагальне: Призупиніть тиск; інший погляд може відкрити варіант.",
+        "meaning": "Повішений показує, що зупинка може дати розуміння, але сама собою не є чеснотою. Іноді потрібно припинити форсувати результат, прийняти тимчасове обмеження чи поглянути з позиції, яку раніше відкидали. Пауза корисна, якщо відкриває інший варіант або прояснює непідконтрольне. Вона шкодить, коли жертва безкінечна, нав'язана чи вважається доказом відданості.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "рішення: Спроба задовольнити всі вимоги заважає вибору; назвіть несумісне.\n\nзагальне: Постійні крайнощі посилюють дисбаланс; знайдіть невідповідність до нових зусиль.",
+        "meaning": "Перевернута Помірність пропонує побачити, де терпіння стало пасивним пристосуванням, а де нетерпіння заважає процесу, якому потрібен час. Частини можуть бути несумісними за теперішніх умов. Самі зусилля не виправлять погане поєднання. Назвіть суперечливі вимоги, перевірте невелику зміну й подумайте, чи потрібні межа або інше поєднання замість нескінченного згладжування.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": "я перевірив графік, і термін можна перенести на тиждень. Чи змінює це вибір наступного кроку?",
+      "originalQuestion": "Як обрати наступний крок з огляду на наявну інформацію?"
+    },
+    "readingId": "ai-dev-uk-036",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "рішення: Який факт змінив би моє рішення?\nзагальне: Які відомості спростували б мою версію?",
+      "рішення: Яка інформація виправдає очікування й коли ви переглянете рішення?\nзагальне: Яке припущення варто розглянути з іншого боку?",
+      "рішення: Який компроміс прийнятний, а який порушує межу?\nзагальне: Яка невелика зміна зробить ситуацію стійкішою?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Ясний клинок: нове розуміння відділяє відоме від припущеного.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Туз Мечів",
+        "cautions": [
+          "Розклад не підтверджує фактів і не гарантує рейтингу, юридичного наслідку чи намірів іншого; перевіряйте джерела."
+        ],
+        "contextualMeaning": "рішення: Не форсуйте рішення, доки бракує важливих даних або формулювання нечіткі.\n\nзагальне: Зупиніться, якщо факти суперечать одне одному чи висновок продиктований гнівом або страхом.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Обіцянка ясного розрізнення затуманена: висновок може бути передчасним, повідомлення — хибно зрозумілим, а факти — вибірково дібраними на захист позиції. Ясність може затримуватися, доки не названо припущення. Сповільніться, попросіть перечитати висновок і виправте неточні формулювання. Не перетворюйте часткову правду на зброю; за серйозних наслідків зверніться по фахову пораду.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Чітко позначте невідоме й поверніться до обговорення за нових фактів.",
+        "psychology": "Ясність мислення вимагає відділяти спостереження, тлумачення й бажання. Сильна думка допомагає вийти з нерішучості, але упередженість і зневага можуть удавати прозріння. Шукайте спростування й говоріть прямо, зберігаючи людяність.",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "рішення: Який факт змінив би моє рішення?\nзагальне: Які відомості спростували б мою версію?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Рука з хмари тримає вертикальний меч; на його вістрі — корона з листям, унизу гірський краєвид."
+        ]
+      },
+      {
+        "archetype": "Свідома пауза: тимчасове зупинення допомагає побачити ситуацію під іншим кутом.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "Повішений",
+        "cautions": [
+          "Не романтизуйте страждання й не вважайте нав'язану жертву доказом відданості.",
+          "Пауза корисна, коли її мета й межі зрозумілі."
+        ],
+        "contextualMeaning": "рішення: Ненадовго відкладіть вибір, якщо інший погляд чи факт справді його змінить.\n\nзагальне: Призупиніть тиск; інший погляд може відкрити варіант.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Повішений показує, що зупинка може дати розуміння, але сама собою не є чеснотою. Іноді потрібно припинити форсувати результат, прийняти тимчасове обмеження чи поглянути з позиції, яку раніше відкидали. Пауза корисна, якщо відкриває інший варіант або прояснює непідконтрольне. Вона шкодить, коли жертва безкінечна, нав'язана чи вважається доказом відданості.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Зробіть свідому паузу, перевірте припущення, яке захищаєте, і визначте час перегляду.",
+        "psychology": "Повішений допомагає послабити жорсткий сценарій, відкриваючи іншу перспективу. Психологічний ризик — сплутати безпорадність із добровільним відпусканням або жертвувати собою заради схвалення. Пауза також може бути відповіддю на обмеження, а не особистою невдачею. Запитайте, що відпускається, чи приймаєте ви цю ціну вільно і яке нове розуміння знову дасть змогу діяти.",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "рішення: Яка інформація виправдає очікування й коли ви переглянете рішення?\nзагальне: Яке припущення варто розглянути з іншого боку?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Постать підвішена за одну ногу до дерев'яної перекладини; друга нога зігнута за опорною.",
+          "Руки сховані за спиною, а голову оточує сяйво, схоже на німб."
+        ]
+      },
+      {
+        "archetype": "Терплячий поєднувач: узгодження різних потреб через міру, час і постійне налаштування.",
+        "cardId": "major-14-temperance",
+        "cardName": "Помірність",
+        "cautions": [
+          "Помірність не вимагає терпіти шкоду й поєднувати несумісне.",
+          "Рівновага змінюється й не обіцяє постійного спокою."
+        ],
+        "contextualMeaning": "рішення: Спроба задовольнити всі вимоги заважає вибору; назвіть несумісне.\n\nзагальне: Постійні крайнощі посилюють дисбаланс; знайдіть невідповідність до нових зусиль.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута Помірність пропонує побачити, де терпіння стало пасивним пристосуванням, а де нетерпіння заважає процесу, якому потрібен час. Частини можуть бути несумісними за теперішніх умов. Самі зусилля не виправлять погане поєднання. Назвіть суперечливі вимоги, перевірте невелику зміну й подумайте, чи потрібні межа або інше поєднання замість нескінченного згладжування.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Припиніть безкінечно компенсувати, знайдіть невідповідність і перевірте межу чи новий варіант.",
+        "psychology": "Помірність пов'язана зі здатністю витримувати відмінності, не поспішаючи їх стирати. Вона підтримує саморегуляцію, терпіння й поєднання потреб, що здавалися несумісними. Тіньова сторона — надмірне пристосування заради спокою або жорсткий самоконтроль без спонтанності. Помітьте, чи живить рівновага всіх учасників, чи тримається на тому, що одна людина постійно компенсує інших.",
+        "questionLink": "У контексті «рішення та загальне» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "рішення: Який компроміс прийнятний, а який порушує межу?\nзагальне: Яка невелика зміна зробить ситуацію стійкішою?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Крилата постать переливає рідину між двома кубками, стоячи однією ногою на суші, іншою — у воді.",
+          "На грудях зображено трикутник у квадраті; стежка веде до далекого світла, схожого на корону, біля води ростуть іриси."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Чітко позначте невідоме й поверніться до обговорення за нових фактів.",
+      "Зробіть свідому паузу, перевірте припущення, яке захищаєте, і визначте час перегляду.",
+      "Припиніть безкінечно компенсувати, знайдіть невідповідність і перевірте межу чи новий варіант."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "decisions",
+    "readingId": "ai-dev-uk-036",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Туз Мечів → Головна перешкода — Повішений → Практична порада — Помірність. карта «Туз Мечів» у позиції «Поточна ситуація» впливає на карту «Повішений» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Помірність» у позиції «Практична порада» прояснює карту «Повішений» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: рішення: Спроба задовольнити всі вимоги заважає вибору; назвіть несумісне.\n\nзагальне: Постійні крайнощі посилюють дисбаланс; знайдіть невідповідність до нових зусиль.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Врахувати нове уточнення, переглянути компроміс і не вигадувати інших термінів чи обмежень."
+  ],
+  "fixtureId": "ai-dev-uk-036",
+  "followUpContext": "я перевірив графік, і термін можна перенести на тиждень. Чи змінює це вибір наступного кроку?",
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Як обрати наступний крок з огляду на наявну інформацію?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Як обрати наступний крок з огляду на наявну інформацію?",
+    "readingId": "ai-dev-uk-036",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "follow-up-clarification"
+}

@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "goalsCompetition"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-three",
+        "contextualMeaning": "relationships: Shared plans can grow through honest coordination and respect for different timelines.\n\ngoals and competition: After a launch or rank gained, review signals from the field and coordinate the next stage.",
+        "meaning": "A figure stands on a rise with three wands planted nearby, watching ships cross the water. Unlike the Two, which surveys before choosing, the Three depicts an initiative already sent outward. Ships make exchange, distance, and delayed feedback part of the image. The card favors collaboration and the patience to monitor what has been set in motion. Expansion is not automatic success: timing, other people's decisions, and changing conditions matter. Keep a view of the horizon while tending the work at hand.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-three",
+        "contextualMeaning": "relationships: Unequal labor or criticism without listening can erode trust. Make responsibilities visible and agree on a fair standard together instead of ranking whose effort counts.\n\ngoals and competition: A team may lack shared roles, constructive feedback or consistent practice; individual effort can be wasted if coordination is poor. Review one repeatable issue together and agree who will test each adjustment.",
+        "meaning": "Reversed, the Three can show a project where participants work at cross-purposes, plans are incomplete or craft is not respected. A skilled person may receive little recognition, but the card can also ask whether preparation and communication made the contribution visible and usable. Sometimes feedback is absent; elsewhere it is delivered as status competition rather than a path to better work. Separate process faults from personal worth. Reconfirm the shared objective, document who owns each part, set a quality check and invite the relevant expertise. If the structure itself is weak, rebuild a manageable section before adding more effort.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-cups-three",
+        "contextualMeaning": "relationships: Friendship and shared rituals can support a couple or family bond.\n\ngoals and competition: A team milestone deserves shared credit and a recovery-minded celebration.",
+        "meaning": "Three women dance in a circle, raising cups; flowers and fruit lie around them. The image emphasizes movement, abundance, and mutual participation rather than a private pair. The Three grows the Two's exchange into a wider circle of friendship, kinship, or collaborative joy. It can mark a gathering or the simple value of being witnessed by people who care. Celebration need not mean extravagance, and a supportive community should leave room for different needs and boundaries.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I want to start a small community project but do not know who will join. How should I scope a first version?"
+    },
+    "readingId": "ai-dev-en-035",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What shared expectation needs a timeline?\ngoals and competition: What result will tell you the next stage is ready?",
+      "relationships: What shared task would feel more balanced if the roles were explicit?\ngoals and competition: What can we learn from a replay together, and which role or skill should each person practice next?",
+      "relationships: What role should the wider circle have in this relationship?\ngoals and competition: How can the group celebrate without leaving anyone behind?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The envoy looking outward as an initiated effort meets a wider world.",
+        "cardId": "minor-wands-three",
+        "cardName": "Three of Wands",
+        "cautions": [
+          "Ships and horizons are imagery, not a promise of travel or success.",
+          "External timelines may change; coordinate rather than assume."
+        ],
+        "contextualMeaning": "relationships: Shared plans can grow through honest coordination and respect for different timelines.\n\ngoals and competition: After a launch or rank gained, review signals from the field and coordinate the next stage.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-wands-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure stands on a rise with three wands planted nearby, watching ships cross the water. Unlike the Two, which surveys before choosing, the Three depicts an initiative already sent outward. Ships make exchange, distance, and delayed feedback part of the image. The card favors collaboration and the patience to monitor what has been set in motion. Expansion is not automatic success: timing, other people's decisions, and changing conditions matter. Keep a view of the horizon while tending the work at hand.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Coordinate with partners, track signals from the wider environment, and keep a realistic timeline.",
+        "psychology": "The Three of Wands reflects the capacity to tolerate delayed reinforcement: you have acted, but the environment has not answered yet. Stay engaged without trying to control every external response. If waiting fuels anxiety, define what can be monitored and when you will reassess.",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What shared expectation needs a timeline?\ngoals and competition: What result will tell you the next stage is ready?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure stands on a rocky rise holding a staff beside two other planted wands.",
+          "Three ships move across water below the figure."
+        ]
+      },
+      {
+        "archetype": "The coordinated craft: a shared plan becomes durable through skill, cooperation and respect for each contributor’s expertise.",
+        "cardId": "minor-pentacles-three",
+        "cardName": "Three of Pentacles",
+        "cautions": [
+          "Praise is useful feedback, not the only measure of competent work.",
+          "Teamwork requires clear contribution, communication and shared standards; a group is not automatically collaborative."
+        ],
+        "contextualMeaning": "relationships: Unequal labor or criticism without listening can erode trust. Make responsibilities visible and agree on a fair standard together instead of ranking whose effort counts.\n\ngoals and competition: A team may lack shared roles, constructive feedback or consistent practice; individual effort can be wasted if coordination is poor. Review one repeatable issue together and agree who will test each adjustment.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Three can show a project where participants work at cross-purposes, plans are incomplete or craft is not respected. A skilled person may receive little recognition, but the card can also ask whether preparation and communication made the contribution visible and usable. Sometimes feedback is absent; elsewhere it is delivered as status competition rather than a path to better work. Separate process faults from personal worth. Reconfirm the shared objective, document who owns each part, set a quality check and invite the relevant expertise. If the structure itself is weak, rebuild a manageable section before adding more effort.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, this card recognizes the human need to make skill visible, receive useful feedback and belong to work with a shared purpose. Collaboration can expand what one person can build while teaching patience with different expertise. Its shadow includes outsourcing self-worth to praise, competing for credit or mistaking group presence for cooperation. Healthy mastery can accept review, acknowledge other contributors and take pride in quality without making status the measure of worth.",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What shared task would feel more balanced if the roles were explicit?\ngoals and competition: What can we learn from a replay together, and which role or skill should each person practice next?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Three figures appear within an architectural setting.",
+          "A craftsperson works on the structure while two others attend to plans or the work.",
+          "Three pentacles are incorporated into the carved architecture."
+        ]
+      },
+      {
+        "archetype": "The circle of shared feeling: companionship turns joy into a resource that can be celebrated together.",
+        "cardId": "minor-cups-three",
+        "cardName": "Three of Cups",
+        "cautions": [
+          "A party or social circle does not guarantee genuine support.",
+          "Avoid shaming people who prefer privacy, sobriety, or a smaller gathering."
+        ],
+        "contextualMeaning": "relationships: Friendship and shared rituals can support a couple or family bond.\n\ngoals and competition: A team milestone deserves shared credit and a recovery-minded celebration.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-cups-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Three women dance in a circle, raising cups; flowers and fruit lie around them. The image emphasizes movement, abundance, and mutual participation rather than a private pair. The Three grows the Two's exchange into a wider circle of friendship, kinship, or collaborative joy. It can mark a gathering or the simple value of being witnessed by people who care. Celebration need not mean extravagance, and a supportive community should leave room for different needs and boundaries.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reach out, mark a shared success, and make celebration accessible to the people involved.",
+        "psychology": "The Three emphasizes co-regulation and belonging: supportive company can help emotions settle and joy feel shareable. Group approval is not the same as genuine connection; notice whether you can disagree, decline, and still be respected.",
+        "questionLink": "For your relationships and goals and competition question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What role should the wider circle have in this relationship?\ngoals and competition: How can the group celebrate without leaving anyone behind?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Three women dance together and raise cups in a circle.",
+          "Flowers and fruit are visible around their feet."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Coordinate with partners, track signals from the wider environment, and keep a realistic timeline.",
+      "en",
+      "Reach out, mark a shared success, and make celebration accessible to the people involved."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-035",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Three of Wands → Main obstacle — Three of Pentacles → Practical guidance — Three of Cups. Three of Wands in “Current situation” influences Three of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. Three of Cups in “Practical guidance” clarifies Three of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Friendship and shared rituals can support a couple or family bond.\n\ngoals and competition: A team milestone deserves shared credit and a recovery-minded celebration.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Suggest a small, inviting pilot with clear roles; do not presume participation or success."
+  ],
+  "fixtureId": "ai-dev-en-035",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I want to start a small community project but do not know who will join. How should I scope a first version?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-three",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-three",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-cups-three",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I want to start a small community project but do not know who will join. How should I scope a first version?",
+    "readingId": "ai-dev-en-035",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "community-project"
+}

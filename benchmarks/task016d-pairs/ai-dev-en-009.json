@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-swords-five",
+        "contextualMeaning": "career: A meeting may reward point-scoring while weakening cooperation; document facts without humiliating colleagues.\n\nrelationships: Contempt or scorekeeping can turn disagreement into a contest with no shared win.",
+        "meaning": "A foreground figure gathers swords while two others walk away beneath a cloudy sky; more blades lie on the ground. The victor’s expression and the departing figures make the outcome socially uneasy rather than triumphant. The card can describe humiliation, a hollow win, antagonistic communication or recognizing that a fight serves ego more than purpose. It does not mean every disagreement should be avoided: set limits, name harm, and decide whether repair, distance or a different way of competing best protects dignity.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "career: Constant compensation for poor systems can exhaust people; fix the underlying process or boundary.\n\nrelationships: One person may be doing all the smoothing; name the imbalance and set a fair limit.",
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "career: Clear criteria and recorded expectations support a fair review of work and responsibility.\n\nrelationships: Mutual honesty and accountability can restore balance after disagreement.",
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "A work disagreement is lingering. How could I prepare for a constructive conversation without assuming bad intent?"
+    },
+    "readingId": "ai-dev-en-009",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What outcome protects the work without sacrificing dignity?\nrelationships: What would a fair repair look like to the person hurt?",
+      "career: Which process needs adjustment instead of personal overcompensation?\nrelationships: What compromise is reciprocal rather than one-sided?",
+      "career: Which standard is being applied, and is it consistent?\nrelationships: What repair or boundary would make accountability mutual?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The costly victory: conflict may be won in the moment while trust, dignity or shared purpose is lost.",
+        "cardId": "minor-swords-five",
+        "cardName": "Five of Swords",
+        "cautions": [
+          "Do not equate conflict with abuse or assume equal responsibility. Prioritize safety; seek mediation only when appropriate."
+        ],
+        "contextualMeaning": "career: A meeting may reward point-scoring while weakening cooperation; document facts without humiliating colleagues.\n\nrelationships: Contempt or scorekeeping can turn disagreement into a contest with no shared win.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-swords-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A foreground figure gathers swords while two others walk away beneath a cloudy sky; more blades lie on the ground. The victor’s expression and the departing figures make the outcome socially uneasy rather than triumphant. The card can describe humiliation, a hollow win, antagonistic communication or recognizing that a fight serves ego more than purpose. It does not mean every disagreement should be avoided: set limits, name harm, and decide whether repair, distance or a different way of competing best protects dignity.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Stop escalating, acknowledge impact and pursue a fair outcome rather than the last word.",
+        "psychology": "Threatened status can provoke defensiveness, contempt and escalation; short-term dominance may damage long-term trust. Accountability means noticing impact without collapsing into shame. Disengagement can be healthy when it reduces harm, but unresolved patterns need boundaries or structured support.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What outcome protects the work without sacrificing dignity?\nrelationships: What would a fair repair look like to the person hurt?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A foreground figure holds several swords and looks aside as two figures depart; more swords lie on the ground beneath a cloudy sky."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "career: Constant compensation for poor systems can exhaust people; fix the underlying process or boundary.\n\nrelationships: One person may be doing all the smoothing; name the imbalance and set a fair limit.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Which process needs adjustment instead of personal overcompensation?\nrelationships: What compromise is reciprocal rather than one-sided?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "career: Clear criteria and recorded expectations support a fair review of work and responsibility.\n\nrelationships: Mutual honesty and accountability can restore balance after disagreement.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your career and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which standard is being applied, and is it consistent?\nrelationships: What repair or boundary would make accountability mutual?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Stop escalating, acknowledge impact and pursue a fair outcome rather than the last word.",
+      "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+      "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-009",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Five of Swords → Main obstacle — Temperance → Practical guidance — Justice. Five of Swords in “Current situation” influences Temperance in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Temperance in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: A meeting may reward point-scoring while weakening cooperation; document facts without humiliating colleagues.\n\nrelationships: Contempt or scorekeeping can turn disagreement into a contest with no shared win.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Separate the dispute from motives, offer proportionate communication, and retain accountability."
+  ],
+  "fixtureId": "ai-dev-en-009",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "A work disagreement is lingering. How could I prepare for a constructive conversation without assuming bad intent?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-five",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "A work disagreement is lingering. How could I prepare for a constructive conversation without assuming bad intent?",
+    "readingId": "ai-dev-en-009",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "manager-conflict"
+}

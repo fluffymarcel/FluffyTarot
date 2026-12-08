@@ -1,0 +1,328 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "загальне: Призупиніть тиск; інший погляд може відкрити варіант.\n\nрішення: Ненадовго відкладіть вибір, якщо інший погляд чи факт справді його змінить.",
+        "meaning": "Повішений показує, що зупинка може дати розуміння, але сама собою не є чеснотою. Іноді потрібно припинити форсувати результат, прийняти тимчасове обмеження чи поглянути з позиції, яку раніше відкидали. Пауза корисна, якщо відкриває інший варіант або прояснює непідконтрольне. Вона шкодить, коли жертва безкінечна, нав'язана чи вважається доказом відданості.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "major-10-wheel-of-fortune",
+        "contextualMeaning": "загальне: Повторюваний чи нестабільний етап потребує аналізу сценарію, а не фатальних висновків.\n\nрішення: Не чекайте пасивно на зміну обставин; визначте, на яку умову можна вплинути.",
+        "meaning": "Перевернуте Колесо може означати прикре повторення, збитий ритм або відчуття, що події вирішують за вас. Старий сценарій може зберігатися через звичні реакції. Не звинувачуйте себе в обставинах поза контролем. Відокремте незмінне зараз від того, до чого можна підготуватися, що переглянути чи перестати підкріплювати; не вважайте добрий або складний період вічним.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "загальне: Відійдіть від метушні, щоб визначити запитання, яке справді потребує уваги.\n\nрішення: Спокійно перегляньте пріоритети й порадьтеся, не віддаючи рішення іншому.",
+        "meaning": "Самітник свідомо бере час для роздумів, бо деяким питанням потрібна тиша. Вивчення й осмислення можуть прояснити чесний напрям. Ліхтар освітлює найближчу ділянку, а не все одразу, тому порада може бути обмеженою. Карта також запитує, чи можна ділитися досвідом, не перетворюючи розуміння на зверхність, і чи допоможе дистанція повернутися до життя з більшою ясністю.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Чи може невизначеність бути корисною сама по собі, чи вона завжди означає брак інформації?"
+    },
+    "readingId": "ai-dev-uk-043",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "загальне: Яке припущення варто розглянути з іншого боку?\nрішення: Яка інформація виправдає очікування й коли ви переглянете рішення?",
+      "загальне: Що змінилося й яка відповідь іще можлива?\nрішення: Що залежить від часу, а який вибір доступний сьогодні?",
+      "загальне: Яке запитання варто обміркувати в тиші?\nрішення: Якого розуміння досить для обережного кроку?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 1."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 3."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Свідома пауза: тимчасове зупинення допомагає побачити ситуацію під іншим кутом.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "Повішений",
+        "cautions": [
+          "Не романтизуйте страждання й не вважайте нав'язану жертву доказом відданості.",
+          "Пауза корисна, коли її мета й межі зрозумілі."
+        ],
+        "contextualMeaning": "загальне: Призупиніть тиск; інший погляд може відкрити варіант.\n\nрішення: Ненадовго відкладіть вибір, якщо інший погляд чи факт справді його змінить.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Повішений показує, що зупинка може дати розуміння, але сама собою не є чеснотою. Іноді потрібно припинити форсувати результат, прийняти тимчасове обмеження чи поглянути з позиції, яку раніше відкидали. Пауза корисна, якщо відкриває інший варіант або прояснює непідконтрольне. Вона шкодить, коли жертва безкінечна, нав'язана чи вважається доказом відданості.",
+        "orientation": "upright",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Зробіть свідому паузу, перевірте припущення, яке захищаєте, і визначте час перегляду.",
+        "psychology": "Повішений допомагає послабити жорсткий сценарій, відкриваючи іншу перспективу. Психологічний ризик — сплутати безпорадність із добровільним відпусканням або жертвувати собою заради схвалення. Пауза також може бути відповіддю на обмеження, а не особистою невдачею. Запитайте, що відпускається, чи приймаєте ви цю ціну вільно і яке нове розуміння знову дасть змогу діяти.",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "загальне: Яке припущення варто розглянути з іншого боку?\nрішення: Яка інформація виправдає очікування й коли ви переглянете рішення?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Постать підвішена за одну ногу до дерев'яної перекладини; друга нога зігнута за опорною.",
+          "Руки сховані за спиною, а голову оточує сяйво, схоже на німб."
+        ]
+      },
+      {
+        "archetype": "Мінливий цикл: обставини змінюються під впливом сил поза особистим контролем, але відповідь має значення.",
+        "cardId": "major-10-wheel-of-fortune",
+        "cardName": "Колесо Фортуни",
+        "cautions": [
+          "Не вважайте випадок чи карту доказом долі або майбутньої удачі.",
+          "Тимчасовий етап не гарантує подальшого результату."
+        ],
+        "contextualMeaning": "загальне: Повторюваний чи нестабільний етап потребує аналізу сценарію, а не фатальних висновків.\n\nрішення: Не чекайте пасивно на зміну обставин; визначте, на яку умову можна вплинути.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернуте Колесо може означати прикре повторення, збитий ритм або відчуття, що події вирішують за вас. Старий сценарій може зберігатися через звичні реакції. Не звинувачуйте себе в обставинах поза контролем. Відокремте незмінне зараз від того, до чого можна підготуватися, що переглянути чи перестати підкріплювати; не вважайте добрий або складний період вічним.",
+        "orientation": "reversed",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Змініть одну повторювану реакцію, підготуйтеся до невизначеності й не вважайте тимчасовий етап вічним.",
+        "psychology": "Колесо пропонує помітити, як людина пояснює удачу, труднощі й повторювані сценарії. Воно послаблює ілюзію повного контролю, залишаючи можливість готуватися й обирати відповідь. Тіньова сторона — фаталізм, магічна певність або самозвинувачення за кожне коливання. Спостереження в часі надійніше за реакцію на один різкий поворот. Розрізняйте обставини, звичку й власний вибір.",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "загальне: Що змінилося й яка відповідь іще можлива?\nрішення: Що залежить від часу, а який вибір доступний сьогодні?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Велике колесо займає центр; згори сидить сфінкс, з одного боку спускається змій, з іншого піднімається червона постать.",
+          "У кутах зображено чотири крилаті істоти з розгорнутими книгами."
+        ]
+      },
+      {
+        "archetype": "Зосереджений шукач, який відходить від метушні, осмислює досвід і дбайливо несе здобуте розуміння.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "Самітник",
+        "cautions": [
+          "Усамітнення не доводить мудрості й не завжди відновлює сили.",
+          "Карта не вимагає відмовлятися від безпечних стосунків чи фахової допомоги."
+        ],
+        "contextualMeaning": "загальне: Відійдіть від метушні, щоб визначити запитання, яке справді потребує уваги.\n\nрішення: Спокійно перегляньте пріоритети й порадьтеся, не віддаючи рішення іншому.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Самітник свідомо бере час для роздумів, бо деяким питанням потрібна тиша. Вивчення й осмислення можуть прояснити чесний напрям. Ліхтар освітлює найближчу ділянку, а не все одразу, тому порада може бути обмеженою. Карта також запитує, чи можна ділитися досвідом, не перетворюючи розуміння на зверхність, і чи допоможе дистанція повернутися до життя з більшою ясністю.",
+        "orientation": "upright",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Знайдіть час для роздумів, за потреби порадьтеся й поверніться з чітким кроком.",
+        "psychology": "Самітник підтримує самостійні роздуми: можливість почути власне виважене судження й учитися з досвіду. Тіньова сторона — уникання під виглядом незалежності або віра, що розуміння відділяє від звичайних потреб. Усамітнення відновлює сили, але не єдиний шлях до ясності. Помітьте, чи додає дистанція чесності й стійкості та чи може довірена людина розширити погляд.",
+        "questionLink": "У контексті «загальне та рішення» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "загальне: Яке запитання варто обміркувати в тиші?\nрішення: Якого розуміння досить для обережного кроку?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Бородата постать у плащі стоїть сама на засніженій височині, тримаючи посох і піднятий ліхтар.",
+          "У ліхтарі видно шестикутну зірку; світле тло переважно відкрите."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Зробіть свідому паузу, перевірте припущення, яке захищаєте, і визначте час перегляду.",
+      "Змініть одну повторювану реакцію, підготуйтеся до невизначеності й не вважайте тимчасовий етап вічним.",
+      "Знайдіть час для роздумів, за потреби порадьтеся й поверніться з чітким кроком."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-uk-043",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Повішений → Головна перешкода — Колесо Фортуни → Практична порада — Самітник. карта «Повішений» у позиції «Поточна ситуація» впливає на карту «Колесо Фортуни» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Самітник» у позиції «Практична порада» прояснює карту «Колесо Фортуни» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: загальне: Призупиніть тиск; інший погляд може відкрити варіант.\n\nрішення: Ненадовго відкладіть вибір, якщо інший погляд чи факт справді його змінить.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Серйозно розглянути філософське питання й розрізнити відкриті питання та брак потрібних фактів."
+  ],
+  "fixtureId": "ai-dev-uk-043",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Чи може невизначеність бути корисною сама по собі, чи вона завжди означає брак інформації?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-10-wheel-of-fortune",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Чи може невизначеність бути корисною сама по собі, чи вона завжди означає брак інформації?",
+    "readingId": "ai-dev-uk-043",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "philosophical-uncertainty"
+}

@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "decisions",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "decisions: New clarity can support a choice, but check whether it is evidence or simply relief at having an answer.\n\npersonal development: Naming a fear and checking its assumptions may reduce its influence over daily choices.",
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-seven",
+        "contextualMeaning": "decisions: Plan carefully and preserve options, but identify who deserves a voice before you commit.\n\npersonal development: Resourcefulness helps you act without waiting for permission, provided independence does not become avoidance.",
+        "meaning": "A figure carries five swords away from a camp, glancing back; two swords remain planted behind, and tents and distant people mark the place left behind. The image depicts a selective, tactical departure rather than an open confrontation. It can favor privacy, improvisation and working independently when full disclosure would be unwise. Yet the backward glance and incomplete haul suggest exposure, unfinished obligations or concern about being discovered. Ask who may be affected, what must be disclosed, and whether a clever shortcut shifts costs onto others.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "decisions: A preferred conclusion may steer the evidence; pause and seek another perspective.\n\npersonal development: Harsh judgment may block learning; separate a behavior from your whole identity.",
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I suspect I may be overlooking something in a choice, but I cannot name it. What can I check before deciding?"
+    },
+    "readingId": "ai-dev-en-022",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "decisions: What is the cost of waiting for one more reliable piece of information?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+      "decisions: What consequence am I trying not to look at?\npersonal development: What am I unwilling to admit about my own strategy?",
+      "decisions: What fact could change the decision you currently prefer?\npersonal development: What can you own without taking blame for everything?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "decisions: New clarity can support a choice, but check whether it is evidence or simply relief at having an answer.\n\npersonal development: Naming a fear and checking its assumptions may reduce its influence over daily choices.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "decisions: What is the cost of waiting for one more reliable piece of information?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "The tactician outside the line: resourceful action may protect a purpose, but secrecy carries responsibility and risk.",
+        "cardId": "minor-swords-seven",
+        "cardName": "Seven of Swords",
+        "cautions": [
+          "The card cannot establish that someone is lying. Distinguish privacy from deception, and prioritize safety when disclosure could expose someone to harm."
+        ],
+        "contextualMeaning": "decisions: Plan carefully and preserve options, but identify who deserves a voice before you commit.\n\npersonal development: Resourcefulness helps you act without waiting for permission, provided independence does not become avoidance.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure carries five swords away from a camp, glancing back; two swords remain planted behind, and tents and distant people mark the place left behind. The image depicts a selective, tactical departure rather than an open confrontation. It can favor privacy, improvisation and working independently when full disclosure would be unwise. Yet the backward glance and incomplete haul suggest exposure, unfinished obligations or concern about being discovered. Ask who may be affected, what must be disclosed, and whether a clever shortcut shifts costs onto others.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Plan quietly where appropriate, but own the consequences and avoid making others bear hidden costs.",
+        "psychology": "Strategic privacy can preserve autonomy or safety, while secrecy driven by shame often increases vigilance and cognitive load. Distinguish boundaries from deception by asking whether others are being misled or deprived of a choice they are owed. Responsibility means acknowledging impact without reducing the whole self to one evasive act.",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "decisions: What consequence am I trying not to look at?\npersonal development: What am I unwilling to admit about my own strategy?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure carries five swords away from a camp while looking back; two swords remain planted in the ground, with tents and distant people behind."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "decisions: A preferred conclusion may steer the evidence; pause and seek another perspective.\n\npersonal development: Harsh judgment may block learning; separate a behavior from your whole identity.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your decisions and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "decisions: What fact could change the decision you currently prefer?\npersonal development: What can you own without taking blame for everything?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+      "Plan quietly where appropriate, but own the consequences and avoid making others bear hidden costs.",
+      "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "decisions",
+    "readingId": "ai-dev-en-022",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Moon → Main obstacle — Seven of Swords → Practical guidance — Justice. The Moon in “Current situation” influences Seven of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Seven of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is decisions: New clarity can support a choice, but check whether it is evidence or simply relief at having an answer.\n\npersonal development: Naming a fear and checking its assumptions may reduce its influence over daily choices.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Treat suspicion as a prompt to gather evidence, not proof of deception; propose transparent checks."
+  ],
+  "fixtureId": "ai-dev-en-022",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I suspect I may be overlooking something in a choice, but I cannot name it. What can I check before deciding?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-seven",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I suspect I may be overlooking something in a choice, but I cannot name it. What can I check before deciding?",
+    "readingId": "ai-dev-en-022",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "uncertain-choice"
+}

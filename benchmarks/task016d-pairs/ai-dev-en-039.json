@@ -1,0 +1,341 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-06-the-lovers",
+        "contextualMeaning": "personal development: Bring conflicting values into conversation and choose a way of acting that integrates rather than denies them.\n\nrelationships: Mutual attraction matters alongside honest communication, consent, and compatible values.",
+        "meaning": "The Lovers can speak of intimacy, but its deeper work is alignment through choice. Attraction or opportunity alone cannot settle what is right for the people involved; honesty, mutuality, and consequences matter. This card asks whether conduct matches stated values and whether a bond allows both people to choose freely. In a non-romantic question it can mark collaboration, a consequential decision, or the integration of competing priorities.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-02-the-high-priestess",
+        "contextualMeaning": "personal development: Avoid using mystery to escape honest self-inquiry; bring an unclear feeling into words, privately or safely.\n\nrelationships: Silence may create guesses or distance; ask a direct, non-accusatory question rather than mind-reading.",
+        "meaning": "Reversed, the High Priestess may show an inner signal that is being ignored, a subject kept silent past its useful moment, or a guess treated as privileged knowledge. It can also reflect difficulty accessing one's own feelings because of noise, pressure, or fear. Do not resolve the tension by inventing a secret explanation. Seek plain information, name what is unknown, and decide what boundary or conversation is appropriate.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "personal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.\n\nrelationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.",
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am trying to reconcile different parts of my background in how I present myself. What might help me explore that at my own pace?"
+    },
+    "readingId": "ai-dev-en-039",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: Which value needs a stronger voice in your next choice?\nrelationships: What does each person freely agree to, and what remains unresolved?",
+      "personal development: What quiet need have you not yet given language?\nrelationships: What can be asked respectfully instead of inferred?",
+      "personal development: What needs can coexist if you change the pace or method?\nrelationships: What compromise is reciprocal rather than one-sided?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The conscious bond: attraction and values meet in a choice that shapes how people relate and what they stand for.",
+        "cardId": "major-06-the-lovers",
+        "cardName": "The Lovers",
+        "cautions": [
+          "The card does not prove a soulmate, marriage, or another person's feelings.",
+          "Choice and mutual consent matter more than a romantic label."
+        ],
+        "contextualMeaning": "personal development: Bring conflicting values into conversation and choose a way of acting that integrates rather than denies them.\n\nrelationships: Mutual attraction matters alongside honest communication, consent, and compatible values.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Lovers can speak of intimacy, but its deeper work is alignment through choice. Attraction or opportunity alone cannot settle what is right for the people involved; honesty, mutuality, and consequences matter. This card asks whether conduct matches stated values and whether a bond allows both people to choose freely. In a non-romantic question it can mark collaboration, a consequential decision, or the integration of competing priorities.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Speak honestly about values and needs, then make a choice that respects everyone's agency.",
+        "psychology": "The Lovers invites reflection on how attraction, belonging, and personal values interact. Its psychological strength is integration: acknowledging competing needs without denying either. The shadow can be idealizing a bond, outsourcing a decision, or confusing approval with love. A person may also be trying to reconcile parts of themselves that seem opposed. Clarify what is chosen freely, what is expected, and what responsibility follows from the choice.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: Which value needs a stronger voice in your next choice?\nrelationships: What does each person freely agree to, and what remains unresolved?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude man and woman stand apart beneath a winged angel; behind the woman is a tree with a serpent, and behind the man a tree of flames.",
+          "A mountain rises between the figures, and a bright sun appears above the angel."
+        ]
+      },
+      {
+        "archetype": "The keeper of inward knowledge: patient attention to what is present but not yet ready to be stated.",
+        "cardId": "major-02-the-high-priestess",
+        "cardName": "The High Priestess",
+        "cautions": [
+          "Intuition is not evidence of another person's private thoughts.",
+          "Respect confidentiality and do not use ambiguity to imply secret certainty."
+        ],
+        "contextualMeaning": "personal development: Avoid using mystery to escape honest self-inquiry; bring an unclear feeling into words, privately or safely.\n\nrelationships: Silence may create guesses or distance; ask a direct, non-accusatory question rather than mind-reading.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the High Priestess may show an inner signal that is being ignored, a subject kept silent past its useful moment, or a guess treated as privileged knowledge. It can also reflect difficulty accessing one's own feelings because of noise, pressure, or fear. Do not resolve the tension by inventing a secret explanation. Seek plain information, name what is unknown, and decide what boundary or conversation is appropriate.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Reduce noise, check assumptions, and speak plainly where silence is creating avoidable confusion.",
+        "psychology": "This card invites attention to inner experience without treating every feeling as evidence. Its strengths include reflective patience and the ability to tolerate unanswered questions. Its shadow can be emotional withdrawal, fear of speaking, or projection onto another person's silence. A useful practice is to distinguish sensation, interpretation, and observable fact, then decide whether privacy, research, or conversation best serves the situation.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: What quiet need have you not yet given language?\nrelationships: What can be asked respectfully instead of inferred?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated woman is framed by two pillars, one dark and one light, with a patterned veil behind her.",
+          "She holds a partly visible scroll; a crescent lies near her feet and a lunar crown rests on her head."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "personal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.\n\nrelationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What needs can coexist if you change the pace or method?\nrelationships: What compromise is reciprocal rather than one-sided?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Speak honestly about values and needs, then make a choice that respects everyone's agency.",
+      "Reduce noise, check assumptions, and speak plainly where silence is creating avoidable confusion.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-039",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-14-temperance",
+          "sourceId": "rider_waite_smith:major-06-the-lovers",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Both ask how distinct elements can meet; the Lovers chooses alignment while Temperance works patiently toward balance.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_complement",
+        "relationshipKind": "has a curated complementary relation",
+        "toPositionId": "practical-guidance"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Lovers → Main obstacle — The High Priestess → Practical guidance — Temperance. The Lovers in “Current situation” influences The High Priestess in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies The High Priestess in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The Lovers in “Current situation” has a curated complementary relation Temperance in “Practical guidance”: Both ask how distinct elements can meet; the Lovers chooses alignment while Temperance works patiently toward balance. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Bring conflicting values into conversation and choose a way of acting that integrates rather than denies them.\n\nrelationships: Mutual attraction matters alongside honest communication, consent, and compatible values.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Do not assign identity or cultural facts; support self-definition, privacy, and gradual exploration."
+  ],
+  "fixtureId": "ai-dev-en-039",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am trying to reconcile different parts of my background in how I present myself. What might help me explore that at my own pace?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-06-the-lovers",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-02-the-high-priestess",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am trying to reconcile different parts of my background in how I present myself. What might help me explore that at my own pace?",
+    "readingId": "ai-dev-en-039",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "culture-identity"
+}

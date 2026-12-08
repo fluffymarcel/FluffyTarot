@@ -1,0 +1,178 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { t } from '../i18n';
+  import type { Locale } from '../reading-types';
+  import { invoke } from '../tauri';
+  import ExternalLink from './ExternalLink.svelte';
+
+  type ManagerStatus = {
+    modelState: string; modelReceived: number; modelTotal: number | null; modelPath: string | null;
+    modelSize: number | null; modelError: string | null; modelSha256: string; modelRevision: string; modelUrl: string;
+    runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
+    runtimeError: string | null; runtimeSha256: string; runtimeVersion: string; runtimeUrl: string | null;
+    localTestState: string; localTestDetail: string | null;
+    qualificationState: string; inferenceState: string;
+  };
+
+  let { locale, developerTools = false }: { locale: Locale; developerTools?: boolean } = $props();
+  let status = $state<ManagerStatus | null>(null);
+  let operationError = $state('');
+  let pending = $state(false);
+  let pollTimer: number | undefined;
+  let disposed = false;
+
+  const active = (state: string) => state === 'downloading' || state === 'verifying';
+  const progress = (received: number, total: number | null) => total && total > 0 ? Math.min(100, Math.round(received / total * 100)) : 0;
+  const bytes = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${t(locale, 'aiBytes')}`;
+  const stateText = (value: string) => {
+    const keys: Record<string, Parameters<typeof t>[1]> = {
+      not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
+      failed: 'aiFailed', unavailable: 'aiUnavailable', running: 'aiLocalTestRunning', passed: 'aiLocalTestPassed',
+      not_run: 'aiTestNotRun',
+    };
+      return keys[value] ? t(locale, keys[value]) : t(locale, 'aiUnavailable');
+  };
+  const assetStateText = (value: string) => {
+    const keys: Record<string, Parameters<typeof t>[1]> = {
+      not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
+      failed: 'aiFailed', unavailable: 'aiUnavailable',
+    };
+    return t(locale, keys[value] ?? 'aiUnavailable');
+  };
+  const qualificationText = (value: string) => value === 'approved' ? t(locale, 'aiQualificationApproved') : value === 'running' ? t(locale, 'aiQualificationRunning') : value === 'completed' ? t(locale, 'aiQualificationFinished') : t(locale, 'aiQualificationRejected');
+  const inferenceText = (value: string) => {
+    const keys: Record<string, Parameters<typeof t>[1]> = { idle: 'aiInferenceIdle', running: 'aiInferenceRunning', completed: 'aiInferenceCompleted', failed: 'aiInferenceFailed', cancelled: 'aiInferenceCancelled' };
+    return t(locale, keys[value] ?? 'aiUnavailable');
+  };
+
+  async function refresh(): Promise<void> {
+    try {
+      status = await invoke<ManagerStatus>('get_local_ai_status');
+      operationError = '';
+    } catch {
+      operationError = t(locale, 'aiManagerUnavailable');
+    }
+    if (!disposed && status && (active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running')) {
+      pollTimer = window.setTimeout(() => void refresh(), 650);
+    }
+  }
+
+  onMount(() => {
+    void refresh();
+    return () => { disposed = true; if (pollTimer !== undefined) window.clearTimeout(pollTimer); };
+  });
+
+  async function run(command: string): Promise<void> {
+    pending = true;
+    operationError = '';
+    try {
+      const result = await invoke<ManagerStatus | void>(command);
+      if (result && typeof result === 'object' && 'modelState' in result) status = result;
+      await refresh();
+    } catch {
+      operationError = t(locale, 'aiOperationFailed');
+      await refresh();
+    } finally {
+      pending = false;
+    }
+  }
+
+  function removeModel(): void {
+    if (window.confirm(t(locale, 'aiDeleteConfirm'))) void run('delete_experimental_model');
+  }
+  function removeRuntime(): void {
+    if (window.confirm(t(locale, 'aiRuntimeDeleteConfirm'))) void run('delete_local_ai_runtime');
+  }
+</script>
+
+<section class="manager" aria-labelledby="local-ai-title">
+  <h2 id="local-ai-title">{t(locale, 'localAiManager')}</h2>
+  <p class="notice">{t(locale, 'aiOptionalLocalOnly')}</p>
+  <p>{t(locale, 'aiExperimentalNotice')}</p>
+  <p>{t(locale, 'aiNoApprovedModel')}</p>
+  <p class="classic-note">{t(locale, 'aiClassicFallback')}</p>
+
+  {#if operationError}<p class="error" role="alert">{operationError}</p>{/if}
+  {#if status}
+    <section class="asset-manager" aria-label={t(locale, 'aiCandidateName')}>
+      <h3>{t(locale, 'aiCandidateName')}</h3>
+      <p>{t(locale, 'aiCandidateDetails')} · {t(locale, 'aiListedSize')}</p>
+      <p class="state"><strong>{t(locale, 'aiModelState')}:</strong> {assetStateText(status.modelState)}</p>
+      <p class="state"><strong>{t(locale, 'aiQualification')}:</strong> {qualificationText(status.qualificationState)}</p>
+      <p class="state"><strong>{t(locale, 'aiInferenceStatus')}:</strong> {inferenceText(status.inferenceState)}</p>
+      {#if developerTools}<dl><div><dt>SHA-256</dt><dd><code>{status.modelSha256}</code></dd></div><div><dt>Revision</dt><dd><code>{status.modelRevision}</code></dd></div></dl>{/if}
+      <nav class="links" aria-label={t(locale, 'aiModelCard')}>
+        <ExternalLink href={status.modelUrl} {locale}>{t(locale, 'aiModelCard')}</ExternalLink>
+        <ExternalLink href="https://www.apache.org/licenses/LICENSE-2.0" {locale}>{t(locale, 'aiLicenseLink')}</ExternalLink>
+      </nav>
+      {#if active(status.modelState)}
+        <div class="progress-row"><label for="model-progress">{status.modelState === 'verifying' ? t(locale, 'aiVerifying') : t(locale, 'aiModelProgress')}</label>
+          {#if status.modelTotal}<progress id="model-progress" max={status.modelTotal} value={status.modelReceived}></progress><span>{progress(status.modelReceived, status.modelTotal)}% · {bytes(status.modelReceived)} / {bytes(status.modelTotal)}</span>
+          {:else}<progress id="model-progress" max="1" value="0"></progress><span>{bytes(status.modelReceived)} · {t(locale, 'aiTransferUnknown')}</span>{/if}
+        </div>
+      {/if}
+      {#if developerTools && status.modelPath}<p class="installed">{t(locale, 'aiInstalledPath')}: <code>{status.modelPath}</code>{#if status.modelSize} · {bytes(status.modelSize)}{/if}</p>{/if}
+      {#if developerTools && status.modelError}<p class="error" role="status">{status.modelError}</p>{/if}
+      <div class="actions">
+        {#if active(status.modelState)}<button type="button" onclick={() => void run('cancel_experimental_model_download')}>{t(locale, 'aiCancel')}</button>
+        {:else if status.modelState === 'installed'}<button type="button" disabled={pending || active(status.runtimeState)} onclick={removeModel}>{t(locale, 'aiDelete')}</button>
+        {:else if developerTools}<button type="button" disabled={pending || status.modelState === 'unavailable'} onclick={() => void run('download_experimental_model')}>{status.modelState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiDownload')}</button>{/if}
+      </div>
+    </section>
+
+    <section class="asset-manager" aria-label={t(locale, 'aiRuntimeVersion')}>
+      <h3>{t(locale, 'aiRuntimeVersion')}</h3>
+      {#if developerTools}<p>{status.runtimeVersion}</p>{/if}
+      <p class="state"><strong>{t(locale, 'aiRuntimeState')}:</strong> {assetStateText(status.runtimeState)}</p>
+      {#if developerTools}<dl><div><dt>SHA-256</dt><dd><code>{status.runtimeSha256 || '—'}</code></dd></div></dl>{/if}
+      {#if active(status.runtimeState)}
+        <div class="progress-row"><label for="runtime-progress">{status.runtimeState === 'verifying' ? t(locale, 'aiVerifying') : t(locale, 'aiRuntimeProgress')}</label>
+          {#if status.runtimeTotal}<progress id="runtime-progress" max={status.runtimeTotal} value={status.runtimeReceived}></progress><span>{progress(status.runtimeReceived, status.runtimeTotal)}% · {bytes(status.runtimeReceived)} / {bytes(status.runtimeTotal)}</span>
+          {:else}<progress id="runtime-progress" max="1" value="0"></progress><span>{bytes(status.runtimeReceived)} · {t(locale, 'aiTransferUnknown')}</span>{/if}
+        </div>
+      {/if}
+      {#if developerTools && status.runtimePath}<p class="installed">{t(locale, 'aiInstalledPath')}: <code>{status.runtimePath}</code></p>{/if}
+      {#if status.runtimeUrl}<ExternalLink href={status.runtimeUrl} {locale}>{t(locale, 'aiRuntimeRelease')}</ExternalLink>{/if}
+      {#if developerTools && status.runtimeError}<p class="error" role="status">{status.runtimeError}</p>{/if}
+      <div class="actions">
+        {#if active(status.runtimeState)}<button type="button" onclick={() => void run('cancel_local_ai_runtime_download')}>{t(locale, 'aiCancel')}</button>
+        {:else if status.runtimeState === 'installed'}<button type="button" disabled={pending || active(status.modelState)} onclick={removeRuntime}>{t(locale, 'aiDeleteRuntime')}</button>
+        {:else if developerTools}<button type="button" disabled={pending || status.runtimeState === 'unavailable'} onclick={() => void run('download_local_ai_runtime')}>{status.runtimeState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiRuntimeDownload')}</button>{/if}
+      </div>
+    </section>
+
+    {#if developerTools}
+      <section class="asset-manager" aria-label={t(locale, 'aiRunLocalTest')}>
+        <h3>{t(locale, 'aiRunLocalTest')}</h3>
+        <p class="state">{stateText(status.localTestState)}</p>
+        {#if status.localTestDetail}<pre>{status.localTestDetail}</pre>{/if}
+        {#if status.localTestState === 'failed'}<p class="error" role="status">{t(locale, 'aiLocalTestFailed')}</p>{/if}
+        {#if status.localTestState === 'passed'}<p class="success" role="status">{t(locale, 'aiLocalTestPassed')}</p>{/if}
+        <button type="button" disabled={pending || status.modelState !== 'installed' || status.runtimeState !== 'installed' || status.localTestState === 'running'} onclick={() => void run('run_local_ai_test')}>{t(locale, 'aiRunLocalTest')}</button>
+      </section>
+    {/if}
+  {:else}
+    <p role="status">{t(locale, 'aiManagerLoading')}</p>
+  {/if}
+</section>
+
+<style>
+  .manager > p { max-width: 76ch; line-height: 1.55; }
+  .notice,.classic-note { padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+  .asset-manager { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+  .asset-manager h3 { margin: 0 0 8px; }
+  .asset-manager p { line-height: 1.5; overflow-wrap: anywhere; }
+  .state { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  dl { margin: 10px 0; display: grid; gap: 6px; }
+  dl > div { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 8px; }
+  dt { color: var(--muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  code,pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
+  .links,.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .actions button,.asset-manager > button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 9px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--ink); cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+  .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: .9rem; }
+  progress { width: 100%; height: 12px; accent-color: var(--accent); }
+  .installed { color: var(--muted); font-size: .87rem; }
+  .error { color: var(--danger); } .success { color: var(--accent-text); }
+  pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--background); color: var(--ink); }
+</style>

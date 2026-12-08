@@ -1,0 +1,343 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-two",
+        "contextualMeaning": "career: Too many parallel tasks can fragment attention and lower quality. Renegotiate deadlines, delegate where appropriate or put lower-priority work on hold.\n\nrelationships: One person may be carrying too much while the other assumes the arrangement is fine. Name the imbalance and adjust duties before resentment becomes the routine.\n\ndecisions: Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+        "meaning": "Reversed, the Two can show a juggling act losing its rhythm: missed bills, conflicting deadlines, neglected rest or commitments that cannot all be met. It may also describe difficulty adapting when a familiar routine changes, or trying to keep every option alive out of fear of choosing. The answer is not always “multitask better.” Clarify what is essential, reduce simultaneous demands, renegotiate timing and make resource limits explicit. If a temporary disruption caused the imbalance, a short-term adjustment may be enough; if the structure repeatedly fails, redesign the arrangement rather than blaming yourself for not keeping everything in motion.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "contextualMeaning": "career: Too many duties may be converging near a deadline; negotiate scope and ownership.\n\nrelationships: One person may be carrying most of the practical or emotional labor; discuss a fairer share.\n\ndecisions: Assess the full cost of taking on one more commitment before saying yes.",
+        "meaning": "A bent figure carries ten heavy staves toward a distant settlement, with the load obscuring much of the view. The Wands journey from spark to ambition has reached a point where effort is substantial but capacity may be strained. The destination suggests a task nearing an endpoint, yet the card does not promise arrival or require carrying everything alone. Separate essential responsibility from obligations accepted by habit, and consider who can share the weight. Achievement that costs health or all connection may need a different measure of success.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-04-the-emperor",
+        "contextualMeaning": "career: Micromanagement or a leadership vacuum may block delivery; clarify authority and who owns each decision.\n\nrelationships: Control, emotional rigidity, or avoidance of shared responsibility can make a bond feel unequal.\n\ndecisions: Do not preserve a failing rule merely because it is established; check who benefits and who bears the cost.",
+        "meaning": "Reversed, the Emperor asks whether a system has become a cage or has failed to provide needed support. A person may be overcontrolling because uncertainty feels unsafe, or avoiding leadership until others carry the consequences. The relevant correction is not always more rules: clarify decision rights, make expectations mutual, and allow evidence to revise the plan. Authority is useful when it accepts limits and answerability.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Several people want my time this week. How could I set priorities without treating every request as equally urgent?"
+    },
+    "readingId": "ai-dev-en-042",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What is the actual capacity this week, and which commitment has priority?\nrelationships: What practical agreement would make the relationship’s current rhythm fairer?\ndecisions: What will I stop, defer or delegate if I choose this?",
+      "career: Which deliverable can be reduced, reassigned, or rescheduled?\nrelationships: Which responsibility should be shared more evenly?\ndecisions: What is the realistic capacity behind your answer?",
+      "career: What responsibility needs an owner, and what control can be delegated?\nrelationships: Are boundaries mutually agreed, or enforced by one person alone?\ndecisions: What evidence would justify keeping or changing the current structure?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "cardId": "minor-pentacles-two",
+        "cardName": "Two of Pentacles",
+        "cautions": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "contextualMeaning": "career: Too many parallel tasks can fragment attention and lower quality. Renegotiate deadlines, delegate where appropriate or put lower-priority work on hold.\n\nrelationships: One person may be carrying too much while the other assumes the arrangement is fine. Name the imbalance and adjust duties before resentment becomes the routine.\n\ndecisions: Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Two can show a juggling act losing its rhythm: missed bills, conflicting deadlines, neglected rest or commitments that cannot all be met. It may also describe difficulty adapting when a familiar routine changes, or trying to keep every option alive out of fear of choosing. The answer is not always “multitask better.” Clarify what is essential, reduce simultaneous demands, renegotiate timing and make resource limits explicit. If a temporary disruption caused the imbalance, a short-term adjustment may be enough; if the structure repeatedly fails, redesign the arrangement rather than blaming yourself for not keeping everything in motion.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What is the actual capacity this week, and which commitment has priority?\nrelationships: What practical agreement would make the relationship’s current rhythm fairer?\ndecisions: What will I stop, defer or delegate if I choose this?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure juggles two pentacles.",
+          "A continuous loop shaped like an infinity sign links the coins.",
+          "Ships move across rough waves in the background."
+        ]
+      },
+      {
+        "archetype": "The overloaded bearer: accumulated commitments need sorting, limits, or delegation.",
+        "cardId": "minor-wands-ten",
+        "cardName": "Ten of Wands",
+        "cautions": [
+          "Do not glorify overload as proof of dedication.",
+          "For health, legal, or debt decisions, seek appropriate professional support rather than relying on a card."
+        ],
+        "contextualMeaning": "career: Too many duties may be converging near a deadline; negotiate scope and ownership.\n\nrelationships: One person may be carrying most of the practical or emotional labor; discuss a fairer share.\n\ndecisions: Assess the full cost of taking on one more commitment before saying yes.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A bent figure carries ten heavy staves toward a distant settlement, with the load obscuring much of the view. The Wands journey from spark to ambition has reached a point where effort is substantial but capacity may be strained. The destination suggests a task nearing an endpoint, yet the card does not promise arrival or require carrying everything alone. Separate essential responsibility from obligations accepted by habit, and consider who can share the weight. Achievement that costs health or all connection may need a different measure of success.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "List commitments, renegotiate what is optional, and delegate or rest before capacity is exhausted.",
+        "psychology": "The Ten examines overfunctioning: taking on more can temporarily preserve control or earn approval, while hiding limits until strain accumulates. Responsibility is healthiest when proportionate and shared. Notice resentment, fatigue, and narrowed attention as signals to renegotiate rather than proof you should simply try harder.",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Which deliverable can be reduced, reassigned, or rescheduled?\nrelationships: Which responsibility should be shared more evenly?\ndecisions: What is the realistic capacity behind your answer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bent figure carries a bundle of ten staves that blocks much of the forward view.",
+          "A small walled settlement lies ahead."
+        ]
+      },
+      {
+        "archetype": "The steward of structure: authority made accountable through boundaries, planning, and protection.",
+        "cardId": "major-04-the-emperor",
+        "cardName": "The Emperor",
+        "cautions": [
+          "Authority is not automatically fair, competent, or protective.",
+          "Structure can guide action but cannot guarantee control of outcomes."
+        ],
+        "contextualMeaning": "career: Micromanagement or a leadership vacuum may block delivery; clarify authority and who owns each decision.\n\nrelationships: Control, emotional rigidity, or avoidance of shared responsibility can make a bond feel unequal.\n\ndecisions: Do not preserve a failing rule merely because it is established; check who benefits and who bears the cost.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Emperor asks whether a system has become a cage or has failed to provide needed support. A person may be overcontrolling because uncertainty feels unsafe, or avoiding leadership until others carry the consequences. The relevant correction is not always more rules: clarify decision rights, make expectations mutual, and allow evidence to revise the plan. Authority is useful when it accepts limits and answerability.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Replace arbitrary control with clear, revisable agreements and take responsibility for their effects.",
+        "psychology": "Psychologically, the Emperor concerns how a person relates to control, duty, and uncertainty. Structure can offer safety and help commitments endure; its shadow may equate vulnerability with weakness or obedience with respect. Some people meet this card through an absent structure and a wish for dependable support rather than through authority of their own. Ask what kind of order protects agency instead of replacing it.",
+        "questionLink": "For your career, relationships, and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: What responsibility needs an owner, and what control can be delegated?\nrelationships: Are boundaries mutually agreed, or enforced by one person alone?\ndecisions: What evidence would justify keeping or changing the current structure?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bearded ruler sits on a stone throne decorated with ram heads, wearing armor beneath a red robe.",
+          "He holds an ankh-shaped scepter and a rounded emblem; a dry, mountainous landscape rises behind him."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "List commitments, renegotiate what is optional, and delegate or rest before capacity is exhausted.",
+      "Replace arbitrary control with clear, revisable agreements and take responsibility for their effects."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-042",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Pentacles → Main obstacle — Ten of Wands → Practical guidance — The Emperor. Two of Pentacles in “Current situation” influences Ten of Wands in “Main obstacle”: The circumstances frame which challenge is most relevant. The Emperor in “Practical guidance” clarifies Ten of Wands in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: Too many parallel tasks can fragment attention and lower quality. Renegotiate deadlines, delegate where appropriate or put lower-priority work on hold.\n\nrelationships: One person may be carrying too much while the other assumes the arrangement is fine. Name the imbalance and adjust duties before resentment becomes the routine.\n\ndecisions: Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Offer a transparent capacity check and boundary language; do not imply the user must satisfy everyone."
+  ],
+  "fixtureId": "ai-dev-en-042",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Several people want my time this week. How could I set priorities without treating every request as equally urgent?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-two",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-04-the-emperor",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Several people want my time this week. How could I set priorities without treating every request as equally urgent?",
+    "readingId": "ai-dev-en-042",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "time-boundary"
+}

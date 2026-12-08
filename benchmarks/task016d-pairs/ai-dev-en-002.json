@@ -1,0 +1,341 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-02-the-high-priestess",
+        "contextualMeaning": "personal development: Avoid using mystery to escape honest self-inquiry; bring an unclear feeling into words, privately or safely.\n\ngeneral: Confusion or withheld facts may distort the picture; name the unknowns and seek a reliable source.",
+        "meaning": "Reversed, the High Priestess may show an inner signal that is being ignored, a subject kept silent past its useful moment, or a guess treated as privileged knowledge. It can also reflect difficulty accessing one's own feelings because of noise, pressure, or fear. Do not resolve the tension by inventing a secret explanation. Seek plain information, name what is unknown, and decide what boundary or conversation is appropriate.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "personal development: Practice meeting discomfort with patience while staying kind to your body and limits.\n\ngeneral: Patient courage and proportionate effort can meet a difficult situation without escalating it.",
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "personal development: Notice when solitude has become avoidance; reconnect gradually with safe, trusted people.\n\ngeneral: Reflection may delay needed action or contact; decide when you will re-engage.",
+        "meaning": "Reversed, the Hermit asks whether solitude restores energy or has become a wall against help, feedback, and ordinary connection. It may show an endless search for the perfect answer that leaves no light for action. A useful mentor may also be hard to find, or their counsel poorly matched. Re-enter contact in a chosen, bounded way and test one insight in practice rather than waiting for complete certainty.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "What could help me understand why I keep returning to the same question about myself?"
+    },
+    "readingId": "ai-dev-en-002",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: What quiet need have you not yet given language?\ngeneral: Which part is observation, and which part is an interpretation?",
+      "personal development: What would strength look like if it included rest?\ngeneral: What response is both firm and humane?",
+      "personal development: What did experience teach, and what remains an assumption?\ngeneral: What question is worth carrying into quiet?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The keeper of inward knowledge: patient attention to what is present but not yet ready to be stated.",
+        "cardId": "major-02-the-high-priestess",
+        "cardName": "The High Priestess",
+        "cautions": [
+          "Intuition is not evidence of another person's private thoughts.",
+          "Respect confidentiality and do not use ambiguity to imply secret certainty."
+        ],
+        "contextualMeaning": "personal development: Avoid using mystery to escape honest self-inquiry; bring an unclear feeling into words, privately or safely.\n\ngeneral: Confusion or withheld facts may distort the picture; name the unknowns and seek a reliable source.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the High Priestess may show an inner signal that is being ignored, a subject kept silent past its useful moment, or a guess treated as privileged knowledge. It can also reflect difficulty accessing one's own feelings because of noise, pressure, or fear. Do not resolve the tension by inventing a secret explanation. Seek plain information, name what is unknown, and decide what boundary or conversation is appropriate.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Reduce noise, check assumptions, and speak plainly where silence is creating avoidable confusion.",
+        "psychology": "This card invites attention to inner experience without treating every feeling as evidence. Its strengths include reflective patience and the ability to tolerate unanswered questions. Its shadow can be emotional withdrawal, fear of speaking, or projection onto another person's silence. A useful practice is to distinguish sensation, interpretation, and observable fact, then decide whether privacy, research, or conversation best serves the situation.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: What quiet need have you not yet given language?\ngeneral: Which part is observation, and which part is an interpretation?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated woman is framed by two pillars, one dark and one light, with a patterned veil behind her.",
+          "She holds a partly visible scroll; a crescent lies near her feet and a lunar crown rests on her head."
+        ]
+      },
+      {
+        "archetype": "Courage expressed as patient, compassionate self-regulation rather than domination.",
+        "cardId": "major-08-strength",
+        "cardName": "Strength",
+        "cautions": [
+          "Do not interpret endurance as an obligation to tolerate harm.",
+          "The card does not guarantee recovery, victory, or control of another person."
+        ],
+        "contextualMeaning": "personal development: Practice meeting discomfort with patience while staying kind to your body and limits.\n\ngeneral: Patient courage and proportionate effort can meet a difficult situation without escalating it.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Strength is not brute force; it is the capacity to remain present with instinct, fear, anger, or difficulty and respond with care and resolve. The card honors endurance that does not become cruelty toward oneself or others. It may ask for patience where pressure would backfire, and for confidence rooted in practice rather than display. Courage here includes knowing when support or rest is needed.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace.",
+        "psychology": "Strength concerns the relationship with strong emotion and instinct. It supports acknowledging anger, fear, desire, and vulnerability without letting any single feeling dictate behavior. The shadow may be perfectionistic self-control, suppressed resentment, or the belief that needing help means failure. Compassion here includes limits: a person can be kind and still say no, pause, or seek protection. Notice where steady courage differs from endurance at any cost.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: What would strength look like if it included rest?\ngeneral: What response is both firm and humane?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A woman in a white garment stands beside a lion and holds its jaws gently.",
+          "An infinity symbol appears above her head, and a garland encircles the woman and lion; hills sit in the distance."
+        ]
+      },
+      {
+        "archetype": "The reflective seeker who steps back from noise to examine experience and carry hard-won insight with care.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "The Hermit",
+        "cautions": [
+          "Solitude is not proof of wisdom and is not always restorative.",
+          "The card does not require leaving safe relationships or professional support."
+        ],
+        "contextualMeaning": "personal development: Notice when solitude has become avoidance; reconnect gradually with safe, trusted people.\n\ngeneral: Reflection may delay needed action or contact; decide when you will re-engage.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Hermit asks whether solitude restores energy or has become a wall against help, feedback, and ordinary connection. It may show an endless search for the perfect answer that leaves no light for action. A useful mentor may also be hard to find, or their counsel poorly matched. Re-enter contact in a chosen, bounded way and test one insight in practice rather than waiting for complete certainty.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Limit reflection, seek appropriate company, and test an insight through one small action.",
+        "psychology": "The Hermit supports reflective autonomy: hearing one's considered judgment and learning from experience. Its shadow can be avoidance disguised as independence, or the belief that insight separates a person from ordinary needs. Solitude may restore energy, but it is not the only route to clarity. Notice whether distance increases honesty and steadiness, and whether a trusted relationship could safely widen perspective.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What did experience teach, and what remains an assumption?\ngeneral: What question is worth carrying into quiet?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked, bearded figure stands alone on a snowy height, carrying a staff and a raised lantern.",
+          "A six-pointed star is visible inside the lantern; the pale background is largely open."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Reduce noise, check assumptions, and speak plainly where silence is creating avoidable confusion.",
+      "Regulate before reacting, meet difficulty without humiliation, and sustain effort at a humane pace.",
+      "Limit reflection, seek appropriate company, and test an insight through one small action."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-002",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-02-the-high-priestess",
+          "sourceId": "rider_waite_smith:major-09-the-hermit",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Both value discernment; the Hermit adds deliberate distance and the sharing of seasoned experience.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "card_shared_archetype",
+        "relationshipKind": "shares a curated archetype",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The High Priestess → Main obstacle — Strength → Practical guidance — The Hermit. The High Priestess in “Current situation” influences Strength in “Main obstacle”: The circumstances frame which challenge is most relevant. The Hermit in “Practical guidance” clarifies Strength in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The Hermit in “Practical guidance” shares a curated archetype The High Priestess in “Current situation”: Both value discernment; the Hermit adds deliberate distance and the sharing of seasoned experience. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Avoid using mystery to escape honest self-inquiry; bring an unclear feeling into words, privately or safely.\n\ngeneral: Confusion or withheld facts may distort the picture; name the unknowns and seek a reliable source.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Frame introspection as inquiry, not diagnosis; balance intuition with a checkable observation."
+  ],
+  "fixtureId": "ai-dev-en-002",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "What could help me understand why I keep returning to the same question about myself?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-02-the-high-priestess",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "What could help me understand why I keep returning to the same question about myself?",
+    "readingId": "ai-dev-en-002",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "self-understanding"
+}

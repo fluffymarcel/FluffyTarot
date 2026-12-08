@@ -1,0 +1,421 @@
+<script lang="ts">
+  import { onDestroy, onMount } from 'svelte';
+  import { contextLabel, t } from '../i18n';
+  import { invoke, ReadingApiError } from '../tauri';
+  import type {
+    CardCatalog, ContextLens, Locale, QuestionAnalysis, ReadingInterpretation, ReadingSessionView, ResolvedAiInterpretation,
+    SpreadCatalog, SpreadRecommendation,
+  } from '../reading-types';
+  import QuestionForm from './QuestionForm.svelte';
+  import ReadingResult from './ReadingResult.svelte';
+  import SpreadChooser from './SpreadChooser.svelte';
+  import type { CardFrameId } from '../visual-assets';
+
+  let { locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
+
+  type Stage = 'loading' | 'question' | 'analyzing' | 'clarification' | 'outside' | 'selection' | 'confirmation' | 'drawing' | 'interpreting' | 'reading' | 'failed-draw' | 'failed-save' | 'failed-restore' | 'failed-interpretation' | 'failed-reservation' | 'unavailable';
+  let stage = $state<Stage>('loading');
+  let catalog = $state<SpreadCatalog | null>(null);
+  let cardCatalog = $state<CardCatalog | null>(null);
+  let analysis = $state<QuestionAnalysis | null>(null);
+  let recommendations = $state<SpreadRecommendation[]>([]);
+  let question = $state('');
+  let followUpContext = $state('');
+  let selectedContext = $state<ContextLens | null>(null);
+  let selectedSpreadId = $state('');
+  let session = $state<ReadingSessionView | null>(null);
+  let result = $state<ReadingInterpretation | null>(null);
+  let experimentalResult = $state<ResolvedAiInterpretation | null>(null);
+  let experimentalError = $state('');
+  let experimentalBusy = $state(false);
+  let experimentalAvailable = $state(false);
+  let experimentalCancelled = false;
+  let experimentalRun = 0;
+  let errorMessage = $state('');
+  let clarification = $state('');
+  let busy = $state(false);
+  let lastRestoredId = '';
+  let isHistorical = $state(false);
+  let failedReadingId = $state('');
+  let storageUnavailable = $state(false);
+  let storageFailure = $state<ReadingApiError | null>(null);
+  let lastNewReadingToken = $state<number | null>(null);
+
+  onMount(() => {
+    void invoke<void>('get_history_storage_status').catch((cause:unknown) => { storageUnavailable = true; if(cause instanceof ReadingApiError)storageFailure=cause; });
+    void invoke<{modelState:string;runtimeState:string}>('get_local_ai_status').then((status) => { experimentalAvailable = status.modelState === 'installed' && status.runtimeState === 'installed'; }).catch(() => { experimentalAvailable = false; });
+    void Promise.all([
+      invoke<SpreadCatalog>('get_spread_catalog'),
+      invoke<CardCatalog>('get_card_catalog'),
+    ])
+      .then(([spreads, cards]) => { catalog = spreads; cardCatalog = cards; if (!session) stage = 'question'; })
+      .catch((error: unknown) => { errorMessage = localError(error); stage = 'unavailable'; });
+  });
+
+  $effect(() => {
+    const token=newReadingToken;
+    if(lastNewReadingToken===null){lastNewReadingToken=token;return;}
+    if(token!==lastNewReadingToken){lastNewReadingToken=token;newReading();}
+  });
+
+  $effect(() => {
+    const id = restoreReadingId;
+    if (id && catalog && cardCatalog && `${id.id}:${id.nonce}` !== lastRestoredId) { lastRestoredId = `${id.id}:${id.nonce}`; void openHistoricalReading(id.id); }
+  });
+
+  async function openHistoricalReading(readingId: string): Promise<void> {
+    isHistorical = true;
+    busy = true; stage = 'loading'; errorMessage = ''; session = null; result = null; failedReadingId=readingId;
+    let restored:ReadingSessionView;
+    try {
+      restored = await invoke<ReadingSessionView>('restore_reading_state', { requestId: readingId });
+    } catch(error:unknown) { errorMessage=localError(error);stage='failed-restore';busy=false;return; }
+    try {
+      session = restored; analysis = restored.analysis; question = restored.analysis.originalQuestion;
+      followUpContext = restored.analysis.followUpContext ?? '';
+      selectedContext = restored.analysis.contextLens; selectedSpreadId = restored.snapshot.spreadId; requestId = restored.requestId;
+      const savedResult = await invoke<ReadingInterpretation>('interpret_snapshot', { requestId: restored.requestId, snapshot: restored.snapshot, locale });
+      result = savedResult; stage = 'reading';
+    } catch (error: unknown) { errorMessage = localError(error); stage = 'failed-interpretation'; }
+    finally { busy = false; }
+  }
+
+  $effect(() => {
+    const nextLocale = locale;
+    if (experimentalResult && experimentalResult.locale !== nextLocale) experimentalResult = null;
+    if (experimentalBusy && result && result.locale !== nextLocale) cancelExperimental();
+    if (session && result && result.locale !== nextLocale && !busy) {
+      void interpretCurrent(true);
+    }
+  });
+
+  onDestroy(() => { if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {}); });
+
+  function localError(error: unknown): string {
+    return error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'genericError');
+  }
+
+  function updateQuestion(value: string): void {
+    question = value;
+    followUpContext = '';
+    analysis = null;
+    recommendations = [];
+    clarification = '';
+    errorMessage = '';
+  }
+
+  function currentContext(): ContextLens | null { return selectedContext; }
+
+  async function analyzeAndRecommend(fromSelection = false, skipClarification = analysis?.clarificationSkipped ?? false): Promise<void> {
+    if (!question.trim() || busy) return;
+    busy = true;
+    errorMessage = '';
+    if (fromSelection) {
+      recommendations = [];
+      selectedSpreadId = '';
+    }
+    clarification = '';
+    if (!fromSelection) stage = 'analyzing';
+    try {
+      const nextAnalysis = await invoke<QuestionAnalysis>('analyze_question', {
+        question,
+        followUpContext: followUpContext.trim() || null,
+        locale,
+        selectedContext: currentContext(),
+        skipClarification,
+      });
+      analysis = nextAnalysis;
+      if (nextAnalysis.state === 'needs_clarification') {
+        clarification = nextAnalysis.clarification?.[locale] ?? t(locale, 'clarification');
+        stage = 'clarification';
+        return;
+      }
+      if (nextAnalysis.state === 'outside_tarot') {
+        clarification = nextAnalysis.clarification?.[locale] ?? t(locale, 'genericError');
+        stage = 'outside';
+        return;
+      }
+      const selection = await invoke<{ analysis: QuestionAnalysis; recommendations: SpreadRecommendation[] }>('recommend_spreads', {
+        question,
+        followUpContext: followUpContext.trim() || null,
+        locale,
+        selectedContext: currentContext(),
+        maximumCardCount: null,
+        availableMinutes: null,
+        preferredDifficulty: null,
+        skipClarification,
+      });
+      analysis = selection.analysis;
+      recommendations = selection.recommendations;
+      const firstRecommended = recommendations[0]?.spreadId;
+      selectedSpreadId = firstRecommended ?? catalog?.spreads[0]?.id ?? '';
+      stage = 'selection';
+    } catch (error: unknown) {
+      errorMessage = localError(error);
+      if (!fromSelection) stage = 'question';
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function changeContext(context: ContextLens | null): Promise<void> {
+    selectedContext = context;
+    if (session) return;
+    if (stage === 'selection' && question.trim()) await analyzeAndRecommend(true);
+  }
+
+  function continueToConfirmation(): void {
+    if (!catalog?.spreads.some((spread) => spread.id === selectedSpreadId) || busy) return;
+    stage = 'confirmation';
+    errorMessage = '';
+  }
+
+  async function drawOnce(): Promise<void> {
+    if (!analysis || !catalog || !selectedSpreadId || busy || session) return;
+    busy = true;
+    errorMessage = '';
+    stage = 'drawing';
+    if (!requestId) {
+      requestId = `reading-request-${crypto.randomUUID()}`;
+    }
+    try {
+      const created = await invoke<ReadingSessionView>('create_reading', {
+        requestId,
+        question: analysis.originalQuestion,
+        followUpContext: analysis.followUpContext ?? null,
+        locale,
+        selectedContext,
+        spreadId: selectedSpreadId,
+        selectedVisualDeckId,
+        skipClarification: analysis.clarificationSkipped,
+      });
+      // Retain the authoritative result before interpretation begins. A failure
+      // below leaves this exact snapshot available for retry.
+      session = created;
+      analysis = created.analysis;
+      if (created.persistenceStatus !== 'saved') {
+        errorMessage = created.saveError?.messages[locale] ?? t(locale, 'genericError');
+        stage = 'failed-save';
+        return;
+      }
+      stage = 'interpreting';
+      await callInterpreter(created);
+    } catch (error: unknown) {
+      if (session) {
+        errorMessage = localError(error);
+        stage = 'failed-interpretation';
+      } else {
+        errorMessage = localError(error);
+        stage = error instanceof ReadingApiError && error.code === 'reservation_unknown' ? 'failed-reservation' : 'failed-draw';
+      }
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function retrySave(): Promise<void> {
+    if (!session || busy) return;
+    busy = true; errorMessage = '';
+    try { session = await invoke<ReadingSessionView>('retry_save_reading', { requestId: session.requestId }); stage = 'interpreting'; await callInterpreter(session); }
+    catch (error: unknown) { errorMessage = localError(error); stage = 'failed-save'; }
+    finally { busy = false; }
+  }
+
+  let requestId = $state('');
+
+  async function callInterpreter(reading: ReadingSessionView): Promise<void> {
+    const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
+      requestId: reading.requestId,
+      snapshot: reading.snapshot,
+      locale,
+    });
+    result = interpreted;
+    experimentalResult = null;
+    experimentalError = '';
+    stage = 'reading';
+  }
+
+  async function tryExperimental(): Promise<void> {
+    if (!session || !result || experimentalBusy || result.outcome !== 'complete') return;
+    const run = ++experimentalRun;
+    experimentalBusy = true; experimentalCancelled = false; experimentalError = ''; experimentalResult = null;
+    try {
+      const generated = await invoke<ResolvedAiInterpretation>('run_experimental_reading_interpretation', {
+        requestId: session.requestId,
+        snapshot: session.snapshot,
+        locale,
+      });
+      if (run === experimentalRun) experimentalResult = generated;
+    } catch (error: unknown) {
+      if (run === experimentalRun && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
+    } finally {
+      if (run === experimentalRun) {
+        experimentalBusy = false;
+        if (experimentalCancelled) experimentalError = '';
+      }
+    }
+  }
+
+  function cancelExperimental(): void {
+    if (!experimentalBusy) return;
+    experimentalCancelled = true;
+    void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {});
+  }
+
+  async function interpretCurrent(restoreFirst: boolean): Promise<void> {
+    if (!session || busy) return;
+    busy = true;
+    errorMessage = '';
+    try {
+      let reading = session;
+      if (restoreFirst) {
+        stage = 'interpreting';
+        reading = await invoke<ReadingSessionView>('restore_reading_state', { requestId: session.requestId });
+        session = reading;
+      }
+      await callInterpreter(reading);
+    } catch (error: unknown) {
+      errorMessage = localError(error);
+      stage = 'failed-interpretation';
+    } finally {
+      busy = false;
+    }
+  }
+
+  function newReading(): void {
+    if (experimentalBusy) cancelExperimental();
+    experimentalRun++;
+    isHistorical = false;
+    session = null;
+    result = null;
+    experimentalResult = null; experimentalError = ''; experimentalBusy = false;
+    analysis = null;
+    recommendations = [];
+    question = '';
+    followUpContext = '';
+    selectedContext = null;
+    selectedSpreadId = '';
+    requestId = '';
+    clarification = '';
+    errorMessage = '';
+    stage = catalog ? 'question' : 'loading';
+  }
+
+  const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
+</script>
+
+<div class="reading-flow">
+  {#if storageUnavailable}<p class="flow-error" role="status">{storageFailure ? storageFailure.localized(locale) : t(locale,'storageUnavailable')}</p>{/if}
+  {#if stage === 'loading'}
+    <div class="status-panel"><span class="loading-mark" aria-hidden="true">✦</span><p>{t(locale, 'analyzing')}</p></div>
+  {:else if stage === 'unavailable'}
+    <div class="status-panel error-panel" role="alert"><h1>{t(locale, 'reading')}</h1><p>{errorMessage}</p></div>
+  {:else if stage === 'question' || stage === 'analyzing' || stage === 'clarification'}
+    <QuestionForm
+      {locale}
+      value={question}
+      {selectedContext}
+      {analysis}
+      busy={busy || stage === 'analyzing'}
+      error={errorMessage}
+      {clarification}
+      {followUpContext}
+      onChange={updateQuestion}
+      onFollowUpChange={(value) => (followUpContext = value)}
+      onSkipClarification={() => void analyzeAndRecommend(false, true)}
+      onContextChange={(context) => { selectedContext = context; }}
+      onSubmit={() => void analyzeAndRecommend()}
+    />
+  {:else if stage === 'outside'}
+    <section class="status-panel"><p class="eyebrow">{t(locale, 'reading')}</p><h1>{t(locale, 'clarification')}</h1><p>{clarification}</p><button class="quiet-button" onclick={() => (stage = 'question')}>{t(locale, 'editQuestion')}</button></section>
+  {:else if stage === 'selection' && catalog && analysis}
+    <SpreadChooser
+      {locale}
+      {catalog}
+      {analysis}
+      {recommendations}
+      {selectedContext}
+      {selectedSpreadId}
+      {busy}
+      onContextChange={(context) => void changeContext(context)}
+      onSelect={(spreadId) => (selectedSpreadId = spreadId)}
+      onContinue={continueToConfirmation}
+      onBack={() => (stage = 'question')}
+    />
+    {#if errorMessage}<p class="flow-error" role="alert">{errorMessage}</p>{/if}
+  {:else if stage === 'confirmation' && analysis && selectedSpread}
+    <section class="confirmation-step" aria-labelledby="confirm-title">
+      <p class="eyebrow">{t(locale, 'reading')}</p>
+      <h1 id="confirm-title">{t(locale, 'confirmation')}</h1>
+      <p class="intro">{t(locale, 'confirmationHint')}</p>
+      <dl>
+        <div><dt>{t(locale, 'originalQuestion')}</dt><dd>{analysis.originalQuestion}</dd></div>
+        {#if analysis.followUpContext}<div><dt>{t(locale, 'clarificationAnswer')}</dt><dd>{analysis.followUpContext}</dd></div>{/if}
+        <div><dt>{t(locale, 'context')}</dt><dd>{contextLabel(locale, analysis.contextLens)}</dd></div>
+        <div><dt>{t(locale, 'spread')}</dt><dd>{selectedSpread.name[locale] ?? ''} · v{selectedSpread.version} · {selectedSpread.cardCount} {t(locale, 'cards')}</dd></div>
+      </dl>
+      {#if errorMessage}<p class="flow-error" role="alert">{errorMessage}</p>{/if}
+      <div class="actions"><button class="quiet-button" onclick={() => (stage = 'selection')}>{t(locale, 'chooseSpread')}</button><button class="primary-button" disabled={busy||storageUnavailable} onclick={() => void drawOnce()}>{busy ? t(locale, 'drawing') : t(locale, 'beginDraw')} <span aria-hidden="true">✦</span></button></div>
+    </section>
+  {:else if stage === 'drawing' || stage === 'interpreting'}
+    <div class="status-panel" role="status"><span class="loading-mark" aria-hidden="true">✦</span><h1>{t(locale, 'reading')}</h1><p>{stage === 'drawing' ? t(locale, 'drawing') : t(locale, 'interpreting')}</p></div>
+  {:else if stage === 'failed-draw'}
+    <section class="status-panel error-panel" role="alert"><h1>{t(locale, 'failedDraw')}</h1><p>{errorMessage}</p>{#if analysis}<p><strong>{t(locale, 'originalQuestion')}:</strong> {analysis.originalQuestion}</p>{/if}<div class="actions"><button class="quiet-button" onclick={() => (stage = 'question')}>{t(locale, 'editQuestion')}</button><button class="primary-button" onclick={() => void drawOnce()}>{t(locale, 'drawAgain')}</button></div></section>
+  {:else if stage === 'failed-save' && session}
+    <section class="status-panel error-panel" role="alert"><h1>{t(locale,'savePendingTitle')}</h1><p>{errorMessage}</p><p>{t(locale,'savePendingDetail')}</p><p><strong>{t(locale,'drawSaved')}:</strong> {session.snapshot.drawnCards.length} {t(locale,'cards')}</p><div class="actions"><button class="primary-button" disabled={busy} onclick={() => void retrySave()}>{t(locale,'retrySave')}</button></div></section>
+  {:else if stage === 'failed-interpretation' && session}
+    <section class="status-panel error-panel" role="alert"><h1>{t(locale, 'failedInterpretation')}</h1><p>{errorMessage || t(locale, 'failedInterpretation')}</p><p><strong>{t(locale, 'originalQuestion')}:</strong> {session.snapshot.originalQuestion}</p><p><strong>{t(locale, 'drawSaved')}:</strong> {session.snapshot.drawnCards.length} {t(locale, 'cards')}</p><div class="actions"><button class="quiet-button" onclick={newReading}>{t(locale, 'newReading')}</button><button class="primary-button" disabled={busy} onclick={() => void interpretCurrent(true)}>{busy ? t(locale, 'retrying') : t(locale, 'retry')}</button></div></section>
+  {:else if stage === 'reading' && session && result && selectedSpread && cardCatalog}
+    <ReadingResult
+      {locale}
+      {showArtworkAuthors}
+      {showYumikoIdentity}
+      context={session.analysis.contextLens}
+      question={session.analysis.originalQuestion}
+      followUpContext={session.analysis.followUpContext ?? ''}
+      snapshot={session.snapshot}
+      spread={selectedSpread}
+      {cardCatalog}
+      {result}
+      {experimentalAvailable}
+      {experimentalBusy}
+      {experimentalError}
+      {experimentalResult}
+      {selectedVisualDeckId}
+      selectedCardFrameId={frameId}
+      historical={isHistorical}
+      onRetry={() => void interpretCurrent(true)}
+      onTryExperimental={() => void tryExperimental()}
+      onCancelExperimental={cancelExperimental}
+      onNewReading={newReading}
+    />
+  {:else if stage === 'failed-restore'}
+    <section class="status-panel error-panel" role="alert"><h1>{t(locale,'restoreFailedTitle')}</h1><p>{t(locale,'restoreFailedDetail')}</p><p>{errorMessage}</p>{#if restoreReadingId?.question}<p><strong>{t(locale,'originalQuestion')}:</strong> {restoreReadingId.question}</p>{/if}{#if restoreReadingId?.spreadName}<p><strong>{t(locale,'spread')}:</strong> {restoreReadingId.spreadName}</p>{/if}<p>{t(locale,'failedReadingId')}: {failedReadingId}</p><div class="actions"><button class="quiet-button" onclick={onReturnHistory}>{t(locale,'returnHistory')}</button></div></section>
+  {:else if stage === 'failed-reservation'}
+    <section class="status-panel error-panel" role="alert"><h1>{t(locale,'reservationUnknownTitle')}</h1><p>{errorMessage || t(locale,'reservationUnknownDetail')}</p><p>{t(locale,'failedReadingId')}: {requestId}</p><div class="actions"><button class="quiet-button" onclick={onReturnHistory}>{t(locale,'returnHistory')}</button><button class="primary-button" onclick={newReading}>{t(locale,'newReading')}</button></div></section>
+  {/if}
+</div>
+
+<style>
+  .reading-flow { min-height: 100%; color: var(--ink); }
+  .status-panel { width: min(100%, 620px); margin: auto; padding: 70px 0; text-align: center; }
+  .status-panel h1 { font-size: clamp(38px, 5vw, 58px); }
+  .status-panel p { color: var(--muted); line-height: 1.7; }
+  .loading-mark { display: inline-block; color: var(--brass); font-size: 28px; }
+  .error-panel { color: #e4a39a; }
+  .flow-error { margin: 12px auto; color: #e4a39a; font-size: 12px; }
+  .confirmation-step { width: min(100%, 680px); margin: auto; padding: 48px 0; }
+  .confirmation-step h1 { font-size: clamp(42px,5vw,62px); }
+  dl { margin: 28px 0; padding: 18px; border: 1px solid var(--line); background: rgba(14,18,14,.25); }
+  dl div { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(194,165,106,.1); }
+  dl div:last-child { border: 0; }
+  dt { color: var(--brass); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+  dd { margin: 0; color: var(--ink); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
+  .actions { display: flex; justify-content: space-between; gap: 12px; }
+  .primary-button, .quiet-button { min-height: 44px; padding: 0 16px; cursor: pointer; }
+  .primary-button { border: 1px solid var(--brass); background: rgba(194,165,106,.12); color: var(--ink); }
+  .primary-button:disabled { opacity: .5; cursor: wait; }
+  .primary-button span { margin-left: 10px; color: var(--brass); }
+  .quiet-button { border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); }
+  @media (max-width: 540px) { dl div { grid-template-columns: 1fr; gap: 5px; } .actions { align-items: stretch; flex-direction: column; } }
+</style>

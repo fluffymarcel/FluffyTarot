@@ -1,0 +1,322 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-two",
+        "contextualMeaning": "career: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "career: Check missing context before sending a critical message or challenging a decision.\n\ndecisions: Do not force closure while key information is missing or language remains ambiguous.",
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "contextualMeaning": "career: Focused execution advances work when priorities, roles, and timing are coordinated.\n\ndecisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.",
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": "I learned that the role includes training, which I had not mentioned before. How should that change my comparison?",
+      "originalQuestion": "How should I choose a next step with the information currently available?"
+    },
+    "readingId": "ai-dev-en-047",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+      "career: Which claim can I substantiate, and what remains uncertain?\ndecisions: Which fact would change my decision?",
+      "career: Which priority should be protected when demands conflict?\ndecisions: What can you influence, and what requires a different route?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "cardId": "minor-pentacles-two",
+        "cardName": "Two of Pentacles",
+        "cautions": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "contextualMeaning": "career: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure juggles two pentacles.",
+          "A continuous loop shaped like an infinity sign links the coins.",
+          "Ships move across rough waves in the background."
+        ]
+      },
+      {
+        "archetype": "The clear blade: a fresh insight separates what is known from what has been assumed.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Ace of Swords",
+        "cautions": [
+          "A reading cannot verify facts or guarantee rank, legal outcomes or another person’s intentions; check reliable sources."
+        ],
+        "contextualMeaning": "career: Check missing context before sending a critical message or challenging a decision.\n\ndecisions: Do not force closure while key information is missing or language remains ambiguous.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Mark uncertainties explicitly and reopen discussion when new evidence arrives.",
+        "psychology": "Cognitive clarity comes from separating observation, interpretation and desire. A strong insight can reduce indecision, yet confirmation bias and contempt can masquerade as lucidity. Invite counterevidence and use direct language that remains humane.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Which claim can I substantiate, and what remains uncertain?\ndecisions: Which fact would change my decision?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand emerging from a cloud holds an upright sword; a crown with hanging foliage rests at its point above a mountainous landscape."
+        ]
+      },
+      {
+        "archetype": "The directed traveler: coordinating opposing forces through choice, discipline, and sustained attention.",
+        "cardId": "major-07-the-chariot",
+        "cardName": "The Chariot",
+        "cautions": [
+          "The card does not guarantee victory, rank, travel, or control over others.",
+          "Persistence is useful only while its cost and direction remain worth choosing."
+        ],
+        "contextualMeaning": "career: Focused execution advances work when priorities, roles, and timing are coordinated.\n\ndecisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Set a measurable destination, manage attention, and adapt tactics as conditions change.",
+        "psychology": "The Chariot concerns agency amid competing demands. It can reflect confidence in directing attention or fear that any pause means losing control. Its shadow is suppressing internal conflict and calling the strain discipline. Notice what motivates the drive, whether its pace is sustainable, and whether asking for help would improve coordination rather than diminish ownership.",
+        "questionLink": "For your career and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which priority should be protected when demands conflict?\ndecisions: What can you influence, and what requires a different route?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "An armored driver stands in a square-sided chariot beneath a star-patterned canopy.",
+          "A black sphinx and a white sphinx sit before it; a city and river appear behind."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "Mark uncertainties explicitly and reopen discussion when new evidence arrives.",
+      "Set a measurable destination, manage attention, and adapt tactics as conditions change."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-047",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Pentacles → Main obstacle — Ace of Swords → Practical guidance — The Chariot. Two of Pentacles in “Current situation” influences Ace of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. The Chariot in “Practical guidance” clarifies Ace of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: Focused execution advances work when priorities, roles, and timing are coordinated.\n\ndecisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Integrate only the new stated detail, revise relevant tradeoffs, and keep unknown conditions unknown."
+  ],
+  "fixtureId": "ai-dev-en-047",
+  "followUpContext": "I learned that the role includes training, which I had not mentioned before. How should that change my comparison?",
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How should I choose a next step with the information currently available?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-two",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-07-the-chariot",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How should I choose a next step with the information currently available?",
+    "readingId": "ai-dev-en-047",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "follow-up-new-fact"
+}

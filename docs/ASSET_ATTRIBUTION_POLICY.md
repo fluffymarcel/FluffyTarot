@@ -2,35 +2,31 @@
 
 ## Default rule
 
-Every production image must be a local, specifically licensed asset with an approved catalog record. The app must show its exact `visibleCredit` directly beneath the image, followed by relevant contributor roles and a link to the original publication. No remote hotlinking, gallery scraping, watermark removal, or AI-generated replacement art is allowed.
+Every production image must be a local asset with an approved catalog record and explicit authorized distribution scopes. Keep production image bytes free of application-added credit overlays. A single global “Show artwork authors” preference is off by default; when enabled, render a small clickable creator-name label in the UI and open the verified profile through the shared HTTP(S) external-link utility. The expandable image information stays available regardless of the preference and contains the illustration title, artist, and source. Do not show a placeholder for an unknown creator. No runtime hotlinking, source watermark removal, or AI-generated replacement art is allowed.
+
+For Heartspun specifically, the project owner reports oral confirmation from Erin Haldane for in-app use, resizing to approximately 1200 px and JPEG-to-WebP recompression, provided the artwork content, composition and colors remain unchanged. Erin Haldane must appear in Settings → Credits, and each card's expandable disclosure must identify the artist and source. This permission is recorded as owner-reported; no date or written instrument is claimed. It does not extend to merchandise, sublicensing, unrelated reuse or other unconfirmed uses. See the per-card records and manifest in `content/asset-catalog.json` and `assets/tarot/heartspun-tarot/exports/WEBP_MANIFEST.json`.
 
 The canonical credit string is stored per asset. A credit is not a substitute for permission. A subject/model, performer, character owner, or fursuit maker may need recognition even when they did not create the photograph. Record each distinct contribution rather than assuming the uploader made every part of the work.
 
 ## Attribution component contract
 
-`src/lib/components/AssetAttribution.svelte` accepts an asset record and renders an image only if `isProductionAsset` accepts it. Otherwise it renders an unavailable status message without loading the image. A renderable record must meet all of these runtime gates:
+`src/lib/components/AssetAttribution.svelte` accepts an asset record and renders an image only if `isProductionAsset` accepts it. Otherwise it renders an unavailable status message without loading the image. The author label is opt-in and rendered dynamically; the local image itself is not modified. A renderable record must meet all of these runtime gates:
 
 - production and permission status are both `approved`;
 - SFW review is `reviewed_sfw`;
 - the image path is local, never an HTTP URL;
 - human authorship is verified from a primary source and depicted-party consent is documented or not applicable;
-- the exact visible credit and original publication URL are present;
-- commercial redistribution is granted by a documented license/permission;
+- the catalog's creator-credit metadata and original publication URL are present;
+- the catalog records the intended in-app, public repository, and release permissions separately from commercial use;
 - every listed contributor has a verified public identity and source profile.
 
-The component has not been added to the current home screen: that screen has no production artwork, and adding a decorative asset would imply a licensed asset exists. Use the component at the future point where approved artwork is displayed. Keep attribution visible at every image size; do not hide it behind hover, a menu, or a tooltip.
+The component is currently used for approved card illustrations in saved reading results. The card's bottom chevron is keyboard accessible and reveals the three attribution fields below the image. If private wallpaper or mascot assets are added later, reuse this component and keep their files outside Git and application bundles until distribution rights are cleared.
 
-## Required visible credit
+## Creator identity and attribution fields
 
-Use the rights holder’s required credit verbatim when the license specifies one. Otherwise define and store a concise readable credit such as:
+Store the verified public creator identity and rights-required credit in the catalog. The optional image label contains only the artist or photographer's public name, not a paragraph or copyright notice. The always-available expanded details provide the localized illustration title, the linked creator identity, and links to the official source page and original publication. For multi-contributor photography, the current three-field card disclosure is not a complete credit treatment; do not add such an asset until the UI can represent all required contributor roles.
 
-> Artist: Public name (@handle) · Platform · Original source
-
-For photography, include all relevant credited roles, for example:
-
-> Photographer: Public name (@handle) · Character: Public name · Suit maker: Public name · Original source
-
-The visible original-source link should open the specific original publication, not a search result or aggregator. Provide accessible alt text and do not make creator identity inference from the depicted character.
+Provide accessible alt text and do not infer creator identity from the depicted character.
 
 ## SFW default
 
@@ -43,7 +39,7 @@ Production content defaults to SFW. Every image requires an explicit SFW review 
 - `approved`: the image-specific license, identities, SFW review, local file and visible credit all satisfy production requirements.
 - `prohibited`: explicit restriction, mature-content policy, privacy concern, or other documented reason bars use.
 
-The separate `productionStatus` values support workflow (`reference_only`, `in_review`, `approved`, `rejected`). An asset cannot enter production by changing only one status. The JSON Schema production conditional and `isProductionAsset` runtime gate require verified human authorship, documented or not-applicable depicted-party consent, an approved license with commercial redistribution, contributor identity, local file, SFW review, source URL and credit.
+The separate `productionStatus` values support workflow (`reference_only`, `in_review`, `approved`, `rejected`). An asset cannot enter production by changing only one status. The JSON Schema production conditional and `isProductionAsset` runtime gate require verified human authorship, documented or not-applicable depicted-party consent, an approved permission record with explicit authorized-use scopes, contributor identity, local file, SFW review, source URL and credit. Commercial redistribution remains separately explicit and may stay unknown when it is outside the recorded scope.
 
 ## Identity and privacy
 

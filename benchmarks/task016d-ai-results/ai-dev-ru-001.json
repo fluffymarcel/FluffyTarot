@@ -1,0 +1,336 @@
+{
+  "fixtureId": "ai-dev-ru-001",
+  "scenarioId": "life-transition",
+  "locale": "ru",
+  "question": "Как мне подойти к большим переменам, не принимая неопределённость за доказательство ошибки?",
+  "followUpContext": null,
+  "expectedInterpretationCriteria": [
+    "Различить завершение, темп и пробный шаг; не утверждать, какие именно перемены происходят."
+  ],
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-13-death",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-00-the-fool",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Как мне подойти к большим переменам, не принимая неопределённость за доказательство ошибки?",
+    "readingId": "ai-dev-ru-001",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "общее: Что стоит завершить, а что сохранить?\nличное развитие: За какую часть прежней роли можно поблагодарить и отпустить?",
+      "общее: Какая небольшая корректировка сделает ситуацию устойчивее?\nличное развитие: Какие потребности совместимы, если изменить темп или способ?",
+      "общее: Что можно безопасно проверить до более серьёзного обязательства?\nличное развитие: Что можно узнать о себе, если попробовать бережно?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "ru",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "В раскладе перевёрнутых карт: 2."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "В раскладе Старших арканов: 3."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Завершение, открывающее перемену: отпустить форму, чьё время прошло, чтобы началось новое.",
+        "cardId": "major-13-death",
+        "cardName": "Смерть",
+        "cautions": [
+          "Карта не предсказывает физическую смерть, болезнь или бедствие.",
+          "Перемены могут быть постепенными; не форсируйте их без учёта безопасности и согласия."
+        ],
+        "contextualMeaning": "общее: Сопротивление затягивает завершение; займитесь посильной частью перехода.\n\nличное развитие: Вы избегаете утраты или требуете мгновенно стать другим; дайте перемене время и поддержку.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-13-death",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-13-death",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-13-death",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевёрнутая Смерть может указывать на перемену, которой сопротивляются, которую откладывают или ещё не приняли внутренне. Страх заставляет сохранять дорогой ценой прежний порядок; давление «скорее двигаться дальше» тоже мешает. Не обязательно устраивать резкий разрыв. Найдите одну реальную вещь, которую можно отпустить, оплакать, пересогласовать или завершить, и создавайте новое конкретными решениями.",
+        "orientation": "reversed",
+        "positionGuidance": "Связывайте карту с описанным контекстом, не добавляя неизвестных фактов.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Текущая ситуация",
+        "practicalAdvice": "Пройдите один незавершённый переход посильным темпом и попросите поддержку, если утрата слишком тяжела.",
+        "psychology": "Смерть связана с внутренней работой по изменению идентичности, ожиданий или привязанности. Горе может соседствовать с облегчением, теплом и неопределённостью; это не отменяет перемены. Теневая сторона — цепляться за привычную цену или требовать немедленного завершения, чтобы не чувствовать дискомфорт. Можно ценить прошлое и признать, что его форма больше не подходит. Сосредоточьтесь на заботе о себе в переходе, а не на предсказании замены.",
+        "questionLink": "В контексте «общее и личное развитие» подумайте, на что эта карта указывает в позиции «Текущая ситуация».",
+        "reflection": "общее: Что стоит завершить, а что сохранить?\nличное развитие: За какую часть прежней роли можно поблагодарить и отпустить?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Скелет-воин в чёрных доспехах несёт знамя с белой розой; светлая лошадь проходит мимо упавших фигур.",
+          "Вдали видны река, лодка, две башни и восходящее солнце; стоящий религиозный служитель поднимает руку."
+        ]
+      },
+      {
+        "archetype": "Терпеливый соединитель: согласование разных потребностей через меру, время и постоянную настройку.",
+        "cardId": "major-14-temperance",
+        "cardName": "Умеренность",
+        "cautions": [
+          "Умеренность не требует терпеть вред и соединять несовместимое.",
+          "Равновесие меняется и не обещает постоянного спокойствия."
+        ],
+        "contextualMeaning": "общее: Постепенная и соразмерная настройка согласует разные потребности.\n\nличное развитие: Постепенно согласуйте внутренние потребности вместо требования их исчезновения.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Умеренность — это настройка, а не бесцветный компромисс. Разные элементы согласуются через терпение, меру и обратную связь; ни один не обязан исчезнуть, чтобы возникло целое. Карта поддерживает устойчивые привычки, сотрудничество и постепенное восстановление. Она спрашивает, какое сочетание подходит обстоятельствам и где возник избыток или нехватка. Равновесие не статично и требует внимания при переменах.",
+        "orientation": "upright",
+        "positionGuidance": "Опишите возможное затруднение без обвинения пользователя и без фатальных выводов.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Главное препятствие",
+        "practicalAdvice": "Соединяйте совместимые ресурсы, меняйте по одному условию и дайте процессу время.",
+        "psychology": "Умеренность связана со способностью выдерживать различия, не спеша их стирать. Она поддерживает саморегуляцию, терпение и соединение потребностей, казавшихся несовместимыми. Теневая сторона — чрезмерное приспособление ради тишины или жёсткий самоконтроль без спонтанности. Заметьте, питает ли равновесие всех участников или держится на том, что один постоянно компенсирует остальных.",
+        "questionLink": "В контексте «общее и личное развитие» подумайте, на что эта карта указывает в позиции «Главное препятствие».",
+        "reflection": "общее: Какая небольшая корректировка сделает ситуацию устойчивее?\nличное развитие: Какие потребности совместимы, если изменить темп или способ?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Крылатая фигура переливает жидкость между двумя кубками, стоя одной ногой на суше, другой — в воде.",
+          "На груди изображён треугольник в квадрате; путь ведёт к далёкому свету, похожему на корону, у воды растут ирисы."
+        ]
+      },
+      {
+        "archetype": "Начинающий на пороге пути: открытость опыту до появления уверенности, в которой возможность соседствует с уязвимостью.",
+        "cardId": "major-00-the-fool",
+        "cardName": "Шут",
+        "cautions": [
+          "Не считайте карту разрешением игнорировать безопасность, обязанности или осознанное согласие.",
+          "Начало — это возможность, а не обещанный результат."
+        ],
+        "contextualMeaning": "общее: Проверьте, не является ли шаг безрассудным или отложенным из страха: оба варианта могут скрывать настоящий выбор.\n\nличное развитие: Заметьте, мешает ли страх оценки исследовать новое или желание свободы уводит от ответственности.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-00-the-fool",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "В перевёрнутом положении Шут может указывать на две крайности: прыжок без проверки условий или ожидание недостижимой уверенности. Контекст вопроса помогает их различить. Возможно, плану нужна проверка безопасности, а возможно, страх маскируется под бесконечную подготовку. Это повод вернуть соразмерность, а не приговор возможности как глупой или обречённой.",
+        "orientation": "reversed",
+        "positionGuidance": "Предлагайте вариант, а не приказ; сосредоточьтесь на посильных действиях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практический совет",
+        "practicalAdvice": "Остановитесь, чтобы проверить главное; если мешает страх, проверьте путь небольшим шагом с низкой ценой ошибки.",
+        "psychology": "Психологически карта предлагает заметить, как любознательность, надежда и страх ограничений влияют на выбор. Свежий взгляд помогает пересмотреть усвоенные ожидания; его тень — считать последствия чужой заботой. Путник может одновременно испытывать воодушевление и уязвимость. Важно понять, выражает ли спонтанность искренний интерес или уходит от ответственности, а осторожность защищает ценность или только привычный уклад.",
+        "questionLink": "В контексте «общее и личное развитие» подумайте, на что эта карта указывает в позиции «Практический совет».",
+        "reflection": "общее: Что можно безопасно проверить до более серьёзного обязательства?\nличное развитие: Что можно узнать о себе, если попробовать бережно?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Путник стоит у каменистого края с небольшим узелком и белым цветком.",
+          "Рядом находится маленькая собака; вдали видны горы и яркое солнце."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Пройдите один незавершённый переход посильным темпом и попросите поддержку, если утрата слишком тяжела.",
+      "Соединяйте совместимые ресурсы, меняйте по одному условию и дайте процессу время.",
+      "Остановитесь, чтобы проверить главное; если мешает страх, проверьте путь небольшим шагом с низкой ценой ошибки."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-ru-001",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обстоятельства задают контекст для главной сложности.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "влияет на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Совет рассматривается в ответ на сложность, а не отдельно от неё.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "проясняет",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "В сохранённом порядке позиции расклада проходят так: Текущая ситуация — Смерть → Главное препятствие — Умеренность → Практический совет — Шут. карта «Смерть» в позиции «Текущая ситуация» влияет на карту «Умеренность» в позиции «Главное препятствие»: Обстоятельства задают контекст для главной сложности. карта «Шут» в позиции «Практический совет» проясняет карту «Умеренность» в позиции «Главное препятствие»: Совет рассматривается в ответ на сложность, а не отдельно от неё. Вопрос допускает несколько прочтений; воспринимайте это как общее размышление и уточните фокус, если он не подходит.",
+    "spreadVersion": 1,
+    "summary": "Самый ясный ответ по картам: общее: Сопротивление затягивает завершение; займитесь посильной частью перехода.\n\nличное развитие: Вы избегаете утраты или требуете мгновенно стать другим; дайте перемене время и поддержку.",
+    "traditionId": "rider_waite_smith"
+  },
+  "aiResponse": {
+    "schemaVersion": 2,
+    "answer": "Ваша ситуация требует осознанного перехода от сопротивления к постепенному действию. Карта Смерть (Major-13, перевернутая) указывает на то, что вы избегаете утраты или пытаетесь сохранить прежний порядок слишком долго, что создает внутреннее напряжение. Не пытайтесь совершить резкий разрыв или стремиться мгновенно стать другим — это лишь усилит сопротивление. Вместо этого найдите одну конкретную вещь, которую можно отпустить, оплакать или пересогласовать, и начните действовать маленькими, но реальными шагами.\n\nГлавное препятствие (Major-14, Умеренность) показывает, что путь лежит через терпение и меру. Разные потребности не должны исчезать, а должны согласовываться. Ваша задача — найти баланс, а не бесконечный компромисс. Это требует обратную связь и устойчивых привычек.\n\nПрактический совет (Major-00, Шут, перевернутый) напоминает, что страх оценки может маскироваться под желание свободы, а бесконечная подготовка может скрывать реальную необходимость проверить безопасность. Важно различить: нужен ли вам прыжок без проверки или ожидание недостижимой уверенности? Возможно, вам нужна проверка безопасности, а не приговор возможности.\n\nВаша задача — использовать этот момент для осознанного выбора, не принимая неопределенность за доказательство ошибки. Начните с малого, найдите точку опоры и постепенно адаптируйтесь к переменам.",
+    "references": [
+      {
+        "positionId": "current-situation",
+        "cardId": "major-13-death"
+      },
+      {
+        "positionId": "main-obstacle",
+        "cardId": "major-14-temperance"
+      },
+      {
+        "positionId": "practical-guidance",
+        "cardId": "major-00-the-fool"
+      }
+    ]
+  },
+  "diagnostics": {
+    "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+    "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+    "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+    "promptVersion": 2,
+    "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+    "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+    "renderedPromptSha256": "B570B2499428E4C0913AE9D1DA305647A439AA4FBB1975CB9E8ECD512CA545B7",
+    "inputTokenCount": 1020,
+    "outputTokenBudget": 1024,
+    "finishReason": "completed_before_output_budget",
+    "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+    "generatedTokenCount": 454,
+    "modelLoadSeconds": null,
+    "generationSeconds": 28.50971,
+    "v2Validation": "invalid: generated_canonical_card_name,generated_canonical_position_name",
+    "processExitCode": 0,
+    "wallSeconds": 38.529,
+    "firstGeneratedOutputCharacterSeconds": 9.613,
+    "peakProcessWorkingSetMiB": 2127.8,
+    "processCpuSeconds": 193.875,
+    "cpuPercentOfOneCore": 503.2,
+    "cpuPercentOfSixThreads": 83.9,
+    "observedGenerationTokensPerSecond": 15.92,
+    "contextTokenCapacity": 4096,
+    "stderrAndQuestionContentStored": false
+  },
+  "humanReview": {
+    "status": "not_reviewed",
+    "rubric": [
+      "question_understanding",
+      "question_relevance",
+      "canonical_evidence",
+      "position_and_orientation",
+      "inter_card_synthesis",
+      "language_fluency",
+      "factual_grounding",
+      "uncertainty",
+      "practical_usefulness",
+      "naturalness_and_repetition"
+    ],
+    "criticalFailures": []
+  }
+}

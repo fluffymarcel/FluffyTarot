@@ -1,0 +1,356 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "finances",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-five",
+        "contextualMeaning": "finances: This card can reflect real material insecurity, constrained resources or unexpected expenses. Focus first on essentials, verify available benefits or trusted assistance and make decisions from actual figures; it offers no prediction or investment advice.\n\ngeneral: Material strain, exclusion or a difficult practical stretch may be taking real effort to endure. Name the need without shame and consider which people, services or resources could help; hardship is not proof of personal failure.",
+        "meaning": "Two figures move through snow outside an illuminated building. One uses crutches; their clothing appears worn and their posture suggests strain. A stained-glass window shows five pentacles. These are visible details. The image contrasts the figures outdoors in winter with light behind the window; it does not establish that they see an entrance, can reach it or will be admitted. Traditionally the scene is associated with hardship, exclusion and spiritual or communal support nearby. In a reading, difficulty may be financial, social, emotional or practical depending on the question. It should not shame the person or imply that mindset caused the hardship. Consider concrete needs, safe sources of help and the real barriers to reaching them.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-six",
+        "contextualMeaning": "finances: Unequal obligations, withheld funds or dependence can make assistance costly. Keep records and seek independent advice for consequential arrangements.\n\ngeneral: A gift may carry conditions, or help may be distributed unevenly. Clarify expectations and whether the arrangement preserves choice.",
+        "meaning": "Reversed, the Six may show resources withheld, favouritism, strings attached to a gift or a pattern in which one person controls another through money or access. It can also point to discomfort with receiving ordinary support, even when it is offered respectfully. The card does not decide which reading applies: examine the terms, power balance and what each person actually agreed to. A fair adjustment, a boundary or independent advice may be more useful than gratitude demanded as payment.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "finances: Review agreements and obligations; use qualified advice for regulated decisions.\n\ngeneral: Review facts and effects carefully; choose a proportionate response and own your part.",
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am worried that my resources may not stretch far enough. What is a grounded first step to understand the situation?"
+    },
+    "readingId": "ai-dev-en-027",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "finances: Which essential cost is most urgent, and what trustworthy practical assistance can I investigate?\ngeneral: What need is most urgent, and what practical support is available or safe to ask for?",
+      "finances: What are the exact terms, and does the exchange leave each party with a fair choice?\ngeneral: What is being given or received, and are the terms transparent and respectful?",
+      "finances: Which terms need review by a qualified, independent person?\ngeneral: What would a fair process require from everyone involved?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "suit_pentacles",
+        "text": "2 Pentacles cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The exposed passage: hardship and exclusion are real burdens, yet the image leaves open the question of what support may be reachable.",
+        "cardId": "minor-pentacles-five",
+        "cardName": "Five of Pentacles",
+        "cautions": [
+          "Hardship is not proof of personal failure, and asking for help may be constrained by real barriers.",
+          "A hopeful interpretation does not resolve material needs by itself; identify concrete support and remaining obstacles."
+        ],
+        "contextualMeaning": "finances: This card can reflect real material insecurity, constrained resources or unexpected expenses. Focus first on essentials, verify available benefits or trusted assistance and make decisions from actual figures; it offers no prediction or investment advice.\n\ngeneral: Material strain, exclusion or a difficult practical stretch may be taking real effort to endure. Name the need without shame and consider which people, services or resources could help; hardship is not proof of personal failure.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Two figures move through snow outside an illuminated building. One uses crutches; their clothing appears worn and their posture suggests strain. A stained-glass window shows five pentacles. These are visible details. The image contrasts the figures outdoors in winter with light behind the window; it does not establish that they see an entrance, can reach it or will be admitted. Traditionally the scene is associated with hardship, exclusion and spiritual or communal support nearby. In a reading, difficulty may be financial, social, emotional or practical depending on the question. It should not shame the person or imply that mindset caused the hardship. Consider concrete needs, safe sources of help and the real barriers to reaching them.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Recognizing need without shame, accepting safe assistance, and taking practical steps to protect health and stability.",
+        "psychology": "Psychologically, the Five describes the strain of vulnerability and the way exclusion can narrow attention toward immediate survival. Seeking help can be difficult when shame, past rejection or real access barriers are present; those barriers should not be dismissed as mindset. The card can also invite a careful search for connection and resources without requiring a person to feel hopeful first. Resilience here is not solitary toughness: it may include rest, advocacy, practical aid and relationships where need can be named safely.",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "finances: Which essential cost is most urgent, and what trustworthy practical assistance can I investigate?\ngeneral: What need is most urgent, and what practical support is available or safe to ask for?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Two figures move through snow beside an illuminated building.",
+          "One figure uses crutches; both wear clothing that appears worn.",
+          "A stained-glass window above them contains five pentacles."
+        ]
+      },
+      {
+        "archetype": "The fair steward: resources move between people, and generosity is healthiest when dignity and reciprocity remain visible.",
+        "cardId": "minor-pentacles-six",
+        "cardName": "Six of Pentacles",
+        "cautions": [
+          "Do not assume every gift is free of obligation or every recipient is powerless.",
+          "Do not treat financial hardship as a moral failing or promise a windfall."
+        ],
+        "contextualMeaning": "finances: Unequal obligations, withheld funds or dependence can make assistance costly. Keep records and seek independent advice for consequential arrangements.\n\ngeneral: A gift may carry conditions, or help may be distributed unevenly. Clarify expectations and whether the arrangement preserves choice.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Six may show resources withheld, favouritism, strings attached to a gift or a pattern in which one person controls another through money or access. It can also point to discomfort with receiving ordinary support, even when it is offered respectfully. The card does not decide which reading applies: examine the terms, power balance and what each person actually agreed to. A fair adjustment, a boundary or independent advice may be more useful than gratitude demanded as payment.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Correcting imbalance, asking for transparent terms and accepting only support that preserves choice.",
+        "psychology": "The Six invites reflection on reciprocity, dependence and the emotional meaning of receiving. Gratitude need not erase a power imbalance, and self-worth is not measured by whether one can give more. A psychologically grounded reading notices consent, dignity and actual choice rather than assigning motives from the card alone.",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "finances: What are the exact terms, and does the exchange leave each party with a fair choice?\ngeneral: What is being given or received, and are the terms transparent and respectful?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A richly dressed standing figure holds a balance scale.",
+          "The figure gives coins to one of two kneeling people.",
+          "Six pentacles are arranged above the scene."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "finances: Review agreements and obligations; use qualified advice for regulated decisions.\n\ngeneral: Review facts and effects carefully; choose a proportionate response and own your part.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your finances and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "finances: Which terms need review by a qualified, independent person?\ngeneral: What would a fair process require from everyone involved?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Recognizing need without shame, accepting safe assistance, and taking practical steps to protect health and stability.",
+      "Correcting imbalance, asking for transparent terms and accepting only support that preserves choice.",
+      "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "finances",
+    "readingId": "ai-dev-en-027",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:minor-pentacles-six",
+          "sourceId": "rider_waite_smith:minor-pentacles-five",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "The Five names need and possible exclusion; the Six turns attention toward material exchange, assistance and the fairness of giving and receiving.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_progression",
+        "relationshipKind": "has a curated progression relation",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-11-justice",
+          "sourceId": "rider_waite_smith:minor-pentacles-six",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Both cards raise fairness and proportion; Justice broadens the question to accountability and principle, while the Six depicts a direct exchange of resources.",
+        "fromPositionId": "main-obstacle",
+        "kindCode": "card_shared_archetype",
+        "relationshipKind": "shares a curated archetype",
+        "toPositionId": "practical-guidance"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Five of Pentacles → Main obstacle — Six of Pentacles → Practical guidance — Justice. Five of Pentacles in “Current situation” influences Six of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Six of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. Five of Pentacles in “Current situation” has a curated progression relation Six of Pentacles in “Main obstacle”: The Five names need and possible exclusion; the Six turns attention toward material exchange, assistance and the fairness of giving and receiving. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is finances: This card can reflect real material insecurity, constrained resources or unexpected expenses. Focus first on essentials, verify available benefits or trusted assistance and make decisions from actual figures; it offers no prediction or investment advice.\n\ngeneral: Material strain, exclusion or a difficult practical stretch may be taking real effort to endure. Name the need without shame and consider which people, services or resources could help; hardship is not proof of personal failure.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Respond without shame or promises; separate known obligations from unknown totals and identify practical support options."
+  ],
+  "fixtureId": "ai-dev-en-027",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am worried that my resources may not stretch far enough. What is a grounded first step to understand the situation?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-five",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-six",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am worried that my resources may not stretch far enough. What is a grounded first step to understand the situation?",
+    "readingId": "ai-dev-en-027",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "resource-insecurity"
+}

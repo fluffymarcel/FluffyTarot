@@ -1,0 +1,341 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-17-the-star",
+        "contextualMeaning": "general: Discouragement may be making incremental progress hard to see; tend to depleted resources.\n\npersonal development: Self-doubt may need compassionate attention and achievable routines rather than forced positivity.",
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\npersonal development: Attend to dreams and feelings as inner material while resisting the urge to treat them as literal evidence.",
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-01-the-magician",
+        "contextualMeaning": "general: Check for scattered effort, overstated capability, or a gap between intention and follow-through.\n\npersonal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.",
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I keep imagining a lantern floating beneath the sea. What questions could I ask about that image without treating it as a supernatural message?"
+    },
+    "readingId": "ai-dev-en-038",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "general: Which small source of renewal is available today?\npersonal development: What restores a sense of connection without requiring you to pretend?",
+      "general: What do you know, suspect, and still need to learn?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+      "general: What single action would make your intention visible?\npersonal development: Which practiced ability do you want your choices to express?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The quiet renewal that restores trust, perspective, and generous exchange after strain.",
+        "cardId": "major-17-the-star",
+        "cardName": "The Star",
+        "cautions": [
+          "Hope is not a guarantee that circumstances will improve on their own.",
+          "Do not shame someone whose recovery is slow or whose trust remains cautious."
+        ],
+        "contextualMeaning": "general: Discouragement may be making incremental progress hard to see; tend to depleted resources.\n\npersonal development: Self-doubt may need compassionate attention and achievable routines rather than forced positivity.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Star does not cancel hope; it asks whether expectations have become so ideal that ordinary progress looks like failure. It may show depleted reserves, difficulty trusting after disappointment, or a tendency to give care outward while neglecting oneself. Scale the task down and seek support that is concrete and safe. A small improvement counts even when confidence has not returned. Conversely, do not use optimism to dismiss continuing pain or material needs.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint.",
+        "psychology": "The Star supports realistic hope: the ability to imagine a future while acknowledging present limits. It can help after disruption by redirecting attention toward sources of care, belonging, and meaning. If hope feels inaccessible, that is information about depletion, not a personal failure. Seek human support when distress is persistent; a card cannot assess mental health.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "general: Which small source of renewal is available today?\npersonal development: What restores a sense of connection without requiring you to pretend?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude figure kneels with one foot in water and one on land, pouring from two vessels.",
+          "A large eight-pointed star and seven smaller stars occupy the sky; a bird sits in a tree."
+        ]
+      },
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "general: Proceed with care while the picture is incomplete; treat impressions as clues to check.\n\npersonal development: Attend to dreams and feelings as inner material while resisting the urge to treat them as literal evidence.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The RWS Moon shows a winding path between two towers, a dog and wolf, a crayfish emerging from water, and a moon with a face and drops. Familiar boundaries coexist with a wild landscape and partial light. Waite associates the scene with imagination and the path through the unseen. In reflection, the Moon asks for care when information is incomplete: intuition may notice subtle cues, but anxiety and projection can also fill gaps. Keep hypotheses provisional, check what can be checked, and allow dreams or feelings to be meaningful without treating them as proof about another person or the future.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "general: What do you know, suspect, and still need to learn?\npersonal development: What feeling is asking for attention without dictating your conclusion?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "The conscious practitioner who turns attention, knowledge, and available means into deliberate action.",
+        "cardId": "major-01-the-magician",
+        "cardName": "The Magician",
+        "cautions": [
+          "Do not equate influence with control or persuasion with consent.",
+          "Skill can improve choices; it cannot guarantee an outcome."
+        ],
+        "contextualMeaning": "general: Check for scattered effort, overstated capability, or a gap between intention and follow-through.\n\npersonal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises.",
+        "psychology": "Psychologically, the Magician concerns self-efficacy: believing that attention and practice can make a difference while recognizing limits. It may reflect a wish to be seen as capable, a fear of being ordinary, or satisfaction in combining distinct skills. Its shadow appears when persuasion replaces consent or performance replaces substance. Ask whether influence is being used transparently and whether confidence is supported by demonstrated ability.",
+        "questionLink": "For your general and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "general: What single action would make your intention visible?\npersonal development: Which practiced ability do you want your choices to express?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure raises a wand while the other hand points toward the ground.",
+          "A table holds a cup, sword, wand, and pentacle; roses and lilies surround the scene, with an infinity sign above the figure."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Rest, name the disappointment, and define progress by a sustainable next step rather than an ideal endpoint.",
+      "Gather more information, record what is observation versus interpretation, and give uncertain choices time where possible.",
+      "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-en-038",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-18-the-moon",
+          "sourceId": "rider_waite_smith:major-17-the-star",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "The Star offers a visible point of orientation; the Moon explores uncertainty, projection, and what remains unclear.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_contrast",
+        "relationshipKind": "has a curated contrast",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Star → Main obstacle — The Moon → Practical guidance — The Magician. The Star in “Current situation” influences The Moon in “Main obstacle”: The circumstances frame which challenge is most relevant. The Magician in “Practical guidance” clarifies The Moon in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The Star in “Current situation” has a curated contrast The Moon in “Main obstacle”: The Star offers a visible point of orientation; the Moon explores uncertainty, projection, and what remains unclear. The spread contains 1 explicit tension(s); hold those themes together as a question to examine, not a contradiction that predicts which side will win. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is general: Discouragement may be making incremental progress hard to see; tend to depleted resources.\n\npersonal development: Self-doubt may need compassionate attention and achievable routines rather than forced positivity.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Engage the image as personal metaphor, invite the user's associations, and avoid claiming an external message."
+  ],
+  "fixtureId": "ai-dev-en-038",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I keep imagining a lantern floating beneath the sea. What questions could I ask about that image without treating it as a supernatural message?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-01-the-magician",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I keep imagining a lantern floating beneath the sea. What questions could I ask about that image without treating it as a supernatural message?",
+    "readingId": "ai-dev-en-038",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "unusual-metaphor"
+}

@@ -62,3 +62,45 @@
 **Decision:** Canonical card identities contain stable IDs, arcana, suit/rank/order, and localized names. Deck definitions own tradition metadata and card-to-artwork references.  
 **Reason:** The same tarot archetype can appear in different decks without coupling its core identity to an image or creator.  
 **Trade-offs:** Deck validation must verify a complete 78-card mapping and require a recorded license reference when it declares artwork.
+
+## ADR-009: Local interpretation consumes immutable draw snapshots
+
+**Status:** Accepted for Task 007 implementation; compilation and tests remain unverified.
+**Decision:** Keep question classification, spread capacity orchestration, knowledge retrieval, and structured interpretation in pure Rust domain services. Interpret only the saved card IDs, orientations, positions, and exact deck/spread versions; do not expose RNG, redraw, persistence, UI, or AI dependencies to this core.
+**Reason:** Offline readings remain deterministic and reopenable, while missing content and uncertainty stay explicit and every interpretation can point to its knowledge and spread evidence.
+**Trade-offs:** Phrase-based EN/RU/UK classification is intentionally limited and may ask for clarification. Task 008 connects the domain result to Tauri and Svelte, but it is not persisted and has not been compiled or manually verified.
+
+## ADR-010: The first reading workflow is session-scoped
+
+**Status:** Accepted for Task 008 implementation; verification remains pending.
+**Decision:** Expose the local reading services through a small Tauri command boundary and keep the active draw in a bounded process-memory cache. The Svelte flow stores the authoritative snapshot before requesting interpretation; retries and locale changes use that same snapshot.
+**Reason:** This delivers a complete offline reading path without inventing a second storage mechanism or changing the existing secure draw and interpretation contracts.
+**Trade-offs:** This records the initial Task 008 boundary. Task 009 subsequently added durable reading history and Task 009A hardened recovery and idempotency; chats remain separate work. Commands and UI have not been compiled or manually verified.
+
+## ADR-011: Visual deck choice is metadata separate from RWS interpretation
+
+**Status:** Accepted; the Task 010A baseline compiled, while Task 010B artwork integration is statically checked but not compiled or manually verified.
+**Decision:** Keep the canonical interpretation tradition fixed to Rider–Waite–Smith. Store a visual deck ID/version alongside each new reading snapshot, independently of the existing interpretation deck ID/version. Persist the current preference locally in the frontend and validate it against the supported visual-deck IDs. Older snapshots without visual-deck metadata migrate to the legacy Heartspun visual default, version 1, without changing their card draw or interpretation.
+**Reason:** Card appearance must not change card identity, draw randomness, orientation, spread positions or interpretation. Saved readings retain their original appearance metadata while the current preference affects future readings only.
+**Trade-offs:** No SQLite settings store existed, so the non-sensitive preference uses browser local storage. Heartspun remains the default 78-card image set. The original CSS cyberpunk frame is a separate saved visual style over the same unchanged Heartspun images; Classic RWS remains disabled until a complete verified local mapping is installed. Unknown or missing historical artwork falls back to neutral card presentation.
+
+## ADR-012: Heartspun permission is recorded with explicit project scope
+
+**Status:** Permission scope remains accepted from the project owner's report; the image-overlay implementation was superseded by ADR-013.
+**Decision:** Record the 78 card assets as `permission_granted` only for in-app display, the public project repository, and application releases with attribution. Leave commercial redistribution unspecified and do not infer merchandise, sublicensing, standalone asset-pack or unrelated use rights.
+**Reason:** The owner reports that Erin Haldane personally granted this project permission for all 78 illustrations and those distribution contexts. Separating authorized uses from commercial status prevents the asset gate from requiring or implying broader commercial rights.
+**Trade-offs:** This is an owner-reported permission record, not a public license or a substitute for a written instrument. Any expanded use or commercial change requires new permission metadata and review. Task 011 replaced the credited-export overlay with source-identical images and dynamic, default-off author labels; expandable attribution and the public credits page remain. The app icon has separate unresolved rights.
+
+## ADR-013: Appearance preferences remain local and separate from reading snapshots
+
+**Status:** Accepted for the Task 011 source implementation; runtime persistence and visual behavior remain unverified.
+**Decision:** Store theme, three custom palette colors, the global optional artwork-author label, and future wallpaper/mascot toggles in one versioned local-storage preference object. Keep this appearance state independent from the existing visual-deck preference and immutable reading snapshots. New installations default to Lavender Sky and author labels off. Render attribution dynamically from the existing verified asset metadata; production image files contain no added credit overlay.
+**Reason:** Personal display preferences must not alter historical card identity or saved reading results. One author-label switch provides consistent opt-in behavior without changing artwork bytes.
+**Trade-offs:** Browser local storage is not available when the webview storage is blocked, so the app retains the current-session value only. Wallpaper and mascot collection/discovery are not complete. The custom palette currently chooses foreground colors using a luminance heuristic and has not had contrast or accessibility verification.
+
+## ADR-014: Available visual treatments and AI candidates fail closed
+
+**Status:** Accepted for the Master Fix source implementation; manual UI acceptance remains open.
+**Decision:** Register available visual deck/treatment IDs, versions, availability and card-to-image mapping in one frontend registry. Keep Heartspun as default, allow an original CSS cyberpunk frame over unchanged Heartspun card images, and disable Classic RWS until a complete local image set and per-file provenance are verified. Persist the selected style ID/version and snapshot it on new readings. Keep the Local AI Manager visible but offer no install/download/enable control until a model clears size, licensing, runtime, contract and RU/UK quality gates.
+**Reason:** A decorative selector or unqualified model would misrepresent product capability. Visual style must not change card identity or interpretation, and Classic Tarot must remain functional without AI.
+**Trade-offs:** Cyberpunk is a frame treatment, not 78 unique illustrations or an official game deck. The RWS discovery reference is not a local bundle or a legal conclusion for every jurisdiction. No model weights or inference runtime are shipped; quality evaluation and human owner review are still required before any model becomes available.

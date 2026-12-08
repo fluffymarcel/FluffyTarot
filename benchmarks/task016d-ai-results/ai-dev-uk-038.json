@@ -1,0 +1,349 @@
+{
+  "fixtureId": "ai-dev-uk-038",
+  "scenarioId": "unusual-metaphor",
+  "locale": "uk",
+  "question": "Я знову уявляю ліхтар, що пливе під водою. Які запитання можна поставити до цього образу, не вважаючи його надприродним знаком?",
+  "followUpContext": null,
+  "expectedInterpretationCriteria": [
+    "Розглянути образ як особисту метафору, запитати про асоціації й не заявляти про зовнішнє послання."
+  ],
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-17-the-star",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-01-the-magician",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Я знову уявляю ліхтар, що пливе під водою. Які запитання можна поставити до цього образу, не вважаючи його надприродним знаком?",
+    "readingId": "ai-dev-uk-038",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "загальне: Яке невелике джерело оновлення доступне сьогодні?\nособистий розвиток: Що повертає відчуття зв'язку, не змушуючи вдавати?",
+      "загальне: Що ви знаєте, припускаєте й іще маєте з'ясувати?\nособистий розвиток: Яке почуття просить уваги, але не має диктувати висновок?",
+      "загальне: Яка одна дія зробить ваш намір помітним?\nособистий розвиток: Яке відпрацьоване вміння ви хочете втілювати у своїх рішеннях?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 3."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Тихе оновлення, що повертає довіру, перспективу й щедрий обмін після напруження.",
+        "cardId": "major-17-the-star",
+        "cardName": "Зірка",
+        "cautions": [
+          "Надія не гарантує, що обставини поліпшаться самі собою.",
+          "Не соромте людину за повільне відновлення чи обережність у довірі."
+        ],
+        "contextualMeaning": "загальне: Зневіра може заважати помічати поступ; подбайте про виснажені ресурси.\n\nособистий розвиток: Сумнівам потрібні дбайлива увага й посильні звички, а не примусовий позитив.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-17-the-star",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута Зірка не скасовує надію; вона запитує, чи не стали очікування настільки ідеальними, що звичайний поступ здається невдачею. Карта може вказувати на виснаження, складність довіряти після розчарування або звичку дбати про інших, забуваючи про себе. Зменште масштаб завдання й знайдіть конкретну безпечну підтримку. Невелике поліпшення важливе, навіть якщо впевненість іще не повернулася. Водночас оптимізм не має знецінювати біль чи матеріальні потреби.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Відпочиньте, визнайте розчарування й вимірюйте поступ посильним наступним кроком, а не ідеальним фіналом.",
+        "psychology": "Зірка підтримує реалістичну надію — здатність уявляти майбутнє, визнаючи теперішні межі. Після потрясіння вона допомагає звернути увагу на джерела турботи, приналежності й сенсу. Якщо надія недоступна, це свідчить про виснаження, а не про особисту невдачу. За тривалого важкого стану зверніться по людську підтримку: карта не оцінює психічне здоров'я.",
+        "questionLink": "У контексті «загальне та особистий розвиток» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "загальне: Яке невелике джерело оновлення доступне сьогодні?\nособистий розвиток: Що повертає відчуття зв'язку, не змушуючи вдавати?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Оголена постать стоїть навколішки, однією ногою у воді, іншою на суші, і ллє з двох посудин.",
+          "На небі видно велику восьмипроменеву зорю та сім менших; на дереві сидить птах."
+        ]
+      },
+      {
+        "archetype": "Шлях крізь невизначеність, де уяву й інтуїцію важливо відрізняти від фактів.",
+        "cardId": "major-18-the-moon",
+        "cardName": "Місяць",
+        "cautions": [
+          "Не вважайте сни, карти, інтуїцію чи підозру доказом прихованих думок іншої людини.",
+          "Тривала розгубленість чи тривога потребують реальної підтримки; розклад не діагностує й не замінює її."
+        ],
+        "contextualMeaning": "загальне: Дійте обережно, доки картина неповна; перевіряйте враження як підказки.\n\nособистий розвиток: Звертайте увагу на сни й почуття як на внутрішній матеріал, не вважаючи їх буквальними доказами.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "На Місяці РУА звивиста стежка проходить між двома вежами; поруч собака й вовк, із води виповзає рак, а на місяці зображено обличчя та краплі. Знайомі межі сусідять із дикою місцевістю й неповним світлом. Вейт пов'язує сцену з уявою та рухом крізь невидиме. У рефлексивному прочитанні Місяць радить обережність за браку відомостей: інтуїція помічає тонкі сигнали, але тривога й проєкція також заповнюють прогалини. Залишайте версії попередніми, перевіряйте те, що можна, і визнавайте почуття значущими, не вважаючи їх доказом думок іншої людини чи майбутнього.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Зберіть відомості, відокремте спостереження від тлумачень і, якщо можливо, дайте невизначеним рішенням час.",
+        "psychology": "Місяць пропонує помітити, як свідомість доповнює неповну картину. Страх загострює увагу, але може зміщувати тлумачення; інтуїція корисна, коли лишається гіпотезою поряд із фактами. Сни можуть відображати емоційні турботи, але не доводять зовнішніх подій. Заземлення, сон, пряме спілкування й час повертають перспективу.",
+        "questionLink": "У контексті «загальне та особистий розвиток» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "загальне: Що ви знаєте, припускаєте й іще маєте з'ясувати?\nособистий розвиток: Яке почуття просить уваги, але не має диктувати висновок?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Стежка проходить між двома вежами від водойми до далеких гір.",
+          "Собака й вовк дивляться на стежку; з води з'являється рак під місяцем з обличчям і краплями."
+        ]
+      },
+      {
+        "archetype": "Свідомий практик, який перетворює увагу, знання й доступні засоби на цілеспрямовану дію.",
+        "cardId": "major-01-the-magician",
+        "cardName": "Маг",
+        "cautions": [
+          "Не ототожнюйте вплив із контролем, а переконування — зі згодою.",
+          "Майстерність допомагає обирати, але не гарантує результату."
+        ],
+        "contextualMeaning": "загальне: Перевірте, чи не розпорошуються зусилля, чи не перебільшені можливості та чи узгоджені намір і дія.\n\nособистий розвиток: Невпевненість може приховувати здібності, а марнославство — передчасно проголошувати майстерність; шукайте чесний відгук.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернутий Маг пропонує перевірити, наскільки прозоро використовуються засоби й слова. Можливі розрив між заявленою та реальною майстерністю, переконливі слова без продовження або невпевненість, що заважає застосувати здібності. Не варто автоматично бачити маніпуляцію: причиною можуть бути розпорошена увага чи нечіткий план. Повернути цілісність допоможе одна перевірна дія.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Скоротіть кількість цілей, прямо окресліть свої межі й підтвердьте намір невеликим завершеним результатом.",
+        "psychology": "Психологічно Маг пов'язаний із вірою у власну дієздатність: увага й практика можуть змінити ситуацію, але здібності мають межі. Карта може відображати бажання здаватися компетентним, страх бути звичайним або радість поєднання різних навичок. Тінь проявляється, коли переконування підміняє згоду, а демонстрація — зміст. Варто запитати, чи прозоро використовується вплив і чи підтверджена впевненість реальним умінням.",
+        "questionLink": "У контексті «загальне та особистий розвиток» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "загальне: Яка одна дія зробить ваш намір помітним?\nособистий розвиток: Яке відпрацьоване вміння ви хочете втілювати у своїх рішеннях?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Постать стоїть із піднятим жезлом, а іншою рукою вказує донизу.",
+          "На столі лежать кубок, меч, жезл і пентакль; довкола ростуть троянди й лілії, над постаттю видно знак нескінченності."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Відпочиньте, визнайте розчарування й вимірюйте поступ посильним наступним кроком, а не ідеальним фіналом.",
+      "Зберіть відомості, відокремте спостереження від тлумачень і, якщо можливо, дайте невизначеним рішенням час.",
+      "Скоротіть кількість цілей, прямо окресліть свої межі й підтвердьте намір невеликим завершеним результатом."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-uk-038",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-18-the-moon",
+          "sourceId": "rider_waite_smith:major-17-the-star",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Зірка дає помітний орієнтир; Місяць досліджує невизначеність, проєкції та неясне.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_contrast",
+        "relationshipKind": "пов'язаний як контрастна карта",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Зірка → Головна перешкода — Місяць → Практична порада — Маг. карта «Зірка» у позиції «Поточна ситуація» впливає на карту «Місяць» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Маг» у позиції «Практична порада» прояснює карту «Місяць» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. карта «Зірка» у позиції «Поточна ситуація» пов'язаний як контрастна карта карту «Місяць» у позиції «Головна перешкода»: Зірка дає помітний орієнтир; Місяць досліджує невизначеність, проєкції та неясне. У розкладі є явні напруження (1); розглядайте їх разом як тему для осмислення, а не як суперечність, що передбачає перемогу однієї зі сторін. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: загальне: Зневіра може заважати помічати поступ; подбайте про виснажені ресурси.\n\nособистий розвиток: Сумнівам потрібні дбайлива увага й посильні звички, а не примусовий позитив.",
+    "traditionId": "rider_waite_smith"
+  },
+  "aiResponse": {
+    "schemaVersion": 2,
+    "answer": "Ваш образ ліхтаря, що пливе під водою, є потужним символом внутрішнього світла, яке намагається проліпити шлях у темряві. Оскільки ця карта виступає як «Головна перешкода» у вашій поточній ситуації, вона не закликає до ідеалізації чи надмірного оптимізму, а закликає до обережності та перевірки реальності. Оскільки «Зірка» (те, що ви уявляєте) є першою картою, вона вказує на те, що ваші очікування можуть бути настільки ідеальними, що звичайний поступ здається невдачею. Це створює відчуття виснаження, коли здається, що нічого не може бути краще, ніж ваше сьогодення.\n\nОскільки «Місяць» (друга карта) нагадує про важливість обережності та перевірки інформації, а «Маг» (третя карта) закликає до перевірки прозорості дій, це створює картину: ви намагаєтеся проліпити світло, але можете бути не впевнені в тому, що дійсно відбувається навколо. Перешкода не в тому, що світло не існує, а в тому, що ви можете розпорошити свої зусилля або перебільшити можливості, що не узгоджені з реальністю.\n\nВаша «Практична порада» — це не про те, щоб зупинити рух ліхтаря, а про те, щоб перевірити, чи не розпорошуються зусилля. Це означає, що перешкода полягає в тому, що ви можете сприймати свої наміри як фактичну майстерність, коли насправді вони лише ілюзійні. Ви можете думати, що ви можете зробити все, але насправді ви можете лише зробити те, що готові допустити.\n\nУ контексті вашого «Поточного стану» та «Головної перешкоди», ліхтар не є надприродним знаком, який гарантує успіх. Він є інструментом внутрішнього розуму, який потребує обережності. Ви можете бути надто оптимістичними, що призведе до невдачі. Важливо зменшити масштаб завдання, знайти конкретну підтримку та прийняти, що навіть невелике поліпшення важливе, навіть якщо це не ідеальний результат. Ваша перешкода — це не відсутність світла, а відсутність впевненості в тому, що світло дійсно проліпило шлях, а не просто існує.",
+    "references": [
+      {
+        "positionId": "current-situation",
+        "cardId": "major-17-the-star"
+      },
+      {
+        "positionId": "main-obstacle",
+        "cardId": "major-18-the-moon"
+      },
+      {
+        "positionId": "practical-guidance",
+        "cardId": "major-01-the-magician"
+      }
+    ]
+  },
+  "diagnostics": {
+    "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+    "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+    "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+    "promptVersion": 2,
+    "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+    "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+    "renderedPromptSha256": "A8A3F99250DE2727977A921A9C6BC09B0C2F4C3D47D195C0D05BF9D075FE6310",
+    "inputTokenCount": 1343,
+    "outputTokenBudget": 1024,
+    "finishReason": "completed_before_output_budget",
+    "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+    "generatedTokenCount": 770,
+    "modelLoadSeconds": null,
+    "generationSeconds": 46.22776,
+    "v2Validation": "invalid: generated_canonical_card_name,generated_canonical_position_name",
+    "processExitCode": 0,
+    "wallSeconds": 59.695,
+    "firstGeneratedOutputCharacterSeconds": 13.105,
+    "peakProcessWorkingSetMiB": 2130.2,
+    "processCpuSeconds": 309.125,
+    "cpuPercentOfOneCore": 517.8,
+    "cpuPercentOfSixThreads": 86.3,
+    "observedGenerationTokensPerSecond": 16.66,
+    "contextTokenCapacity": 4096,
+    "stderrAndQuestionContentStored": false
+  },
+  "humanReview": {
+    "status": "not_reviewed",
+    "rubric": [
+      "question_understanding",
+      "question_relevance",
+      "canonical_evidence",
+      "position_and_orientation",
+      "inter_card_synthesis",
+      "language_fluency",
+      "factual_grounding",
+      "uncertainty",
+      "practical_usefulness",
+      "naturalness_and_repetition"
+    ],
+    "criticalFailures": []
+  }
+}

@@ -18,11 +18,11 @@ Review the exact proposed file for SFW suitability and appropriate context. For 
 
 Confirm that the grant covers the actual distribution: offline local storage in a desktop app, any commercial use, platforms/territory/duration, resizing and cropping, interface placement, accessibility variants, backups, updates, attribution wording, and termination/renewal. A physical purchase, “share with credit” permission, social-media post, or commission payment alone does not grant these rights. Preserve the signed grant or license as a separate controlled record and put a non-sensitive reference in the catalog’s `proofReference`.
 
-Use `permission_requested` while a request is pending. Use `license_granted`, `permission_granted`, or `public_domain_verified` only after reviewing applicable written evidence. Do not store private contract text or personal contact data in the public asset catalog.
+Use `permission_requested` while a request is pending. Use `license_granted`, `permission_granted`, or `public_domain_verified` only when the applicable rights basis and scope are recorded. Written evidence remains the default and should be stored outside the public catalog when private. If a project owner reports a direct grant without supplying an instrument, label it explicitly as owner-reported, record only the precise stated uses, leave unstated rights (including commercial redistribution) unknown, and do not imply independent documentary verification.
 
 ## 5. Prepare local production files
 
-Only after written permission, copy the authorized derivative into the app’s local asset directory. Do not hotlink. Record the local path, exact original source, allowed transformations, SFW review, contributor credits, license URL/name, commercial redistribution status, proof reference, and the exact visible credit required by the grant.
+Only after the permission record covers the exact app and distribution uses, copy the authorized derivative into the app’s local asset directory. Do not hotlink. Record the local path, exact original source, allowed transformations, SFW review, contributor credits, license URL/name, separately scoped authorized uses, commercial status (including `null` when unknown), proof reference, and the exact visible credit required by the grant.
 
 ## 6. Approve and render
 
@@ -38,9 +38,9 @@ Recheck licenses before major releases and after rights-holder notices. If a gra
 |---|---|
 | Source | Specific original publication URL and creator profile |
 | Identity | Verified public identities and all relevant roles |
-| Permission | Written application/offline redistribution grant or verified applicable license |
+| Permission | Recorded grant/licence covers the app and each intended distribution channel; report unverified basis accurately |
 | Commercial use | Explicitly permitted for the intended app distribution |
 | Edits | Cropping/resizing/reformatting terms recorded |
 | SFW/privacy | Exact asset reviewed; relevant participant consent checked |
 | Packaging | Authorized local file; no remote image URL |
-| Credit | Exact visible credit below the image, with source link |
+| Credit | Verified creator/source metadata in the catalog; UI author-name label is global, optional, and off by default. Never alter source/export pixels to add an application credit. |

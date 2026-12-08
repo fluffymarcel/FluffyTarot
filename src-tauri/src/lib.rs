@@ -1,7 +1,45 @@
+pub mod application;
 pub mod domain;
 
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            use tauri::Manager;
+            let database = app.path().app_data_dir()?.join("reading-history.sqlite3");
+            let service = application::reading_flow::ReadingFlowService::load(database)
+                .map_err(std::io::Error::other)?;
+            app.manage(std::sync::Arc::new(service));
+            let local_ai = application::local_ai::LocalAiManager::new(app.path().app_data_dir()?)
+                .map_err(std::io::Error::other)?;
+            app.manage(local_ai);
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            application::reading_flow::analyze_question,
+            application::reading_flow::get_card_catalog,
+            application::reading_flow::get_spread_catalog,
+            application::reading_flow::recommend_spreads,
+            application::reading_flow::create_reading,
+            application::reading_flow::restore_reading_state,
+            application::reading_flow::interpret_snapshot,
+            application::reading_flow::run_experimental_reading_interpretation,
+            application::reading_flow::cancel_experimental_reading_interpretation,
+            application::reading_flow::retry_save_reading,
+            application::reading_flow::list_reading_history,
+            application::reading_flow::list_unknown_reading_reservations,
+            application::reading_flow::rename_reading,
+            application::reading_flow::delete_reading,
+            application::reading_flow::get_history_storage_status,
+            application::local_ai::get_local_ai_status,
+            application::local_ai::download_experimental_model,
+            application::local_ai::cancel_experimental_model_download,
+            application::local_ai::delete_experimental_model,
+            application::local_ai::download_local_ai_runtime,
+            application::local_ai::cancel_local_ai_runtime_download,
+            application::local_ai::delete_local_ai_runtime,
+            application::local_ai::run_local_ai_test,
+        ])
         .run(tauri::generate_context!())
-        .expect("error while running FURRY ARCANA");
+        .expect("error while running FluffyTarrot");
 }

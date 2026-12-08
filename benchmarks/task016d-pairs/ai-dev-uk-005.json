@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "major-04-the-emperor",
+        "contextualMeaning": "стосунки: Надійність і погоджені межі зміцнюють довіру, якщо ніхто не вважає себе беззаперечним керівником.\n\nособистий розвиток: Зміцнюйте довіру до себе, виконуючи обрані зобов'язання й визначаючи межі відповідно до цінностей.",
+        "meaning": "Імператор уособлює структуру, що служить меті. Правила, ролі й межі роблять спільну працю безпечнішою та надійнішою, якщо вони пропорційні й підзвітні. Карта пропонує запитати, хто відповідає за рішення та чи захищає влада людей, чи лише зберігає контроль. Стійкість створюють послідовні дії; вона не тотожна негнучкості й не гарантує незмінності плану.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "minor-cups-six",
+        "contextualMeaning": "стосунки: Для зустрічі потрібні теперішні межі: дитяча близькість не гарантує сумісності тепер.\n\nособистий розвиток: Подбайте про свою внутрішню дитину, не дозволяючи старим ранам визначати все.",
+        "meaning": "Перевернута карта показує минуле, з якого згадують лише втішне, або дитячі звички, що впливають на дорослий вибір. Вона може означати й зустріч після розлуки, але тепер на рівних, без повторення старих ролей. Перевірте, що підтверджує спогад і чи бажаний контакт. Ностальгія — почуття, а не доказ, що зв’язок чи нагоду слід повернути.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "minor-wands-seven",
+        "contextualMeaning": "стосунки: Захистіть межу й спробуйте зрозуміти справжнє занепокоєння іншої людини.\n\nособистий розвиток: Стійте за цінність і перевірте, чи не перебільшує страх опір.",
+        "meaning": "Самотня постать на нерівній висоті піднімає жезл проти шести, спрямованих угору. Висота дає перевагу, але потребує зусиль, щоб утриматися. Після визнання Шістки Сімка запитує, що саме оскаржують і що варто захищати. Це не заклик бачити ворога в кожному: відрізняйте справедливу критику від втручання й бережіть межі без зайвої ескалації. Навіть сильній позиції можуть знадобитися союзники, факти й відпочинок.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Як дбати про рідних і водночас зберігати межу, яка мені справді потрібна?"
+    },
+    "readingId": "ai-dev-uk-005",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "стосунки: Межі погоджені обома чи встановлюються лише однією людиною?\nособистий розвиток: Яка обіцянка собі важлива й водночас посильна?",
+      "стосунки: Що справді змінилося відтоді, як ми були близькі?\nособистий розвиток: Що колись пробуджувало просту цікавість?",
+      "стосунки: Чи можна окреслити межу, не перетворюючи розмову на бій?\nособистий розвиток: Що зміниться, якщо не доведеться всім доводити свою правоту?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 1."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Хранитель структури: влада, за яку відповідають через межі, планування й захист.",
+        "cardId": "major-04-the-emperor",
+        "cardName": "Імператор",
+        "cautions": [
+          "Влада не стає справедливою, компетентною чи захисною автоматично.",
+          "Структура спрямовує дії, але не гарантує контролю над наслідками."
+        ],
+        "contextualMeaning": "стосунки: Надійність і погоджені межі зміцнюють довіру, якщо ніхто не вважає себе беззаперечним керівником.\n\nособистий розвиток: Зміцнюйте довіру до себе, виконуючи обрані зобов'язання й визначаючи межі відповідно до цінностей.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-04-the-emperor",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Імператор уособлює структуру, що служить меті. Правила, ролі й межі роблять спільну працю безпечнішою та надійнішою, якщо вони пропорційні й підзвітні. Карта пропонує запитати, хто відповідає за рішення та чи захищає влада людей, чи лише зберігає контроль. Стійкість створюють послідовні дії; вона не тотожна негнучкості й не гарантує незмінності плану.",
+        "orientation": "upright",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Визначте справедливі очікування, чітко розподіліть відповідальність і перевірте, чи служить структура своїй меті.",
+        "psychology": "Психологічно Імператор пов'язаний зі ставленням до контролю, обов'язку й невизначеності. Структура дає опору й допомагає дотримуватися зобов'язань; її тінь — вважати вразливість слабкістю, а слухняність — повагою. Іноді карта стосується не власної влади, а відсутності системи й бажання надійної підтримки. Запитайте, який лад захищає самостійність, а не підміняє її.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "стосунки: Межі погоджені обома чи встановлюються лише однією людиною?\nособистий розвиток: Яка обіцянка собі важлива й водночас посильна?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Бородатий правитель сидить на кам'яному троні з баранячими головами; під червоним одягом видно обладунок.",
+          "У руках він тримає скіпетр у формі анкха й округлий знак; позаду здіймаються сухі гори."
+        ]
+      },
+      {
+        "archetype": "Берегиня пам’яті: ніжність живить теперішнє, коли минуле бачиться ясно.",
+        "cardId": "minor-cups-six",
+        "cardName": "Шістка Кубків",
+        "cautions": [
+          "Не вважайте дитинство безпечним для всіх і не припускайте, що зв’язок слід відновити: важливі пам’ять і згода."
+        ],
+        "contextualMeaning": "стосунки: Для зустрічі потрібні теперішні межі: дитяча близькість не гарантує сумісності тепер.\n\nособистий розвиток: Подбайте про свою внутрішню дитину, не дозволяючи старим ранам визначати все.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута карта показує минуле, з якого згадують лише втішне, або дитячі звички, що впливають на дорослий вибір. Вона може означати й зустріч після розлуки, але тепер на рівних, без повторення старих ролей. Перевірте, що підтверджує спогад і чи бажаний контакт. Ностальгія — почуття, а не доказ, що зв’язок чи нагоду слід повернути.",
+        "orientation": "reversed",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Збережіть цінне, перегляньте застаріле й поважайте теперішню згоду.",
+        "psychology": "Автобіографічна пам’ять повертає відчуття належності, але вибіркова ностальгія приховує конфлікти й нинішні потреби. Дозволяйте переглядати спогади; відрізняйте ніжність до минулого від доказів безпеки та взаємності тепер.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "стосунки: Що справді змінилося відтоді, як ми були близькі?\nособистий розвиток: Що колись пробуджувало просту цікавість?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Старша дитина дарує молодшій чашу з квітами у дворі; п’ять чаш стоять на оздоблених постаментах, постать віддаляється."
+        ]
+      },
+      {
+        "archetype": "Позиція під тиском: захищайте важливе розважливо, а не вступаючи в бій автоматично.",
+        "cardId": "minor-wands-seven",
+        "cardName": "Сімка Жезлів",
+        "cautions": [
+          "Не кожна незгода є нападом і не кожна суперечка варта ваших сил.",
+          "За погроз чи цькування подбайте про безпеку й підтримку."
+        ],
+        "contextualMeaning": "стосунки: Захистіть межу й спробуйте зрозуміти справжнє занепокоєння іншої людини.\n\nособистий розвиток: Стійте за цінність і перевірте, чи не перебільшує страх опір.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Самотня постать на нерівній висоті піднімає жезл проти шести, спрямованих угору. Висота дає перевагу, але потребує зусиль, щоб утриматися. Після визнання Шістки Сімка запитує, що саме оскаржують і що варто захищати. Це не заклик бачити ворога в кожному: відрізняйте справедливу критику від втручання й бережіть межі без зайвої ескалації. Навіть сильній позиції можуть знадобитися союзники, факти й відпочинок.",
+        "orientation": "upright",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Чітко окресліть межу чи принцип, наведіть факти й попросіть підтримки замість самотньої боротьби.",
+        "psychology": "Сімка досліджує оцінку загрози: тиск мобілізує сміливість, але постійна настороженість звужує увагу й виснажує сили. Визначте, чи виклик зовнішній, очікуваний або відображає внутрішню суперечність. Межа корисна, коли захищає цінність, а не стає постійною обороною.",
+        "questionLink": "У контексті «стосунки та особистий розвиток» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "стосунки: Чи можна окреслити межу, не перетворюючи розмову на бій?\nособистий розвиток: Що зміниться, якщо не доведеться всім доводити свою правоту?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Самотня постать стоїть на нерівній висоті й тримає жезл перед собою.",
+          "Шість інших жезлів спрямовані до неї знизу."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Визначте справедливі очікування, чітко розподіліть відповідальність і перевірте, чи служить структура своїй меті.",
+      "Збережіть цінне, перегляньте застаріле й поважайте теперішню згоду.",
+      "Чітко окресліть межу чи принцип, наведіть факти й попросіть підтримки замість самотньої боротьби."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-uk-005",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Імператор → Головна перешкода — Шістка Кубків → Практична порада — Сімка Жезлів. карта «Імператор» у позиції «Поточна ситуація» впливає на карту «Шістка Кубків» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Сімка Жезлів» у позиції «Практична порада» прояснює карту «Шістка Кубків» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: стосунки: Захистіть межу й спробуйте зрозуміти справжнє занепокоєння іншої людини.\n\nособистий розвиток: Стійте за цінність і перевірте, чи не перебільшує страх опір.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Збалансувати турботу, родинну історію й чіткі межі, не змальовуючи сім’ю ані шкідливою, ані ідеальною."
+  ],
+  "fixtureId": "ai-dev-uk-005",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Як дбати про рідних і водночас зберігати межу, яка мені справді потрібна?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-04-the-emperor",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-six",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-wands-seven",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Як дбати про рідних і водночас зберігати межу, яка мені справді потрібна?",
+    "readingId": "ai-dev-uk-005",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "family-boundaries"
+}

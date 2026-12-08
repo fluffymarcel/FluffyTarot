@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "defaultWallpaperId": null,
+  "wallpapers": [
+    {
+      "id": "in-the-enchanted-forest",
+      "title": {
+        "en": "In the enchanted forest",
+        "ru": "В зачарованном лесу",
+        "uk": "У зачарованому лісі"
+      },
+      "creator": {
+        "name": "Anna.Massini",
+        "role": "photographer",
+        "profileUrl": "https://commons.wikimedia.org/wiki/User:Anna.Massini"
+      },
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:In_the_enchanted_forest.jpg",
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/In_the_enchanted_forest.jpg",
+      "originalPath": "assets/wallpapers/source/in-the-enchanted-forest.jpg",
+      "original": {
+        "sha256": "F5C90211863DF112AA31D06579D0AA72EA19383A1560DBE9D4AA533D97CA8DA1",
+        "bytes": 3317569,
+        "width": 4624,
+        "height": 1942,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "shortName": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": "Anna.Massini"
+      },
+      "creditType": "required",
+      "runtimePath": "assets/wallpapers/exports/in-the-enchanted-forest.jpg",
+      "runtime": {
+        "sha256": "514343A3919A093FBD5463EE441817E793D9FE43B0F421841734ED323ED37C58",
+        "bytes": 790225,
+        "width": 1920,
+        "height": 806,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "waterfall-in-forest",
+      "title": {
+        "en": "Waterfall in forest",
+        "ru": "Водопад в лесу",
+        "uk": "Водоспад у лісі"
+      },
+      "creator": {
+        "name": "Martin Eklund",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Waterfall_in_forest.jpg",
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Waterfall_in_forest.jpg",
+      "originalPath": "assets/wallpapers/source/waterfall-in-forest.jpg",
+      "original": {
+        "sha256": "EBC8D2E3EC65A83031A909E22CEBFDA50FCDAA3085F36A5D90190C2029F2EBFF",
+        "bytes": 2800552,
+        "width": 3801,
+        "height": 2455,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+        "shortName": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/waterfall-in-forest.jpg",
+      "runtime": {
+        "sha256": "78E7DE6BF7BD21E1B57D3DF38C9A6A359747C632443FAF040EA315D63AE27F60",
+        "bytes": 502152,
+        "width": 1920,
+        "height": 1240,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "lavender-field-in-bloom",
+      "title": {
+        "en": "Lavender field in bloom",
+        "ru": "Цветущее лавандовое поле",
+        "uk": "Квітуче лавандове поле"
+      },
+      "creator": {
+        "name": "Robert Brink",
+        "role": "photographer",
+        "profileUrl": "http://www.projectiris.net"
+      },
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Lavender_field_in_bloom.jpg",
+      "originalFileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Lavender_field_in_bloom.jpg",
+      "originalPath": "assets/wallpapers/source/lavender-field-in-bloom.jpg",
+      "original": {
+        "sha256": "15FCF8B5EAF306E273AB38494BFB19B1C18FDD6BFE46D107F9B4BECF3F9819B3",
+        "bytes": 1447859,
+        "width": 3264,
+        "height": 2448,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+        "shortName": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/lavender-field-in-bloom.jpg",
+      "runtime": {
+        "sha256": "48A2A4AFA29685332036C0415F980DBA86B4BFA96D530EE0BF07988BC357402F",
+        "bytes": 511934,
+        "width": 1920,
+        "height": 1440,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "sunset-over-stony-man-mountain",
+      "title": {
+        "en": "Sunset Over Stony Man Mountain",
+        "ru": "Закат над горой Стоуни-Мэн",
+        "uk": "Захід сонця над горою Стоуні-Ман"
+      },
+      "creator": {
+        "name": "NPS",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/1a5fc306-155d-451f-6779-0cc738dff988",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/1a5fc306-155d-451f-6779-0cc738dff988/original.jpg",
+      "originalPath": "assets/wallpapers/source/sunset-over-stony-man-mountain.jpg",
+      "original": {
+        "sha256": "339EEDD80A624417AC256A3C3FC9A85390295C5657E3F74B5E659030686EF197",
+        "bytes": 5903105,
+        "width": 7210,
+        "height": 4677,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/1a5fc306-155d-451f-6779-0cc738dff988",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/sunset-over-stony-man-mountain.jpg",
+      "runtime": {
+        "sha256": "05BE2DF6AC8723AC1552D9B5978BB6B3F1E6390DBAD7C46B6B6E2D7B5876CC4D",
+        "bytes": 250228,
+        "width": 1920,
+        "height": 1245,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "the-mountain-at-dusk",
+      "title": {
+        "en": "The Mountain at Dusk",
+        "ru": "Гора в сумерках",
+        "uk": "Гора у сутінках"
+      },
+      "creator": {
+        "name": "NPS Photo",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/949267d2-c6da-c977-427d-657a5ba1b567",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/949267d2-c6da-c977-427d-657a5ba1b567/original.jpg",
+      "originalPath": "assets/wallpapers/source/the-mountain-at-dusk.jpg",
+      "original": {
+        "sha256": "3880C41EA2126FA1A4DD4C8E9532D47BDEA4D672496FCFA376A5518056C68EBC",
+        "bytes": 3557561,
+        "width": 2560,
+        "height": 1920,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/949267d2-c6da-c977-427d-657a5ba1b567",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/the-mountain-at-dusk.jpg",
+      "runtime": {
+        "sha256": "CEEF95344CFE02EF7CCB71A10F3F91AD9836FFAE9B7A7F79C19EDCD7684893E0",
+        "bytes": 479388,
+        "width": 1920,
+        "height": 1440,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "mountains-at-sunrise",
+      "title": {
+        "en": "Mountains at Sunrise",
+        "ru": "Горы на рассвете",
+        "uk": "Гори на світанку"
+      },
+      "creator": {
+        "name": "Scott Teodorski",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/23e49552-1dd8-b71c-07a3-1cf311083964",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/23e49552-1dd8-b71c-07a3-1cf311083964/original.jpg",
+      "originalPath": "assets/wallpapers/source/mountains-at-sunrise.jpg",
+      "original": {
+        "sha256": "533897445AA423520EA66E1D257A759B4BBAEE300BF2E8516A365BCFCA4F715F",
+        "bytes": 6121084,
+        "width": 3456,
+        "height": 2304,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/23e49552-1dd8-b71c-07a3-1cf311083964",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/mountains-at-sunrise.jpg",
+      "runtime": {
+        "sha256": "4BCA251EA57EEDD701AC56FA5A0D00489754984F3582DEB4AC12389A8DC1B9A8",
+        "bytes": 303285,
+        "width": 1920,
+        "height": 1280,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "chisos-mountains-sunset",
+      "title": {
+        "en": "Chisos Mountains Sunset",
+        "ru": "Закат над горами Чисос",
+        "uk": "Захід сонця над горами Чисос"
+      },
+      "creator": {
+        "name": "NPS Photo",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/57fabf55-96f2-4dae-bc34-3e2014bb5186",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/57fabf55-96f2-4dae-bc34-3e2014bb5186/original.jpg",
+      "originalPath": "assets/wallpapers/source/chisos-mountains-sunset.jpg",
+      "original": {
+        "sha256": "4CE58AE79B260E46851B85F79447884B742564280470F5812D27B45571230197",
+        "bytes": 473559,
+        "width": 2048,
+        "height": 1536,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/57fabf55-96f2-4dae-bc34-3e2014bb5186",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/chisos-mountains-sunset.jpg",
+      "runtime": {
+        "sha256": "43282B4D478B4CD20CF11C67DCCA9666E88A26A773FD2E0D873DB6249DC91978",
+        "bytes": 306449,
+        "width": 1920,
+        "height": 1440,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "lands-run-falls",
+      "title": {
+        "en": "Lands Run Falls",
+        "ru": "Водопад Лэндс-Ран",
+        "uk": "Водоспад Лендс-Ран"
+      },
+      "creator": {
+        "name": "NPS",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/1b4731da-155d-451f-67a6-e6e087426aa9",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/1b4731da-155d-451f-67a6-e6e087426aa9/original.jpg",
+      "originalPath": "assets/wallpapers/source/lands-run-falls.jpg",
+      "original": {
+        "sha256": "E61149FACD945E5D3AAECF528633EA2DCD016164798343EDC603B09709B0C022",
+        "bytes": 9231669,
+        "width": 3413,
+        "height": 5120,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/1b4731da-155d-451f-67a6-e6e087426aa9",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/lands-run-falls.jpg",
+      "runtime": {
+        "sha256": "B071366EFCBE42BEDA3A24390867C2FDD1D05A78A094F071607E3B6380901942",
+        "bytes": 590299,
+        "width": 1280,
+        "height": 1920,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "long-meadow",
+      "title": {
+        "en": "Long Meadow",
+        "ru": "Длинный луг",
+        "uk": "Довгий луг"
+      },
+      "creator": {
+        "name": "Ralph H Anderson",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/187190863c8843ae85d2a7a7f339baa7",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/187190863c8843ae85d2a7a7f339baa7/original.jpg",
+      "originalPath": "assets/wallpapers/source/long-meadow.jpg",
+      "original": {
+        "sha256": "D88F2DC2C59F5CAFF1BFA8A74E8E8DC4F691AC7EAA6867F66E951FA2D008BA1F",
+        "bytes": 3044676,
+        "width": 4106,
+        "height": 2752,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/187190863c8843ae85d2a7a7f339baa7",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/long-meadow.jpg",
+      "runtime": {
+        "sha256": "1FCE73C14A8033676727785AEA38FAE7D471C767FB07B6666BBBF664C5342754",
+        "bytes": 547480,
+        "width": 1920,
+        "height": 1287,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    },
+    {
+      "id": "denali-sunrise",
+      "title": {
+        "en": "Denali National Park & Preserve",
+        "ru": "Национальный парк и заповедник Денали",
+        "uk": "Національний парк і заповідник Деналі"
+      },
+      "creator": {
+        "name": "NPS / Victoria Stauffenberg",
+        "role": "photographer",
+        "profileUrl": null
+      },
+      "sourcePageUrl": "https://npgallery.nps.gov/AssetDetail/9d9826a2-dace-44fb-af69-e2b4c0cbaee1",
+      "originalFileUrl": "https://npgallery.nps.gov/GetAsset/9d9826a2-dace-44fb-af69-e2b4c0cbaee1/original.jpg",
+      "originalPath": "assets/wallpapers/source/denali-sunrise.jpg",
+      "original": {
+        "sha256": "89C85E9773EB5F9FFF22D9B9E32F13D03FDC1BE03E4595E7823DAEC6E6427107",
+        "bytes": 2269758,
+        "width": 3717,
+        "height": 2709,
+        "format": "jpeg"
+      },
+      "license": {
+        "name": "Public Domain (NPS catalog marks this asset Public domain with full granting rights)",
+        "shortName": "Public Domain",
+        "url": "https://npgallery.nps.gov/AssetDetail/9d9826a2-dace-44fb-af69-e2b4c0cbaee1",
+        "attributionRequired": false,
+        "derivativesAllowed": true,
+        "shareAlike": false,
+        "requiredCredit": null
+      },
+      "creditType": "courtesy",
+      "runtimePath": "assets/wallpapers/exports/denali-sunrise.jpg",
+      "runtime": {
+        "sha256": "142A43B3B7249B10D37BEF9192D012F3BC8B21EFAF2BDFCA2311FEA34E56BF5E",
+        "bytes": 773155,
+        "width": 1920,
+        "height": 1399,
+        "format": "jpeg",
+        "modified": true,
+        "modificationNotice": "Resized proportionally to a 1920-pixel maximum edge and recompressed as JPEG quality 86. No crop or compositional edit."
+      },
+      "sfwReviewed": true,
+      "productionApproved": true
+    }
+  ]
+}

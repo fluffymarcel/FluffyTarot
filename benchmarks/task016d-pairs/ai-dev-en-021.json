@@ -1,0 +1,329 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "decisions",
+      "goalsCompetition"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-07-the-chariot",
+        "contextualMeaning": "decisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.\n\ngoals and competition: Competitive progress favors disciplined practice, strategic adaptation, and composure under pressure.",
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "decisions: Do not call avoidance patience; identify a decision date or the condition you are awaiting.\n\ngoals and competition: Stalled progress may come from an outdated tactic or endless preparation; test a revised method.",
+        "meaning": "Reversed, the Hanged Man asks whether a pause has served its purpose. Someone may be waiting for permission, sacrificing more than they freely chose, or avoiding a decision by calling it patience. In other cases, an external delay is real and cannot be rushed. Separate what is imposed from what is maintained by habit, then identify a small action or a clear review date. Do not romanticize needless suffering.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-pentacles-knight",
+        "contextualMeaning": "decisions: Choose a sustainable plan with clear duties, realistic timing and room for steady execution. Confirm practical details before committing.\n\ngoals and competition: A repeatable practice schedule, preparation and review can support competitive growth. Protect recovery and track controllable actions, not rank alone.",
+        "meaning": "A mounted knight sits on a still, heavy horse in a cultivated landscape, holding a pentacle and looking toward it. Unlike the moving horses of other Knights, this one pauses. The planted fields suggest practical labour and care for what must grow. In RWS tradition the card values steadiness, reliability and duty: it can be the person who keeps a promise through routine rather than drama. Yet stillness can become rigidity. Ask whether the pace is appropriate, whether a method needs updating and whether responsibility is shared fairly.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I am unsure whether to act now or wait for more information. How can I tell whether waiting is useful?"
+    },
+    "readingId": "ai-dev-en-021",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "decisions: What can you influence, and what requires a different route?\ngoals and competition: Which repeatable behavior matters when competition becomes stressful?",
+      "decisions: What information would justify more waiting, and when will you reassess?\ngoals and competition: What could you stop doing to make room for a better strategy?",
+      "decisions: What part requires patience, and what part requires movement now?\ngoals and competition: What controllable habit will I sustain, and what result will tell me to adjust it?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The directed traveler: coordinating opposing forces through choice, discipline, and sustained attention.",
+        "cardId": "major-07-the-chariot",
+        "cardName": "The Chariot",
+        "cautions": [
+          "The card does not guarantee victory, rank, travel, or control over others.",
+          "Persistence is useful only while its cost and direction remain worth choosing."
+        ],
+        "contextualMeaning": "decisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.\n\ngoals and competition: Competitive progress favors disciplined practice, strategic adaptation, and composure under pressure.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:major-07-the-chariot",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Chariot is purposeful movement under pressure. Its driver does not erase opposing forces; the task is to keep attention, values, and action aligned as circumstances pull in different directions. Discipline and strategy help, but relentless force does not. Progress may require choosing what not to pursue, coordinating support, and adjusting the route without surrendering the larger aim.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Set a measurable destination, manage attention, and adapt tactics as conditions change.",
+        "psychology": "The Chariot concerns agency amid competing demands. It can reflect confidence in directing attention or fear that any pause means losing control. Its shadow is suppressing internal conflict and calling the strain discipline. Notice what motivates the drive, whether its pace is sustainable, and whether asking for help would improve coordination rather than diminish ownership.",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "decisions: What can you influence, and what requires a different route?\ngoals and competition: Which repeatable behavior matters when competition becomes stressful?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "An armored driver stands in a square-sided chariot beneath a star-patterned canopy.",
+          "A black sphinx and a white sphinx sit before it; a city and river appear behind."
+        ]
+      },
+      {
+        "archetype": "The willing pause: accepting a temporary suspension in order to see a situation from another angle.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "The Hanged Man",
+        "cautions": [
+          "Do not romanticize suffering or treat imposed sacrifice as proof of devotion.",
+          "A pause is useful only when its limits and purpose remain visible."
+        ],
+        "contextualMeaning": "decisions: Do not call avoidance patience; identify a decision date or the condition you are awaiting.\n\ngoals and competition: Stalled progress may come from an outdated tactic or endless preparation; test a revised method.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Hanged Man asks whether a pause has served its purpose. Someone may be waiting for permission, sacrificing more than they freely chose, or avoiding a decision by calling it patience. In other cases, an external delay is real and cannot be rushed. Separate what is imposed from what is maintained by habit, then identify a small action or a clear review date. Do not romanticize needless suffering.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Name the source of delay, renegotiate an unfair cost, and decide when you will act or reassess.",
+        "psychology": "The Hanged Man can help loosen a rigid story by making room for another perspective. Its psychological risk is confusing helplessness with chosen surrender or using sacrifice to earn approval. A pause can also be a response to limits rather than a personal failure. Ask what is being released, whether the cost is freely accepted, and what new understanding would make movement possible again.",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "decisions: What information would justify more waiting, and when will you reassess?\ngoals and competition: What could you stop doing to make room for a better strategy?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure hangs by one foot from a living wooden crossbar; the other leg bends behind the supporting leg.",
+          "The figure's hands are held behind the back, and a halo-like glow surrounds the head."
+        ]
+      },
+      {
+        "archetype": "The dependable steward: progress through patience, duty and care for practical details.",
+        "cardId": "minor-pentacles-knight",
+        "cardName": "Knight of Pentacles",
+        "cautions": [
+          "Do not equate busyness with virtue or imply a guaranteed professional outcome.",
+          "Consider burnout and unequal burdens when interpreting duty."
+        ],
+        "contextualMeaning": "decisions: Choose a sustainable plan with clear duties, realistic timing and room for steady execution. Confirm practical details before committing.\n\ngoals and competition: A repeatable practice schedule, preparation and review can support competitive growth. Protect recovery and track controllable actions, not rank alone.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A mounted knight sits on a still, heavy horse in a cultivated landscape, holding a pentacle and looking toward it. Unlike the moving horses of other Knights, this one pauses. The planted fields suggest practical labour and care for what must grow. In RWS tradition the card values steadiness, reliability and duty: it can be the person who keeps a promise through routine rather than drama. Yet stillness can become rigidity. Ask whether the pace is appropriate, whether a method needs updating and whether responsibility is shared fairly.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Following through steadily while remaining open to better methods and necessary rest.",
+        "psychology": "The Knight reflects conscientiousness and the security of predictable effort. Those qualities can support trust, but a person may become fused with duty and feel guilty when resting or adapting. A psychologically sensitive reading asks whether consistency is chosen and sustainable, rather than assuming slowness is laziness or diligence is always healthy.",
+        "questionLink": "For your decisions and goals and competition question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "decisions: What part requires patience, and what part requires movement now?\ngoals and competition: What controllable habit will I sustain, and what result will tell me to adjust it?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A knight sits on a stationary horse.",
+          "He holds a pentacle and looks toward it.",
+          "Cultivated fields and a subdued landscape surround the pair."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Set a measurable destination, manage attention, and adapt tactics as conditions change.",
+      "Name the source of delay, renegotiate an unfair cost, and decide when you will act or reassess.",
+      "Following through steadily while remaining open to better methods and necessary rest."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "decisions",
+    "readingId": "ai-dev-en-021",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Chariot → Main obstacle — The Hanged Man → Practical guidance — Knight of Pentacles. The Chariot in “Current situation” influences The Hanged Man in “Main obstacle”: The circumstances frame which challenge is most relevant. Knight of Pentacles in “Practical guidance” clarifies The Hanged Man in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is decisions: Choose a route aligning effort with a meaningful aim and permitting tactical adjustments.\n\ngoals and competition: Competitive progress favors disciplined practice, strategic adaptation, and composure under pressure.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Give criteria for meaningful delay versus avoidance and a check-in point, not a prophecy about timing."
+  ],
+  "fixtureId": "ai-dev-en-021",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I am unsure whether to act now or wait for more information. How can I tell whether waiting is useful?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-07-the-chariot",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-pentacles-knight",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I am unsure whether to act now or wait for more information. How can I tell whether waiting is useful?",
+    "readingId": "ai-dev-en-021",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "decision-timing"
+}

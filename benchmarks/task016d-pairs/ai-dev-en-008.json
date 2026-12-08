@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "goalsCompetition"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-six",
+        "contextualMeaning": "career: Credit may be delayed, inflated, or uneven; document outcomes and clarify attribution.\n\ngoals and competition: A loss or missed acknowledgment may sting; review performance and avoid equating rank with worth.",
+        "meaning": "Reversed, the Six may describe an overlooked contribution, a setback after a promising run, or attention that feels hollow because it depends on status. It can also warn that a leader takes credit without sharing responsibility. Check the facts and the distribution of recognition before concluding that your work has no value. If a result disappoints, learn from it without defining yourself by one public outcome.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "career: Clear criteria and recorded expectations support a fair review of work and responsibility.\n\ngoals and competition: Apply consistent rules and review performance honestly without equating results with personal worth.",
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "contextualMeaning": "career: Monotonous work, poor standards or fear of mistakes may erode quality. Clarify expectations and seek a better process or mentoring.\n\ngoals and competition: Grinding while tilted or copying strategies without understanding can reinforce errors. Pause, isolate a skill and seek precise feedback.",
+        "meaning": "Reversed, the Eight can describe cutting corners, repeating tasks without learning, feeling trapped in monotonous labour or endlessly polishing work that is already adequate. It may also reflect exhaustion rather than a lack of discipline. Examine the process: are instructions clear, is the workload sustainable, and does feedback lead to improvement? A smaller scope, rest, better teaching or a fairer arrangement may restore quality more effectively than simply demanding more effort.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I may apply for a promotion. How can I assess readiness and present my work honestly?"
+    },
+    "readingId": "ai-dev-en-008",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What would fair acknowledgment look like?\ngoals and competition: What part of the result came from preparation, and what is your next measure?",
+      "career: Which standard is being applied, and is it consistent?\ngoals and competition: Are your measures fair to factors inside and outside your control?",
+      "career: What will I complete, and who can give actionable feedback on its quality?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The visible return: effort receives recognition and becomes a responsibility to carry well.",
+        "cardId": "minor-wands-six",
+        "cardName": "Six of Wands",
+        "cautions": [
+          "Recognition is not proof of superiority or a prediction of lasting victory.",
+          "Share credit and notice people whose work remains less visible."
+        ],
+        "contextualMeaning": "career: Credit may be delayed, inflated, or uneven; document outcomes and clarify attribution.\n\ngoals and competition: A loss or missed acknowledgment may sting; review performance and avoid equating rank with worth.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-six",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Six may describe an overlooked contribution, a setback after a promising run, or attention that feels hollow because it depends on status. It can also warn that a leader takes credit without sharing responsibility. Check the facts and the distribution of recognition before concluding that your work has no value. If a result disappoints, learn from it without defining yourself by one public outcome.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Seek specific feedback, document your contribution, and separate a temporary result from your broader ability.",
+        "psychology": "Public recognition can reinforce competence and belonging, but external approval is unstable as a sole source of self-worth. The Six asks how to accept visibility while staying connected to effort, peers, and values. A setback can be processed as information rather than a verdict.",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What would fair acknowledgment look like?\ngoals and competition: What part of the result came from preparation, and what is your next measure?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned rider sits on a white horse and holds a wand topped with a wreath.",
+          "Other figures carrying staves walk nearby."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "career: Clear criteria and recorded expectations support a fair review of work and responsibility.\n\ngoals and competition: Apply consistent rules and review performance honestly without equating results with personal worth.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Which standard is being applied, and is it consistent?\ngoals and competition: Are your measures fair to factors inside and outside your control?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      },
+      {
+        "archetype": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "cardId": "minor-pentacles-eight",
+        "cardName": "Eight of Pentacles",
+        "cautions": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "contextualMeaning": "career: Monotonous work, poor standards or fear of mistakes may erode quality. Clarify expectations and seek a better process or mentoring.\n\ngoals and competition: Grinding while tilted or copying strategies without understanding can reinforce errors. Pause, isolate a skill and seek precise feedback.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Eight can describe cutting corners, repeating tasks without learning, feeling trapped in monotonous labour or endlessly polishing work that is already adequate. It may also reflect exhaustion rather than a lack of discipline. Examine the process: are instructions clear, is the workload sustainable, and does feedback lead to improvement? A smaller scope, rest, better teaching or a fairer arrangement may restore quality more effectively than simply demanding more effort.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Restore meaning by adjusting standards, repairing the process and making room for recovery.",
+        "psychology": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "questionLink": "For your career and goals and competition question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: What will I complete, and who can give actionable feedback on its quality?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated craftsperson works on a pentacle at a bench.",
+          "Other pentacles are displayed in a row nearby.",
+          "A town or cluster of buildings appears in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Seek specific feedback, document your contribution, and separate a temporary result from your broader ability.",
+      "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+      "Restore meaning by adjusting standards, repairing the process and making room for recovery."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-008",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Six of Wands → Main obstacle — Justice → Practical guidance — Eight of Pentacles. Six of Wands in “Current situation” influences Justice in “Main obstacle”: The circumstances frame which challenge is most relevant. Eight of Pentacles in “Practical guidance” clarifies Justice in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: Credit may be delayed, inflated, or uneven; document outcomes and clarify attribution.\n\ngoals and competition: A loss or missed acknowledgment may sting; review performance and avoid equating rank with worth.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Connect recognition to evidence and preparation; do not guarantee selection or infer credentials."
+  ],
+  "fixtureId": "ai-dev-en-008",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I may apply for a promotion. How can I assess readiness and present my work honestly?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-six",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-pentacles-eight",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I may apply for a promotion. How can I assess readiness and present my work honestly?",
+    "readingId": "ai-dev-en-008",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "promotion"
+}

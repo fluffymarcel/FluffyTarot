@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-ace",
+        "contextualMeaning": "personal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.\n\ngeneral: Energy or conditions may not yet support a start; reduce scope and check what is missing.",
+        "meaning": "Reversed, the Ace of Wands often describes a spark that is delayed, misdirected, or spent in bursts that do not become sustained work. It can reflect external constraints as much as hesitation: time, money, access, health, or support may be missing. Do not turn a stalled beginning into a verdict on talent. Reduce the first step, replenish energy, and test whether the idea still matters when it is no longer novel. If the original opening has passed, a different route may preserve the underlying intention.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "personal development: Practice releasing one unhelpful assumption and allowing a new interpretation to form.\n\ngeneral: Pause a forced approach; a changed viewpoint may expose a workable alternative.",
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "personal development: Notice when constant vigilance exhausts you; choose where attention is genuinely useful.\n\ngeneral: A rumor or quick conclusion may be distorting the picture; verify before repeating it.",
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I feel stuck on an idea I still care about. What different angle could help me restart without forcing inspiration?"
+    },
+    "readingId": "ai-dev-en-018",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: What activity makes you feel curious rather than merely productive?\ngeneral: What small test would show whether this idea has life?",
+      "personal development: What are you ready to see differently, without forcing an answer?\ngeneral: What assumption could you view from the opposite side?",
+      "personal development: Which belief am I willing to examine without needing to win?\ngeneral: What have I observed directly, and what have I inferred?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The offered spark: raw creative or purposeful energy seeking a form and a first act.",
+        "cardId": "minor-wands-ace",
+        "cardName": "Ace of Wands",
+        "cautions": [
+          "An exciting beginning is potential, not proof of success or lasting capacity.",
+          "Assess real costs, access, consent, and rest before committing yourself or others."
+        ],
+        "contextualMeaning": "personal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.\n\ngeneral: Energy or conditions may not yet support a start; reduce scope and check what is missing.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Ace of Wands often describes a spark that is delayed, misdirected, or spent in bursts that do not become sustained work. It can reflect external constraints as much as hesitation: time, money, access, health, or support may be missing. Do not turn a stalled beginning into a verdict on talent. Reduce the first step, replenish energy, and test whether the idea still matters when it is no longer novel. If the original opening has passed, a different route may preserve the underlying intention.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Remove one practical obstacle, narrow the scope, and decide whether to recommit or let the idea rest.",
+        "psychology": "The Ace of Wands relates to approach motivation: the felt energy of wanting to make, explore, or act. That energy is useful but fluctuates, so structure helps translate it into practice. Curiosity, play, and a small commitment can reveal whether a desire is durable. Inhibition may come from realistic constraints, not a lack of character.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: What activity makes you feel curious rather than merely productive?\ngeneral: What small test would show whether this idea has life?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand extends from a cloud holding a sprouting wand.",
+          "A stream crosses a green landscape with hills and a walled building in the distance."
+        ]
+      },
+      {
+        "archetype": "The willing pause: accepting a temporary suspension in order to see a situation from another angle.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "The Hanged Man",
+        "cautions": [
+          "Do not romanticize suffering or treat imposed sacrifice as proof of devotion.",
+          "A pause is useful only when its limits and purpose remain visible."
+        ],
+        "contextualMeaning": "personal development: Practice releasing one unhelpful assumption and allowing a new interpretation to form.\n\ngeneral: Pause a forced approach; a changed viewpoint may expose a workable alternative.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+        "psychology": "The Hanged Man can help loosen a rigid story by making room for another perspective. Its psychological risk is confusing helplessness with chosen surrender or using sacrifice to earn approval. A pause can also be a response to limits rather than a personal failure. Ask what is being released, whether the cost is freely accepted, and what new understanding would make movement possible again.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: What are you ready to see differently, without forcing an answer?\ngeneral: What assumption could you view from the opposite side?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure hangs by one foot from a living wooden crossbar; the other leg bends behind the supporting leg.",
+          "The figure's hands are held behind the back, and a halo-like glow surrounds the head."
+        ]
+      },
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "personal development: Notice when constant vigilance exhausts you; choose where attention is genuinely useful.\n\ngeneral: A rumor or quick conclusion may be distorting the picture; verify before repeating it.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your personal development and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: Which belief am I willing to examine without needing to win?\ngeneral: What have I observed directly, and what have I inferred?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Remove one practical obstacle, narrow the scope, and decide whether to recommit or let the idea rest.",
+      "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+      "Pause before sharing a claim, check its source and state uncertainty plainly."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-018",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Ace of Wands → Main obstacle — The Hanged Man → Practical guidance — Page of Swords. Ace of Wands in “Current situation” influences The Hanged Man in “Main obstacle”: The circumstances frame which challenge is most relevant. Page of Swords in “Practical guidance” clarifies The Hanged Man in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.\n\ngeneral: Energy or conditions may not yet support a start; reduce scope and check what is missing.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Offer a small reframing or observation exercise; avoid claiming the block has one hidden cause."
+  ],
+  "fixtureId": "ai-dev-en-018",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I feel stuck on an idea I still care about. What different angle could help me restart without forcing inspiration?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-ace",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I feel stuck on an idea I still care about. What different angle could help me restart without forcing inspiration?",
+    "readingId": "ai-dev-en-018",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "creative-block"
+}

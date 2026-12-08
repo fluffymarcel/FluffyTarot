@@ -1,0 +1,319 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-page",
+        "contextualMeaning": "relationships: A tender message, apology or new crush can be approached openly without assuming commitment.\n\ndecisions: Stay open to an unexpected invitation, but make a small inquiry before a large commitment.",
+        "meaning": "A youthful figure in patterned clothing stands by water, holding a cup from which a fish unexpectedly emerges. Their attentive gaze meets the improbable visitor rather than rejecting it. The Page can signify an intuitive hunch, playful art-making, a first apology or an emotionally open message. The fish is surprising, not proof of prophecy: stay receptive while testing what the feeling asks of you. Beginners’ enthusiasm benefits from practice, boundaries and room to learn.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "relationships: A direct conversation may correct assumptions, provided both people can speak safely.\n\ndecisions: New clarity can support a choice, but check whether it is evidence or simply relief at having an answer.",
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "relationships: A frank, respectful conversation can clarify boundaries or intentions.\n\ndecisions: Define criteria, compare evidence and choose with a clear account of tradeoffs.",
+        "meaning": "A hand emerges from a cloud gripping an upright sword crowned with a wreath; a crown and hanging leaves sit at its tip, while mountains rise below. The image joins intellectual force with the responsibility of holding it. The Ace may mark a new idea, direct evidence, a candid exchange or the first clean definition of a problem. Clarity can be liberating, but a sharp truth may also hurt: distinguish precision from cruelty, test the source and let understanding guide action rather than treating confidence as proof.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I received an invitation but cannot tell whether I genuinely want to go. What could help me answer honestly?"
+    },
+    "readingId": "ai-dev-en-045",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: Can I express interest while leaving room for the other person’s choice?\ndecisions: What do I know, and what am I only imagining?",
+      "relationships: What question would clarify the situation without accusing?\ndecisions: What is the cost of waiting for one more reliable piece of information?",
+      "relationships: What truth can I say without turning it into a weapon?\ndecisions: Which fact would change my decision?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The curious messenger: an unexpected feeling or image invites attention, play and gentle exploration.",
+        "cardId": "minor-cups-page",
+        "cardName": "Page of Cups",
+        "cautions": [
+          "An intuition or dream is meaningful as experience, not proof of an external fact; respect boundaries and consent."
+        ],
+        "contextualMeaning": "relationships: A tender message, apology or new crush can be approached openly without assuming commitment.\n\ndecisions: Stay open to an unexpected invitation, but make a small inquiry before a large commitment.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A youthful figure in patterned clothing stands by water, holding a cup from which a fish unexpectedly emerges. Their attentive gaze meets the improbable visitor rather than rejecting it. The Page can signify an intuitive hunch, playful art-making, a first apology or an emotionally open message. The fish is surprising, not proof of prophecy: stay receptive while testing what the feeling asks of you. Beginners’ enthusiasm benefits from practice, boundaries and room to learn.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Respond to the feeling with a small honest experiment; welcome wonder while keeping commitments proportionate.",
+        "psychology": "New feelings and creative impulses are vulnerable to ridicule, so curiosity needs psychological safety. At the same time, emotional sincerity does not excuse boundary violations or promises made without follow-through. Encourage expression and development rather than labeling sensitivity immature.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: Can I express interest while leaving room for the other person’s choice?\ndecisions: What do I know, and what am I only imagining?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful person in patterned clothes stands beside water, holding a cup with a fish emerging from it."
+        ]
+      },
+      {
+        "archetype": "The passage through ambiguity, where imagination and instinct must be distinguished from evidence.",
+        "cardId": "major-18-the-moon",
+        "cardName": "The Moon",
+        "cautions": [
+          "Do not treat dreams, tarot, intuition, or suspicion as proof of another person's hidden thoughts.",
+          "Persistent confusion or distress deserves grounded support; a reading cannot diagnose or replace it."
+        ],
+        "contextualMeaning": "relationships: A direct conversation may correct assumptions, provided both people can speak safely.\n\ndecisions: New clarity can support a choice, but check whether it is evidence or simply relief at having an answer.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Moon can describe the first facts emerging from a confusing situation, or the effort to name fears that have been steering behavior. It can also warn that certainty is being forced too early: suspicion, rumor, or a vivid dream is not confirmation. Compare accounts, ask direct questions when safe, and correct assumptions without humiliating yourself for having them. If disorientation or distress persists, seek grounded human support rather than intensifying divination.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+        "psychology": "The Moon is a prompt to notice how the mind completes an incomplete picture. Fear can sharpen attention but also bias interpretation; intuition is most useful when held as a hypothesis alongside evidence. Dream imagery may reveal emotional concerns without proving external events. Grounding, sleep, direct communication, and time can restore perspective.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: What question would clarify the situation without accusing?\ndecisions: What is the cost of waiting for one more reliable piece of information?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A path runs between two towers from a pool toward distant mountains.",
+          "A dog and wolf face the path; a crayfish emerges from the water beneath a moon with a face and drops."
+        ]
+      },
+      {
+        "archetype": "The clear blade: a fresh insight separates what is known from what has been assumed.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Ace of Swords",
+        "cautions": [
+          "A reading cannot verify facts or guarantee rank, legal outcomes or another person’s intentions; check reliable sources."
+        ],
+        "contextualMeaning": "relationships: A frank, respectful conversation can clarify boundaries or intentions.\n\ndecisions: Define criteria, compare evidence and choose with a clear account of tradeoffs.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A hand emerges from a cloud gripping an upright sword crowned with a wreath; a crown and hanging leaves sit at its tip, while mountains rise below. The image joins intellectual force with the responsibility of holding it. The Ace may mark a new idea, direct evidence, a candid exchange or the first clean definition of a problem. Clarity can be liberating, but a sharp truth may also hurt: distinguish precision from cruelty, test the source and let understanding guide action rather than treating confidence as proof.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "State the question precisely, check evidence and communicate the insight with fairness.",
+        "psychology": "Cognitive clarity comes from separating observation, interpretation and desire. A strong insight can reduce indecision, yet confirmation bias and contempt can masquerade as lucidity. Invite counterevidence and use direct language that remains humane.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What truth can I say without turning it into a weapon?\ndecisions: Which fact would change my decision?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand emerging from a cloud holds an upright sword; a crown with hanging foliage rests at its point above a mountainous landscape."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Respond to the feeling with a small honest experiment; welcome wonder while keeping commitments proportionate.",
+      "Name the fear, verify the signal, and let confidence grow in proportion to evidence.",
+      "State the question precisely, check evidence and communicate the insight with fairness."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-045",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Page of Cups → Main obstacle — The Moon → Practical guidance — Ace of Swords. Page of Cups in “Current situation” influences The Moon in “Main obstacle”: The circumstances frame which challenge is most relevant. Ace of Swords in “Practical guidance” clarifies The Moon in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: A frank, respectful conversation can clarify boundaries or intentions.\n\ndecisions: Define criteria, compare evidence and choose with a clear account of tradeoffs.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Explore curiosity, uncertainty, and limits; do not infer the inviter's motives or pressure a yes/no."
+  ],
+  "fixtureId": "ai-dev-en-045",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I received an invitation but cannot tell whether I genuinely want to go. What could help me answer honestly?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-page",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I received an invitation but cannot tell whether I genuinely want to go. What could help me answer honestly?",
+    "readingId": "ai-dev-en-045",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "uncertain-social-invite"
+}

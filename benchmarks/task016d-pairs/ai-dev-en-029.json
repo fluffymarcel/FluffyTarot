@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-queen",
+        "contextualMeaning": "relationships: Empathic listening can deepen intimacy when both people’s feelings receive space.\n\npersonal development: Develop emotional literacy by noticing subtle feelings before choosing how to express them.",
+        "meaning": "The Queen sits on a carved throne at the water’s edge, studying an ornate, lidded cup unlike the open vessels of the suit. Sea forms decorate the throne; pebbles and water meet her feet. Her attention is inward and careful: emotion here is complex enough to contemplate, not merely pour out. The card favors empathy, artistic imagination and quiet receptivity. Intuition can guide questions, but it does not grant certainty about another person; compassion includes listening without taking responsibility for every feeling around you.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "contextualMeaning": "relationships: Resentment or exhaustion calls for renegotiation, not another silent sacrifice.\n\npersonal development: Releasing an old burden can feel unfamiliar; begin with one safe boundary.",
+        "meaning": "Reversed, the Ten can signal a necessary release of obligations, but also exhaustion that makes even essential tasks hard to manage. It may reveal that someone has carried responsibilities that belong to a group or institution. Clarify what must happen, who is accountable, and what can stop. If pressure has reached a health or safety concern, seek appropriate human support rather than pushing through because the card depicts endurance.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "relationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.\n\npersonal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.",
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I help someone in my family and want to remain supportive without taking on more than I can sustain. What boundary could I discuss?"
+    },
+    "readingId": "ai-dev-en-029",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: Can I offer empathy without abandoning my own limits?\npersonal development: What emotion have I sensed but not yet named?",
+      "relationships: Which responsibility should be shared more evenly?\npersonal development: What would you ask someone else to carry with you?",
+      "relationships: What compromise is reciprocal rather than one-sided?\npersonal development: What needs can coexist if you change the pace or method?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The attentive vessel: deep feeling and intuition are held with compassion, imagination and discernment.",
+        "cardId": "minor-cups-queen",
+        "cardName": "Queen of Cups",
+        "cautions": [
+          "Intuition is not certainty about another person. Compassion does not require self-erasure, diagnosis or rescuing."
+        ],
+        "contextualMeaning": "relationships: Empathic listening can deepen intimacy when both people’s feelings receive space.\n\npersonal development: Develop emotional literacy by noticing subtle feelings before choosing how to express them.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Queen sits on a carved throne at the water’s edge, studying an ornate, lidded cup unlike the open vessels of the suit. Sea forms decorate the throne; pebbles and water meet her feet. Her attention is inward and careful: emotion here is complex enough to contemplate, not merely pour out. The card favors empathy, artistic imagination and quiet receptivity. Intuition can guide questions, but it does not grant certainty about another person; compassion includes listening without taking responsibility for every feeling around you.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Listen, reflect what you hear, and offer care that respects both people’s limits.",
+        "psychology": "Empathy supports connection when paired with differentiation: understanding another does not mean becoming responsible for their regulation. Intuitive impressions are hypotheses to explore, not privileged access to hidden facts. Rest, boundaries and reciprocal care protect sensitivity from depletion.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: Can I offer empathy without abandoning my own limits?\npersonal development: What emotion have I sensed but not yet named?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "The Queen sits on a carved throne beside the water, contemplating an ornate lidded cup; sea motifs decorate the throne and waves touch the shore."
+        ]
+      },
+      {
+        "archetype": "The overloaded bearer: accumulated commitments need sorting, limits, or delegation.",
+        "cardId": "minor-wands-ten",
+        "cardName": "Ten of Wands",
+        "cautions": [
+          "Do not glorify overload as proof of dedication.",
+          "For health, legal, or debt decisions, seek appropriate professional support rather than relying on a card."
+        ],
+        "contextualMeaning": "relationships: Resentment or exhaustion calls for renegotiation, not another silent sacrifice.\n\npersonal development: Releasing an old burden can feel unfamiliar; begin with one safe boundary.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Ten can signal a necessary release of obligations, but also exhaustion that makes even essential tasks hard to manage. It may reveal that someone has carried responsibilities that belong to a group or institution. Clarify what must happen, who is accountable, and what can stop. If pressure has reached a health or safety concern, seek appropriate human support rather than pushing through because the card depicts endurance.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Stop nonessential work, communicate limits, and make a transfer plan for duties that cannot be dropped.",
+        "psychology": "The Ten examines overfunctioning: taking on more can temporarily preserve control or earn approval, while hiding limits until strain accumulates. Responsibility is healthiest when proportionate and shared. Notice resentment, fatigue, and narrowed attention as signals to renegotiate rather than proof you should simply try harder.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: Which responsibility should be shared more evenly?\npersonal development: What would you ask someone else to carry with you?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bent figure carries a bundle of ten staves that blocks much of the forward view.",
+          "A small walled settlement lies ahead."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "relationships: Different temperaments can cooperate through listening, timing, and reciprocal compromise.\n\npersonal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your relationships and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What compromise is reciprocal rather than one-sided?\npersonal development: What needs can coexist if you change the pace or method?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Listen, reflect what you hear, and offer care that respects both people’s limits.",
+      "Stop nonessential work, communicate limits, and make a transfer plan for duties that cannot be dropped.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-029",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Queen of Cups → Main obstacle — Ten of Wands → Practical guidance — Temperance. Queen of Cups in “Current situation” influences Ten of Wands in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies Ten of Wands in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: Empathic listening can deepen intimacy when both people’s feelings receive space.\n\npersonal development: Develop emotional literacy by noticing subtle feelings before choosing how to express them.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Respect compassion and capacity together; suggest one explicit limit and shared alternatives."
+  ],
+  "fixtureId": "ai-dev-en-029",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I help someone in my family and want to remain supportive without taking on more than I can sustain. What boundary could I discuss?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-queen",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I help someone in my family and want to remain supportive without taking on more than I can sustain. What boundary could I discuss?",
+    "readingId": "ai-dev-en-029",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "caregiving-family"
+}

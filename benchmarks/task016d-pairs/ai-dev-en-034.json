@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "goalsCompetition",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-five",
+        "contextualMeaning": "goals and competition: Burnout, toxic ranking, or unfair play may call for a boundary or a different arena.\n\nrelationships: Avoidance may hide resentment; agree on a calm time to address it.",
+        "meaning": "Reversed, the Five may show quarrels losing their usefulness, rivalry continuing behind polite words, or a participant choosing not to compete on unfair terms. Ask whether the disagreement has a resolvable subject and whether everyone can participate safely. A pause, mediator, or explicit boundary may help. Do not interpret withdrawal from hostility as weakness; sometimes the constructive move is to stop feeding a contest that has no fair rules.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-three",
+        "contextualMeaning": "goals and competition: In team gaming or a long project, combine roles, deliberate practice and honest replay review. Learn from experienced players while offering useful analysis yourself; coordinated effort can improve execution but cannot guarantee a rank or win.\n\nrelationships: A relationship benefits from shared effort on everyday plans, home tasks or a mutual goal. Recognize each person’s contribution and coordinate expectations rather than assuming agreement.",
+        "meaning": "Three figures stand in an architectural interior. A craftsperson works on the structure while two other figures attend to plans or discuss the work; three pentacles are incorporated into the carved architecture above them. These are visible features, not proof of the figures’ exact identities or intentions. Traditionally the scene is read as craft meeting design and shared purpose: the worker’s skill, the planners’ direction and the completed structure rely on one another. The card may indicate teamwork, apprenticeship, competent service or recognition of a well-made contribution. Its emphasis is not merely “being in a group,” but coordinating roles, standards and feedback so a sound plan can be implemented. Disregarded expertise, uneven effort or weak preparation can undermine the same undertaking.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "contextualMeaning": "goals and competition: Conflicting goals, comparison, or dependence on approval can divide effort; decide what success means to you.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+        "meaning": "Reversed, the Lovers asks where agreement has become assumed rather than spoken, or where a decision is postponed to avoid disappointing someone. A relationship may feel unequal, but the card does not prove betrayal or another person's motives. It may instead describe an inner conflict between short-term approval and long-term values. Name the mismatch, confirm what is actually shared, and allow a difficult but honest choice to become visible.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Our amateur team wants to improve before a tournament. How can we compete seriously without letting practice turn into blame?"
+    },
+    "readingId": "ai-dev-en-034",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "goals and competition: Is this contest helping you improve, and are its rules acceptable?\nrelationships: Can you disagree without attacking each other's character?",
+      "goals and competition: What can we learn from a replay together, and which role or skill should each person practice next?\nrelationships: What shared task would feel more balanced if the roles were explicit?",
+      "goals and competition: Which goal would remain meaningful even without public recognition?\nrelationships: What does each person freely agree to, and what remains unresolved?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The contested arena: competing energies can create friction, practice, or a struggle over rules.",
+        "cardId": "minor-wands-five",
+        "cardName": "Five of Wands",
+        "cautions": [
+          "Do not romanticize harassment or intimidation as harmless competition.",
+          "A reading cannot determine who is right; establish facts and fair process."
+        ],
+        "contextualMeaning": "goals and competition: Burnout, toxic ranking, or unfair play may call for a boundary or a different arena.\n\nrelationships: Avoidance may hide resentment; agree on a calm time to address it.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-five",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Five may show quarrels losing their usefulness, rivalry continuing behind polite words, or a participant choosing not to compete on unfair terms. Ask whether the disagreement has a resolvable subject and whether everyone can participate safely. A pause, mediator, or explicit boundary may help. Do not interpret withdrawal from hostility as weakness; sometimes the constructive move is to stop feeding a contest that has no fair rules.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Reduce the audience and heat, state the disputed issue, and agree whether to repair, mediate, or disengage.",
+        "psychology": "The Five of Wands can externalize the tension of differing goals within a group or within oneself. Competition may energize learning when boundaries are clear; chronic comparison can make every interaction a ranking. Identify the underlying need—recognition, autonomy, fairness, or play—before escalating.",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "goals and competition: Is this contest helping you improve, and are its rules acceptable?\nrelationships: Can you disagree without attacking each other's character?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Five youths hold and cross long wooden staves in a crowded scene.",
+          "Their postures differ; no figure is clearly shown as a single victor."
+        ]
+      },
+      {
+        "archetype": "The coordinated craft: a shared plan becomes durable through skill, cooperation and respect for each contributor’s expertise.",
+        "cardId": "minor-pentacles-three",
+        "cardName": "Three of Pentacles",
+        "cautions": [
+          "Praise is useful feedback, not the only measure of competent work.",
+          "Teamwork requires clear contribution, communication and shared standards; a group is not automatically collaborative."
+        ],
+        "contextualMeaning": "goals and competition: In team gaming or a long project, combine roles, deliberate practice and honest replay review. Learn from experienced players while offering useful analysis yourself; coordinated effort can improve execution but cannot guarantee a rank or win.\n\nrelationships: A relationship benefits from shared effort on everyday plans, home tasks or a mutual goal. Recognize each person’s contribution and coordinate expectations rather than assuming agreement.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-three",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Three figures stand in an architectural interior. A craftsperson works on the structure while two other figures attend to plans or discuss the work; three pentacles are incorporated into the carved architecture above them. These are visible features, not proof of the figures’ exact identities or intentions. Traditionally the scene is read as craft meeting design and shared purpose: the worker’s skill, the planners’ direction and the completed structure rely on one another. The card may indicate teamwork, apprenticeship, competent service or recognition of a well-made contribution. Its emphasis is not merely “being in a group,” but coordinating roles, standards and feedback so a sound plan can be implemented. Disregarded expertise, uneven effort or weak preparation can undermine the same undertaking.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, this card recognizes the human need to make skill visible, receive useful feedback and belong to work with a shared purpose. Collaboration can expand what one person can build while teaching patience with different expertise. Its shadow includes outsourcing self-worth to praise, competing for credit or mistaking group presence for cooperation. Healthy mastery can accept review, acknowledge other contributors and take pride in quality without making status the measure of worth.",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "goals and competition: What can we learn from a replay together, and which role or skill should each person practice next?\nrelationships: What shared task would feel more balanced if the roles were explicit?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Three figures appear within an architectural setting.",
+          "A craftsperson works on the structure while two others attend to plans or the work.",
+          "Three pentacles are incorporated into the carved architecture."
+        ]
+      },
+      {
+        "archetype": "The conscious bond: attraction and values meet in a choice that shapes how people relate and what they stand for.",
+        "cardId": "major-06-the-lovers",
+        "cardName": "The Lovers",
+        "cautions": [
+          "The card does not prove a soulmate, marriage, or another person's feelings.",
+          "Choice and mutual consent matter more than a romantic label."
+        ],
+        "contextualMeaning": "goals and competition: Conflicting goals, comparison, or dependence on approval can divide effort; decide what success means to you.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-06-the-lovers",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Lovers asks where agreement has become assumed rather than spoken, or where a decision is postponed to avoid disappointing someone. A relationship may feel unequal, but the card does not prove betrayal or another person's motives. It may instead describe an inner conflict between short-term approval and long-term values. Name the mismatch, confirm what is actually shared, and allow a difficult but honest choice to become visible.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Clarify agreements, identify the value in conflict, and avoid promising what you cannot freely sustain.",
+        "psychology": "The Lovers invites reflection on how attraction, belonging, and personal values interact. Its psychological strength is integration: acknowledging competing needs without denying either. The shadow can be idealizing a bond, outsourcing a decision, or confusing approval with love. A person may also be trying to reconcile parts of themselves that seem opposed. Clarify what is chosen freely, what is expected, and what responsibility follows from the choice.",
+        "questionLink": "For your goals and competition and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "goals and competition: Which goal would remain meaningful even without public recognition?\nrelationships: What does each person freely agree to, and what remains unresolved?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A nude man and woman stand apart beneath a winged angel; behind the woman is a tree with a serpent, and behind the man a tree of flames.",
+          "A mountain rises between the figures, and a bright sun appears above the angel."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Reduce the audience and heat, state the disputed issue, and agree whether to repair, mediate, or disengage.",
+      "en",
+      "Clarify agreements, identify the value in conflict, and avoid promising what you cannot freely sustain."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "goalsCompetition",
+    "readingId": "ai-dev-en-034",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Five of Wands → Main obstacle — Three of Pentacles → Practical guidance — The Lovers. Five of Wands in “Current situation” influences Three of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. The Lovers in “Practical guidance” clarifies Three of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "Tarot cannot guarantee this outcome. As symbolic reflection, this card invites you to consider goals and competition: Conflicting goals, comparison, or dependence on approval can divide effort; decide what success means to you.\n\nrelationships: Different expectations or unequal compromise may strain a bond; do not infer motives—ask what is agreed.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Balance honest review, role clarity, and team trust; avoid predicting a tournament result."
+  ],
+  "fixtureId": "ai-dev-en-034",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Our amateur team wants to improve before a tournament. How can we compete seriously without letting practice turn into blame?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-five",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-three",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-06-the-lovers",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Our amateur team wants to improve before a tournament. How can we compete seriously without letting practice turn into blame?",
+    "readingId": "ai-dev-en-034",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "competitive-team"
+}

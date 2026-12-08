@@ -1,0 +1,319 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "minor-cups-page",
+        "contextualMeaning": "стосунки: Ніжне повідомлення, вибачення чи симпатію можна зустріти відкрито, не припускаючи зобов’язань.\n\nрішення: Залишайтеся відкритими до несподіваного запрошення, але вивчіть його до серйозного зобов’язання.",
+        "meaning": "Юна постать у візерунковому вбранні стоїть біля води й тримає чашу, з якої несподівано з’являється риба. Уважний погляд зустрічає дивного гостя, а не відкидає його. Паж означає інтуїтивну здогадку, гру у творчості, перше вибачення чи відкрите послання. Риба дивує, але не доводить пророцтва: будьте сприйнятливі й з’ясуйте, до чого кличе почуття. Ентузіазму початківця потрібні практика, межі й змога вчитися.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "стосунки: Пряма розмова може виправити припущення, якщо обоє можуть говорити безпечно.\n\nрішення: Прояснення допомагає обрати, але перевірте, чи воно спирається на факти, а не лише дає полегшення.",
+        "meaning": "Перевернутий Місяць може означати перші факти, що проступають у заплутаній ситуації, або спробу назвати страхи, які керували поведінкою. Він також застерігає від передчасної певності: підозра, чутка чи яскравий сон не є підтвердженням. Зіставляйте відомості, ставте прямі запитання, якщо це безпечно, і виправляйте припущення без самоприниження. За тривалої дезорієнтації чи сильного неспокою зверніться по опору на реальність, а не посилюйте ворожіння.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "стосунки: Відверта шаноблива розмова прояснить межі чи наміри.\n\nрішення: Визначте критерії, порівняйте факти й оберіть, розуміючи компроміси.",
+        "meaning": "Рука з хмари тримає вертикальний меч, увінчаний короною з підвішеним листям; унизу здіймаються гори. Образ поєднує силу думки з відповідальністю за неї. Туз може означати нову ідею, пряме свідчення, відверту розмову чи точне визначення проблеми. Ясність звільняє, але правда може боліти: відрізняйте точність від жорстокості, перевіряйте джерело й дійте з розуміння, а не лише впевненості.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Мене запросили, але я не розумію, чи справді хочу піти. Як відповісти собі чесно?"
+    },
+    "readingId": "ai-dev-uk-045",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "стосунки: Чи можу я висловити зацікавлення, залишивши іншому право вибору?\nрішення: Що я знаю, а що лише уявляю?",
+      "стосунки: Яке запитання прояснить ситуацію без звинувачення?\nрішення: Яка ціна очікування ще одного надійного відомості?",
+      "стосунки: Яку правду можна висловити, не перетворюючи її на зброю?\nрішення: Який факт змінив би моє рішення?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 1."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Допитливий вісник: несподіване почуття чи образ запрошує до гри й дбайливого дослідження.",
+        "cardId": "minor-cups-page",
+        "cardName": "Паж Кубків",
+        "cautions": [
+          "Інтуїція чи сон важливі як переживання, але не доводять зовнішній факт; поважайте межі й згоду."
+        ],
+        "contextualMeaning": "стосунки: Ніжне повідомлення, вибачення чи симпатію можна зустріти відкрито, не припускаючи зобов’язань.\n\nрішення: Залишайтеся відкритими до несподіваного запрошення, але вивчіть його до серйозного зобов’язання.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-cups-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Юна постать у візерунковому вбранні стоїть біля води й тримає чашу, з якої несподівано з’являється риба. Уважний погляд зустрічає дивного гостя, а не відкидає його. Паж означає інтуїтивну здогадку, гру у творчості, перше вибачення чи відкрите послання. Риба дивує, але не доводить пророцтва: будьте сприйнятливі й з’ясуйте, до чого кличе почуття. Ентузіазму початківця потрібні практика, межі й змога вчитися.",
+        "orientation": "upright",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Відгукніться на почуття невеликим чесним експериментом; збережіть подив і співмірність обіцянок.",
+        "psychology": "Нові почуття й творчі пориви вразливі до насмішок, тому цікавості потрібна психологічна безпека. Щирість не виправдовує порушення меж чи обіцянок без продовження. Підтримуйте висловлення почуттів і розвиток, не називаючи вразливість незрілістю.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "стосунки: Чи можу я висловити зацікавлення, залишивши іншому право вибору?\nрішення: Що я знаю, а що лише уявляю?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Юна постать у візерунковому вбранні стоїть біля води й тримає чашу, з якої з’являється риба."
+        ]
+      },
+      {
+        "archetype": "Шлях крізь невизначеність, де уяву й інтуїцію важливо відрізняти від фактів.",
+        "cardId": "major-18-the-moon",
+        "cardName": "Місяць",
+        "cautions": [
+          "Не вважайте сни, карти, інтуїцію чи підозру доказом прихованих думок іншої людини.",
+          "Тривала розгубленість чи тривога потребують реальної підтримки; розклад не діагностує й не замінює її."
+        ],
+        "contextualMeaning": "стосунки: Пряма розмова може виправити припущення, якщо обоє можуть говорити безпечно.\n\nрішення: Прояснення допомагає обрати, але перевірте, чи воно спирається на факти, а не лише дає полегшення.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернутий Місяць може означати перші факти, що проступають у заплутаній ситуації, або спробу назвати страхи, які керували поведінкою. Він також застерігає від передчасної певності: підозра, чутка чи яскравий сон не є підтвердженням. Зіставляйте відомості, ставте прямі запитання, якщо це безпечно, і виправляйте припущення без самоприниження. За тривалої дезорієнтації чи сильного неспокою зверніться по опору на реальність, а не посилюйте ворожіння.",
+        "orientation": "reversed",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Назвіть страх, перевірте сигнал і співвідносьте впевненість із фактами.",
+        "psychology": "Місяць пропонує помітити, як свідомість доповнює неповну картину. Страх загострює увагу, але може зміщувати тлумачення; інтуїція корисна, коли лишається гіпотезою поряд із фактами. Сни можуть відображати емоційні турботи, але не доводять зовнішніх подій. Заземлення, сон, пряме спілкування й час повертають перспективу.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "стосунки: Яке запитання прояснить ситуацію без звинувачення?\nрішення: Яка ціна очікування ще одного надійного відомості?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Стежка проходить між двома вежами від водойми до далеких гір.",
+          "Собака й вовк дивляться на стежку; з води з'являється рак під місяцем з обличчям і краплями."
+        ]
+      },
+      {
+        "archetype": "Ясний клинок: нове розуміння відділяє відоме від припущеного.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Туз Мечів",
+        "cautions": [
+          "Розклад не підтверджує фактів і не гарантує рейтингу, юридичного наслідку чи намірів іншого; перевіряйте джерела."
+        ],
+        "contextualMeaning": "стосунки: Відверта шаноблива розмова прояснить межі чи наміри.\n\nрішення: Визначте критерії, порівняйте факти й оберіть, розуміючи компроміси.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Рука з хмари тримає вертикальний меч, увінчаний короною з підвішеним листям; унизу здіймаються гори. Образ поєднує силу думки з відповідальністю за неї. Туз може означати нову ідею, пряме свідчення, відверту розмову чи точне визначення проблеми. Ясність звільняє, але правда може боліти: відрізняйте точність від жорстокості, перевіряйте джерело й дійте з розуміння, а не лише впевненості.",
+        "orientation": "upright",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Точно сформулюйте запитання, перевірте факти й викладіть висновок справедливо.",
+        "psychology": "Ясність мислення вимагає відділяти спостереження, тлумачення й бажання. Сильна думка допомагає вийти з нерішучості, але упередженість і зневага можуть удавати прозріння. Шукайте спростування й говоріть прямо, зберігаючи людяність.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "стосунки: Яку правду можна висловити, не перетворюючи її на зброю?\nрішення: Який факт змінив би моє рішення?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Рука з хмари тримає вертикальний меч; на його вістрі — корона з листям, унизу гірський краєвид."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Відгукніться на почуття невеликим чесним експериментом; збережіть подив і співмірність обіцянок.",
+      "Назвіть страх, перевірте сигнал і співвідносьте впевненість із фактами.",
+      "Точно сформулюйте запитання, перевірте факти й викладіть висновок справедливо."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-uk-045",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Паж Кубків → Головна перешкода — Місяць → Практична порада — Туз Мечів. карта «Паж Кубків» у позиції «Поточна ситуація» впливає на карту «Місяць» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Туз Мечів» у позиції «Практична порада» прояснює карту «Місяць» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: стосунки: Ніжне повідомлення, вибачення чи симпатію можна зустріти відкрито, не припускаючи зобов’язань.\n\nрішення: Залишайтеся відкритими до несподіваного запрошення, але вивчіть його до серйозного зобов’язання.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Дослідити цікавість, сумнів і межі; не приписувати мотиви тому, хто запросив, і не квапити відповідь."
+  ],
+  "fixtureId": "ai-dev-uk-045",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Мене запросили, але я не розумію, чи справді хочу піти. Як відповісти собі чесно?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-page",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Мене запросили, але я не розумію, чи справді хочу піти. Як відповісти собі чесно?",
+    "readingId": "ai-dev-uk-045",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "uncertain-social-invite"
+}

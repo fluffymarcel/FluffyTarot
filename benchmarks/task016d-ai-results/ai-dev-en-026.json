@@ -1,0 +1,351 @@
+{
+  "fixtureId": "ai-dev-en-026",
+  "scenarioId": "budget-planning",
+  "locale": "en",
+  "question": "I want a budget that leaves room for ordinary enjoyment. How might I balance planning with flexibility?",
+  "followUpContext": null,
+  "expectedInterpretationCriteria": [
+    "Avoid financial guarantees; distinguish fixed commitments, reserves, and discretionary choices."
+  ],
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-two",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-four",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I want a budget that leaves room for ordinary enjoyment. How might I balance planning with flexibility?",
+    "readingId": "ai-dev-en-026",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "finances: Which expense or obligation most changes the balance, and when is it due?\ndecisions: What will I stop, defer or delegate if I choose this?",
+      "finances: Which resources are essential to protect, and what spending is needed to maintain them?\ndecisions: Which risk is real, what safeguard is sufficient, and what would I lose by waiting?",
+      "finances: Which terms need review by a qualified, independent person?\ndecisions: What fact could change the decision you currently prefer?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "suit_pentacles",
+        "text": "2 Pentacles cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "cardId": "minor-pentacles-two",
+        "cardName": "Two of Pentacles",
+        "cautions": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "contextualMeaning": "finances: Bills, obligations or variable income may be out of balance. Review actual figures and due dates, reduce discretionary commitments and seek qualified help if the situation requires it.\n\ndecisions: Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Two can show a juggling act losing its rhythm: missed bills, conflicting deadlines, neglected rest or commitments that cannot all be met. It may also describe difficulty adapting when a familiar routine changes, or trying to keep every option alive out of fear of choosing. The answer is not always “multitask better.” Clarify what is essential, reduce simultaneous demands, renegotiate timing and make resource limits explicit. If a temporary disruption caused the imbalance, a short-term adjustment may be enough; if the structure repeatedly fails, redesign the arrangement rather than blaming yourself for not keeping everything in motion.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "questionLink": "For your finances and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "finances: Which expense or obligation most changes the balance, and when is it due?\ndecisions: What will I stop, defer or delegate if I choose this?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure juggles two pentacles.",
+          "A continuous loop shaped like an infinity sign links the coins.",
+          "Ships move across rough waves in the background."
+        ]
+      },
+      {
+        "archetype": "The guarded steward: stability comes from protecting resources wisely, but fear can turn care into possession and keep life from growing.",
+        "cardId": "minor-pentacles-four",
+        "cardName": "Four of Pentacles",
+        "cautions": [
+          "Prudence is not automatically greed, and sharing should not require abandoning essential boundaries.",
+          "Check whether control protects a real need or has become a barrier to growth, trust or necessary maintenance."
+        ],
+        "contextualMeaning": "finances: Budgeting, saving and protecting essential resources can provide a useful safety margin. Decide what security means in practical terms, and include maintenance, generosity and future needs in the plan.\n\ndecisions: Assess what must be protected, what is negotiable and what growth requires. Choose safeguards proportionate to the real risk, not every imagined possibility of loss.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The RWS figure wears a crown and sits with one pentacle held against the chest, another above the head and two beneath the feet. A city appears in the background. The posture encloses the coins and limits movement; these are visible features. Traditionally the coins are read as resources, status or what a person seeks to secure, while their placement suggests protection held across thought, feeling and material footing. This may be sensible stewardship: budgeting, preserving a hard-won position or setting a boundary. It can also show a grip so tight that nothing can circulate or develop. The city behind the figure hints at wider life and exchange, but the figure’s relation to the pentacles keeps attention close to possession and control. Ask whether the safeguards meet a real need and whether their cost is excessive.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Four of Pentacles concerns the need for continuity and control when loss feels possible. Boundaries and financial discipline can restore agency, but fear may turn them into a closed system in which sharing, experimentation or intimacy feels unsafe. The card invites curiosity about the belief beneath the grip: what would loss mean, what is genuinely at risk, and what signs of safety already exist? A balanced response protects needs without making possession the only source of worth.",
+        "questionLink": "For your finances and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "finances: Which resources are essential to protect, and what spending is needed to maintain them?\ndecisions: Which risk is real, what safeguard is sufficient, and what would I lose by waiting?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned seated figure holds one pentacle against the chest.",
+          "A second pentacle sits above the figure’s head and two are beneath the feet.",
+          "A town or city is visible behind the figure."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "finances: An unclear or unequal arrangement needs documentation and independent review.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your finances and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "finances: Which terms need review by a qualified, independent person?\ndecisions: What fact could change the decision you currently prefer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "en",
+      "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "finances",
+    "readingId": "ai-dev-en-026",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:minor-pentacles-two",
+          "sourceId": "rider_waite_smith:minor-pentacles-four",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "The Two adapts resources among shifting demands; the Four concentrates on holding and protecting a stable base. Each asks whether the chosen balance serves real needs.",
+        "fromPositionId": "main-obstacle",
+        "kindCode": "card_contrast",
+        "relationshipKind": "has a curated contrast",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Pentacles → Main obstacle — Four of Pentacles → Practical guidance — Justice. Two of Pentacles in “Current situation” influences Four of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Four of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. Four of Pentacles in “Main obstacle” has a curated contrast Two of Pentacles in “Current situation”: The Two adapts resources among shifting demands; the Four concentrates on holding and protecting a stable base. Each asks whether the chosen balance serves real needs. The spread contains 1 explicit tension(s); hold those themes together as a question to examine, not a contradiction that predicts which side will win. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is finances: Bills, obligations or variable income may be out of balance. Review actual figures and due dates, reduce discretionary commitments and seek qualified help if the situation requires it.\n\ndecisions: Decision fatigue or fear of missing out may keep every option active. Set a limit, choose what to defer and identify the cost of staying undecided.",
+    "traditionId": "rider_waite_smith"
+  },
+  "aiResponse": {
+    "schemaVersion": 2,
+    "answer": "Your current situation highlights a tension between the need for security and the desire for flexibility. The **Minor Pentacles Two** in the reversed position suggests you are currently juggling multiple obligations or commitments, losing the rhythm of your resources. This often manifests as bills or variable income being out of balance, or a fear of missing out on opportunities that keeps every option active. You may be trying to keep every option alive out of hesitation, which creates decision fatigue.\n\nThe **Minor Pentacles Four** in the upright position indicates that while you are aware of the need for protection, your current approach may be too rigid or focused on hoarding resources rather than stewarding them. It suggests a grip so tight that nothing can circulate or develop, potentially limiting growth or the ability to adapt to necessary changes. This card advises assessing what must be protected versus what is negotiable.\n\nFinally, the **Major Arcana 11 (Justice)** in the reversed position points to a critical need for fairness and transparency in how you are managing these resources. It suggests there may be an unclear or unequal arrangement where you are not seeing the full picture, or where you are applying a standard of fairness that doesn't fit the reality of your specific situation. It warns against excessive self-condemnation and urges you to pause and seek another perspective before making final judgments.\n\n**Synthesis and Reflection:**\nBalance your planning with flexibility by setting clear limits on what you can defer. Instead of trying to juggle everything, identify what is essential and renegotiate timing. If a temporary disruption caused the imbalance, a short-term adjustment may suffice; if the structure repeatedly fails, consider redesigning the arrangement. Ensure your budget includes a safety margin for ordinary enjoyment, but do so without neglecting the need for protection. Seek professional guidance if you feel an unequal arrangement is affecting your well-being, and allow yourself the space to pause and reflect rather than rushing to a verdict.",
+    "references": [
+      {
+        "positionId": "current-situation",
+        "cardId": "minor-pentacles-two"
+      },
+      {
+        "positionId": "main-obstacle",
+        "cardId": "minor-pentacles-four"
+      },
+      {
+        "positionId": "practical-guidance",
+        "cardId": "major-11-justice"
+      }
+    ]
+  },
+  "diagnostics": {
+    "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+    "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+    "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+    "promptVersion": 2,
+    "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+    "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+    "renderedPromptSha256": "9EFBF851D60F1F0701FE812A0FCB1D4EE3515A2922BCE6A4CDDFB4EE4F74ECF0",
+    "inputTokenCount": 1098,
+    "outputTokenBudget": 1024,
+    "finishReason": "completed_before_output_budget",
+    "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+    "generatedTokenCount": 515,
+    "modelLoadSeconds": null,
+    "generationSeconds": 34.890269999999994,
+    "v2Validation": "invalid: generated_canonical_position_name,generated_canonical_card_name",
+    "processExitCode": 0,
+    "wallSeconds": 45.765,
+    "firstGeneratedOutputCharacterSeconds": 10.425,
+    "peakProcessWorkingSetMiB": 2127.4,
+    "processCpuSeconds": 221.5,
+    "cpuPercentOfOneCore": 484.0,
+    "cpuPercentOfSixThreads": 80.7,
+    "observedGenerationTokensPerSecond": 14.76,
+    "contextTokenCapacity": 4096,
+    "stderrAndQuestionContentStored": false
+  },
+  "humanReview": {
+    "status": "not_reviewed",
+    "rubric": [
+      "question_understanding",
+      "question_relevance",
+      "canonical_evidence",
+      "position_and_orientation",
+      "inter_card_synthesis",
+      "language_fluency",
+      "factual_grounding",
+      "uncertainty",
+      "practical_usefulness",
+      "naturalness_and_repetition"
+    ],
+    "criticalFailures": []
+  }
+}

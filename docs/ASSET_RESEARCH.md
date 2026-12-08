@@ -1,6 +1,6 @@
 # Artwork research
 
-Research snapshot: 2026-12-04. The canonical candidate records are in `content/asset-catalog.json` (29 records at this snapshot). This is discovery and attribution research, not legal clearance. No artwork has been downloaded, copied into the repository, or approved for production. Public posts, a deck purchase, portfolio display, and permission to share a photo personally do not grant software redistribution rights.
+Historical research snapshot: 2026-12-04. The canonical candidate records were in `content/asset-catalog.json` (29 records at that snapshot). This captured discovery and attribution research, not legal clearance. At that time no artwork had been downloaded, copied into the repository, or approved for production. The later Heartspun permission and asset integration are recorded in [the current asset catalog notes](ASSET_CATALOG.md#heartspun-tarot-production-integration). Public posts, a deck purchase, portfolio display, and permission to share a photo personally do not by themselves grant software redistribution rights.
 
 ## Mandatory production-image attribution
 

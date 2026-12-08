@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "decisions",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "decisions: Do not force closure while key information is missing or language remains ambiguous.\n\ngeneral: Pause when evidence conflicts or a conclusion feels driven by anger or fear.",
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "decisions: Delay a choice briefly if a new perspective or missing fact can materially change it.\n\ngeneral: Pause a forced approach; a changed viewpoint may expose a workable alternative.",
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "decisions: Trying to satisfy every demand may prevent a decision; name what cannot be combined.\n\ngeneral: Repeated overcorrection may worsen the imbalance; identify the mismatch before adding more effort.",
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": "I have checked the schedule, and the deadline is flexible by one week. Does that change how I should think about the next step?",
+      "originalQuestion": "How should I choose a next step with the information currently available?"
+    },
+    "readingId": "ai-dev-en-036",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "decisions: Which fact would change my decision?\ngeneral: What would count as disconfirming evidence?",
+      "decisions: What information would justify more waiting, and when will you reassess?\ngeneral: What assumption could you view from the opposite side?",
+      "decisions: Which trade-off is acceptable, and which crosses a boundary?\ngeneral: What small adjustment could make this arrangement more sustainable?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The clear blade: a fresh insight separates what is known from what has been assumed.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Ace of Swords",
+        "cautions": [
+          "A reading cannot verify facts or guarantee rank, legal outcomes or another person’s intentions; check reliable sources."
+        ],
+        "contextualMeaning": "decisions: Do not force closure while key information is missing or language remains ambiguous.\n\ngeneral: Pause when evidence conflicts or a conclusion feels driven by anger or fear.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The upright sword’s promise of distinction is obscured: a conclusion may be premature, a message misunderstood, or facts selectively arranged to defend a position. Reversal can also describe a breakthrough delayed until assumptions are named. Slow down, invite a second reading and correct inaccurate language. Do not wield a partial truth as a weapon; if stakes are high, gather competent advice before acting.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Mark uncertainties explicitly and reopen discussion when new evidence arrives.",
+        "psychology": "Cognitive clarity comes from separating observation, interpretation and desire. A strong insight can reduce indecision, yet confirmation bias and contempt can masquerade as lucidity. Invite counterevidence and use direct language that remains humane.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "decisions: Which fact would change my decision?\ngeneral: What would count as disconfirming evidence?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand emerging from a cloud holds an upright sword; a crown with hanging foliage rests at its point above a mountainous landscape."
+        ]
+      },
+      {
+        "archetype": "The willing pause: accepting a temporary suspension in order to see a situation from another angle.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "The Hanged Man",
+        "cautions": [
+          "Do not romanticize suffering or treat imposed sacrifice as proof of devotion.",
+          "A pause is useful only when its limits and purpose remain visible."
+        ],
+        "contextualMeaning": "decisions: Delay a choice briefly if a new perspective or missing fact can materially change it.\n\ngeneral: Pause a forced approach; a changed viewpoint may expose a workable alternative.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+        "psychology": "The Hanged Man can help loosen a rigid story by making room for another perspective. Its psychological risk is confusing helplessness with chosen surrender or using sacrifice to earn approval. A pause can also be a response to limits rather than a personal failure. Ask what is being released, whether the cost is freely accepted, and what new understanding would make movement possible again.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "decisions: What information would justify more waiting, and when will you reassess?\ngeneral: What assumption could you view from the opposite side?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure hangs by one foot from a living wooden crossbar; the other leg bends behind the supporting leg.",
+          "The figure's hands are held behind the back, and a halo-like glow surrounds the head."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "decisions: Trying to satisfy every demand may prevent a decision; name what cannot be combined.\n\ngeneral: Repeated overcorrection may worsen the imbalance; identify the mismatch before adding more effort.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your decisions and general question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "decisions: Which trade-off is acceptable, and which crosses a boundary?\ngeneral: What small adjustment could make this arrangement more sustainable?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Mark uncertainties explicitly and reopen discussion when new evidence arrives.",
+      "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+      "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "decisions",
+    "readingId": "ai-dev-en-036",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Ace of Swords → Main obstacle — The Hanged Man → Practical guidance — Temperance. Ace of Swords in “Current situation” influences The Hanged Man in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies The Hanged Man in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is decisions: Trying to satisfy every demand may prevent a decision; name what cannot be combined.\n\ngeneral: Repeated overcorrection may worsen the imbalance; identify the mismatch before adding more effort.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Use the newly stated fact, revise the tradeoff, and avoid inventing other deadlines or constraints."
+  ],
+  "fixtureId": "ai-dev-en-036",
+  "followUpContext": "I have checked the schedule, and the deadline is flexible by one week. Does that change how I should think about the next step?",
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How should I choose a next step with the information currently available?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How should I choose a next step with the information currently available?",
+    "readingId": "ai-dev-en-036",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "follow-up-clarification"
+}

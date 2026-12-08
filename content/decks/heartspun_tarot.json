@@ -2,7 +2,9 @@
   "id": "heartspun_tarot",
   "version": 1,
   "name": {
-    "en": "The Heartspun Tarot"
+    "en": "The Heartspun Tarot",
+    "ru": "Таро Heartspun",
+    "uk": "Таро Heartspun"
   },
   "creator": "Erin Haldane",
   "tradition": "Rider-Waite-Smith-inspired; card-specific visual differences not reviewed",
@@ -167,11 +169,11 @@
     "minor-pentacles-queen": "heartspun-card-minor-pentacles-queen",
     "minor-pentacles-king": "heartspun-card-minor-pentacles-king"
   },
-  "artworkLicenseRef": null,
+  "artworkLicenseRef": "heartspun-direct-permission-owner-reported",
   "rights": {
-    "distributionPermission": "unverified",
-    "productionEligible": false,
-    "permissionStatus": "permission_required",
+    "distributionPermission": "granted",
+    "productionEligible": true,
+    "permissionStatus": "approved",
     "aiArtworkPolicy": "prohibited"
   }
 }

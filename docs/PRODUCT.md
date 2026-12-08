@@ -1,20 +1,18 @@
 # Product
 
-FURRY ARCANA is **The Twilight Archive**: an offline-first tarot desktop companion for Windows and Linux. Yumiko, a calm anthropomorphic silver fox archivist, guides users from a natural-language question through a considered reading and a clear, practical reflection. Yumiko uses she/her pronouns and feminine grammatical forms in Russian and Ukrainian.
+FluffyTarrot is an offline-first tarot desktop companion for Windows and Linux. Yumiko, a calm anthropomorphic silver fox, guides users from a question through a considered reading and practical reflection. She/her pronouns and feminine grammatical forms are used for Yumiko in English, Russian, and Ukrainian.
 
 ## Product commitments
 
-- The complete tarot path works without AI, an account, or internet access.
+- The deterministic tarot path works without AI, an account, or an internet connection.
 - Tarot is symbolic reflection, not a guarantee, probability estimate, or substitute for professional medical, legal, or financial advice.
-- Readings explain question understanding, spread choice, each card and position, card relationships, and the combined interpretation.
+- Readings explain the question understanding, spread, cards and positions, relationships, and combined interpretation.
 - A reading is a structured event; a chat is a separate conversation that may contain multiple readings.
 - User context stays isolated within its chat. Optional external AI requires explicit consent and receives only relevant, bounded context.
-- Art is human-created and rights-cleared before local distribution. No AI-generated tarot artwork is used.
-
-## Planned experience
-
-The application will provide a concise, skippable/reopenable guide to tarot; natural-language question intake; optional one-at-a-time clarification; explained spread recommendations; secure card draws; contextual interpretations; persistent chats and readings; and a browsable card/deck library. See [TAROT_READER_EXPERIENCE.md](TAROT_READER_EXPERIENCE.md) for the experience and boundaries.
+- Shipped artwork is human-created, local, and used within the recorded rights scope. No AI-generated tarot art is used.
 
 ## Current state
 
-The repository has the desktop shell, structured content schemas, and Rust card-domain model. Tarot knowledge content is being authored as a separate, tradition-specific catalog; it is not yet a completed interpretation system. Guided lessons, question analysis, readings, storage, chats, and AI providers are not implemented yet. See [ROADMAP.md](ROADMAP.md) for milestone status.
+The repository includes a 78-card Rider-Waite-Smith knowledge catalog, local reading flow and history, secure drawing, a local Heartspun visual deck, EN/RU/UK localization, and a first Task 011 appearance redesign. The app shell offers six local themes and one default-off artwork-author label preference. Reading snapshots remain separate from appearance preferences. Runtime behavior for the Task 011 changes has not been built or manually verified; see [ROADMAP.md](ROADMAP.md).
+
+The 78 production JPEGs currently match the original source files byte-for-byte. Artwork source links and creator details remain available in the root [CREDITS.md](../CREDITS.md) and through the expandable card information. Private wallpapers and mascot art are not installed. Font files were not bundled because the official source could not be reached from the authoring environment.

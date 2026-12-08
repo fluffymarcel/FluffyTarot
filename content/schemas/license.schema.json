@@ -9,6 +9,7 @@
     "name": { "type": "string", "minLength": 1 },
     "url": { "type": ["string", "null"], "format": "uri" },
     "commercialRedistribution": { "type": ["boolean", "null"] },
+    "authorizedUses": { "type": "array", "items": { "enum": ["in_app_display", "public_github_repository", "application_releases"] }, "uniqueItems": true },
     "allowedModifications": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
     "proofReference": { "type": ["string", "null"] }
   },

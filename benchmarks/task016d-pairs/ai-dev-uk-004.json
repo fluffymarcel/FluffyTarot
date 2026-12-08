@@ -1,0 +1,319 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "major-18-the-moon",
+        "contextualMeaning": "стосунки: Пряма розмова може виправити припущення, якщо обоє можуть говорити безпечно.\n\nзагальне: Частина неясності може розсіюватися, але не замінюйте її передчасною певністю.",
+        "meaning": "Перевернутий Місяць може означати перші факти, що проступають у заплутаній ситуації, або спробу назвати страхи, які керували поведінкою. Він також застерігає від передчасної певності: підозра, чутка чи яскравий сон не є підтвердженням. Зіставляйте відомості, ставте прямі запитання, якщо це безпечно, і виправляйте припущення без самоприниження. За тривалої дезорієнтації чи сильного неспокою зверніться по опору на реальність, а не посилюйте ворожіння.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "minor-cups-seven",
+        "contextualMeaning": "стосунки: Фантазії про партнера чи майбутнє можуть затулити реальні вчинки й потреби.\n\nзагальне: Шляхи здаються принадними; відрізняйте реальні можливості від бажаних образів.",
+        "meaning": "Силует стоїть перед сімома чашами у хмарах; у них — голова, постать під покривалом, змія, замок, коштовності, лавровий вінок і дракон. Це образи, а не гарантовані наслідки. Карта визнає силу уяви й застерігає: бажання та страхи можуть здаватися певністю. Запишіть варіанти, перевірте їхню ціну й підстави, а тоді оберіть малий крок. Нескінченне порівняння уявних майбутніх може стати униканням.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "contextualMeaning": "стосунки: Уникайте різких слів і здогадів; уточніть зміст, перш ніж робити висновок.\n\nзагальне: Зупиніться, якщо факти суперечать одне одному чи висновок продиктований гнівом або страхом.",
+        "meaning": "Обіцянка ясного розрізнення затуманена: висновок може бути передчасним, повідомлення — хибно зрозумілим, а факти — вибірково дібраними на захист позиції. Ясність може затримуватися, доки не названо припущення. Сповільніться, попросіть перечитати висновок і виправте неточні формулювання. Не перетворюйте часткову правду на зброю; за серйозних наслідків зверніться по фахову пораду.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Сигнали людини здаються непослідовними. Як зрозуміти, що саме варто прояснити?"
+    },
+    "readingId": "ai-dev-uk-004",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "стосунки: Яке запитання прояснить ситуацію без звинувачення?\nзагальне: Що ви знаєте, припускаєте й іще маєте з'ясувати?",
+      "стосунки: Що людина насправді сказала чи зробила?\nзагальне: Що можна перевірити до зобов’язання?",
+      "стосунки: Яку правду можна висловити, не перетворюючи її на зброю?\nзагальне: Які відомості спростували б мою версію?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Шлях крізь невизначеність, де уяву й інтуїцію важливо відрізняти від фактів.",
+        "cardId": "major-18-the-moon",
+        "cardName": "Місяць",
+        "cautions": [
+          "Не вважайте сни, карти, інтуїцію чи підозру доказом прихованих думок іншої людини.",
+          "Тривала розгубленість чи тривога потребують реальної підтримки; розклад не діагностує й не замінює її."
+        ],
+        "contextualMeaning": "стосунки: Пряма розмова може виправити припущення, якщо обоє можуть говорити безпечно.\n\nзагальне: Частина неясності може розсіюватися, але не замінюйте її передчасною певністю.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-18-the-moon",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернутий Місяць може означати перші факти, що проступають у заплутаній ситуації, або спробу назвати страхи, які керували поведінкою. Він також застерігає від передчасної певності: підозра, чутка чи яскравий сон не є підтвердженням. Зіставляйте відомості, ставте прямі запитання, якщо це безпечно, і виправляйте припущення без самоприниження. За тривалої дезорієнтації чи сильного неспокою зверніться по опору на реальність, а не посилюйте ворожіння.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Назвіть страх, перевірте сигнал і співвідносьте впевненість із фактами.",
+        "psychology": "Місяць пропонує помітити, як свідомість доповнює неповну картину. Страх загострює увагу, але може зміщувати тлумачення; інтуїція корисна, коли лишається гіпотезою поряд із фактами. Сни можуть відображати емоційні турботи, але не доводять зовнішніх подій. Заземлення, сон, пряме спілкування й час повертають перспективу.",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "стосунки: Яке запитання прояснить ситуацію без звинувачення?\nзагальне: Що ви знаєте, припускаєте й іще маєте з'ясувати?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Стежка проходить між двома вежами від водойми до далеких гір.",
+          "Собака й вовк дивляться на стежку; з води з'являється рак під місяцем з обличчям і краплями."
+        ]
+      },
+      {
+        "archetype": "Той, хто обирає перед хмарами: уява відчиняє двері, а розсудливість допомагає вибрати справжню й потрібну.",
+        "cardId": "minor-cups-seven",
+        "cardName": "Сімка Кубків",
+        "cautions": [
+          "Не вважайте уявні наслідки передбаченням і не замінюйте таро фактами, згодою чи порадою фахівця."
+        ],
+        "contextualMeaning": "стосунки: Фантазії про партнера чи майбутнє можуть затулити реальні вчинки й потреби.\n\nзагальне: Шляхи здаються принадними; відрізняйте реальні можливості від бажаних образів.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:minor-cups-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Силует стоїть перед сімома чашами у хмарах; у них — голова, постать під покривалом, змія, замок, коштовності, лавровий вінок і дракон. Це образи, а не гарантовані наслідки. Карта визнає силу уяви й застерігає: бажання та страхи можуть здаватися певністю. Запишіть варіанти, перевірте їхню ціну й підстави, а тоді оберіть малий крок. Нескінченне порівняння уявних майбутніх може стати униканням.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Залишайте простір для уяви, але оберіть один варіант за фактами й перевірте його на практиці.",
+        "psychology": "Проєкція заповнює прогалини в доказах надіями й страхами; яскравість образу не дорівнює ймовірності. Цікавість корисна разом із перевіркою реальністю, а перевантаження зменшують запис варіантів, пріоритети й зворотні кроки.",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "стосунки: Що людина насправді сказала чи зробила?\nзагальне: Що можна перевірити до зобов’язання?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Темний силует дивиться на сім чаш у хмарах; у видіннях — голова, постать під покривалом, змія, замок, коштовності, лавр і дракон."
+        ]
+      },
+      {
+        "archetype": "Ясний клинок: нове розуміння відділяє відоме від припущеного.",
+        "cardId": "minor-swords-ace",
+        "cardName": "Туз Мечів",
+        "cautions": [
+          "Розклад не підтверджує фактів і не гарантує рейтингу, юридичного наслідку чи намірів іншого; перевіряйте джерела."
+        ],
+        "contextualMeaning": "стосунки: Уникайте різких слів і здогадів; уточніть зміст, перш ніж робити висновок.\n\nзагальне: Зупиніться, якщо факти суперечать одне одному чи висновок продиктований гнівом або страхом.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Обіцянка ясного розрізнення затуманена: висновок може бути передчасним, повідомлення — хибно зрозумілим, а факти — вибірково дібраними на захист позиції. Ясність може затримуватися, доки не названо припущення. Сповільніться, попросіть перечитати висновок і виправте неточні формулювання. Не перетворюйте часткову правду на зброю; за серйозних наслідків зверніться по фахову пораду.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Чітко позначте невідоме й поверніться до обговорення за нових фактів.",
+        "psychology": "Ясність мислення вимагає відділяти спостереження, тлумачення й бажання. Сильна думка допомагає вийти з нерішучості, але упередженість і зневага можуть удавати прозріння. Шукайте спростування й говоріть прямо, зберігаючи людяність.",
+        "questionLink": "У контексті «стосунки та загальне» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "стосунки: Яку правду можна висловити, не перетворюючи її на зброю?\nзагальне: Які відомості спростували б мою версію?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Рука з хмари тримає вертикальний меч; на його вістрі — корона з листям, унизу гірський краєвид."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Назвіть страх, перевірте сигнал і співвідносьте впевненість із фактами.",
+      "Залишайте простір для уяви, але оберіть один варіант за фактами й перевірте його на практиці.",
+      "Чітко позначте невідоме й поверніться до обговорення за нових фактів."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-uk-004",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Місяць → Головна перешкода — Сімка Кубків → Практична порада — Туз Мечів. карта «Місяць» у позиції «Поточна ситуація» впливає на карту «Сімка Кубків» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Туз Мечів» у позиції «Практична порада» прояснює карту «Сімка Кубків» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: стосунки: Пряма розмова може виправити припущення, якщо обоє можуть говорити безпечно.\n\nзагальне: Частина неясності може розсіюватися, але не замінюйте її передчасною певністю.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Зберегти невизначеність, відокремити спостереження від тлумачення й запропонувати пряме запитання."
+  ],
+  "fixtureId": "ai-dev-uk-004",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Сигнали людини здаються непослідовними. Як зрозуміти, що саме варто прояснити?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-18-the-moon",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-seven",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-swords-ace",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Сигнали людини здаються непослідовними. Як зрозуміти, що саме варто прояснити?",
+    "readingId": "ai-dev-uk-004",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "relationship-ambiguity"
+}

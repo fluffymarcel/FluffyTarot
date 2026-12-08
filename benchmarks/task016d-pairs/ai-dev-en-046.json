@@ -1,0 +1,330 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "goalsCompetition",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-seven",
+        "contextualMeaning": "goals and competition: A plateau may call for targeted practice or rest; repeated grinding without review can deepen fatigue. No outcome is guaranteed.\n\npersonal development: Self-criticism can mistake a slow season for failure. Also ask whether persistence serves you or merely protects an old investment.",
+        "meaning": "Reversed, the Seven can show frustration with slow results, neglect of a project or continued investment because stopping feels like admitting failure. It may also reflect impatience that pulls up a developing effort before it has had a fair chance. The card asks for a concrete audit: what has changed, what is still viable, and what is the opportunity cost of waiting? Reallocation, a revised milestone or a deliberate pause can each be responsible; neither persistence nor withdrawal is automatically correct.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-pentacles-knight",
+        "contextualMeaning": "goals and competition: A repeatable practice schedule, preparation and review can support competitive growth. Protect recovery and track controllable actions, not rank alone.\n\npersonal development: Discipline is most useful when linked to a chosen value. Build consistency while allowing rest and adaptation.",
+        "meaning": "A mounted knight sits on a still, heavy horse in a cultivated landscape, holding a pentacle and looking toward it. Unlike the moving horses of other Knights, this one pauses. The planted fields suggest practical labour and care for what must grow. In RWS tradition the card values steadiness, reliability and duty: it can be the person who keeps a promise through routine rather than drama. Yet stillness can become rigidity. Ask whether the pace is appropriate, whether a method needs updating and whether responsibility is shared fairly.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "goals and competition: Overtraining, impatience, or a mismatched routine can undermine performance; adjust load and method.\n\npersonal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.",
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "A long project is moving slowly. How can I tell the difference between patient progress and a plan that needs changing?"
+    },
+    "readingId": "ai-dev-en-046",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "goals and competition: Which performance signal will I review, and when will I change the training plan?\npersonal development: What progress can I acknowledge, and what am I continuing only because I already began?",
+      "goals and competition: What controllable habit will I sustain, and what result will tell me to adjust it?\npersonal development: Which routine supports the person I want to become, and what can be released?",
+      "goals and competition: What balance of practice and recovery can you maintain consistently?\npersonal development: What needs can coexist if you change the pace or method?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "suit_pentacles",
+        "text": "2 Pentacles cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The patient cultivator: effort has been invested, and wise growth includes evaluating what is taking root.",
+        "cardId": "minor-pentacles-seven",
+        "cardName": "Seven of Pentacles",
+        "cautions": [
+          "Do not promise that patience guarantees success or equate stopping with failure.",
+          "Avoid financial advice based on the card; review real evidence and qualified guidance."
+        ],
+        "contextualMeaning": "goals and competition: A plateau may call for targeted practice or rest; repeated grinding without review can deepen fatigue. No outcome is guaranteed.\n\npersonal development: Self-criticism can mistake a slow season for failure. Also ask whether persistence serves you or merely protects an old investment.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Seven can show frustration with slow results, neglect of a project or continued investment because stopping feels like admitting failure. It may also reflect impatience that pulls up a developing effort before it has had a fair chance. The card asks for a concrete audit: what has changed, what is still viable, and what is the opportunity cost of waiting? Reallocation, a revised milestone or a deliberate pause can each be responsible; neither persistence nor withdrawal is automatically correct.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Changing the plan when evidence warrants it and releasing effort from unproductive channels.",
+        "psychology": "The Seven explores patience without idealizing it. People can confuse loyalty to an effort with loyalty to its original plan, or confuse a temporary delay with failure. A grounded review separates sunk costs from future value, recognizes fatigue and allows changing direction without shame.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "goals and competition: Which performance signal will I review, and when will I change the training plan?\npersonal development: What progress can I acknowledge, and what am I continuing only because I already began?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure rests on a hoe beside a cultivated plant.",
+          "Seven pentacles appear among the plant’s leaves or fruit.",
+          "The figure looks toward the growth rather than performing visible harvesting."
+        ]
+      },
+      {
+        "archetype": "The dependable steward: progress through patience, duty and care for practical details.",
+        "cardId": "minor-pentacles-knight",
+        "cardName": "Knight of Pentacles",
+        "cautions": [
+          "Do not equate busyness with virtue or imply a guaranteed professional outcome.",
+          "Consider burnout and unequal burdens when interpreting duty."
+        ],
+        "contextualMeaning": "goals and competition: A repeatable practice schedule, preparation and review can support competitive growth. Protect recovery and track controllable actions, not rank alone.\n\npersonal development: Discipline is most useful when linked to a chosen value. Build consistency while allowing rest and adaptation.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A mounted knight sits on a still, heavy horse in a cultivated landscape, holding a pentacle and looking toward it. Unlike the moving horses of other Knights, this one pauses. The planted fields suggest practical labour and care for what must grow. In RWS tradition the card values steadiness, reliability and duty: it can be the person who keeps a promise through routine rather than drama. Yet stillness can become rigidity. Ask whether the pace is appropriate, whether a method needs updating and whether responsibility is shared fairly.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Following through steadily while remaining open to better methods and necessary rest.",
+        "psychology": "The Knight reflects conscientiousness and the security of predictable effort. Those qualities can support trust, but a person may become fused with duty and feel guilty when resting or adapting. A psychologically sensitive reading asks whether consistency is chosen and sustainable, rather than assuming slowness is laziness or diligence is always healthy.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "goals and competition: What controllable habit will I sustain, and what result will tell me to adjust it?\npersonal development: Which routine supports the person I want to become, and what can be released?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A knight sits on a stationary horse.",
+          "He holds a pentacle and looks toward it.",
+          "Cultivated fields and a subdued landscape surround the pair."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "goals and competition: Overtraining, impatience, or a mismatched routine can undermine performance; adjust load and method.\n\npersonal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "goals and competition: What balance of practice and recovery can you maintain consistently?\npersonal development: What needs can coexist if you change the pace or method?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Changing the plan when evidence warrants it and releasing effort from unproductive channels.",
+      "Following through steadily while remaining open to better methods and necessary rest.",
+      "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "goalsCompetition",
+    "readingId": "ai-dev-en-046",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Seven of Pentacles → Main obstacle — Knight of Pentacles → Practical guidance — Temperance. Seven of Pentacles in “Current situation” influences Knight of Pentacles in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies Knight of Pentacles in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is goals and competition: Overtraining, impatience, or a mismatched routine can undermine performance; adjust load and method.\n\npersonal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Use observable checkpoints and feedback; do not equate slow pace with failure or promise eventual success."
+  ],
+  "fixtureId": "ai-dev-en-046",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "A long project is moving slowly. How can I tell the difference between patient progress and a plan that needs changing?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-seven",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-pentacles-knight",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "A long project is moving slowly. How can I tell the difference between patient progress and a plan that needs changing?",
+    "readingId": "ai-dev-en-046",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "long-project-patience"
+}

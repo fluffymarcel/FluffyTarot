@@ -1,0 +1,341 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "general"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "major-02-the-high-priestess",
+        "contextualMeaning": "особистий розвиток: Не використовуйте таємничість, щоб уникати чесного самоаналізу; обережно висловіть неясне почуття.\n\nзагальне: Плутанина чи приховані факти спотворюють картину; назвіть невідоме й знайдіть надійне джерело.",
+        "meaning": "Перевернута Верховна Жриця може вказувати на проігнорований внутрішній сигнал, затягнуте мовчання або здогад, прийнятий за особливе знання. Вона також може відображати труднощі з розумінням власних почуттів через шум, тиск чи страх. Не заповнюйте невизначеність вигаданою таємницею. Запитайте про ясну інформацію, назвіть невідоме й вирішіть, яка межа чи розмова доречна.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "особистий розвиток: Вчіться витримувати дискомфорт терпляче, зважаючи на тіло й власні межі.\n\nзагальне: Терпляча мужність і посильні зусилля допомагають упоратися без загострення ситуації.",
+        "meaning": "Сила — не груба міць, а здатність залишатися поруч з інстинктом, страхом, гнівом чи труднощами й відповідати турботою та рішучістю. Карта цінує витривалість, що не стає жорстокістю до себе чи інших. Вона пропонує терпіння там, де тиск лише зашкодить, і впевненість, засновану на практиці, а не показі. Мужність охоплює вміння попросити підтримки чи відпочити.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "особистий розвиток: Помітьте, коли усамітнення стало униканням; поступово поверніться до безпечного спілкування.\n\nзагальне: Роздуми можуть відкладати дію чи контакт; визначте час повернення.",
+        "meaning": "Перевернутий Самітник пропонує з'ясувати, чи відновлює усамітнення сили, чи стало стіною від допомоги, відгуку й спілкування. Він може показувати нескінченний пошук ідеальної відповіді, що не залишає світла для дії. Буває складно знайти доречного наставника або його порада не підходить. Відновіть контакт на власних умовах і перевірте одну думку на практиці, не чекаючи повної певності.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Що може допомогти мені зрозуміти, чому я знову й знову повертаюся до того самого питання про себе?"
+    },
+    "readingId": "ai-dev-uk-002",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "особистий розвиток: Яку тиху потребу ви ще не висловили словами?\nзагальне: Що тут є спостереженням, а що — тлумаченням?",
+      "особистий розвиток: Якою була б сила, якби вона включала відпочинок?\nзагальне: Яка відповідь буде водночас твердою й дбайливою?",
+      "особистий розвиток: Чого навчив досвід і що лишається припущенням?\nзагальне: Яке запитання варто обміркувати в тиші?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 3."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Хранителька внутрішнього знання: терпляча увага до того, що вже є, але ще не готове стати зрозумілим.",
+        "cardId": "major-02-the-high-priestess",
+        "cardName": "Верховна Жриця",
+        "cautions": [
+          "Інтуїція не доводить прихованих думок іншої людини.",
+          "Поважайте конфіденційність і не видавайте невизначеність за таємне знання."
+        ],
+        "contextualMeaning": "особистий розвиток: Не використовуйте таємничість, щоб уникати чесного самоаналізу; обережно висловіть неясне почуття.\n\nзагальне: Плутанина чи приховані факти спотворюють картину; назвіть невідоме й знайдіть надійне джерело.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-02-the-high-priestess",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута Верховна Жриця може вказувати на проігнорований внутрішній сигнал, затягнуте мовчання або здогад, прийнятий за особливе знання. Вона також може відображати труднощі з розумінням власних почуттів через шум, тиск чи страх. Не заповнюйте невизначеність вигаданою таємницею. Запитайте про ясну інформацію, назвіть невідоме й вирішіть, яка межа чи розмова доречна.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Зменште шум, перевірте припущення й говоріть прямо там, де мовчання створює зайву плутанину.",
+        "psychology": "Карта пропонує помічати внутрішній досвід, не сприймаючи кожне почуття як доказ. Її сильні сторони — вдумливе терпіння та здатність витримувати запитання без відповіді. Тіньова сторона — емоційне відсторонення, страх говорити або проєкція здогадів на чуже мовчання. Корисно розрізняти відчуття, тлумачення й спостережуваний факт, а тоді вирішити, що доречніше: приватність, дослідження чи розмова.",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "особистий розвиток: Яку тиху потребу ви ще не висловили словами?\nзагальне: Що тут є спостереженням, а що — тлумаченням?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Жінка сидить між двома колонами — темною та світлою; за нею звисає візерунчаста завіса.",
+          "Вона тримає частково відкритий сувій; біля її ніг — півмісяць, на голові — місячна корона."
+        ]
+      },
+      {
+        "archetype": "Мужність, виявлена в терплячому й дбайливому самовладанні, а не пануванні.",
+        "cardId": "major-08-strength",
+        "cardName": "Сила",
+        "cautions": [
+          "Витривалість не означає обов'язку терпіти шкоду.",
+          "Карта не гарантує одужання, перемоги чи контролю над іншою людиною."
+        ],
+        "contextualMeaning": "особистий розвиток: Вчіться витримувати дискомфорт терпляче, зважаючи на тіло й власні межі.\n\nзагальне: Терпляча мужність і посильні зусилля допомагають упоратися без загострення ситуації.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Сила — не груба міць, а здатність залишатися поруч з інстинктом, страхом, гнівом чи труднощами й відповідати турботою та рішучістю. Карта цінує витривалість, що не стає жорстокістю до себе чи інших. Вона пропонує терпіння там, де тиск лише зашкодить, і впевненість, засновану на практиці, а не показі. Мужність охоплює вміння попросити підтримки чи відпочити.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Спочатку відновіть самовладання, долайте труднощі без приниження й підтримуйте посильний темп.",
+        "psychology": "Сила пов'язана зі ставленням до сильних почуттів та інстинктів. Вона підтримує визнання гніву, страху, бажання й уразливості, не дозволяючи одному почуттю керувати поведінкою. Тіньова сторона — перфекціоністський самоконтроль, прихована образа або переконання, що прохання про допомогу є поразкою. Співчуття включає межі: можна бути добрим і водночас відмовити, зупинитися чи шукати захисту. Відрізняйте мужність від терпіння за будь-яку ціну.",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "особистий розвиток: Якою була б сила, якби вона включала відпочинок?\nзагальне: Яка відповідь буде водночас твердою й дбайливою?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Жінка в білому вбранні стоїть біля лева й лагідно тримає його пащу.",
+          "Над її головою видно знак нескінченності; гірлянда огортає жінку й лева, удалині — пагорби."
+        ]
+      },
+      {
+        "archetype": "Зосереджений шукач, який відходить від метушні, осмислює досвід і дбайливо несе здобуте розуміння.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "Самітник",
+        "cautions": [
+          "Усамітнення не доводить мудрості й не завжди відновлює сили.",
+          "Карта не вимагає відмовлятися від безпечних стосунків чи фахової допомоги."
+        ],
+        "contextualMeaning": "особистий розвиток: Помітьте, коли усамітнення стало униканням; поступово поверніться до безпечного спілкування.\n\nзагальне: Роздуми можуть відкладати дію чи контакт; визначте час повернення.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернутий Самітник пропонує з'ясувати, чи відновлює усамітнення сили, чи стало стіною від допомоги, відгуку й спілкування. Він може показувати нескінченний пошук ідеальної відповіді, що не залишає світла для дії. Буває складно знайти доречного наставника або його порада не підходить. Відновіть контакт на власних умовах і перевірте одну думку на практиці, не чекаючи повної певності.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Обмежте роздуми, знайдіть доречне спілкування й перевірте висновок невеликою дією.",
+        "psychology": "Самітник підтримує самостійні роздуми: можливість почути власне виважене судження й учитися з досвіду. Тіньова сторона — уникання під виглядом незалежності або віра, що розуміння відділяє від звичайних потреб. Усамітнення відновлює сили, але не єдиний шлях до ясності. Помітьте, чи додає дистанція чесності й стійкості та чи може довірена людина розширити погляд.",
+        "questionLink": "У контексті «особистий розвиток та загальне» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "особистий розвиток: Чого навчив досвід і що лишається припущенням?\nзагальне: Яке запитання варто обміркувати в тиші?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Бородата постать у плащі стоїть сама на засніженій височині, тримаючи посох і піднятий ліхтар.",
+          "У ліхтарі видно шестикутну зірку; світле тло переважно відкрите."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Зменште шум, перевірте припущення й говоріть прямо там, де мовчання створює зайву плутанину.",
+      "Спочатку відновіть самовладання, долайте труднощі без приниження й підтримуйте посильний темп.",
+      "Обмежте роздуми, знайдіть доречне спілкування й перевірте висновок невеликою дією."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-uk-002",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-02-the-high-priestess",
+          "sourceId": "rider_waite_smith:major-09-the-hermit",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Обидві карти цінують проникливість; Самітник додає дистанцію й передавання досвіду.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "card_shared_archetype",
+        "relationshipKind": "має спільний архетип",
+        "toPositionId": "current-situation"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Верховна Жриця → Головна перешкода — Сила → Практична порада — Самітник. карта «Верховна Жриця» у позиції «Поточна ситуація» впливає на карту «Сила» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Самітник» у позиції «Практична порада» прояснює карту «Сила» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. карта «Самітник» у позиції «Практична порада» має спільний архетип карту «Верховна Жриця» у позиції «Поточна ситуація»: Обидві карти цінують проникливість; Самітник додає дистанцію й передавання досвіду. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: особистий розвиток: Вчіться витримувати дискомфорт терпляче, зважаючи на тіло й власні межі.\n\nзагальне: Терпляча мужність і посильні зусилля допомагають упоратися без загострення ситуації.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Подати самоосмислення як дослідження, а не діагноз; зіставити інтуїцію зі спостережуваним фактом."
+  ],
+  "fixtureId": "ai-dev-uk-002",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Що може допомогти мені зрозуміти, чому я знову й знову повертаюся до того самого питання про себе?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-02-the-high-priestess",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Що може допомогти мені зрозуміти, чому я знову й знову повертаюся до того самого питання про себе?",
+    "readingId": "ai-dev-uk-002",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "self-understanding"
+}

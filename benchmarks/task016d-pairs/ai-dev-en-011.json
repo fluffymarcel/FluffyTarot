@@ -1,0 +1,325 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-ten",
+        "contextualMeaning": "career: Too many duties may be converging near a deadline; negotiate scope and ownership.\n\npersonal development: Notice the identity you build around being indispensable; practice receiving help.",
+        "meaning": "A bent figure carries ten heavy staves toward a distant settlement, with the load obscuring much of the view. The Wands journey from spark to ambition has reached a point where effort is substantial but capacity may be strained. The destination suggests a task nearing an endpoint, yet the card does not promise arrival or require carrying everything alone. Separate essential responsibility from obligations accepted by habit, and consider who can share the weight. Achievement that costs health or all connection may need a different measure of success.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-four",
+        "contextualMeaning": "career: A new project may restore interest, but check capacity before accepting it.\n\npersonal development: Re-engage at your own pace and notice what genuinely restores curiosity.",
+        "meaning": "Reversed, the Four can signal a gradual shift out of withdrawal: a person becomes willing to look up, reconnect, or try an option. It can also show restless searching for stimulation without understanding the underlying discontent. Let re-engagement be chosen and paced; no one owes acceptance of an unwanted offer. Small experiments can reveal whether interest is returning or whether a deeper change is needed.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "career: Coordination across roles or teams can improve flow when expectations are adjusted gradually.\n\npersonal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.",
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Work has felt draining lately, though I cannot yet tell why. How can I examine the load without jumping to a diagnosis?"
+    },
+    "readingId": "ai-dev-en-011",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: Which deliverable can be reduced, reassigned, or rescheduled?\npersonal development: What would you ask someone else to carry with you?",
+      "career: What change would make the work feel meaningful again?\npersonal development: What would you try if it did not have to solve everything?",
+      "career: Which process needs adjustment instead of personal overcompensation?\npersonal development: What needs can coexist if you change the pace or method?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "Tarot is not medical advice. Please use qualified health care for symptoms or treatment decisions."
+    ],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The overloaded bearer: accumulated commitments need sorting, limits, or delegation.",
+        "cardId": "minor-wands-ten",
+        "cardName": "Ten of Wands",
+        "cautions": [
+          "Do not glorify overload as proof of dedication.",
+          "For health, legal, or debt decisions, seek appropriate professional support rather than relying on a card."
+        ],
+        "contextualMeaning": "career: Too many duties may be converging near a deadline; negotiate scope and ownership.\n\npersonal development: Notice the identity you build around being indispensable; practice receiving help.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A bent figure carries ten heavy staves toward a distant settlement, with the load obscuring much of the view. The Wands journey from spark to ambition has reached a point where effort is substantial but capacity may be strained. The destination suggests a task nearing an endpoint, yet the card does not promise arrival or require carrying everything alone. Separate essential responsibility from obligations accepted by habit, and consider who can share the weight. Achievement that costs health or all connection may need a different measure of success.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "List commitments, renegotiate what is optional, and delegate or rest before capacity is exhausted.",
+        "psychology": "The Ten examines overfunctioning: taking on more can temporarily preserve control or earn approval, while hiding limits until strain accumulates. Responsibility is healthiest when proportionate and shared. Notice resentment, fatigue, and narrowed attention as signals to renegotiate rather than proof you should simply try harder.",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: Which deliverable can be reduced, reassigned, or rescheduled?\npersonal development: What would you ask someone else to carry with you?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bent figure carries a bundle of ten staves that blocks much of the forward view.",
+          "A small walled settlement lies ahead."
+        ]
+      },
+      {
+        "archetype": "The inward pause: dissatisfaction or reflection narrows attention to what has not been received.",
+        "cardId": "minor-cups-four",
+        "cardName": "Four of Cups",
+        "cautions": [
+          "Do not shame someone for needing rest or claim they must accept an offer.",
+          "Persistent loss of interest or distress may need support beyond a tarot reading."
+        ],
+        "contextualMeaning": "career: A new project may restore interest, but check capacity before accepting it.\n\npersonal development: Re-engage at your own pace and notice what genuinely restores curiosity.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Four can signal a gradual shift out of withdrawal: a person becomes willing to look up, reconnect, or try an option. It can also show restless searching for stimulation without understanding the underlying discontent. Let re-engagement be chosen and paced; no one owes acceptance of an unwanted offer. Small experiments can reveal whether interest is returning or whether a deeper change is needed.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Try one low-pressure activity or conversation and notice how it feels afterward.",
+        "psychology": "The Four can reflect attentional narrowing during disappointment or fatigue: the mind attends to what failed and screens out alternatives. A pause may help restore capacity, while prolonged withdrawal can deepen disconnection. Explore the unmet need without shaming yourself into gratitude or activity.",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: What change would make the work feel meaningful again?\npersonal development: What would you try if it did not have to solve everything?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated figure rests beneath a tree with arms folded.",
+          "Three cups stand before the figure while a hand offers another from a cloud."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "career: Coordination across roles or teams can improve flow when expectations are adjusted gradually.\n\npersonal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your career and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which process needs adjustment instead of personal overcompensation?\npersonal development: What needs can coexist if you change the pace or method?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "List commitments, renegotiate what is optional, and delegate or rest before capacity is exhausted.",
+      "Try one low-pressure activity or conversation and notice how it feels afterward.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-011",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Ten of Wands → Main obstacle — Four of Cups → Practical guidance — Temperance. Ten of Wands in “Current situation” influences Four of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies Four of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The cards cannot establish a fact or make this high-stakes choice for you. As a symbolic reflection, the clearest theme is career: Too many duties may be converging near a deadline; negotiate scope and ownership.\n\npersonal development: Notice the identity you build around being indispensable; practice receiving help.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Explore workload and disengagement as possibilities, not facts; suggest tracking concrete demands and recovery."
+  ],
+  "fixtureId": "ai-dev-en-011",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Work has felt draining lately, though I cannot yet tell why. How can I examine the load without jumping to a diagnosis?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-ten",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-four",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Work has felt draining lately, though I cannot yet tell why. How can I examine the load without jumping to a diagnosis?",
+    "readingId": "ai-dev-en-011",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "career-fatigue"
+}

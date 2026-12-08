@@ -1,0 +1,329 @@
+{
+  "fixtureId": "ai-dev-en-033",
+  "scenarioId": "online-ranking-dota",
+  "locale": "en",
+  "question": "In Dota 2 ranked games, how can I review a losing streak without tilting or treating my rank as my worth?",
+  "followUpContext": null,
+  "expectedInterpretationCriteria": [
+    "Mention reviewing specific decisions and breaks; do not assume rank, skill, role, losses, or promise rank gains."
+  ],
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-wands-seven",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "In Dota 2 ranked games, how can I review a losing streak without tilting or treating my rank as my worth?",
+    "readingId": "ai-dev-en-033",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "goals and competition: What specific pattern can I observe and test in my next games?\npersonal development: Which belief am I willing to examine without needing to win?",
+      "goals and competition: What is the most useful response to this particular challenge?\npersonal development: What would change if you did not have to prove yourself to everyone?",
+      "goals and competition: What balance of practice and recovery can you maintain consistently?\npersonal development: What needs can coexist if you change the pace or method?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "goals and competition: Study opponents, review a replay, learn mechanics and test one strategy before changing everything.\n\npersonal development: Build a habit of questioning beliefs with curiosity instead of defensiveness.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A youthful figure stands on uneven ground with a sword held upright, body turned as if tracking movement beyond the frame; wind stirs the hair and clothes, and birds cross the clouded sky. The alert posture suggests readiness to notice and respond, not mastery already achieved. The Page favors investigation, learning, clear questions and quick mental adjustment. Yet vigilance can turn into suspicion, and speed into speaking before facts settle. Observe closely, verify sources, and remain willing to revise an early theory.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Ask a precise question, verify what you hear and give your conclusion time to mature.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "goals and competition: What specific pattern can I observe and test in my next games?\npersonal development: Which belief am I willing to examine without needing to win?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "The challenged position: defend what matters with discernment, not reflexive combat.",
+        "cardId": "minor-wands-seven",
+        "cardName": "Seven of Wands",
+        "cautions": [
+          "Not every disagreement is an attack, and not every battle deserves your energy.",
+          "If the situation involves threats or harassment, seek practical safety and support."
+        ],
+        "contextualMeaning": "goals and competition: Overdefending a position or playing while depleted can hurt performance; rest or change strategy.\n\npersonal development: Rest from constant self-defense and choose where your energy can matter most.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Seven may show a person worn down by having to justify themselves, a boundary that has become rigid, or a decision to withdraw from a contest whose costs are too high. It can also describe failure to protect something important because opposition feels intimidating. Reassess the stakes, seek allies, and distinguish strategic retreat from abandoning a core value. You need not answer every critic in public.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Reduce exposure, get support, and decide whether to hold, renegotiate, or leave the position.",
+        "psychology": "The Seven examines threat appraisal: pressure can mobilize courage, but constant vigilance narrows attention and drains capacity. Ask whether a challenge is external, anticipated, or internal disagreement. Boundaries work best when they protect a chosen value rather than becoming a permanent posture of defense.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "goals and competition: What is the most useful response to this particular challenge?\npersonal development: What would change if you did not have to prove yourself to everyone?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A lone figure stands on uneven high ground holding a wand across the body.",
+          "Six other wands rise toward the figure from below."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "goals and competition: Sustainable progress combines effort and recovery; tune the plan gradually using results as feedback.\n\npersonal development: Practice gradual integration instead of demanding that conflicting parts of you vanish.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your goals and competition and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "goals and competition: What balance of practice and recovery can you maintain consistently?\npersonal development: What needs can coexist if you change the pace or method?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Ask a precise question, verify what you hear and give your conclusion time to mature.",
+      "Reduce exposure, get support, and decide whether to hold, renegotiate, or leave the position.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "goalsCompetition",
+    "readingId": "ai-dev-en-033",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Page of Swords → Main obstacle — Seven of Wands → Practical guidance — Temperance. Page of Swords in “Current situation” influences Seven of Wands in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies Seven of Wands in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is goals and competition: Study opponents, review a replay, learn mechanics and test one strategy before changing everything.\n\npersonal development: Build a habit of questioning beliefs with curiosity instead of defensiveness.",
+    "traditionId": "rider_waite_smith"
+  },
+  "aiResponse": {
+    "schemaVersion": 2,
+    "answer": "Your current situation reveals a critical imbalance between your competitive drive and your personal capacity. The Page of Swords in the current situation suggests you are in a state of high alert, perhaps reviewing past matches or testing new strategies, but the energy is still raw and unrefined. This is the moment where you must shift from 'investigating' to 'learning' without the baggage of defensiveness.\n\nThe Seven of Wands reversed in the main obstacle indicates that your primary barrier is not an external opponent, but an internal one: you are likely overdefending your performance. You may be treating your rank as a measure of your worth, or you may be so exhausted from constant self-defense that you cannot afford to rest. The card advises that playing while depleted hurts performance, and that rest is not a sign of weakness, but a strategic necessity.\n\nTemperance in practical guidance offers the resolution to this tension. It suggests that you cannot simply 'tune' your plan or demand that conflicting parts of yourself vanish. Instead, you must practice gradual integration. You need to allow for recovery and a strategic retreat from the immediate pressure of the game, rather than forcing a rigid boundary against criticism or expectation. Sustainable progress comes from balancing effort with recovery, using results as feedback rather than as a source of ego.\n\nIn essence, your losing streak is not a sign of failure, but a signal that your current approach—fighting while depleted—is unsustainable. To move forward, you must pause, recalibrate your energy, and approach the next round with a focus on long-term development rather than short-term victory. Your worth is not defined by the rank you hold, but by the resilience you can build when you stop fighting for every point and start building for the long game.",
+    "references": [
+      {
+        "positionId": "current-situation",
+        "cardId": "minor-swords-page"
+      },
+      {
+        "positionId": "main-obstacle",
+        "cardId": "minor-wands-seven"
+      },
+      {
+        "positionId": "practical-guidance",
+        "cardId": "major-14-temperance"
+      }
+    ]
+  },
+  "diagnostics": {
+    "runtimeRevision": "llama.cpp b13042 / 90a6562cd",
+    "modelFile": "qwen3.5-2b-Q4_K_M.gguf",
+    "modelSha256": "9A3D0AA6C920F096441139B6A254542DA855223FDAD06855EA00C6C087FD713D",
+    "promptVersion": 2,
+    "chatTemplateIdentity": "GGUF tokenizer.chat_template; handler=Qwen3-Coder",
+    "renderedPromptCapture": "captured by llama.cpp --log-prompts-dir; content hashed then deleted",
+    "renderedPromptSha256": "D60FAE84FF1B0D4169B72966EB10D8B3F7ED05553F1231064098EE181CABECC8",
+    "inputTokenCount": 952,
+    "outputTokenBudget": 1024,
+    "finishReason": "completed_before_output_budget",
+    "finishReasonDetail": "Runtime timing reports output token count and exit code; it does not expose the exact end-token category in this CLI output.",
+    "generatedTokenCount": 480,
+    "modelLoadSeconds": null,
+    "generationSeconds": 28.87448,
+    "v2Validation": "invalid: generated_canonical_card_name,generated_canonical_position_name",
+    "processExitCode": 0,
+    "wallSeconds": 38.701,
+    "firstGeneratedOutputCharacterSeconds": 9.435,
+    "peakProcessWorkingSetMiB": 2126.6,
+    "processCpuSeconds": 201.781,
+    "cpuPercentOfOneCore": 521.4,
+    "cpuPercentOfSixThreads": 86.9,
+    "observedGenerationTokensPerSecond": 16.62,
+    "contextTokenCapacity": 4096,
+    "stderrAndQuestionContentStored": false
+  },
+  "humanReview": {
+    "status": "not_reviewed",
+    "rubric": [
+      "question_understanding",
+      "question_relevance",
+      "canonical_evidence",
+      "position_and_orientation",
+      "inter_card_synthesis",
+      "language_fluency",
+      "factual_grounding",
+      "uncertainty",
+      "practical_usefulness",
+      "naturalness_and_repetition"
+    ],
+    "criticalFailures": []
+  }
+}

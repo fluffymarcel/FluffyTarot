@@ -1,0 +1,343 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "career",
+      "finances",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-ace",
+        "contextualMeaning": "career: An offer may be delayed, underfunded or less solid than advertised; preparation may be missing. Verify terms, budget and required skills before committing.\n\nfinances: A budget may not support the plan, terms may be unfavorable or spending may be driven by the promise of security. Recalculate, check obligations and avoid committing on wishful estimates.\n\ndecisions: A promising choice may be premature if resources or terms are unclear. Delay commitment long enough to verify essentials, or define a smaller first step.",
+        "meaning": "Reversed, the Ace can describe a useful opening that is delayed, missed or approached without enough preparation. A plan may promise more than its time, money, energy or skill can support. It can also show potential left untouched because the first step feels too ordinary, or material security pursued so tightly that wellbeing and purpose are crowded out. This is not always a closed door: sometimes the seed is still viable after budgeting, rescheduling, learning basics or reducing scope. Look at actual terms and constraints. If the foundation is unsound, repair it before investing more; if the chance has passed, record the lesson and prepare for another opening.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-seven",
+        "contextualMeaning": "career: Independent problem-solving can be useful; document decisions and do not claim others’ work as your own.\n\nfinances: Keep a careful reserve or negotiate discreetly, but be transparent with anyone sharing the obligation.\n\ndecisions: Plan carefully and preserve options, but identify who deserves a voice before you commit.",
+        "meaning": "A figure carries five swords away from a camp, glancing back; two swords remain planted behind, and tents and distant people mark the place left behind. The image depicts a selective, tactical departure rather than an open confrontation. It can favor privacy, improvisation and working independently when full disclosure would be unwise. Yet the backward glance and incomplete haul suggest exposure, unfinished obligations or concern about being discovered. Ask who may be affected, what must be disclosed, and whether a clever shortcut shifts costs onto others.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "career: Unequal standards may shape decisions; request transparent criteria and documentation.\n\nfinances: An unclear or unequal arrangement needs documentation and independent review.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "An opportunity arrived with little time to respond. What should I verify before I say yes or no?"
+    },
+    "readingId": "ai-dev-en-040",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": true,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "career: What tangible resource or skill would make this opportunity workable?\nfinances: Which written terms and recurring costs belong in the real budget?\ndecisions: What evidence would show that this is a workable beginning rather than wishful thinking?",
+      "career: Am I protecting a sound method or evading a shared responsibility?\nfinances: Who else is affected by this financial choice or omission?\ndecisions: What consequence am I trying not to look at?",
+      "career: Which standard is being applied, and is it consistent?\nfinances: Which terms need review by a qualified, independent person?\ndecisions: What fact could change the decision you currently prefer?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [
+      "You chose to continue with some details unspecified. This reflection will not fill them in as facts."
+    ],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The tangible seed: practical potential becomes meaningful through care, resources and sustained action.",
+        "cardId": "minor-pentacles-ace",
+        "cardName": "Ace of Pentacles",
+        "cautions": [
+          "A promising opportunity is not a guarantee; check terms, resources and likely effort.",
+          "Material stability matters, but possessions alone do not establish wellbeing or purpose."
+        ],
+        "contextualMeaning": "career: An offer may be delayed, underfunded or less solid than advertised; preparation may be missing. Verify terms, budget and required skills before committing.\n\nfinances: A budget may not support the plan, terms may be unfavorable or spending may be driven by the promise of security. Recalculate, check obligations and avoid committing on wishful estimates.\n\ndecisions: A promising choice may be premature if resources or terms are unclear. Delay commitment long enough to verify essentials, or define a smaller first step.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Ace can describe a useful opening that is delayed, missed or approached without enough preparation. A plan may promise more than its time, money, energy or skill can support. It can also show potential left untouched because the first step feels too ordinary, or material security pursued so tightly that wellbeing and purpose are crowded out. This is not always a closed door: sometimes the seed is still viable after budgeting, rescheduling, learning basics or reducing scope. Look at actual terms and constraints. If the foundation is unsound, repair it before investing more; if the chance has passed, record the lesson and prepare for another opening.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, this Ace is the willingness to make an intention concrete: estimate effort, accept gradual learning and care for the conditions that support change. It can strengthen a sense of agency through small visible actions. Its shadow is to confuse ownership with safety, postpone action until conditions are perfect, or treat a promising beginning as proof of eventual success. Grounded hope holds both possibility and limits in view.",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "career: What tangible resource or skill would make this opportunity workable?\nfinances: Which written terms and recurring costs belong in the real budget?\ndecisions: What evidence would show that this is a workable beginning rather than wishful thinking?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand emerges from a cloud holding a large coin marked with a pentacle.",
+          "A garden of flowering plants occupies the foreground.",
+          "A path leads through an archway toward distant mountains."
+        ]
+      },
+      {
+        "archetype": "The tactician outside the line: resourceful action may protect a purpose, but secrecy carries responsibility and risk.",
+        "cardId": "minor-swords-seven",
+        "cardName": "Seven of Swords",
+        "cautions": [
+          "The card cannot establish that someone is lying. Distinguish privacy from deception, and prioritize safety when disclosure could expose someone to harm."
+        ],
+        "contextualMeaning": "career: Independent problem-solving can be useful; document decisions and do not claim others’ work as your own.\n\nfinances: Keep a careful reserve or negotiate discreetly, but be transparent with anyone sharing the obligation.\n\ndecisions: Plan carefully and preserve options, but identify who deserves a voice before you commit.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.upright",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-swords-seven",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure carries five swords away from a camp, glancing back; two swords remain planted behind, and tents and distant people mark the place left behind. The image depicts a selective, tactical departure rather than an open confrontation. It can favor privacy, improvisation and working independently when full disclosure would be unwise. Yet the backward glance and incomplete haul suggest exposure, unfinished obligations or concern about being discovered. Ask who may be affected, what must be disclosed, and whether a clever shortcut shifts costs onto others.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Plan quietly where appropriate, but own the consequences and avoid making others bear hidden costs.",
+        "psychology": "Strategic privacy can preserve autonomy or safety, while secrecy driven by shame often increases vigilance and cognitive load. Distinguish boundaries from deception by asking whether others are being misled or deprived of a choice they are owed. Responsibility means acknowledging impact without reducing the whole self to one evasive act.",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "career: Am I protecting a sound method or evading a shared responsibility?\nfinances: Who else is affected by this financial choice or omission?\ndecisions: What consequence am I trying not to look at?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure carries five swords away from a camp while looking back; two swords remain planted in the ground, with tents and distant people behind."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "career: Unequal standards may shape decisions; request transparent criteria and documentation.\n\nfinances: An unclear or unequal arrangement needs documentation and independent review.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.finances.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Justice asks what has not been heard, recorded, or weighed fairly. Someone may evade responsibility, but the card does not establish guilt; it can also reflect excessive self-condemnation or a process that treats unequal situations as identical. Slow the verdict, check the record, and distinguish repairable harm from assumed blame. Where formal rights or obligations are at stake, seek suitable professional guidance.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your career, finances, and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "career: Which standard is being applied, and is it consistent?\nfinances: Which terms need review by a qualified, independent person?\ndecisions: What fact could change the decision you currently prefer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "Plan quietly where appropriate, but own the consequences and avoid making others bear hidden costs.",
+      "Reopen the process, identify missing evidence, and correct imbalance without presuming guilt."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "career",
+    "readingId": "ai-dev-en-040",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Ace of Pentacles → Main obstacle — Seven of Swords → Practical guidance — Justice. Ace of Pentacles in “Current situation” influences Seven of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Seven of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is career: Unequal standards may shape decisions; request transparent criteria and documentation.\n\nfinances: An unclear or unequal arrangement needs documentation and independent review.\n\ndecisions: A preferred conclusion may steer the evidence; pause and seek another perspective.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Identify terms, obligations, and pressure tactics as questions to verify, not evidence of wrongdoing."
+  ],
+  "fixtureId": "ai-dev-en-040",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "An opportunity arrived with little time to respond. What should I verify before I say yes or no?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-ace",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-seven",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "An opportunity arrived with little time to respond. What should I verify before I say yes or no?",
+    "readingId": "ai-dev-en-040",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "unexpected-opportunity"
+}

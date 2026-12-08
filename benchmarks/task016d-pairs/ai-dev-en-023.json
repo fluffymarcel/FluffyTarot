@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "goalsCompetition"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-eight",
+        "contextualMeaning": "personal development: A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "personal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.\n\ngoals and competition: Overtraining, impatience, or a mismatched routine can undermine performance; adjust load and method.",
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-wands-page",
+        "contextualMeaning": "personal development: Try an expressive activity without demanding immediate mastery.\n\ngoals and competition: Choose one skill or rank goal and create a repeatable beginner practice.",
+        "meaning": "A young page stands in an arid landscape, holding a sprouting wand and looking directly at it. The patterned clothing and feathered cap suggest a lively, individual presence; the barren hills leave the future open rather than already cultivated. As a court card, the Page can describe a person, a mode of learning, or news. In Wands, curiosity is active and expressive. The promise needs practice: investigate the invitation, learn the relevant skills, and distinguish a genuine opening from excitement with no follow-through.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I want to build a habit, but dramatic plans have not lasted for me. What kind of start is sustainable?"
+    },
+    "readingId": "ai-dev-en-023",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: What routine is sustainable, and what am I allowed to learn imperfectly?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?",
+      "personal development: What needs can coexist if you change the pace or method?\ngoals and competition: What balance of practice and recovery can you maintain consistently?",
+      "personal development: What are you willing to be new at?\ngoals and competition: What will you practice consistently for the next week?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The dedicated craftsperson: competence is made through attention, repetition and an honest relationship with work.",
+        "cardId": "minor-pentacles-eight",
+        "cardName": "Eight of Pentacles",
+        "cautions": [
+          "Do not equate long hours with mastery or recommend unpaid work as a virtue.",
+          "Avoid treating a card as proof of professional ability or guaranteed advancement."
+        ],
+        "contextualMeaning": "personal development: A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-eight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A craftsperson sits at a bench, working one pentacle while other finished pentacles are displayed nearby; a town lies in the distance. The scene visibly emphasizes handwork, concentration and a series of completed pieces. In RWS tradition it is apprenticeship and skill developed by practice, with the town suggesting work connected to a wider community or livelihood. The card can praise care and competence, while also asking whether effort is meaningful, fairly valued and balanced with life beyond the bench.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+        "psychology": "The Eight concerns the formation of competence through repetition and feedback. Practice can provide agency and confidence, but identity may become overly tied to output or perfection. A useful interpretation distinguishes chosen discipline from exploitation or exhaustion and treats rest as part of sustainable skill-building.",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: What routine is sustainable, and what am I allowed to learn imperfectly?\ngoals and competition: Which one skill will I practise, and how will I tell whether the method improved it?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated craftsperson works on a pentacle at a bench.",
+          "Other pentacles are displayed in a row nearby.",
+          "A town or cluster of buildings appears in the distance."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "personal development: Over-adaptation may hide your needs; restore proportion and allow a clear no.\n\ngoals and competition: Overtraining, impatience, or a mismatched routine can undermine performance; adjust load and method.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.reversed",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Temperance asks where patience has become passive accommodation or where impatience is disrupting a process that needs time. The parts may also be genuinely incompatible under current conditions. Adding more effort will not fix a poor fit by itself. Name the competing demands, test a smaller adjustment, and consider whether a boundary or a different combination is needed instead of endless smoothing.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: What needs can coexist if you change the pace or method?\ngoals and competition: What balance of practice and recovery can you maintain consistently?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      },
+      {
+        "archetype": "The curious messenger: an eager learner discovers what a new impulse asks of them.",
+        "cardId": "minor-wands-page",
+        "cardName": "Page of Wands",
+        "cautions": [
+          "A page may describe a mode or message, not a literal young person.",
+          "Do not confuse enthusiasm with expertise or consent."
+        ],
+        "contextualMeaning": "personal development: Try an expressive activity without demanding immediate mastery.\n\ngoals and competition: Choose one skill or rank goal and create a repeatable beginner practice.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-wands-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.goalsCompetition.upright",
+            "sourceId": "rider_waite_smith:minor-wands-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A young page stands in an arid landscape, holding a sprouting wand and looking directly at it. The patterned clothing and feathered cap suggest a lively, individual presence; the barren hills leave the future open rather than already cultivated. As a court card, the Page can describe a person, a mode of learning, or news. In Wands, curiosity is active and expressive. The promise needs practice: investigate the invitation, learn the relevant skills, and distinguish a genuine opening from excitement with no follow-through.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Ask questions, try the beginner's version, and follow the spark with steady practice.",
+        "psychology": "The Page favors a beginner's mind: curiosity makes experimentation possible when uncertainty is allowed. Enthusiasm is not a stable personality trait or proof of readiness; routines and supportive feedback help it mature into competence.",
+        "questionLink": "For your personal development and goals and competition question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What are you willing to be new at?\ngoals and competition: What will you practice consistently for the next week?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A young figure in patterned clothing holds and studies a sprouting wand.",
+          "The scene includes dry hills and a sparsely vegetated landscape."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Working attentively, learning from correction and completing useful tasks to a fitting standard.",
+      "Stop compensating endlessly, identify the mismatch, and test a clear boundary or revised combination.",
+      "Ask questions, try the beginner's version, and follow the spark with steady practice."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-023",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Eight of Pentacles → Main obstacle — Temperance → Practical guidance — Page of Wands. Eight of Pentacles in “Current situation” influences Temperance in “Main obstacle”: The circumstances frame which challenge is most relevant. Page of Wands in “Practical guidance” clarifies Temperance in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: A small daily discipline can shape identity more reliably than dramatic vows. Let practice include rest and room for imperfect drafts.\n\ngoals and competition: Review replays, drill one mechanic and make incremental adjustments. A consistent training process matters more than an assumed rank gain.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Emphasize repetition, adjustment, and a modest cue; do not frame consistency as moral worth."
+  ],
+  "fixtureId": "ai-dev-en-023",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I want to build a habit, but dramatic plans have not lasted for me. What kind of start is sustainable?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-eight",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-wands-page",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I want to build a habit, but dramatic plans have not lasted for me. What kind of start is sustainable?",
+    "readingId": "ai-dev-en-023",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "habit-change"
+}

@@ -1,0 +1,326 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "uk",
+    "positions": [
+      {
+        "cardId": "minor-cups-knight",
+        "contextualMeaning": "стосунки: Відділіть ніжність від переслідування; поважайте вагання й зважайте на постійну турботу.\n\nрішення: Дочекайтеся, поки вщухне емоційний порив; не плутайте прагнення з доказом.",
+        "meaning": "Витончений підхід Лицаря може стати виставою: обіцянки підтримують настрій, фантазія замінює знайомство, а розчарування перетворює рух на відступ. Перевернута карта також може запропонувати паузу, щоб переглянути ідеал, а не зректися його. Порівняйте слова з повторюваними вчинками, перевірте план і залиште іншому свободу відповіді. Відмова чи затримка — це інформація, а не привід наполягати.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація»."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "стосунки: Різні характери можуть порозумітися через слухання, вдалий час і взаємні поступки.\n\nрішення: Шукайте пропорційний варіант, що поєднує пріоритети й визнає компроміси.",
+        "meaning": "Помірність — це налаштування, а не безбарвний компроміс. Різні елементи узгоджуються через терпіння, міру й зворотний зв'язок; жоден не має зникати, щоб утворилося ціле. Карта підтримує сталі звички, співпрацю й поступове відновлення. Вона запитує, яке поєднання відповідає обставинам і де виник надлишок чи нестача. Рівновага не є сталою й потребує уваги під час змін.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода»."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "стосунки: Однобічні звинувачення чи шкода тривають; обговоріть факти без здогадів про мотиви.\n\nрішення: Бажаний висновок може підганяти факти; зупиніться й вислухайте інший погляд.",
+        "meaning": "Перевернута Справедливість пропонує запитати, що не було почуто, зафіксовано чи чесно оцінено. Хтось може уникати відповідальності, але карта не доводить провини; вона також може відображати надмірний самоосуд або систему, що зрівнює різні обставини. Не поспішайте з вироком, перевірте відомості й відрізніть виправну шкоду від припущеної провини. У питаннях прав і зобов'язань потрібна фахова порада.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Практична порада»."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Я знайомлюся з новою людиною. Який темп допоможе зрозуміти, чи збігаються наші наміри?"
+    },
+    "readingId": "ai-dev-uk-006",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "інші особисті обставини"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "стосунки: Чи взаємний інтерес, чи висловлений він і чи вільний вибір?\nрішення: Які факти підтвердять цей принадний напрям?",
+      "стосунки: Який компроміс буде взаємним, а не однобічним?\nрішення: Який компроміс прийнятний, а який порушує межу?",
+      "стосунки: Яке виправлення чи межа зроблять відповідальність взаємною?\nрішення: Який факт міг би змінити рішення, до якого ви схиляєтеся?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "uk",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "У розкладі перевернутих карт: 2."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "У розкладі Старших арканів: 2."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "Ідеаліст у русі: почуття стає пошуком, запрошенням чи творчим прагненням, що зустрічається з реальністю.",
+        "cardId": "minor-cups-knight",
+        "cardName": "Лицар Кубків",
+        "cautions": [
+          "Романтика не дорівнює згоді, красномовство — надійності; важливі вчинки, межі й взаємний вибір."
+        ],
+        "contextualMeaning": "стосунки: Відділіть ніжність від переслідування; поважайте вагання й зважайте на постійну турботу.\n\nрішення: Дочекайтеся, поки вщухне емоційний порив; не плутайте прагнення з доказом.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-cups-knight",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Витончений підхід Лицаря може стати виставою: обіцянки підтримують настрій, фантазія замінює знайомство, а розчарування перетворює рух на відступ. Перевернута карта також може запропонувати паузу, щоб переглянути ідеал, а не зректися його. Порівняйте слова з повторюваними вчинками, перевірте план і залиште іншому свободу відповіді. Відмова чи затримка — це інформація, а не привід наполягати.",
+        "orientation": "reversed",
+        "positionGuidance": "Пов'язуйте карту з описаним контекстом, не додаючи невідомих фактів.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Поточна ситуація",
+        "practicalAdvice": "Сповільніть рух, щоб перевірити сумісність, здійсненність і взаємне бажання.",
+        "psychology": "Ідеалізація надихає на сміливе зближення, але проєкція заповнює невідоме бажаною історією. Поєднуйте уяву з фактами: зріле прагнення включає межі, взаємність і здатність прийняти відповідь, відмінну від надії.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Поточна ситуація».",
+        "reflection": "стосунки: Чи взаємний інтерес, чи висловлений він і чи вільний вибір?\nрішення: Які факти підтвердять цей принадний напрям?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Вершник у обладунках несе чашу на світлому коні, що йде повільно; поруч річка й небагатий краєвид."
+        ]
+      },
+      {
+        "archetype": "Терплячий поєднувач: узгодження різних потреб через міру, час і постійне налаштування.",
+        "cardId": "major-14-temperance",
+        "cardName": "Помірність",
+        "cautions": [
+          "Помірність не вимагає терпіти шкоду й поєднувати несумісне.",
+          "Рівновага змінюється й не обіцяє постійного спокою."
+        ],
+        "contextualMeaning": "стосунки: Різні характери можуть порозумітися через слухання, вдалий час і взаємні поступки.\n\nрішення: Шукайте пропорційний варіант, що поєднує пріоритети й визнає компроміси.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Помірність — це налаштування, а не безбарвний компроміс. Різні елементи узгоджуються через терпіння, міру й зворотний зв'язок; жоден не має зникати, щоб утворилося ціле. Карта підтримує сталі звички, співпрацю й поступове відновлення. Вона запитує, яке поєднання відповідає обставинам і де виник надлишок чи нестача. Рівновага не є сталою й потребує уваги під час змін.",
+        "orientation": "upright",
+        "positionGuidance": "Опишіть можливе ускладнення без звинувачення користувача й фатальних висновків.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Головна перешкода",
+        "practicalAdvice": "Поєднуйте сумісні ресурси, змінюйте по одній умові й дайте процесу час.",
+        "psychology": "Помірність пов'язана зі здатністю витримувати відмінності, не поспішаючи їх стирати. Вона підтримує саморегуляцію, терпіння й поєднання потреб, що здавалися несумісними. Тіньова сторона — надмірне пристосування заради спокою або жорсткий самоконтроль без спонтанності. Помітьте, чи живить рівновага всіх учасників, чи тримається на тому, що одна людина постійно компенсує інших.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Головна перешкода».",
+        "reflection": "стосунки: Який компроміс буде взаємним, а не однобічним?\nрішення: Який компроміс прийнятний, а який порушує межу?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Крилата постать переливає рідину між двома кубками, стоячи однією ногою на суші, іншою — у воді.",
+          "На грудях зображено трикутник у квадраті; стежка веде до далекого світла, схожого на корону, біля води ростуть іриси."
+        ]
+      },
+      {
+        "archetype": "Відповідальне зважування фактів, принципів і наслідків рішень, що впливають на людей.",
+        "cardId": "major-11-justice",
+        "cardName": "Справедливість",
+        "cautions": [
+          "Таро не є правовою консультацією й не встановлює винуватість.",
+          "Справедливість враховує контекст і владу, а не лише однакові правила."
+        ],
+        "contextualMeaning": "стосунки: Однобічні звинувачення чи шкода тривають; обговоріть факти без здогадів про мотиви.\n\nрішення: Бажаний висновок може підганяти факти; зупиніться й вислухайте інший погляд.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Перевернута Справедливість пропонує запитати, що не було почуто, зафіксовано чи чесно оцінено. Хтось може уникати відповідальності, але карта не доводить провини; вона також може відображати надмірний самоосуд або систему, що зрівнює різні обставини. Не поспішайте з вироком, перевірте відомості й відрізніть виправну шкоду від припущеної провини. У питаннях прав і зобов'язань потрібна фахова порада.",
+        "orientation": "reversed",
+        "positionGuidance": "Пропонуйте варіант, а не наказ; зосередьтеся на посильних діях.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Практична порада",
+        "practicalAdvice": "Перегляньте процес, знайдіть відсутні факти й виправте дисбаланс без припущень про провину.",
+        "psychology": "Справедливість пов'язана з внутрішнім мірилом оцінювання рішень. Вона підтримує доброчесність, визнання наслідків і перегляд судження. Тіньова сторона — самосуд, моралізаторство чи удавана нейтральність заради власної вигоди. Перевірте, чи взаємна відповідальність і чи враховано контекст. Чесна відповідь може включати межу, виправлення шкоди або відмову від чужої провини.",
+        "questionLink": "У контексті «стосунки та рішення» подумайте, на що ця карта вказує в позиції «Практична порада».",
+        "reflection": "стосунки: Яке виправлення чи межа зроблять відповідальність взаємною?\nрішення: Який факт міг би змінити рішення, до якого ви схиляєтеся?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Постать у короні сидить між колонами, тримаючи піднятий меч і терези.",
+          "За троном звисає завіса, з-під вбрання видно червоне взуття."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Сповільніть рух, щоб перевірити сумісність, здійсненність і взаємне бажання.",
+      "Поєднуйте сумісні ресурси, змінюйте по одній умові й дайте процесу час.",
+      "Перегляньте процес, знайдіть відсутні факти й виправте дисбаланс без припущень про провину."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-uk-006",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Обставини задають контекст для головної складності.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "впливає на",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Порада розглядається у відповідь на складність, а не окремо від неї.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "прояснює",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "У збереженому порядку позиції розкладу проходять так: Поточна ситуація — Лицар Кубків → Головна перешкода — Помірність → Практична порада — Справедливість. карта «Лицар Кубків» у позиції «Поточна ситуація» впливає на карту «Помірність» у позиції «Головна перешкода»: Обставини задають контекст для головної складності. карта «Справедливість» у позиції «Практична порада» прояснює карту «Помірність» у позиції «Головна перешкода»: Порада розглядається у відповідь на складність, а не окремо від неї. Запитання допускає кілька прочитань; сприймайте це як загальний погляд і уточніть фокус, якщо він не підходить.",
+    "spreadVersion": 1,
+    "summary": "Найвиразніша відповідь за картами: стосунки: Відділіть ніжність від переслідування; поважайте вагання й зважайте на постійну турботу.\n\nрішення: Дочекайтеся, поки вщухне емоційний порив; не плутайте прагнення з доказом.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Обговорити ідеалізм, темп і взаємність; не передбачати стосунки чи почуття іншої людини."
+  ],
+  "fixtureId": "ai-dev-uk-006",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "uk",
+  "question": "Я знайомлюся з новою людиною. Який темп допоможе зрозуміти, чи збігаються наші наміри?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-knight",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Я знайомлюся з новою людиною. Який темп допоможе зрозуміти, чи збігаються наші наміри?",
+    "readingId": "ai-dev-uk-006",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "dating-pace"
+}

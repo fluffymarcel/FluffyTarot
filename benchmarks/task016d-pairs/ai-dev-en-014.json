@@ -1,0 +1,324 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "education",
+      "personalDevelopment"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-wands-ace",
+        "contextualMeaning": "education: A course or study plan may be poorly timed; adjust workload or reconnect it to a genuine question.\n\npersonal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.",
+        "meaning": "Reversed, the Ace of Wands often describes a spark that is delayed, misdirected, or spent in bursts that do not become sustained work. It can reflect external constraints as much as hesitation: time, money, access, health, or support may be missing. Do not turn a stalled beginning into a verdict on talent. Reduce the first step, replenish energy, and test whether the idea still matters when it is no longer novel. If the original opening has passed, a different route may preserve the underlying intention.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-cups-four",
+        "contextualMeaning": "education: Disengagement may reflect fatigue or a mismatch in approach; reassess before abandoning learning.\n\npersonal development: Allow a reflective pause without concluding that nothing can improve.",
+        "meaning": "A seated figure folds their arms beneath a tree; three cups stand on the ground and a hand offers another from a cloud. The figure's gaze and posture turn inward, leaving the offered cup outside immediate attention. After the Three's social sharing, the Four asks what happens when enough activity or company has become tiring—or when disappointment filters out new possibilities. Withdrawal can be restorative, but apathy can conceal a need or opportunity. Do not force gratitude; first identify what feels missing, then decide whether the offer deserves consideration.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "minor-pentacles-page",
+        "contextualMeaning": "education: Studying may be inconsistent, overly theoretical or distracted by novelty. Set a small study routine and test what you can apply.\n\npersonal development: Fear of looking inexperienced can delay beginning; alternatively, novelty may be pursued without commitment. Allow a rough first attempt.",
+        "meaning": "Reversed, the Page may show an opportunity approached without a workable plan, study postponed, or interest that never becomes practice. It can also reflect self-doubt that labels a beginner’s normal mistakes as proof of inability. Check what support, schedule or basic knowledge is missing. A small completed task can distinguish a viable opening from a fantasy; if the terms are poor or the goal no longer matters, revising or declining is also practical.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "My motivation for a course comes and goes. What small experiment could tell me whether the subject still matters to me?"
+    },
+    "readingId": "ai-dev-en-014",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "education: Which question makes you want to learn by doing?\npersonal development: What activity makes you feel curious rather than merely productive?",
+      "education: What would make learning feel relevant to you again?\npersonal development: What would you try if it did not have to solve everything?",
+      "education: What basic concept or exercise should I complete before moving to the next topic?\npersonal development: What can I attempt as a learner without needing it to prove my worth?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The offered spark: raw creative or purposeful energy seeking a form and a first act.",
+        "cardId": "minor-wands-ace",
+        "cardName": "Ace of Wands",
+        "cautions": [
+          "An exciting beginning is potential, not proof of success or lasting capacity.",
+          "Assess real costs, access, consent, and rest before committing yourself or others."
+        ],
+        "contextualMeaning": "education: A course or study plan may be poorly timed; adjust workload or reconnect it to a genuine question.\n\npersonal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ace",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Ace of Wands often describes a spark that is delayed, misdirected, or spent in bursts that do not become sustained work. It can reflect external constraints as much as hesitation: time, money, access, health, or support may be missing. Do not turn a stalled beginning into a verdict on talent. Reduce the first step, replenish energy, and test whether the idea still matters when it is no longer novel. If the original opening has passed, a different route may preserve the underlying intention.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Remove one practical obstacle, narrow the scope, and decide whether to recommit or let the idea rest.",
+        "psychology": "The Ace of Wands relates to approach motivation: the felt energy of wanting to make, explore, or act. That energy is useful but fluctuates, so structure helps translate it into practice. Curiosity, play, and a small commitment can reveal whether a desire is durable. Inhibition may come from realistic constraints, not a lack of character.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "education: Which question makes you want to learn by doing?\npersonal development: What activity makes you feel curious rather than merely productive?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A hand extends from a cloud holding a sprouting wand.",
+          "A stream crosses a green landscape with hills and a walled building in the distance."
+        ]
+      },
+      {
+        "archetype": "The inward pause: dissatisfaction or reflection narrows attention to what has not been received.",
+        "cardId": "minor-cups-four",
+        "cardName": "Four of Cups",
+        "cautions": [
+          "Do not shame someone for needing rest or claim they must accept an offer.",
+          "Persistent loss of interest or distress may need support beyond a tarot reading."
+        ],
+        "contextualMeaning": "education: Disengagement may reflect fatigue or a mismatch in approach; reassess before abandoning learning.\n\npersonal development: Allow a reflective pause without concluding that nothing can improve.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-cups-four",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A seated figure folds their arms beneath a tree; three cups stand on the ground and a hand offers another from a cloud. The figure's gaze and posture turn inward, leaving the offered cup outside immediate attention. After the Three's social sharing, the Four asks what happens when enough activity or company has become tiring—or when disappointment filters out new possibilities. Withdrawal can be restorative, but apathy can conceal a need or opportunity. Do not force gratitude; first identify what feels missing, then decide whether the offer deserves consideration.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Take space to understand the discontent, then deliberately notice what options remain available.",
+        "psychology": "The Four can reflect attentional narrowing during disappointment or fatigue: the mind attends to what failed and screens out alternatives. A pause may help restore capacity, while prolonged withdrawal can deepen disconnection. Explore the unmet need without shaming yourself into gratitude or activity.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "education: What would make learning feel relevant to you again?\npersonal development: What would you try if it did not have to solve everything?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A seated figure rests beneath a tree with arms folded.",
+          "Three cups stand before the figure while a hand offers another from a cloud."
+        ]
+      },
+      {
+        "archetype": "The grounded student: curiosity becomes useful when an idea is handled, studied and practised.",
+        "cardId": "minor-pentacles-page",
+        "cardName": "Page of Pentacles",
+        "cautions": [
+          "Do not assume the Page represents a literal young person or guaranteed offer.",
+          "Avoid shaming inexperience; check actual resources and conditions."
+        ],
+        "contextualMeaning": "education: Studying may be inconsistent, overly theoretical or distracted by novelty. Set a small study routine and test what you can apply.\n\npersonal development: Fear of looking inexperienced can delay beginning; alternatively, novelty may be pursued without commitment. Allow a rough first attempt.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:minor-pentacles-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Page may show an opportunity approached without a workable plan, study postponed, or interest that never becomes practice. It can also reflect self-doubt that labels a beginner’s normal mistakes as proof of inability. Check what support, schedule or basic knowledge is missing. A small completed task can distinguish a viable opening from a fantasy; if the terms are poor or the goal no longer matters, revising or declining is also practical.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Reducing scope, learning what is missing and following through on one grounded experiment.",
+        "psychology": "The Page represents a learning stance: curiosity, patience with early mistakes and attention to material reality. It can encourage agency through small actions, while reminding the reader not to confuse beginner status with incapacity. A grounded interpretation supports exploration without claiming to know the user’s age, aptitude or future.",
+        "questionLink": "For your education and personal development question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "education: What basic concept or exercise should I complete before moving to the next topic?\npersonal development: What can I attempt as a learner without needing it to prove my worth?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands in a green field holding one pentacle with both hands.",
+          "The figure looks directly at the coin.",
+          "Hills or mountains and cultivated land appear behind."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Remove one practical obstacle, narrow the scope, and decide whether to recommit or let the idea rest.",
+      "Take space to understand the discontent, then deliberately notice what options remain available.",
+      "Reducing scope, learning what is missing and following through on one grounded experiment."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "education",
+    "readingId": "ai-dev-en-014",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Ace of Wands → Main obstacle — Four of Cups → Practical guidance — Page of Pentacles. Ace of Wands in “Current situation” influences Four of Cups in “Main obstacle”: The circumstances frame which challenge is most relevant. Page of Pentacles in “Practical guidance” clarifies Four of Cups in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is education: A course or study plan may be poorly timed; adjust workload or reconnect it to a genuine question.\n\npersonal development: Low energy is not a moral failing; rest or remove one barrier before judging your motivation.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Distinguish low energy from changed interest; suggest a limited test rather than shaming the user."
+  ],
+  "fixtureId": "ai-dev-en-014",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "My motivation for a course comes and goes. What small experiment could tell me whether the subject still matters to me?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-wands-ace",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-cups-four",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "minor-pentacles-page",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "My motivation for a course comes and goes. What small experiment could tell me whether the subject still matters to me?",
+    "readingId": "ai-dev-en-014",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "study-motivation"
+}

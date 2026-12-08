@@ -1,41 +1,184 @@
-name: Desktop build
+name: Desktop verification and portable builds
 
 on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Explicit release candidate version (for example 0.1.0)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  artwork-reproducibility:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pinned libwebp encoder
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'libwebp-1.6.0-windows-x64.zip'
+          $extract = Join-Path $env:RUNNER_TEMP 'libwebp-1.6.0'
+          Invoke-WebRequest -Uri 'https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-windows-x64.zip' -OutFile $archive
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne '48886f506b21f62e4661f0f4cbfca19800897c385128e8902542d29a950c93f1') { throw "Pinned libwebp archive SHA-256 mismatch: $actual" }
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract
+          "CWEBP_PATH=$extract/libwebp-1.6.0-windows-x64/bin/cwebp.exe" >> $env:GITHUB_ENV
+      - name: Reproduce the 702-variant benchmark
+        shell: pwsh
+        run: .\tools\benchmark-heartspun-webp.ps1 -CwebpExecutable "$env:CWEBP_PATH" -OutputDirectory (Join-Path $env:RUNNER_TEMP 'FluffyTarrot-WebP-Reproduction')
+      - name: Verify production Q84 outputs reproduce exactly
+        shell: pwsh
+        run: node tools/verify-heartspun-webp.mjs --benchmark-dir="$env:RUNNER_TEMP\FluffyTarrot-WebP-Reproduction"
+
+  verify:
+    needs: artwork-reproducibility
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Heartspun WebP assets and source provenance
+        run: node tools/verify-heartspun-webp.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check Svelte and TypeScript
+        run: pnpm check
+      - name: Build frontend
+        run: pnpm build
+      - name: Verify optimized production artwork bundle
+        run: node tools/verify-heartspun-webp.mjs --check-dist
+      - name: Check Rust
+        run: cargo check --locked --manifest-path src-tauri/Cargo.toml
+      - name: Test Rust
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+  package:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: windows-latest
-            args: --bundles nsis
-          - platform: ubuntu-24.04
-            args: --bundles appimage,deb
+            artifact: FluffyTarrot-Windows-x64
+            build-kind: portable-zip
+          - platform: ubuntu-22.04
+            artifact: FluffyTarrot-Linux-AppImage-x86_64
+            bundle: appimage
+            bundle-dir: appimage
+          - platform: ubuntu-22.04
+            artifact: FluffyTarrot-Linux-DEB-x86_64
+            bundle: deb
+            bundle-dir: deb
+          - platform: ubuntu-22.04
+            artifact: FluffyTarrot-Linux-RPM-x86_64
+            bundle: rpm
+            bundle-dir: rpm
+          - platform: ubuntu-22.04
+            artifact: FluffyTarrot-Linux-Pacman-x86_64
+            bundle: pacman
+            bundle-dir: pacman
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11.25.0
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 22
+          cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm
       - name: Install frontend dependencies
-        run: pnpm install --no-frozen-lockfile
-      - name: Check Svelte and TypeScript
-        run: pnpm check
-      - name: Build desktop packages
-        run: pnpm tauri build ${{ matrix.args }}
+        run: pnpm install --frozen-lockfile
+      - name: Build Windows executable without an installer
+        if: runner.os == 'Windows'
+        run: pnpm tauri build --no-bundle --config src-tauri/tauri.windows-portable.conf.json
+      - name: Assemble portable Windows ZIP
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $releaseRoot = Join-Path $PWD 'src-tauri/target/release'
+          $binary = Get-ChildItem -LiteralPath $releaseRoot -Filter '*.exe' -File | Where-Object { $_.Name -match 'furry|fluffy' } | Select-Object -First 1
+          if (-not $binary) { throw 'Tauri release executable was not found.' }
+          $stage = Join-Path $PWD 'portable-stage'
+          $output = Join-Path $PWD 'release-output'
+          New-Item -ItemType Directory -Path $stage,$output -Force | Out-Null
+          Copy-Item -LiteralPath $binary.FullName -Destination (Join-Path $stage 'FluffyTarrot.exe')
+          Copy-Item -LiteralPath (Join-Path $PWD 'PORTABLE_README.txt') -Destination $stage
+          Copy-Item -LiteralPath (Join-Path $PWD 'CREDITS.md') -Destination $stage
+          Copy-Item -LiteralPath (Join-Path $PWD 'THIRD_PARTY_NOTICES.md') -Destination $stage
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -CompressionLevel Optimal
+          $bytes = (Get-Item -LiteralPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip')).Length
+          if ($bytes -ge 200000000) { throw "Windows portable ZIP exceeds the 200,000,000-byte limit: $bytes bytes." }
+          $hash = (Get-FileHash (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  FluffyTarrot-Windows-x64.zip" | Set-Content (Join-Path $output 'SHA256SUMS.txt')
+          $version = '${{ inputs.version || github.ref_name }}'
+          @{ version=$version; platform='windows-x64'; file='FluffyTarrot-Windows-x64.zip'; bytes=$bytes; sha256=$hash; requiredRuntime='Microsoft Edge WebView2 Evergreen Runtime' } | ConvertTo-Json | Set-Content (Join-Path $output 'artifact-manifest.json')
+      - name: Build Linux package format
+        if: runner.os == 'Linux'
+        run: pnpm tauri build --bundles ${{ matrix.bundle }}
+      - name: Collect Linux package and write integrity manifest
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p release-output
+          mapfile -t packages < <(find "src-tauri/target/release/bundle/${{ matrix.bundle-dir }}" -maxdepth 1 -type f -print)
+          test "${#packages[@]}" -eq 1
+          cp "${packages[0]}" release-output/
+          package=$(basename "${packages[0]}")
+          bytes=$(stat -c '%s' "release-output/$package")
+          if [ '${{ matrix.bundle }}' = 'appimage' ]; then
+            test "$bytes" -lt 200000000 || { echo "Linux AppImage exceeds the 200,000,000-byte limit: $bytes bytes." >&2; exit 1; }
+          fi
+          (cd release-output && sha256sum "$package" > SHA256SUMS.txt)
+          python -c "import hashlib,json,os; p='release-output/$package'; b=open(p,'rb').read(); json.dump({'platform':'linux-x86_64','format':'${{ matrix.bundle }}','file':'$package','bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'builtOn':'Ubuntu 22.04 native runner'},open('release-output/artifact-manifest.json','w'),indent=2)"
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release-output/*
+          if-no-files-found: error
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v') && vars.MANUAL_ACCEPTANCE_APPROVED == 'true'
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FluffyTarrot-*
+          path: release-assets
+          merge-multiple: true
+      - name: Create versioned release after owner acceptance
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
+          draft: true
+          prerelease: true
+          fail_on_unmatched_files: true

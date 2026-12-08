@@ -1,0 +1,328 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "general",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-12-the-hanged-man",
+        "contextualMeaning": "general: Pause a forced approach; a changed viewpoint may expose a workable alternative.\n\ndecisions: Delay a choice briefly if a new perspective or missing fact can materially change it.",
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "major-10-wheel-of-fortune",
+        "contextualMeaning": "general: A repeating or unstable phase calls for pattern review rather than fatalistic conclusions.\n\ndecisions: Do not wait passively for the wheel to turn; decide which condition you can influence now.",
+        "meaning": "Reversed, the Wheel can describe frustrating repetition, disrupted timing, or a feeling that events keep deciding for you. It may also reveal that an old pattern persists because familiar responses are repeated. Do not turn this into blame for circumstances outside your power. Separate what cannot be changed now from the part you can prepare, renegotiate, or stop reinforcing, and avoid treating one bad or good phase as permanent.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "contextualMeaning": "general: Step back from noise long enough to identify the question that truly needs attention.\n\ndecisions: Review priorities quietly and seek counsel without handing your decision away.",
+        "meaning": "The Hermit takes deliberate space for reflection because some questions need quiet. Study, review, or private discernment can reveal a more honest direction. The lantern illuminates a limited stretch rather than everything at once, so guidance may be partial and local. This card also asks whether experience can be shared without turning insight into superiority, and whether stepping back will eventually help a person rejoin life with greater clarity.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "Can uncertainty itself be useful, or does it always mean I lack enough information?"
+    },
+    "readingId": "ai-dev-en-043",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "general: What assumption could you view from the opposite side?\ndecisions: What information would justify more waiting, and when will you reassess?",
+      "general: What has changed, and what response is still available?\ndecisions: What is timing, and what is a choice you can make today?",
+      "general: What question is worth carrying into quiet?\ndecisions: What understanding is enough to take a careful next step?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      },
+      {
+        "count": 3,
+        "kind": "major_arcana_count",
+        "text": "3 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The willing pause: accepting a temporary suspension in order to see a situation from another angle.",
+        "cardId": "major-12-the-hanged-man",
+        "cardName": "The Hanged Man",
+        "cautions": [
+          "Do not romanticize suffering or treat imposed sacrifice as proof of devotion.",
+          "A pause is useful only when its limits and purpose remain visible."
+        ],
+        "contextualMeaning": "general: Pause a forced approach; a changed viewpoint may expose a workable alternative.\n\ndecisions: Delay a choice briefly if a new perspective or missing fact can materially change it.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-12-the-hanged-man",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Hanged Man treats suspension as a possible source of insight, not as a virtue in itself. A person may need to stop forcing a result, accept a temporary limit, or look from a position they had rejected. The pause is useful when it reveals a new option or clarifies what cannot be controlled. It becomes costly when sacrifice is endless, involuntary, or mistaken for proof of devotion.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+        "psychology": "The Hanged Man can help loosen a rigid story by making room for another perspective. Its psychological risk is confusing helplessness with chosen surrender or using sacrifice to earn approval. A pause can also be a response to limits rather than a personal failure. Ask what is being released, whether the cost is freely accepted, and what new understanding would make movement possible again.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "general: What assumption could you view from the opposite side?\ndecisions: What information would justify more waiting, and when will you reassess?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A figure hangs by one foot from a living wooden crossbar; the other leg bends behind the supporting leg.",
+          "The figure's hands are held behind the back, and a halo-like glow surrounds the head."
+        ]
+      },
+      {
+        "archetype": "The changing cycle: circumstances turn through forces larger than one person's control, while response remains meaningful.",
+        "cardId": "major-10-wheel-of-fortune",
+        "cardName": "Wheel of Fortune",
+        "cautions": [
+          "Do not treat chance or a tarot card as proof of destiny or a coming windfall.",
+          "A temporary phase is not a guarantee of what follows."
+        ],
+        "contextualMeaning": "general: A repeating or unstable phase calls for pattern review rather than fatalistic conclusions.\n\ndecisions: Do not wait passively for the wheel to turn; decide which condition you can influence now.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.reversed",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:major-10-wheel-of-fortune",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Wheel can describe frustrating repetition, disrupted timing, or a feeling that events keep deciding for you. It may also reveal that an old pattern persists because familiar responses are repeated. Do not turn this into blame for circumstances outside your power. Separate what cannot be changed now from the part you can prepare, renegotiate, or stop reinforcing, and avoid treating one bad or good phase as permanent.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Interrupt one repeatable response, prepare for uncertainty, and avoid making a temporary phase permanent in your mind.",
+        "psychology": "The Wheel invites a person to notice how they explain luck, setbacks, and recurring patterns. It can soften the illusion of total control while preserving agency over preparation and response. Its shadow is fatalism, magical certainty, or self-blame for every fluctuation. Tracking events over time can reveal a pattern more reliably than reacting to one dramatic turn. Ask what is circumstance, what is habit, and what is a choice.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "general: What has changed, and what response is still available?\ndecisions: What is timing, and what is a choice you can make today?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A large wheel fills the center; a sphinx sits above it, a serpent descends on one side, and a red figure rises on the other.",
+          "Four winged beings occupy the corners, each holding an open book."
+        ]
+      },
+      {
+        "archetype": "The reflective seeker who steps back from noise to examine experience and carry hard-won insight with care.",
+        "cardId": "major-09-the-hermit",
+        "cardName": "The Hermit",
+        "cautions": [
+          "Solitude is not proof of wisdom and is not always restorative.",
+          "The card does not require leaving safe relationships or professional support."
+        ],
+        "contextualMeaning": "general: Step back from noise long enough to identify the question that truly needs attention.\n\ndecisions: Review priorities quietly and seek counsel without handing your decision away.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.general.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-09-the-hermit",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Hermit takes deliberate space for reflection because some questions need quiet. Study, review, or private discernment can reveal a more honest direction. The lantern illuminates a limited stretch rather than everything at once, so guidance may be partial and local. This card also asks whether experience can be shared without turning insight into superiority, and whether stepping back will eventually help a person rejoin life with greater clarity.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Make room for inquiry, consult a trustworthy guide if useful, then return with a clearer next step.",
+        "psychology": "The Hermit supports reflective autonomy: hearing one's considered judgment and learning from experience. Its shadow can be avoidance disguised as independence, or the belief that insight separates a person from ordinary needs. Solitude may restore energy, but it is not the only route to clarity. Notice whether distance increases honesty and steadiness, and whether a trusted relationship could safely widen perspective.",
+        "questionLink": "For your general and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "general: What question is worth carrying into quiet?\ndecisions: What understanding is enough to take a careful next step?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A cloaked, bearded figure stands alone on a snowy height, carrying a staff and a raised lantern.",
+          "A six-pointed star is visible inside the lantern; the pale background is largely open."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Pause with intention, examine the assumption you are protecting, and set a point to review the situation.",
+      "Interrupt one repeatable response, prepare for uncertainty, and avoid making a temporary phase permanent in your mind.",
+      "Make room for inquiry, consult a trustworthy guide if useful, then return with a clearer next step."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "general",
+    "readingId": "ai-dev-en-043",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Hanged Man → Main obstacle — Wheel of Fortune → Practical guidance — The Hermit. The Hanged Man in “Current situation” influences Wheel of Fortune in “Main obstacle”: The circumstances frame which challenge is most relevant. The Hermit in “Practical guidance” clarifies Wheel of Fortune in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is general: Pause a forced approach; a changed viewpoint may expose a workable alternative.\n\ndecisions: Delay a choice briefly if a new perspective or missing fact can materially change it.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Treat the philosophical premise seriously and distinguish open questions from missing actionable facts."
+  ],
+  "fixtureId": "ai-dev-en-043",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "Can uncertainty itself be useful, or does it always mean I lack enough information?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-12-the-hanged-man",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "major-10-wheel-of-fortune",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-09-the-hermit",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "Can uncertainty itself be useful, or does it always mean I lack enough information?",
+    "readingId": "ai-dev-en-043",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "philosophical-uncertainty"
+}

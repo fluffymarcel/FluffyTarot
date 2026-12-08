@@ -1,0 +1,321 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "relationships",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-cups-two",
+        "contextualMeaning": "relationships: A bond can deepen through mutual listening, attraction, and honest agreement.\n\ndecisions: Seek an option that respects both your interests and the other party's agency.",
+        "meaning": "A woman and man face each other and raise cups; above them a caduceus entwined with serpents and a winged lion's head. A house rests on a green hill behind. The Two follows the Ace's inward opening with an exchange between distinct people. Attraction, friendship, reconciliation, or a fair agreement are possible readings, but the card cannot establish another person's private feelings. The image's balance is relational rather than solitary: listen, state your own position, and see whether actions show reciprocity over time.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-page",
+        "contextualMeaning": "relationships: Gossip, testing or monitoring can erode trust; speak directly and respect privacy.\n\ndecisions: Do not let urgency or one striking detail substitute for a balanced review.",
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-11-justice",
+        "contextualMeaning": "relationships: Mutual honesty and accountability can restore balance after disagreement.\n\ndecisions: Compare evidence, duties, and consequences, and be ready to explain your reasoning.",
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "I value a friendship but something feels uneven. How could I raise that without accusing the other person?"
+    },
+    "readingId": "ai-dev-en-003",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "relationships: What does each person believe they have agreed to?\ndecisions: Can both people freely accept or decline this arrangement?",
+      "relationships: Am I asking to understand, or to catch someone out?\ndecisions: What additional evidence would make this decision better grounded?",
+      "relationships: What repair or boundary would make accountability mutual?\ndecisions: What fact could change the decision you currently prefer?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The meeting of equals: feeling becomes a relationship through mutual recognition and exchange.",
+        "cardId": "minor-cups-two",
+        "cardName": "Two of Cups",
+        "cautions": [
+          "Do not infer attraction, consent, or commitment from a card alone.",
+          "Mutuality requires observed behavior and freely negotiated agreement."
+        ],
+        "contextualMeaning": "relationships: A bond can deepen through mutual listening, attraction, and honest agreement.\n\ndecisions: Seek an option that respects both your interests and the other party's agency.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-cups-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A woman and man face each other and raise cups; above them a caduceus entwined with serpents and a winged lion's head. A house rests on a green hill behind. The Two follows the Ace's inward opening with an exchange between distinct people. Attraction, friendship, reconciliation, or a fair agreement are possible readings, but the card cannot establish another person's private feelings. The image's balance is relational rather than solitary: listen, state your own position, and see whether actions show reciprocity over time.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Offer attention and honesty, then let reciprocal behavior—not fantasy—show what the bond can become.",
+        "psychology": "The Two highlights attunement and reciprocity: connection grows when each person can express needs and respond freely. Idealization can make early similarity feel like complete understanding. Keep curiosity about the other person while retaining a differentiated sense of self.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "relationships: What does each person believe they have agreed to?\ndecisions: Can both people freely accept or decline this arrangement?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Two figures face one another and hold cups between them.",
+          "A winged lion's head and caduceus appear above; a house stands on a hill behind."
+        ]
+      },
+      {
+        "archetype": "The alert learner: curiosity gathers evidence and asks sharp questions, but insight needs patience before it becomes judgment.",
+        "cardId": "minor-swords-page",
+        "cardName": "Page of Swords",
+        "cautions": [
+          "Curiosity is not permission to invade privacy, and an alert impression is not proof. Verify before accusing or sharing claims."
+        ],
+        "contextualMeaning": "relationships: Gossip, testing or monitoring can erode trust; speak directly and respect privacy.\n\ndecisions: Do not let urgency or one striking detail substitute for a balanced review.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-swords-page",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The Page’s alertness can become rumor-spreading, surveillance, argumentative cleverness or a rush to publish an untested conclusion. Alternatively, nervousness may make someone withhold a useful question or avoid learning after criticism. Reversal asks for better information practice: distinguish observation from inference, protect private material and correct errors openly. Curiosity is still valuable, but it should serve understanding rather than winning attention or embarrassing someone.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Pause before sharing a claim, check its source and state uncertainty plainly.",
+        "psychology": "Curiosity and vigilance help people learn, especially when they can tolerate not knowing yet. Under insecurity, the same alertness can become hypervigilance, argument or rapid conclusions. Encourage questions, source-checking and correction without shaming a learner for being inexperienced.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "relationships: Am I asking to understand, or to catch someone out?\ndecisions: What additional evidence would make this decision better grounded?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A youthful figure stands on uneven ground holding an upright sword, turned as if watching beyond the scene; wind moves clothing and birds cross a clouded sky."
+        ]
+      },
+      {
+        "archetype": "The accountable weighing of evidence, principle, and consequence in choices that affect real lives.",
+        "cardId": "major-11-justice",
+        "cardName": "Justice",
+        "cautions": [
+          "Tarot is not legal advice and cannot establish guilt or innocence.",
+          "Fairness requires context and attention to power, not only identical treatment."
+        ],
+        "contextualMeaning": "relationships: Mutual honesty and accountability can restore balance after disagreement.\n\ndecisions: Compare evidence, duties, and consequences, and be ready to explain your reasoning.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-11-justice",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Justice asks what happened, what is known, and who is affected. Fairness is not always identical treatment: context, obligations, and unequal power matter. The card favors honest assessment and a proportionate response, warning against choosing a conclusion first and selecting evidence afterward. It can invite repair as well as judgment. In legal, medical, or financial matters, seek qualified advice instead of treating tarot as authority.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence.",
+        "psychology": "Justice concerns the inner standard by which choices are evaluated. It supports integrity, acknowledging impact, and revising judgment. Its shadow may be perfectionistic self-trial, rigid moralizing, or claiming neutrality while favoring one's position. Notice whether accountability is reciprocal and context considered. A fair response may include a boundary, repair, or letting go of blame that is not yours.",
+        "questionLink": "For your relationships and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "relationships: What repair or boundary would make accountability mutual?\ndecisions: What fact could change the decision you currently prefer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A crowned figure sits between two pillars, holding an upright sword and balanced scales.",
+          "A veil hangs behind the throne, and a small red shoe is visible beneath the robe."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Offer attention and honesty, then let reciprocal behavior—not fantasy—show what the bond can become.",
+      "Pause before sharing a claim, check its source and state uncertainty plainly.",
+      "Separate observation from assumption, hear affected perspectives, and respond in proportion to evidence."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "relationships",
+    "readingId": "ai-dev-en-003",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Cups → Main obstacle — Page of Swords → Practical guidance — Justice. Two of Cups in “Current situation” influences Page of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Justice in “Practical guidance” clarifies Page of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is relationships: A bond can deepen through mutual listening, attraction, and honest agreement.\n\ndecisions: Seek an option that respects both your interests and the other party's agency.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Address reciprocity, curiosity, and fair wording; do not assign motives to the friend."
+  ],
+  "fixtureId": "ai-dev-en-003",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "I value a friendship but something feels uneven. How could I raise that without accusing the other person?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-cups-two",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-page",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-11-justice",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "I value a friendship but something feels uneven. How could I raise that without accusing the other person?",
+    "readingId": "ai-dev-en-003",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "friendship-conversation"
+}

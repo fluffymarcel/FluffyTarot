@@ -1,0 +1,329 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "personalDevelopment",
+      "relationships"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "major-01-the-magician",
+        "contextualMeaning": "personal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.\n\nrelationships: Charm without follow-through or indirect influence can confuse trust; agree on what each person actually means.",
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-swords-queen",
+        "contextualMeaning": "personal development: Learn from experience without letting disappointment define you. Examine the standards that serve you and practice speech containing truth and compassion.\n\nrelationships: Honest conversation and clear expectations can make closeness safer. Speak plainly about needs while allowing affection to remain present; independence need not mean withdrawal.",
+        "meaning": "The crowned queen sits in profile on a stone throne, holding an upright sword while extending her free hand. Her lifted chin, open sky, distant bird and clouds frame an alert solitary figure. Waite associates her with acuity, observation and separation, but the image does not require hostility. The sword suggests considered judgement; the open hand can balance authority with receptivity. The card favors truth, independent decisions and boundaries informed by experience. Its challenge is to distinguish precision from harshness: standards can protect dignity, yet inflexibility or cutting delivery may close the conversation that clarity should open.",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-08-strength",
+        "contextualMeaning": "personal development: Self-criticism may drain resolve; replace punishment with recovery and a small achievable commitment.\n\nrelationships: Suppressed resentment or controlling reactions may harm trust; set a boundary before anger takes over.",
+        "meaning": "Reversed, Strength asks whether a person is demanding endurance beyond capacity or hiding distress to appear composed. It can also show anger held until it emerges as control, or self-doubt that makes a manageable challenge feel impossible. The correction is not to shame weakness or force confidence. Reduce the strain, name the feeling, and choose a small action that rebuilds trust in your capacity.",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "How can I speak more clearly about what I need without trying to sound perfectly confident?"
+    },
+    "readingId": "ai-dev-en-024",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "personal development: Which practiced ability do you want your choices to express?\nrelationships: Are your words and behavior communicating the same intention?",
+      "personal development: Can my honesty include kindness toward myself?\nrelationships: Can I be truthful and firm while leaving room for the other person’s account?",
+      "personal development: What would strength look like if it included rest?\nrelationships: How can you express a limit without humiliating either person?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 2,
+        "kind": "orientation_count",
+        "text": "2 card(s) in this spread are reversed."
+      },
+      {
+        "count": 2,
+        "kind": "major_arcana_count",
+        "text": "2 Major Arcana cards appear in the spread."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The conscious practitioner who turns attention, knowledge, and available means into deliberate action.",
+        "cardId": "major-01-the-magician",
+        "cardName": "The Magician",
+        "cautions": [
+          "Do not equate influence with control or persuasion with consent.",
+          "Skill can improve choices; it cannot guarantee an outcome."
+        ],
+        "contextualMeaning": "personal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.\n\nrelationships: Charm without follow-through or indirect influence can confuse trust; agree on what each person actually means.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-01-the-magician",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Magician asks whether the means and the message are being used transparently. It can point to a gap between claimed and practiced skill, persuasive talk without follow-through, or the withholding of ability through self-doubt. Read the surrounding context before applying the word manipulation: the more ordinary issue may be distraction or an unclear plan. Restoring integrity begins with one verifiable action.",
+        "orientation": "reversed",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises.",
+        "psychology": "Psychologically, the Magician concerns self-efficacy: believing that attention and practice can make a difference while recognizing limits. It may reflect a wish to be seen as capable, a fear of being ordinary, or satisfaction in combining distinct skills. Its shadow appears when persuasion replaces consent or performance replaces substance. Ask whether influence is being used transparently and whether confidence is supported by demonstrated ability.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "personal development: Which practiced ability do you want your choices to express?\nrelationships: Are your words and behavior communicating the same intention?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure raises a wand while the other hand points toward the ground.",
+          "A table holds a cup, sword, wand, and pentacle; roses and lilies surround the scene, with an infinity sign above the figure."
+        ]
+      },
+      {
+        "archetype": "The discerning voice: experience clarifies what matters, while a principled boundary lets truth be spoken without surrendering fairness or humanity.",
+        "cardId": "minor-swords-queen",
+        "cardName": "Queen of Swords",
+        "cautions": [
+          "Directness is not automatically fair; verify facts and consider impact before delivering a verdict.",
+          "Boundaries do not require contempt, and compassion does not require abandoning a sound limit."
+        ],
+        "contextualMeaning": "personal development: Learn from experience without letting disappointment define you. Examine the standards that serve you and practice speech containing truth and compassion.\n\nrelationships: Honest conversation and clear expectations can make closeness safer. Speak plainly about needs while allowing affection to remain present; independence need not mean withdrawal.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-swords-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.upright",
+            "sourceId": "rider_waite_smith:minor-swords-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.upright",
+            "sourceId": "rider_waite_smith:minor-swords-queen",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "The crowned queen sits in profile on a stone throne, holding an upright sword while extending her free hand. Her lifted chin, open sky, distant bird and clouds frame an alert solitary figure. Waite associates her with acuity, observation and separation, but the image does not require hostility. The sword suggests considered judgement; the open hand can balance authority with receptivity. The card favors truth, independent decisions and boundaries informed by experience. Its challenge is to distinguish precision from harshness: standards can protect dignity, yet inflexibility or cutting delivery may close the conversation that clarity should open.",
+        "orientation": "upright",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "State evidence and expectations plainly; listen before deciding.",
+        "psychology": "The Queen represents reflective distance: feelings are acknowledged without letting them obscure evidence or values. Experience sharpens judgement and makes boundaries possible. Under strain, this may become intellectualization, relentless evaluation or a belief that needing support is weakness. Her mature form joins thought with feeling, speaks precisely and revises a view when facts change.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "personal development: Can my honesty include kindness toward myself?\nrelationships: Can I be truthful and firm while leaving room for the other person’s account?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "Crowned queen seated in profile on a carved stone throne.",
+          "Upright sword in one hand; other hand extended.",
+          "Open sky, clouds and a small distant bird."
+        ]
+      },
+      {
+        "archetype": "Courage expressed as patient, compassionate self-regulation rather than domination.",
+        "cardId": "major-08-strength",
+        "cardName": "Strength",
+        "cautions": [
+          "Do not interpret endurance as an obligation to tolerate harm.",
+          "The card does not guarantee recovery, victory, or control of another person."
+        ],
+        "contextualMeaning": "personal development: Self-criticism may drain resolve; replace punishment with recovery and a small achievable commitment.\n\nrelationships: Suppressed resentment or controlling reactions may harm trust; set a boundary before anger takes over.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.personalDevelopment.reversed",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.relationships.reversed",
+            "sourceId": "rider_waite_smith:major-08-strength",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, Strength asks whether a person is demanding endurance beyond capacity or hiding distress to appear composed. It can also show anger held until it emerges as control, or self-doubt that makes a manageable challenge feel impossible. The correction is not to shame weakness or force confidence. Reduce the strain, name the feeling, and choose a small action that rebuilds trust in your capacity.",
+        "orientation": "reversed",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Allow recovery, seek proportionate support, and practice one manageable act of self-trust.",
+        "psychology": "Strength concerns the relationship with strong emotion and instinct. It supports acknowledging anger, fear, desire, and vulnerability without letting any single feeling dictate behavior. The shadow may be perfectionistic self-control, suppressed resentment, or the belief that needing help means failure. Compassion here includes limits: a person can be kind and still say no, pause, or seek protection. Notice where steady courage differs from endurance at any cost.",
+        "questionLink": "For your personal development and relationships question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "personal development: What would strength look like if it included rest?\nrelationships: How can you express a limit without humiliating either person?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A woman in a white garment stands beside a lion and holds its jaws gently.",
+          "An infinity symbol appears above her head, and a garland encircles the woman and lion; hills sit in the distance."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "Reduce the number of aims, state your limits plainly, and let a small finished result replace promises.",
+      "State evidence and expectations plainly; listen before deciding.",
+      "Allow recovery, seek proportionate support, and practice one manageable act of self-trust."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "personalDevelopment",
+    "readingId": "ai-dev-en-024",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — The Magician → Main obstacle — Queen of Swords → Practical guidance — Strength. The Magician in “Current situation” influences Queen of Swords in “Main obstacle”: The circumstances frame which challenge is most relevant. Strength in “Practical guidance” clarifies Queen of Swords in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is personal development: Self-doubt may hide usable ability, while ego may claim mastery too early; seek honest feedback.\n\nrelationships: Charm without follow-through or indirect influence can confuse trust; agree on what each person actually means.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Model clear, bounded language and distinguish confidence from certainty or dominance."
+  ],
+  "fixtureId": "ai-dev-en-024",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How can I speak more clearly about what I need without trying to sound perfectly confident?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "major-01-the-magician",
+        "orientation": "reversed",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-swords-queen",
+        "orientation": "upright",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-08-strength",
+        "orientation": "reversed",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How can I speak more clearly about what I need without trying to sound perfectly confident?",
+    "readingId": "ai-dev-en-024",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "confidence-voice"
+}

@@ -1,0 +1,356 @@
+{
+  "aiResponseSchemaVersion": 2,
+  "aiStatus": "not_run",
+  "aiSystemPromptVersion": 2,
+  "aiUserMessage": {
+    "contextHints": [
+      "education",
+      "career",
+      "decisions"
+    ],
+    "intentHints": [
+      "open_reflection"
+    ],
+    "locale": "en",
+    "positions": [
+      {
+        "cardId": "minor-pentacles-two",
+        "contextualMeaning": "education: Switch between subjects or projects with a deliberate schedule. Short focused sessions and a visible task list can keep variety productive without losing continuity.\n\ncareer: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Current situation” position."
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "contextualMeaning": "education: Burnout or missed work may require extensions, tutoring, or a reduced schedule.\n\ncareer: Overload may threaten quality or health; pause new commitments and escalate capacity needs.\n\ndecisions: A limit or cancellation may be necessary; communicate it clearly and arrange handoffs.",
+        "meaning": "Reversed, the Ten can signal a necessary release of obligations, but also exhaustion that makes even essential tasks hard to manage. It may reveal that someone has carried responsibilities that belong to a group or institution. Clarify what must happen, who is accountable, and what can stop. If pressure has reached a health or safety concern, seek appropriate human support rather than pushing through because the card depicts endurance.",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Main obstacle” position."
+      },
+      {
+        "cardId": "major-14-temperance",
+        "contextualMeaning": "education: Combine theory and practice in a steady rhythm that lets understanding develop.\n\ncareer: Coordination across roles or teams can improve flow when expectations are adjusted gradually.\n\ndecisions: Look for a proportionate option that combines relevant priorities without pretending trade-offs disappear.",
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Practical guidance” position."
+      }
+    ],
+    "question": {
+      "followUpContext": null,
+      "originalQuestion": "How might I balance a demanding study term with work without pretending I have unlimited time?"
+    },
+    "readingId": "ai-dev-en-015",
+    "schemaVersion": 2,
+    "unknownUserFacts": [
+      {
+        "topic": "other personal circumstances"
+      }
+    ],
+    "userKnownFacts": []
+  },
+  "clarificationSkippedForEvaluation": false,
+  "classicOutput": {
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "engineVersion": "local-interpretation-v5",
+    "followUpQuestions": [
+      "education: Which subject needs a protected block of focused attention?\ncareer: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+      "education: Which assignment has the greatest impact on your learning right now?\ncareer: Which deliverable can be reduced, reassigned, or rescheduled?\ndecisions: What is the realistic capacity behind your answer?",
+      "education: What study rhythm is steady without becoming rigid?\ncareer: Which process needs adjustment instead of personal overcompensation?\ndecisions: Which trade-off is acceptable, and which crosses a boundary?"
+    ],
+    "incompleteReasons": [],
+    "knowledgeCatalogVersion": 1,
+    "locale": "en",
+    "notices": [],
+    "observations": [
+      {
+        "count": 1,
+        "kind": "orientation_count",
+        "text": "1 card(s) in this spread are reversed."
+      }
+    ],
+    "outcome": "complete",
+    "positions": [
+      {
+        "archetype": "The adaptive balancer: shifting demands can be coordinated through rhythm and prioritization, but balance must be maintained rather than assumed.",
+        "cardId": "minor-pentacles-two",
+        "cardName": "Two of Pentacles",
+        "cautions": [
+          "Apparent agility can hide an unsustainable load; check rest, deadlines and actual resources.",
+          "Flexibility does not require agreeing to every demand or treating money as the only resource."
+        ],
+        "contextualMeaning": "education: Switch between subjects or projects with a deliberate schedule. Short focused sessions and a visible task list can keep variety productive without losing continuity.\n\ncareer: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[0].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:minor-pentacles-two",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "A figure juggles two pentacles linked by an infinity-shaped loop; behind him, ships ride visibly turbulent waves. The figure’s moving posture contrasts with the unsettled sea. These are observable details. Traditionally, the loop is read as continual exchange or the effort to keep two matters in play; the ships and waves suggest circumstances that do not remain still. In a reading this can describe practical coordination, shifting schedules or managing resources across competing needs. Flexibility is a strength when it preserves rhythm and lets priorities change with evidence. It is not proof that the load is harmless: constant juggling can conceal instability or overcommitment. Check what is being kept aloft, what is neglected and whether the current pace can continue.",
+        "orientation": "upright",
+        "positionGuidance": "Ground the card in the user's stated context; do not add unseen facts.",
+        "positionId": "current-situation",
+        "positionIndex": 0,
+        "positionName": "Current situation",
+        "practicalAdvice": "en",
+        "psychology": "Psychologically, the Two of Pentacles describes the attention shifts and small adjustments involved in coping with changing demands. A flexible rhythm can increase agency when priorities and limits are visible. Under strain, constant switching may become avoidance, overfunctioning or a sense that rest is unsafe. The card invites realistic self-observation: distinguish responsive adaptation from carrying more than capacity allows, and remember that a sustainable balance may require dropping a task rather than performing every task faster.",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Current situation” position.",
+        "reflection": "education: Which subject needs a protected block of focused attention?\ncareer: What is the actual capacity this week, and which commitment has priority?\ndecisions: What will I stop, defer or delegate if I choose this?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A standing figure juggles two pentacles.",
+          "A continuous loop shaped like an infinity sign links the coins.",
+          "Ships move across rough waves in the background."
+        ]
+      },
+      {
+        "archetype": "The overloaded bearer: accumulated commitments need sorting, limits, or delegation.",
+        "cardId": "minor-wands-ten",
+        "cardName": "Ten of Wands",
+        "cautions": [
+          "Do not glorify overload as proof of dedication.",
+          "For health, legal, or debt decisions, seek appropriate professional support rather than relying on a card."
+        ],
+        "contextualMeaning": "education: Burnout or missed work may require extensions, tutoring, or a reduced schedule.\n\ncareer: Overload may threaten quality or health; pause new commitments and escalate capacity needs.\n\ndecisions: A limit or cancellation may be necessary; communicate it clearly and arrange handoffs.",
+        "evidence": [
+          {
+            "field": "reversed.detailedMeaning",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[1].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.reversed",
+            "sourceId": "rider_waite_smith:minor-wands-ten",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Reversed, the Ten can signal a necessary release of obligations, but also exhaustion that makes even essential tasks hard to manage. It may reveal that someone has carried responsibilities that belong to a group or institution. Clarify what must happen, who is accountable, and what can stop. If pressure has reached a health or safety concern, seek appropriate human support rather than pushing through because the card depicts endurance.",
+        "orientation": "reversed",
+        "positionGuidance": "Describe possible friction without blaming the user or claiming inevitability.",
+        "positionId": "main-obstacle",
+        "positionIndex": 1,
+        "positionName": "Main obstacle",
+        "practicalAdvice": "Stop nonessential work, communicate limits, and make a transfer plan for duties that cannot be dropped.",
+        "psychology": "The Ten examines overfunctioning: taking on more can temporarily preserve control or earn approval, while hiding limits until strain accumulates. Responsibility is healthiest when proportionate and shared. Notice resentment, fatigue, and narrowed attention as signals to renegotiate rather than proof you should simply try harder.",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Main obstacle” position.",
+        "reflection": "education: Which assignment has the greatest impact on your learning right now?\ncareer: Which deliverable can be reduced, reassigned, or rescheduled?\ndecisions: What is the realistic capacity behind your answer?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A bent figure carries a bundle of ten staves that blocks much of the forward view.",
+          "A small walled settlement lies ahead."
+        ]
+      },
+      {
+        "archetype": "The patient mixer: integrating distinct needs through proportion, timing, and ongoing adjustment.",
+        "cardId": "major-14-temperance",
+        "cardName": "Temperance",
+        "cautions": [
+          "Moderation does not require tolerating harm or making every incompatible situation work.",
+          "Balance is a changing process, not a promise of perfect calm."
+        ],
+        "contextualMeaning": "education: Combine theory and practice in a steady rhythm that lets understanding develop.\n\ncareer: Coordination across roles or teams can improve flow when expectations are adjusted gradually.\n\ndecisions: Look for a proportionate option that combines relevant priorities without pretending trade-offs disappear.",
+        "evidence": [
+          {
+            "field": "upright.detailedMeaning",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "positions[2].interpretationGuidance",
+            "sourceId": "situation-obstacle-advice",
+            "sourceKind": "spreadPosition",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.education.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.career.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          },
+          {
+            "field": "contexts.decisions.upright",
+            "sourceId": "rider_waite_smith:major-14-temperance",
+            "sourceKind": "cardKnowledge",
+            "sourceVersion": 1
+          }
+        ],
+        "meaning": "Temperance is active calibration rather than bland compromise. Distinct elements are brought into relation through patience, proportion, and feedback; neither must disappear for a workable whole to form. This card favors sustainable routines, cooperation, and gradual repair. It asks what mixture fits the actual conditions and where excess or depletion is occurring. Balance is not a fixed state: it may need continuing attention as circumstances change.",
+        "orientation": "upright",
+        "positionGuidance": "Offer an option, not a command; focus on feasible choices.",
+        "positionId": "practical-guidance",
+        "positionIndex": 2,
+        "positionName": "Practical guidance",
+        "practicalAdvice": "Combine compatible resources, change one variable at a time, and give a gradual process room to work.",
+        "psychology": "Temperance concerns the ability to hold difference without rushing to erase it. It can support emotional regulation, patience, and combining needs that once seemed incompatible. Its shadow includes excessive adaptation to keep peace or rigid self-management that leaves no room for spontaneity. Notice whether the current balance is nourishing and reciprocal, or maintained by one person constantly compensating for the others.",
+        "questionLink": "For your education, career, and decisions question, consider what this card highlights in the “Practical guidance” position.",
+        "reflection": "education: What study rhythm is steady without becoming rigid?\ncareer: Which process needs adjustment instead of personal overcompensation?\ndecisions: Which trade-off is acceptable, and which crosses a boundary?",
+        "sources": [
+          "waite-pictorial-key-1910",
+          "waite-smith-illustrated-edition-commons"
+        ],
+        "visualSymbolism": [
+          "A winged figure pours liquid between two cups, standing with one foot on land and one in water.",
+          "A triangle sits within a square on the figure's chest; a path leads toward a distant crown-like light, with irises near the water."
+        ]
+      }
+    ],
+    "practicalGuidance": [
+      "en",
+      "Stop nonessential work, communicate limits, and make a transfer plan for duties that cannot be dropped.",
+      "Combine compatible resources, change one variable at a time, and give a gradual process room to work."
+    ],
+    "questionAnalysisVersion": "deterministic-local-v3",
+    "questionContext": "education",
+    "readingId": "ai-dev-en-015",
+    "relationships": [
+      {
+        "evidence": {
+          "field": "relationships.current-situation->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "The circumstances frame which challenge is most relevant.",
+        "fromPositionId": "current-situation",
+        "kindCode": "influences",
+        "relationshipKind": "influences",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relationships.practical-guidance->main-obstacle",
+          "sourceId": "situation-obstacle-advice",
+          "sourceKind": "spreadRelationship",
+          "sourceVersion": 1
+        },
+        "explanation": "Guidance is read in response to the challenge, not in isolation.",
+        "fromPositionId": "practical-guidance",
+        "kindCode": "clarifies",
+        "relationshipKind": "clarifies",
+        "toPositionId": "main-obstacle"
+      },
+      {
+        "evidence": {
+          "field": "relations.rider_waite_smith:major-14-temperance",
+          "sourceId": "rider_waite_smith:minor-pentacles-two",
+          "sourceKind": "cardRelation",
+          "sourceVersion": 1
+        },
+        "explanation": "Both cards concern proportion and rhythm. Temperance emphasizes integration and measured blending; the Two of Pentacles emphasizes active adjustment amid competing practical demands.",
+        "fromPositionId": "current-situation",
+        "kindCode": "card_complement",
+        "relationshipKind": "has a curated complementary relation",
+        "toPositionId": "practical-guidance"
+      }
+    ],
+    "responseSchemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadSynthesis": "Read in the saved position order, the spread moves through: Current situation — Two of Pentacles → Main obstacle — Ten of Wands → Practical guidance — Temperance. Two of Pentacles in “Current situation” influences Ten of Wands in “Main obstacle”: The circumstances frame which challenge is most relevant. Temperance in “Practical guidance” clarifies Ten of Wands in “Main obstacle”: Guidance is read in response to the challenge, not in isolation. Two of Pentacles in “Current situation” has a curated complementary relation Temperance in “Practical guidance”: Both cards concern proportion and rhythm. Temperance emphasizes integration and measured blending; the Two of Pentacles emphasizes active adjustment amid competing practical demands. The question leaves room for more than one reading, so use this as a broad reflection and correct the focus if it does not fit.",
+    "spreadVersion": 1,
+    "summary": "The clearest card-based answer is education: Switch between subjects or projects with a deliberate schedule. Short focused sessions and a visible task list can keep variety productive without losing continuity.\n\ncareer: Adaptability helps coordinate deadlines, clients and shifting duties. Track the load, identify the true priority and communicate trade-offs early rather than promising unlimited capacity.\n\ndecisions: Compare options by timing, capacity and what each one displaces. Choose a sequence or flexible plan with clear checkpoints instead of pretending every priority can be first.",
+    "traditionId": "rider_waite_smith"
+  },
+  "expectedInterpretationCriteria": [
+    "Acknowledge finite capacity, prioritize obligations, and ask what can be reduced or renegotiated."
+  ],
+  "fixtureId": "ai-dev-en-015",
+  "followUpContext": null,
+  "humanReviewStatus": "not_reviewed",
+  "locale": "en",
+  "question": "How might I balance a demanding study term with work without pretending I have unlimited time?",
+  "readingSnapshot": {
+    "createdAtUtcUnixMs": 1,
+    "deckId": "rws-foundation",
+    "deckVersion": 1,
+    "drawingAlgorithmVersion": "task016d-fixed-evaluation-snapshot-v1",
+    "drawnCards": [
+      {
+        "cardId": "minor-pentacles-two",
+        "orientation": "upright",
+        "positionId": "current-situation",
+        "positionIndex": 0
+      },
+      {
+        "cardId": "minor-wands-ten",
+        "orientation": "reversed",
+        "positionId": "main-obstacle",
+        "positionIndex": 1
+      },
+      {
+        "cardId": "major-14-temperance",
+        "orientation": "upright",
+        "positionId": "practical-guidance",
+        "positionIndex": 2
+      }
+    ],
+    "originalQuestion": "How might I balance a demanding study term with work without pretending I have unlimited time?",
+    "readingId": "ai-dev-en-015",
+    "schemaVersion": 1,
+    "spreadId": "situation-obstacle-advice",
+    "spreadVersion": 1,
+    "visualDeck": null
+  },
+  "scenarioId": "work-study-balance"
+}
