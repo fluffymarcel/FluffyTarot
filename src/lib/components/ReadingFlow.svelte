@@ -47,12 +47,10 @@
     let timer: number | undefined;
     async function refreshAssets() {
       try {
-        const status = await invoke<{ modelState: string; runtimeState: string }>('get_local_ai_status');
+        const status = await invoke<{ service: { state: string } | null }>('get_local_ai_status');
         if (disposed) return;
-        experimentalAvailable = status.modelState === 'installed' && status.runtimeState === 'installed';
-        if ([status.modelState, status.runtimeState].some(state => ['downloading','verifying','deleting'].includes(state))) {
-          timer = window.setTimeout(refreshAssets, 650);
-        }
+        experimentalAvailable = status.service?.state === 'ready';
+        timer = window.setTimeout(refreshAssets, 1500);
       } catch { if (!disposed) experimentalAvailable = false; }
     }
     void refreshAssets();

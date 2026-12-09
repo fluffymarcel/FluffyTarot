@@ -56,7 +56,7 @@
     <h1 id="reading-title">{t(locale, 'readingReady')}</h1>
     <p class="summary"><strong>{t(locale, 'directAnswer')}</strong> {result.summary}</p>
     {#if result.spreadSynthesis}<p class="spread-synthesis"><strong>{t(locale, 'spreadSynthesis')}</strong> {result.spreadSynthesis}</p>{/if}
-    {#if experimentalAvailable && result.outcome === 'complete'}
+    {#if (experimentalAvailable || experimentalBusy || experimentalError || experimentalResult) && result.outcome === 'complete'}
       <section class="experimental-panel" aria-labelledby="experimental-title">
         <h2 id="experimental-title">{t(locale, 'aiExperimentalTitle')}</h2>
         <p>{t(locale, 'aiExperimentalNotice')}</p>
@@ -67,7 +67,7 @@
           </div>
         {/if}
         {#if experimentalBusy}<button class="quiet-button" type="button" onclick={onCancelExperimental}>{t(locale, 'aiExperimentalCancel')}</button>
-        {:else}<button class="quiet-button" type="button" onclick={onTryExperimental}>{t(locale, 'aiExperimentalAction')}</button>{/if}
+        {:else}<button class="quiet-button" type="button" disabled={!experimentalAvailable} onclick={onTryExperimental}>{t(locale, 'aiExperimentalAction')}</button>{/if}
       </section>
     {/if}
     <div class="reading-facts">
