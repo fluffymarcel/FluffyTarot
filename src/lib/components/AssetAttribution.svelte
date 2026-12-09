@@ -4,10 +4,11 @@
   import { t } from '../i18n';
   import { openExternalUrl } from '../external-links';
   import CardFrame from './CardFrame.svelte';
+  import { CYBERPUNK_SOURCE } from '../cyberpunk-art.svelte';
   import type { CardFrameId } from '../visual-assets';
 
   let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', frame = 'classic-antique' }: {
-    asset: AssetRecord;
+    asset: AssetRecord | null;
     src: string;
     alt: string;
     locale: Locale;
@@ -17,7 +18,7 @@
     frame?: CardFrameId;
   } = $props();
 
-  let productionAsset = $derived(isProductionAsset(asset) ? asset : null);
+  let productionAsset = $derived(asset && isProductionAsset(asset) ? asset : null);
   let primaryCreator = $derived.by(() => {
     if (!productionAsset) return null;
     const role = productionAsset.category.toLowerCase().includes('photo') ? 'photographer' : 'artist';
@@ -35,7 +36,7 @@
   }
 </script>
 
-{#if productionAsset}
+{#if productionAsset || asset === null}
   <figure class="credited-asset">
     <div class="image-frame" class:reversed={orientation === 'reversed'}>
       <CardFrame {frame}><img {src} {alt} loading="lazy" decoding="async" /></CardFrame>
@@ -46,11 +47,16 @@
     </div>
     {#if expanded}
       <figcaption class="details-panel">
-        <p><span>{t(locale, 'illustration')}:</span> {artworkTitle || productionAsset.title}</p>
+        <p><span>{t(locale, 'illustration')}:</span> {artworkTitle || productionAsset?.title}</p>
         {#if primaryCreator}<p><span>{t(locale, 'artist')}:</span> {#if primaryCreator.profileUrl}<a href={primaryCreator.profileUrl} onclick={(event) => void follow(event, primaryCreator.profileUrl!)}>{primaryCreator.handle ?? primaryCreator.publicName}</a>{:else}{primaryCreator.handle ?? primaryCreator.publicName}{/if}</p>{/if}
+        {#if productionAsset}
         <p><span>{t(locale, 'source')}:</span>{#if productionAsset.discoverySourceUrl}<a href={productionAsset.discoverySourceUrl} onclick={(event) => void follow(event, productionAsset.discoverySourceUrl!)}>{t(locale, 'officialGallery')}</a>{/if}{#if productionAsset.originalPublicationUrl}{#if productionAsset.discoverySourceUrl} · {/if}<a href={productionAsset.originalPublicationUrl} onclick={(event) => void follow(event, productionAsset.originalPublicationUrl!)}>{t(locale, 'originalPublication')}</a>{/if}</p>
         <p><span>{t(locale, 'license')}:</span>{#if productionAsset.license.url}<a href={productionAsset.license.url} onclick={(event) => void follow(event, productionAsset.license.url!)}>{productionAsset.license.name}</a>{:else}{productionAsset.license.name}{/if}</p>
         {#if productionAsset.license.allowedModifications.length}<p><span>{t(locale, 'artworkChanges')}:</span> {productionAsset.license.allowedModifications.join(' ')}</p>{/if}
+        {:else}
+          <p>{t(locale, 'cyberpunkDeckDetails')}</p>
+          <a href={CYBERPUNK_SOURCE} onclick={(event) => void follow(event, CYBERPUNK_SOURCE)}>{t(locale, 'originalPublication')}</a>
+        {/if}
       </figcaption>
     {/if}
     {#if linkError}<p class="link-error" role="status">{t(locale, 'externalLinkError')}</p>{/if}

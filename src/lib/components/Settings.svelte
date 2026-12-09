@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount, isCyberpunkCard, importCyberpunkImages, loadCyberpunkImages } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
   import { DEFAULT_APPEARANCE } from '../appearance';
@@ -8,7 +10,7 @@
   import WallpaperAttribution from './WallpaperAttribution.svelte';
   import WallpaperGallery from './WallpaperGallery.svelte';
   import AppOrnament from './AppOrnament.svelte';
-  import { approvedVisualAssets, artworkForCard, cardFrames, visualDeckRegistry, type CardFrameId } from '../visual-assets';
+  import { approvedVisualAssets, artworkForCard, cardFrames, visualDeckRegistry, type CardFrameId, type VisualDeckId } from '../visual-assets';
   import LocalAiManager from './LocalAiManager.svelte';
   import CardFrame from './CardFrame.svelte';
 
@@ -21,6 +23,29 @@
     onFrameChange: (frameId: string) => void;
     onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
   } = $props();
+
+  let importing = $state(false);
+  let importStatus = $state<Parameters<typeof t>[1] | null>(null);
+  onMount(() => { void loadCyberpunkImages().catch(() => { importStatus = 'cyberpunkStorageError'; }); });
+
+  async function importDeck(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    if (!files.length || importing) return;
+    importing = true;
+    importStatus = null;
+    try {
+      const canonical = visualDeckRegistry.find(deck => deck.id === 'rider_waite_smith');
+      await importCyberpunkImages(files, new Set(Object.keys(canonical?.cardToAssetId ?? {}).filter(isCyberpunkCard)));
+      try { localStorage.setItem('fluffytarrot.cyberpunk-import.v1', '1'); } catch { /* Artwork already committed. */ }
+      importStatus = 'cyberpunkImportSuccess';
+    } catch (error) {
+      importStatus = error instanceof Error && error.message === 'duplicate' ? 'cyberpunkDuplicate' : 'cyberpunkImportError';
+    } finally {
+      input.value = '';
+      importing = false;
+    }
+  }
 
   const themes: Array<{ id: ThemeId; key: Parameters<typeof t>[1]; description: Parameters<typeof t>[1]; swatch: string }> = [
     { id: 'lavender-sky', key: 'themeLavender', description: 'themeLavenderDescription', swatch: '#b7addd' },
@@ -127,18 +152,22 @@
           </span>
           <strong>{t(locale, deck.nameKey as Parameters<typeof t>[1])}</strong>
           <span>{t(locale, deck.descriptionKey as Parameters<typeof t>[1])}</span>
-          <small>{deck.cardCount}/{deck.cardCount} {t(locale, 'cards')} · {t(locale, 'deckAvailable')}</small>
+          <small>{deck.id === CYBERPUNK_DECK ? cyberpunkImageCount() : deck.cardCount}/{deck.cardCount} {t(locale, 'cards')} · {t(locale, deck.available ? 'deckAvailable' : 'deckUnavailable')}</small>
           {#if selectedVisualDeckId === deck.id}<span class="deck-selected-badge">✓ {t(locale, 'deckSelected')}</span>{/if}
         </button>
       {/each}
     </div>
+    <p>{t(locale, 'cyberpunkImportHelp')}</p>
+    <ExternalLink href={CYBERPUNK_SOURCE} {locale}>{t(locale, 'originalPublication')}</ExternalLink>
+    <p><label>{t(locale, 'cyberpunkImport')} <input type="file" multiple accept="image/png,image/jpeg,image/webp" disabled={importing} onchange={importDeck} /></label></p>
+    {#if importStatus}<p role="status">{t(locale, importStatus)}</p>{/if}
   </section>
 
   <section class="setting-group" aria-labelledby="frame-title">
     <h2 id="frame-title">{t(locale, 'cardFrame')}</h2>
     <div class="frame-grid" role="radiogroup" aria-label={t(locale, 'cardFrame')}>
       {#each cardFrames as frame (frame.id)}
-        {@const sampleArt = artworkForCard({ id: selectedVisualDeckId as 'heartspun_tarot' | 'rider_waite_smith', version: visualDeckRegistry.find((deck) => deck.id === selectedVisualDeckId)?.version ?? 1 }, 'major-00-the-fool', frame.id)}
+        {@const sampleArt = artworkForCard({ id: selectedVisualDeckId as VisualDeckId, version: visualDeckRegistry.find((deck) => deck.id === selectedVisualDeckId)?.version ?? 1 }, 'major-00-the-fool', frame.id)}
         <button class="frame-choice" class:selected={selectedCardFrameId === frame.id} type="button" role="radio" aria-checked={selectedCardFrameId === frame.id} onclick={() => onFrameChange(frame.id)}>
           <span class="frame-sample" aria-hidden="true"><CardFrame frame={frame.id} class="frame-sample-art">{#if sampleArt}<img src={sampleArt.url} alt="" loading="lazy" />{:else}<span>✦</span>{/if}</CardFrame></span>
           <strong>{t(locale, frame.nameKey as Parameters<typeof t>[1])}</strong>

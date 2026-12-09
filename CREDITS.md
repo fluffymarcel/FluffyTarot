@@ -124,7 +124,7 @@ The locally bundled runtime copies are byte-identical to the archive's WebP file
 
 ## Cyberpunk Tarot references and rights status
 
-No Cyberpunk game artwork is bundled, displayed as a deck, or included in release packages. The requested research pack containing the 26 exact source-page references and rights note was not present in the supplied files or workspace during this release-preparation pass. Do not invent or redistribute those references or images. The Cyberpunk game-art deck remains rights-pending until the original file-reference manifest is recovered and written permission for this product and public redistribution is documented. The separate neon CSS/SVG frame is original application artwork and contains no game imagery.
+The Cyberpunk 2077 Tarot choice accepts private, local imports named by canonical card ID. The project distributes no Cyberpunk artwork. The in-game collection comprises 22 base-game Major Arcana, four Phantom Liberty Kings and 12 further court cards added in update 2.5. The physical 78-card Tarot Deck & Guidebook uses separately commissioned artwork by Jakub Rebelka. The original neon frame is independent. [Inventory and import instructions](docs/CYBERPUNK_ART.md).
 
 ## Application icon and interface
 

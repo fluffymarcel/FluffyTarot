@@ -1,3 +1,4 @@
+import { CYBERPUNK_DECK, cyberpunkImage, cyberpunkImageCount } from './cyberpunk-art.svelte';
 import { isProductionAsset, type AssetRecord } from './assets';
 import type { ProductionAsset } from './assets';
 
@@ -7,6 +8,7 @@ const catalog = Object.values(import.meta.glob<AssetCatalog>('/content/asset-cat
   import: 'default',
 }))[0];
 export const approvedVisualAssets: readonly ProductionAsset[] = (catalog?.assets ?? []).filter(isProductionAsset);
+const approvedById = new Map(approvedVisualAssets.map(asset => [asset.id, asset]));
 
 const heartspunUrls = import.meta.glob<string>('/assets/tarot/heartspun-tarot/exports/*.webp', {
   eager: true, query: '?url', import: 'default',
@@ -18,7 +20,7 @@ function idFromPath(path: string): string { return path.slice(path.lastIndexOf('
 const heartspunImageById = new Map(Object.entries(heartspunUrls).map(([path, url]) => [idFromPath(path), url]));
 const rwsImageById = new Map(Object.entries(rwsUrls).map(([path, url]) => [idFromPath(path), url]));
 
-export type VisualDeckId = 'heartspun_tarot' | 'rider_waite_smith';
+export type VisualDeckId = 'heartspun_tarot' | 'rider_waite_smith' | typeof CYBERPUNK_DECK;
 export type LegacyVisualDeckId = 'heartspun_cyberpunk';
 export type CardFrameId = 'classic-antique' | 'romantic-hearts' | 'victorian-ornamental' | 'celestial' | 'neon-cyberpunk';
 export interface VisualDeckIdentity { id: VisualDeckId | LegacyVisualDeckId; version: number }
@@ -49,6 +51,11 @@ export const visualDeckRegistry: readonly VisualDeckDefinition[] = [
     id: 'rider_waite_smith', version: 1, nameKey: 'classicRwsStyle', descriptionKey: 'classicRwsDescription',
     available: Object.keys(rwsMap).length === 78, cardCount: 78, previewCardIds: previews, cardToAssetId: rwsMap,
   },
+  {
+    id: CYBERPUNK_DECK, version: 1, nameKey: 'cyberpunkDeck', descriptionKey: 'cyberpunkDeckDetails',
+    get available() { return cyberpunkImageCount() > 0; },
+    cardCount: 38, previewCardIds: ['major-00-the-fool', 'minor-wands-queen', 'minor-cups-king'], cardToAssetId: {},
+  },
 ];
 
 export const cardFrames: readonly { id: CardFrameId; nameKey: string; descriptionKey: string }[] = [
@@ -70,7 +77,7 @@ export function availableVisualDeck(id: string, version?: number): VisualDeckDef
 }
 
 export interface VisualArtwork {
-  asset: AssetRecord;
+  asset: AssetRecord | null;
   url: string;
   frame: CardFrameId;
 }
@@ -84,9 +91,13 @@ export function artworkForCard(
     ? availableVisualDeck(visualDeck.id, visualDeck.version)
     : availableVisualDeck('heartspun_tarot', 1);
   if (!deck) return null;
+  if (deck.id === CYBERPUNK_DECK) {
+    const url = cyberpunkImage(cardId);
+    return url ? { asset: null, url, frame } : null;
+  }
   const assetId = deck.cardToAssetId[cardId];
   if (!assetId) return null;
-  const asset = catalog?.assets.find((candidate) => candidate.id === assetId);
+  const asset = approvedById.get(assetId);
   const url = (deck.id === 'rider_waite_smith' ? rwsImageById : heartspunImageById).get(cardId);
   if (!asset || !url || !isProductionAsset(asset)) return null;
   return { asset, url, frame };

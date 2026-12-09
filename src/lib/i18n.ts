@@ -171,8 +171,42 @@ const localAiManagerCopy = {
   uk: { aiRefresh: 'Перевірити знову', aiNeedsRepair: 'Завантажено · для перевірки перевстановіть', aiDeleting: 'Видалення', aiUnavailable: 'Недоступна', aiTestNotRun: 'Не перевірено', aiRuntimeVersion: 'Локальне середовище запуску', aiRuntimeState: 'Стан середовища', aiRuntimeRelease: 'Закріплений випуск llama.cpp', aiManagerLoading: 'Завантаження стану локального ШІ…', aiManagerUnavailable: 'Менеджер локального ШІ доступний лише в настільному застосунку.', aiOperationFailed: 'Не вдалося виконати локальну операцію. Перевірте стан і повторіть спробу.', aiQualification: 'Оцінювання моделі', aiQualificationRejected: 'Не схвалена: кандидат не пройшов перевірку якості', aiQualificationApproved: 'Схвалена', aiQualificationRunning: 'Триває оцінювання', aiQualificationFinished: 'Оцінювання завершено', aiInferenceStatus: 'Стан генерації', aiInferenceIdle: 'Не виконується', aiInferenceRunning: 'Виконується', aiInferenceCompleted: 'Завершена', aiInferenceFailed: 'Помилка', aiInferenceCancelled: 'Скасована' },
 } as const;
 
-export type MessageKey = keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
+const cyberpunkCopy = {
+  en: {
+    cyberpunkDeck: 'Cyberpunk 2077 Tarot',
+    cyberpunkDeckDetails: 'In-game Major Arcana and court cards. Artwork comes from local imports.',
+    cyberpunkImport: 'Import Cyberpunk card images',
+    cyberpunkImportHelp: 'Use PNG, JPEG, or WebP images you are permitted to use. Name each file with its card ID, for example major-00-the-fool.webp. Cards with no imported image use a text-only fallback.',
+    cyberpunkImportSuccess: 'Card artwork saved on this device.',
+    cyberpunkImportError: 'Could not import these files. Check the filenames, image formats, and storage.',
+    cyberpunkDuplicate: 'The same image was assigned to more than one card. No files were imported.',
+    cyberpunkStorageError: 'Local card artwork storage could not be opened.',
+  },
+  ru: {
+    cyberpunkDeck: 'Таро Cyberpunk 2077',
+    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из игры. Изображения импортируются локально.',
+    cyberpunkImport: 'Импортировать изображения карт Cyberpunk',
+    cyberpunkImportHelp: 'Выберите PNG, JPEG или WebP, которые вам разрешено использовать. Назовите файлы по идентификаторам карт, например major-00-the-fool.webp. Для карт без изображения выводится текст.',
+    cyberpunkImportSuccess: 'Изображения карт сохранены на этом устройстве.',
+    cyberpunkImportError: 'Не удалось импортировать файлы. Проверьте имена, форматы изображений и хранилище.',
+    cyberpunkDuplicate: 'Одно изображение назначено нескольким картам. Импорт отменён.',
+    cyberpunkStorageError: 'Не удалось открыть локальное хранилище изображений карт.',
+  },
+  uk: {
+    cyberpunkDeck: 'Таро Cyberpunk 2077',
+    cyberpunkDeckDetails: 'Старші аркани й придворні карти з гри. Зображення імпортуються локально.',
+    cyberpunkImport: 'Імпортувати зображення карт Cyberpunk',
+    cyberpunkImportHelp: 'Виберіть PNG, JPEG або WebP, які вам дозволено використовувати. Назвіть файли за ідентифікаторами карт, наприклад major-00-the-fool.webp. Для карт без зображення виводиться текст.',
+    cyberpunkImportSuccess: 'Зображення карт збережено на цьому пристрої.',
+    cyberpunkImportError: 'Не вдалося імпортувати файли. Перевірте назви, формати зображень і сховище.',
+    cyberpunkDuplicate: 'Одне зображення призначено кільком картам. Імпорт скасовано.',
+    cyberpunkStorageError: 'Не вдалося відкрити локальне сховище зображень карт.',
+  },
+} as const;
+
+export type MessageKey = keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
 export function t(locale: Locale, key: MessageKey): string {
+  if (key in cyberpunkCopy[locale]) return cyberpunkCopy[locale][key as keyof typeof cyberpunkCopy.en];
   if (key in localAiManagerCopy[locale]) return localAiManagerCopy[locale][key as keyof typeof localAiManagerCopy[typeof locale]];
   if (key in visualFixCopy[locale]) return visualFixCopy[locale][key as keyof typeof visualFixCopy[typeof locale]];
   if (key in extensionCopy[locale]) return extensionCopy[locale][key as keyof typeof extensionCopy[typeof locale]];

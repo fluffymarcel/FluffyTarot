@@ -29,6 +29,7 @@ const HEARTSPUN_VISUAL_DECK_ID: &str = "heartspun_tarot";
 const HEARTSPUN_VISUAL_DECK_VERSION: u32 = 1;
 const CYBERPUNK_VISUAL_DECK_ID: &str = "heartspun_cyberpunk";
 const CYBERPUNK_VISUAL_DECK_VERSION: u32 = 1;
+const CYBERPUNK_GAME_VISUAL_DECK_ID: &str = "cyberpunk_2077_game";
 const RWS_VISUAL_DECK_ID: &str = "rider_waite_smith";
 const RWS_VISUAL_DECK_VERSION: u32 = 1;
 static NEXT_READING_ID: AtomicU64 = AtomicU64::new(1);
@@ -233,6 +234,7 @@ fn create_reading_blocking(
     let locale = parse_locale(&locale_text)?;
     let visual_deck = match selected_visual_deck_id.as_str() {
         HEARTSPUN_VISUAL_DECK_ID => VisualDeckIdentity { id: HEARTSPUN_VISUAL_DECK_ID.into(), version: HEARTSPUN_VISUAL_DECK_VERSION },
+        CYBERPUNK_GAME_VISUAL_DECK_ID => VisualDeckIdentity { id: CYBERPUNK_GAME_VISUAL_DECK_ID.into(), version: 1 },
         RWS_VISUAL_DECK_ID => VisualDeckIdentity { id: RWS_VISUAL_DECK_ID.into(), version: RWS_VISUAL_DECK_VERSION },
         // Existing saved preferences may still create a legacy snapshot; the UI now stores this frame separately.
         CYBERPUNK_VISUAL_DECK_ID => VisualDeckIdentity { id: CYBERPUNK_VISUAL_DECK_ID.into(), version: CYBERPUNK_VISUAL_DECK_VERSION },
@@ -491,7 +493,7 @@ fn session_view(item:&CachedReading,save_error:Option<IpcError>)->ReadingSession
 fn validate_saved_reading(saved:&StoredReading,deck:&DeckDefinition,cards:&CardCatalog,locale:Locale)->Result<(),IpcError>{
     deck.validate(cards).map_err(|_|historical_error(locale))?;
     saved.snapshot.validate_for_spread(&saved.spread).map_err(|_|historical_error(locale))?;
-    if saved.snapshot.deck_id!=deck.id||saved.snapshot.deck_version!=deck.version||saved.snapshot.drawn_cards.iter().any(|drawn|!deck.card_ids.contains(&drawn.card_id))||saved.snapshot.visual_deck.as_ref().is_some_and(|visual|!((visual.id==HEARTSPUN_VISUAL_DECK_ID&&visual.version==HEARTSPUN_VISUAL_DECK_VERSION)||(visual.id==CYBERPUNK_VISUAL_DECK_ID&&visual.version==CYBERPUNK_VISUAL_DECK_VERSION)||(visual.id==RWS_VISUAL_DECK_ID&&visual.version==RWS_VISUAL_DECK_VERSION)||(visual.id=="neutral-card-fallback"&&visual.version==1))){return Err(historical_error(locale));}
+    if saved.snapshot.deck_id!=deck.id||saved.snapshot.deck_version!=deck.version||saved.snapshot.drawn_cards.iter().any(|drawn|!deck.card_ids.contains(&drawn.card_id))||saved.snapshot.visual_deck.as_ref().is_some_and(|visual|!((visual.id==HEARTSPUN_VISUAL_DECK_ID&&visual.version==HEARTSPUN_VISUAL_DECK_VERSION)||(visual.id==CYBERPUNK_VISUAL_DECK_ID&&visual.version==CYBERPUNK_VISUAL_DECK_VERSION)||(visual.id==RWS_VISUAL_DECK_ID&&visual.version==RWS_VISUAL_DECK_VERSION)||((visual.id==CYBERPUNK_GAME_VISUAL_DECK_ID||visual.id=="neutral-card-fallback")&&visual.version==1))){return Err(historical_error(locale));}
     Ok(())
 }
 fn validate_cached_interpretation(result:&ReadingInterpretation,saved:&StoredReading,locale:Locale,engine:&str,knowledge:u32,tradition:&str)->Result<(),IpcError>{

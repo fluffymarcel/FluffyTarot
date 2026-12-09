@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { CYBERPUNK_DECK, loadCyberpunkImages } from './lib/cyberpunk-art.svelte';
   import { onMount } from 'svelte';
   import { t } from './lib/i18n';
   import type { Locale } from './lib/reading-types';
@@ -44,6 +45,12 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
         ? availableVisualDeck(savedDeck.id, typeof savedDeck.version === 'number' ? savedDeck.version : undefined)
         : undefined;
       selectedVisualDeckId = storedDeck?.id ?? 'heartspun_tarot';
+      if (window.localStorage.getItem('fluffytarrot.cyberpunk-import.v1') || savedDeck?.id === CYBERPUNK_DECK) {
+        void loadCyberpunkImages().then(() => {
+          if (savedDeck?.id === CYBERPUNK_DECK && window.localStorage.getItem('furry-arcana.visual-deck') === saved
+            && availableVisualDeck(CYBERPUNK_DECK, Number(savedDeck.version))) selectedVisualDeckId = CYBERPUNK_DECK;
+        }).catch(() => { /* A failed local-art read must leave the saved preference recoverable. */ });
+      }
       const oldFrameDeck = savedDeck?.id === 'heartspun_cyberpunk';
       const savedFrame = window.localStorage.getItem('fluffytarrot.card-frame.v1');
       selectedCardFrameId = oldFrameDeck ? 'neon-cyberpunk'
