@@ -113,6 +113,10 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check candidate version against application metadata
+        env:
+          REQUESTED_VERSION: ${{ inputs.version || github.ref_name }}
+        run: node tools/check-release-version.mjs
       - name: Build Windows executable without an installer
         if: runner.os == 'Windows'
         run: pnpm tauri build --no-bundle --config src-tauri/tauri.windows-portable.conf.json
@@ -121,8 +125,7 @@ jobs:
         shell: pwsh
         run: |
           $releaseRoot = Join-Path $PWD 'src-tauri/target/release'
-          $binary = Get-ChildItem -LiteralPath $releaseRoot -Filter '*.exe' -File | Where-Object { $_.Name -match 'furry|fluffy' } | Select-Object -First 1
-          if (-not $binary) { throw 'Tauri release executable was not found.' }
+          $binary = Get-Item -LiteralPath (Join-Path $releaseRoot 'furry-arcana.exe') -ErrorAction Stop
           $stage = Join-Path $PWD 'portable-stage'
           $output = Join-Path $PWD 'release-output'
           New-Item -ItemType Directory -Path $stage,$output -Force | Out-Null
@@ -133,10 +136,6 @@ jobs:
           Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -CompressionLevel Optimal
           $bytes = (Get-Item -LiteralPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip')).Length
           if ($bytes -ge 200000000) { throw "Windows portable ZIP exceeds the 200,000,000-byte limit: $bytes bytes." }
-          $hash = (Get-FileHash (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  FluffyTarrot-Windows-x64.zip" | Set-Content (Join-Path $output 'SHA256SUMS.txt')
-          $version = '${{ inputs.version || github.ref_name }}'
-          @{ version=$version; platform='windows-x64'; file='FluffyTarrot-Windows-x64.zip'; bytes=$bytes; sha256=$hash; requiredRuntime='Microsoft Edge WebView2 Evergreen Runtime' } | ConvertTo-Json | Set-Content (Join-Path $output 'artifact-manifest.json')
       - name: Build Linux package format
         if: runner.os == 'Linux'
         run: pnpm tauri build --bundles ${{ matrix.bundle }}
@@ -148,13 +147,11 @@ jobs:
           mapfile -t packages < <(find "src-tauri/target/release/bundle/${{ matrix.bundle-dir }}" -maxdepth 1 -type f -print)
           test "${#packages[@]}" -eq 1
           cp "${packages[0]}" release-output/
-          package=$(basename "${packages[0]}")
-          bytes=$(stat -c '%s' "release-output/$package")
-          if [ '${{ matrix.bundle }}' = 'appimage' ]; then
-            test "$bytes" -lt 200000000 || { echo "Linux AppImage exceeds the 200,000,000-byte limit: $bytes bytes." >&2; exit 1; }
-          fi
-          (cd release-output && sha256sum "$package" > SHA256SUMS.txt)
-          python -c "import hashlib,json,os; p='release-output/$package'; b=open(p,'rb').read(); json.dump({'platform':'linux-x86_64','format':'${{ matrix.bundle }}','file':'$package','bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'builtOn':'Ubuntu 22.04 native runner'},open('release-output/artifact-manifest.json','w'),indent=2)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Write and verify package integrity metadata
+        run: python tools/release_artifacts.py release-output --write ${{ matrix.bundle || 'windows-zip' }}
       - name: Upload portable artifact
         uses: actions/upload-artifact@v4
         with:
@@ -162,18 +159,42 @@ jobs:
           path: release-output/*
           if-no-files-found: error
 
+  verify-release-set:
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FluffyTarrot-*
+          path: release-jobs
+      - name: Collect unique files and verify all five packages
+        shell: bash
+        run: |
+          mkdir release-assets
+          for file in release-jobs/*/*; do
+            dest="release-assets/$(basename "$file")"
+            test ! -e "$dest"
+            cp "$file" "$dest"
+          done
+          python3 tools/release_artifacts.py release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-set
+          path: release-assets/*
+          if-no-files-found: error
+
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v') && vars.MANUAL_ACCEPTANCE_APPROVED == 'true'
-    needs: package
+    needs: verify-release-set
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: FluffyTarrot-*
+          name: verified-release-set
           path: release-assets
-          merge-multiple: true
       - name: Create versioned release after owner acceptance
         uses: softprops/action-gh-release@v2
         with:
