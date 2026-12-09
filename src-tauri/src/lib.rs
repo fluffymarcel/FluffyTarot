@@ -11,6 +11,7 @@ pub fn run() {
     let started = std::time::Instant::now();
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
             startup_checkpoint("tauri-setup-entry", started);
             use tauri::Manager;
@@ -42,6 +43,11 @@ pub fn run() {
             application::reading_flow::delete_reading,
             application::reading_flow::get_history_storage_status,
             application::local_ai::get_local_ai_status,
+            application::local_ai::start_local_model,
+            application::local_ai::stop_local_model,
+            application::local_ai::choose_local_ai_location,
+            application::local_ai::restore_local_ai_location,
+            application::local_ai::open_local_ai_location,
             application::local_ai::download_experimental_model,
             application::local_ai::cancel_experimental_model_download,
             application::local_ai::delete_experimental_model,
@@ -50,6 +56,12 @@ pub fn run() {
             application::local_ai::delete_local_ai_runtime,
             application::local_ai::run_local_ai_test,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running FluffyTarrot");
+        .build(tauri::generate_context!())
+        .expect("error while building FluffyTarrot")
+        .run(|app, event| {
+            if matches!(event, tauri::RunEvent::Exit) {
+                use tauri::Manager;
+                app.state::<application::local_ai::LocalAiManager>().shutdown();
+            }
+        });
 }

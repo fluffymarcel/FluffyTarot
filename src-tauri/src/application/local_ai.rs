@@ -1,6 +1,8 @@
 //! User-started, app-data-only local model and CPU runtime manager.
 //! The candidate is experimental and is never enabled for normal readings here.
 
+use super::{ai_server::{self, Service, ServiceStatus}, ai_storage};
+
 use futures_util::StreamExt;
 use reqwest::redirect::Policy;
 use serde::Serialize;
@@ -9,9 +11,8 @@ use std::{
     fs::{self, File},
     io::{Read, Write},
     path::{Path, PathBuf},
-    process::{Command, Stdio},
-    sync::{atomic::{AtomicBool, Ordering}, Arc, Mutex, OnceLock},
-    thread,
+    process::Command,
+    sync::{atomic::{AtomicBool, Ordering}, Arc, Mutex, OnceLock, RwLock},
     time::{Duration, Instant},
 };
 
@@ -48,11 +49,18 @@ pub struct LocalAiStatus {
     pub local_test_detail: Option<String>,
     pub qualification_state: String,
     pub inference_state: String,
+    service: Option<ServiceStatus>,
+    pub storage_path: String,
+    pub default_storage_path: String,
+    pub runtime_size: Option<u64>,
+    pub available_bytes: Option<u64>,
 }
 
 #[derive(Clone)]
 pub struct LocalAiManager {
-    root: Arc<PathBuf>,
+    default_root: Arc<PathBuf>,
+    root: Arc<OnceLock<RwLock<PathBuf>>>,
+    service: Arc<Mutex<Service>>,
     execution: Arc<Mutex<()>>,
     status: Arc<OnceLock<Mutex<LocalAiStatus>>>,
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
@@ -64,7 +72,8 @@ impl LocalAiManager {
     pub fn new(app_data: PathBuf) -> Self {
         let root = app_data.join("local-ai");
         Self {
-            root: Arc::new(root), execution: Default::default(),
+            default_root: Arc::new(root),
+            root: Default::default(), service: Default::default(), execution: Default::default(),
             status: Default::default(),
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
@@ -72,13 +81,31 @@ impl LocalAiManager {
         }
     }
 
+    fn location_file(&self) -> PathBuf {
+        self.default_root.with_file_name("local-ai-location.json")
+    }
+
+    fn location(&self) -> &RwLock<PathBuf> {
+        self.root.get_or_init(|| {
+            let config = self.location_file();
+            let saved = ai_storage::check_path(&config).ok()
+                .and_then(|_| fs::read(&config).ok())
+                .and_then(|bytes| serde_json::from_slice::<PathBuf>(&bytes).ok())
+                .filter(|path| path.is_absolute());
+            RwLock::new(saved.unwrap_or_else(|| (*self.default_root).clone()))
+        })
+    }
+
+    fn root(&self) -> PathBuf {
+        self.location().read().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
     fn state(&self) -> &Mutex<LocalAiStatus> {
-        self.status.get_or_init(|| Mutex::new(Self::inspect_storage(&self.root)))
+        self.status.get_or_init(|| Mutex::new(Self::inspect_storage(&self.root())))
     }
 
     fn inspect_storage(root: &Path) -> LocalAiStatus {
-        let storage_error = fs::create_dir_all(root)
-            .and_then(|_| fs::read_dir(root).map(drop))
+        let storage_error = ai_storage::prepare(root)
             .err()
             .map(|error| format!("{}: {error}", root.display()));
         let model_path = root.join("models").join(MODEL_NAME);
@@ -88,7 +115,7 @@ impl LocalAiManager {
         let (runtime_url, runtime_sha) = runtime_release();
         let runtime_dir = root.join("runtime").join("llama-b13043");
         let runtime_marker = runtime_dir.join("fluffytarrot-runtime.sha256");
-        let runtime_installed = storage_error.is_none() && marker_matches(&runtime_marker, &runtime_sha) && find_cli(&runtime_dir).is_some();
+        let runtime_installed = storage_error.is_none() && marker_matches(&runtime_marker, &runtime_sha) && ai_storage::runtime_folder(&runtime_dir).join(server_name()).is_file();
         LocalAiStatus {
             model_state: if storage_error.is_some() { "unavailable" } else if model_installed { "installed" } else if model_path.is_file() { "downloaded" } else { "not_installed" }.into(),
             model_received: 0, model_total: None,
@@ -100,12 +127,14 @@ impl LocalAiManager {
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
             local_test_state: "not_run".into(), local_test_detail: None,
             qualification_state: "rejected".into(), inference_state: "idle".into(), storage_error,
+            service: None, storage_path: String::new(), default_storage_path: String::new(),
+            runtime_size: runtime_installed.then(|| runtime_size(&runtime_dir)).flatten(), available_bytes: None,
         }
     }
 
     pub fn status(&self) -> LocalAiStatus {
-        self.state().lock().map(|mut status| {
-            if status.storage_error.is_some() { *status = Self::inspect_storage(&self.root); }
+        let mut snapshot = self.state().lock().map(|mut status| {
+            if status.storage_error.is_some() { *status = Self::inspect_storage(&self.root()); }
             status.clone()
         }).unwrap_or_else(|_| LocalAiStatus {
             model_state: "failed".into(), model_received: 0, model_total: None, model_path: None, model_size: None,
@@ -114,10 +143,22 @@ impl LocalAiManager {
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
             runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), local_test_detail: None,
             qualification_state: "rejected".into(), inference_state: "failed".into(),
-        })
+            service: None, storage_path: String::new(), default_storage_path: String::new(),
+            runtime_size: None, available_bytes: None,
+        });
+        if let Ok(mut service) = self.service.lock() {
+            service.poll();
+            snapshot.service = Some(service.status.clone());
+        }
+        let root = self.root();
+        snapshot.storage_path = root.to_string_lossy().into_owned();
+        snapshot.default_storage_path = self.default_root.to_string_lossy().into_owned();
+        snapshot.available_bytes = fs2::available_space(&root).ok();
+        snapshot
     }
 
     pub fn start_model_download(&self) -> Result<(), String> {
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let cancel = Arc::new(AtomicBool::new(false));
         {
             let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
@@ -135,12 +176,14 @@ impl LocalAiManager {
     }
 
     async fn download_model(&self, cancel: Arc<AtomicBool>) {
-        let directory = self.root.join("models");
+        let directory = self.root().join("models");
         let final_path = directory.join(MODEL_NAME);
-        let partial = directory.join(format!("{MODEL_NAME}.partial"));
+        let partial = self.root().join("staging").join(format!("{MODEL_NAME}.partial"));
         let result = async {
             fs::create_dir_all(&directory).map_err(display_io)?;
             if final_path.exists() { return Err("A model file already exists. Verify or delete it before retrying.".into()); }
+            ai_storage::check_path(&directory)?;
+            ai_storage::check_path(&partial)?;
             let _ = fs::remove_file(&partial);
             let client = secure_client()?;
             let response = client.get(MODEL_URL).send().await.map_err(|error| format!("Model request failed: {error}"))?.error_for_status().map_err(|error| format!("Model server returned an error: {error}"))?;
@@ -148,7 +191,7 @@ impl LocalAiManager {
             if total.is_some_and(|size| size > MODEL_MAX_BYTES) { return Err("The pinned model response exceeds the 400 MB safety limit.".into()); }
             if let Ok(mut status) = self.state().lock() { status.model_total = total; }
             let mut stream = response.bytes_stream();
-            let mut file = File::create(&partial).map_err(display_io)?;
+            let mut file = File::options().write(true).create_new(true).open(&partial).map_err(display_io)?;
             let mut hasher = Sha256::new();
             let mut received = 0_u64;
             while let Some(chunk) = stream.next().await {
@@ -185,17 +228,19 @@ impl LocalAiManager {
 
     pub fn delete_model(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        self.require_stopped()?;
+        ai_storage::check_path(&self.root().join("models"))?;
         let mut current = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if current.model_state == "downloading" || current.model_state == "verifying" || current.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
         current.model_state = "deleting".into();
-        let directory = self.root.join("models");
+        let directory = self.root().join("models");
         let removal = (|| {
         for path in [directory.join(MODEL_NAME), directory.join(format!("{MODEL_NAME}.partial")), directory.join("qwen3-0.6b-installed.sha256")] {
             if path.exists() { fs::remove_file(path).map_err(display_io)?; }
         }
-        let cache = self.root.join("cache").join("qwen3-0.6b");
+        let cache = self.root().join("cache").join("qwen3-0.6b");
         if cache.exists() { fs::remove_dir_all(cache).map_err(display_io)?; }
         Ok::<(), String>(())
         })();
@@ -216,6 +261,7 @@ impl LocalAiManager {
     }
 
     pub fn start_runtime_download(&self) -> Result<(), String> {
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let (Some(url), hash) = runtime_release() else { return Err("No pinned CPU runtime is available for this platform.".into()); };
         let cancel = Arc::new(AtomicBool::new(false));
         {
@@ -234,20 +280,22 @@ impl LocalAiManager {
     }
 
     async fn download_runtime(&self, url: String, expected_hash: String, cancel: Arc<AtomicBool>) {
-        let parent = self.root.join("runtime");
+        let parent = self.root().join("runtime");
         let final_dir = parent.join("llama-b13043");
-        let archive = parent.join("llama-b13043.partial.archive");
-        let unpack_dir = parent.join("llama-b13043.partial.unpack");
+        let archive = self.root().join("staging/llama-b13043.partial.archive");
+        let unpack_dir = self.root().join("staging/llama-b13043.partial.unpack");
         let result = async {
             fs::create_dir_all(&parent).map_err(display_io)?;
             if final_dir.exists() { return Err("A runtime directory already exists. Delete it before reinstalling.".into()); }
+            ai_storage::check_path(&archive)?;
+            ai_storage::check_path(&unpack_dir)?;
             let _ = fs::remove_file(&archive); if unpack_dir.exists() { fs::remove_dir_all(&unpack_dir).map_err(display_io)?; }
             let client = secure_client()?;
             let response = client.get(&url).send().await.map_err(|error| format!("Runtime request failed: {error}"))?.error_for_status().map_err(|error| format!("Runtime server returned an error: {error}"))?;
             let total = response.content_length();
             if total.is_some_and(|size| size > RUNTIME_MAX_BYTES) { return Err("The runtime archive exceeds the 100 MB safety limit.".into()); }
             if let Ok(mut status) = self.state().lock() { status.runtime_total = total; }
-            let mut stream = response.bytes_stream(); let mut file = File::create(&archive).map_err(display_io)?; let mut hasher = Sha256::new(); let mut received = 0_u64;
+            let mut stream = response.bytes_stream(); let mut file = File::options().write(true).create_new(true).open(&archive).map_err(display_io)?; let mut hasher = Sha256::new(); let mut received = 0_u64;
             while let Some(chunk) = stream.next().await {
                 if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
                 let chunk = chunk.map_err(|error| format!("Runtime transfer failed: {error}"))?;
@@ -264,7 +312,7 @@ impl LocalAiManager {
             fs::create_dir_all(&unpack_dir).map_err(display_io)?;
             let extract = Command::new("tar").arg("-xf").arg(&archive).arg("-C").arg(&unpack_dir).status().map_err(|error| format!("Could not start the platform archive extractor: {error}"))?;
             if !extract.success() { return Err("The verified llama.cpp archive could not be extracted.".into()); }
-            if find_cli(&unpack_dir).is_none() { return Err("The verified runtime archive contains no llama-cli executable.".into()); }
+            ai_storage::verified_server(&unpack_dir)?;
             write_marker(&unpack_dir.join("fluffytarrot-runtime.sha256"), &expected_hash)?;
             if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
             fs::rename(&unpack_dir, &final_dir).map_err(display_io)?;
@@ -273,7 +321,7 @@ impl LocalAiManager {
         }.await;
         if let Ok(mut active) = self.runtime_cancel.lock() { *active = None; }
         match result {
-            Ok(()) => if let Ok(mut status) = self.state().lock() { status.runtime_state = "installed".into(); status.runtime_path = Some(final_dir.to_string_lossy().into_owned()); status.runtime_error = None; },
+            Ok(()) => if let Ok(mut status) = self.state().lock() { status.runtime_state = "installed".into(); status.runtime_path = Some(final_dir.to_string_lossy().into_owned()); status.runtime_size = runtime_size(&final_dir); status.runtime_error = None; },
             Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.state().lock() { status.runtime_state = "not_installed".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None; } },
             Err(error) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.state().lock() { status.runtime_state = "failed".into(); status.runtime_error = Some(error); } },
         }
@@ -282,15 +330,17 @@ impl LocalAiManager {
 
     pub fn delete_runtime(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        self.require_stopped()?;
+        ai_storage::check_path(&self.root().join("runtime"))?;
         let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if status.runtime_state == "downloading" || status.runtime_state == "verifying" || status.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
         status.runtime_state = "deleting".into();
         let removal = (|| {
-        let runtime = self.root.join("runtime").join("llama-b13043");
+        let runtime = self.root().join("runtime").join("llama-b13043");
         if runtime.exists() { fs::remove_dir_all(runtime).map_err(display_io)?; }
-        let parent = self.root.join("runtime");
+        let parent = self.root().join("runtime");
         for partial in [parent.join("llama-b13043.partial.archive"), parent.join("llama-b13043.partial.unpack")] {
             if partial.is_file() { fs::remove_file(partial).map_err(display_io)?; } else if partial.is_dir() { fs::remove_dir_all(partial).map_err(display_io)?; }
         }
@@ -303,6 +353,7 @@ impl LocalAiManager {
         }
         status.runtime_state = "not_installed".into();
         status.runtime_path = None;
+        status.runtime_size = None;
         status.runtime_received = 0;
         status.runtime_total = None;
         status.runtime_error = None;
@@ -312,6 +363,7 @@ impl LocalAiManager {
     }
 
     fn check_model(&self, model: &Path) -> Result<(), String> {
+        ai_storage::check_path(model)?;
         if hash_file(model)? == MODEL_SHA256 { return Ok(()); }
         let message = "Model integrity check failed. Delete the model and download it again.";
         if let Ok(mut status) = self.state().lock() {
@@ -321,85 +373,237 @@ impl LocalAiManager {
         Err(message.into())
     }
 
-    pub fn run_local_test(&self) -> Result<LocalAiStatus, String> {
+    fn profile_lock(&self) -> Result<File, String> {
+        let path = self.default_root.with_file_name("local-ai-operation.lock");
+        ai_storage::check_path(&path)?;
+        let file = File::options().read(true).write(true).create(true).truncate(false).open(path).map_err(display_io)?;
+        file.try_lock().map_err(|_| "Another FluffyTarrot instance is using the local runtime.")?;
+        Ok(file)
+    }
+
+    fn require_stopped(&self) -> Result<(), String> {
+        let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+        service.poll();
+        if matches!(service.status.state, "stopped" | "failed") { Ok(()) }
+        else { Err("Stop the local model before changing its files.".into()) }
+    }
+
+    fn change_location(&self, destination: PathBuf) -> Result<(), String> {
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        self.require_stopped()?;
+        let _lock = self.profile_lock()?;
+        let status = self.status();
+        if [status.model_state.as_str(), status.runtime_state.as_str()].iter()
+            .any(|state| matches!(*state, "downloading" | "verifying" | "deleting")) {
+            return Err("Wait for the download or deletion to finish before changing storage.".into());
+        }
+        let source = self.root();
+        ai_storage::check_path(&destination)?;
+        if destination == source || (destination.exists() && destination.canonicalize().ok() == source.canonicalize().ok()) {
+            return Ok(());
+        }
+        if destination.starts_with(&source) || source.starts_with(&destination) {
+            return Err("Choose a folder outside the current local AI directory.".into());
+        }
+        let old_model = source.join("models").join(MODEL_NAME);
+        let old_runtime = source.join("runtime/llama-b13043");
+        let model_present = old_model.exists();
+        let runtime_present = old_runtime.exists();
+        let (_, runtime_pin) = runtime_release();
+        if model_present { self.check_model(&old_model)?; }
+        let runtime_bytes = if runtime_present {
+            ai_storage::check_path(&old_runtime.join("fluffytarrot-runtime.sha256"))?;
+            if !marker_matches(&old_runtime.join("fluffytarrot-runtime.sha256"), &runtime_pin) {
+                return Err("Source runtime manifest is missing or invalid.".into());
+            }
+            ai_storage::verified_server(&old_runtime)?.1
+        } else { 0 };
+
+        ai_storage::prepare(&destination)?;
+        let new_model = destination.join("models").join(MODEL_NAME);
+        let new_marker = destination.join("models/qwen3-0.6b-installed.sha256");
+        let new_runtime = destination.join("runtime/llama-b13043");
+        let new_runtime_marker = new_runtime.join("fluffytarrot-runtime.sha256");
+        for path in [&new_model, &new_marker, &new_runtime, &new_runtime_marker] {
+            ai_storage::check_path(path)?;
+        }
+        if new_model.exists() && hash_file(&new_model)? != MODEL_SHA256 {
+            return Err("The destination contains a different model file.".into());
+        }
+        if new_runtime.exists() {
+            if !marker_matches(&new_runtime_marker, &runtime_pin) { return Err("Destination runtime manifest is invalid.".into()); }
+            ai_storage::verified_server(&new_runtime)?;
+        }
+        let copy_model = model_present && !new_model.exists();
+        let copy_runtime = runtime_present && !new_runtime.exists();
+        let required = if copy_model { fs::metadata(&old_model).map_err(display_io)?.len() } else { 0 }
+            + if copy_runtime { runtime_bytes } else { 0 };
+        if fs2::available_space(&destination).map_err(display_io)? < required {
+            return Err("There is not enough space at the selected location.".into());
+        }
+        if copy_model || copy_runtime {
+            let nonce = getrandom::u64().map_err(|e| e.to_string())?;
+            let staged = destination.join("staging").join(format!("migration-{nonce}"));
+            fs::create_dir(&staged).map_err(display_io)?;
+            if copy_model {
+                let file = staged.join(MODEL_NAME);
+                fs::copy(&old_model, &file).map_err(display_io)?;
+                File::options().write(true).open(&file).and_then(|f| f.sync_all()).map_err(display_io)?;
+                if hash_file(&file)? != MODEL_SHA256 { return Err("Copied model failed SHA-256 verification.".into()); }
+                fs::rename(file, &new_model).map_err(display_io)?;
+            }
+            if copy_runtime {
+                let runtime = staged.join("runtime");
+                ai_storage::copy_runtime(&old_runtime, &runtime)?;
+                ai_storage::verified_server(&runtime)?;
+                write_marker(&runtime.join("fluffytarrot-runtime.sha256"), &runtime_pin)?;
+                fs::rename(runtime, &new_runtime).map_err(display_io)?;
+            }
+            let _ = fs::remove_dir(&staged);
+        }
+        if new_model.exists() && !marker_matches(&new_marker, MODEL_SHA256) {
+            write_marker(&new_marker, MODEL_SHA256)?;
+        }
+        let next = Self::inspect_storage(&destination);
+        if (model_present && next.model_state != "installed") || (runtime_present && next.runtime_state != "installed")
+            || next.storage_error.is_some() {
+            return Err("The new storage could not be verified. The previous location was retained.".into());
+        }
+        ai_storage::save_location(&self.location_file(), &destination)?;
+        let mut status = self.state().lock().map_err(|_| "Local AI status unavailable.")?;
+        *self.location().write().map_err(|_| "Local AI location unavailable.")? = destination;
+        *status = next;
+        Ok(())
+    }
+
+    fn start_service(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let status = self.status();
-        if status.model_state != "installed" { return Err("Download and verify the experimental model before testing it.".into()); }
-        let runtime_dir = self.root.join("runtime").join("llama-b13043");
-        let runtime_marker = runtime_dir.join("fluffytarrot-runtime.sha256");
-        if !marker_matches(&runtime_marker, &status.runtime_sha256) { return Err("Install and verify the pinned CPU runtime before testing the model.".into()); }
-        let executable = find_cli(&runtime_dir).ok_or_else(|| "The verified local runtime executable is missing.".to_owned())?;
-        let model = self.root.join("models").join(MODEL_NAME);
-        self.check_model(&model)?;
-        if let Ok(mut current) = self.state().lock() { current.local_test_state = "running".into(); current.local_test_detail = None; }
-        let prompts = [
-            ("ru", "Ответь одним коротким предложением по-русски: почему полезно сначала уточнить вопрос?"),
-            ("uk", "Відповідай одним коротким реченням українською: чому корисно спочатку уточнити запитання?"),
-        ];
-        let test_result = (|| {
-            let mut summaries = Vec::new();
-            for (locale, prompt) in prompts {
-                let output = run_llama(&executable, &model, prompt)?;
-                let cyrillic = output.chars().any(|character| ('\u{0400}'..='\u{052f}').contains(&character));
-                if output.trim().is_empty() || !cyrillic {
-                    return Err(format!("The local model did not produce a recognizable {locale} response."));
+        if status.model_state != "installed" || status.runtime_state != "installed" {
+            return Err("Install the verified model and runtime first.".into());
+        }
+        let generation = self.service.lock().map_err(|_| "Model service unavailable.")?.begin()?;
+        let started = Instant::now();
+        let result: Result<(), String> = (|| {
+            let root = self.root();
+            let model = root.join("models").join(MODEL_NAME);
+            let runtime = root.join("runtime/llama-b13043");
+            let lock = self.profile_lock()?;
+            self.check_model(&model)?;
+            let (executable, _) = ai_storage::verified_server(&runtime)?;
+            let endpoint = self.service.lock().map_err(|_| "Model service unavailable.")?
+                .launch(generation, &executable, &model, lock, started)?;
+            let deadline = Instant::now() + Duration::from_secs(60);
+            while Instant::now() < deadline {
+                {
+                    let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+                    service.poll();
+                    if service.generation != generation { return Err("Model start was cancelled.".into()); }
+                    if let Some(error) = &service.status.error { return Err(error.clone()); }
                 }
-                summaries.push(format!("{locale}: {}", output.trim().chars().take(180).collect::<String>()));
+                if tauri::async_runtime::block_on(endpoint.ready()) {
+                    let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+                    service.poll();
+                    if service.generation != generation { return Err("Model start was cancelled.".into()); }
+                    if let Some(error) = &service.status.error { return Err(error.clone()); }
+                    service.status.state = "ready";
+                    service.status.ready_ms = Some(ai_server::milliseconds(started));
+                    let supervisor = Arc::downgrade(&self.service);
+                    tauri::async_runtime::spawn(async move {
+                        loop {
+                            tokio::time::sleep(Duration::from_secs(2)).await;
+                            let Some(shared) = supervisor.upgrade() else { break };
+                            if !shared.lock().is_ok_and(|mut current| {
+                                current.poll();
+                                current.generation == generation && current.status.state == "ready"
+                            }) { break; }
+                        }
+                    });
+                    return Ok(());
+                }
+                std::thread::sleep(Duration::from_millis(100));
             }
-            Ok::<String, String>(summaries.join("\n"))
+            Err("The local service did not pass its readiness check within 60 seconds.".into())
         })();
-        match test_result {
-            Ok(details) => {
-                if let Ok(mut current) = self.state().lock() { current.local_test_state = "passed".into(); current.local_test_detail = Some(details); }
-                Ok(self.status())
+        if let Err(error) = &result {
+            if let Ok(mut service) = self.service.lock() {
+                if service.generation == generation { service.fail(error.clone()); }
             }
-            Err(error) => {
-                if let Ok(mut current) = self.state().lock() { current.local_test_state = "failed".into(); current.local_test_detail = Some(error.clone()); }
-                Err(error)
-            }
+        }
+        result
+    }
+
+    pub(crate) fn stop_service(&self) {
+        self.cancel_experimental_interpretation();
+        if let Ok(mut service) = self.service.lock() { service.stop(); }
+        if let Ok(mut status) = self.state().lock() {
+            if status.inference_state != "running" { status.inference_state = "idle".into(); }
         }
     }
 
-    /// Run one explicit per-reading experimental generation. It is never used by Classic Tarot.
-    pub fn generate_experimental_interpretation<T>(
-        &self,
-        system_prompt: &str,
-        user_json: &str,
-        schema: &str,
-        resolve: impl FnOnce(&str) -> Result<T, String>,
-    ) -> Result<T, String> {
+    pub(crate) fn shutdown(&self) {
+        self.cancel_model_download();
+        self.cancel_runtime_download();
+        if let Ok(mut service) = self.service.lock() { service.stop(); }
+    }
+
+    fn request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let status = self.status();
-        if status.model_state != "installed" { return Err("The experimental model is not installed.".into()); }
-        let runtime_dir = self.root.join("runtime").join("llama-b13043");
-        if !marker_matches(&runtime_dir.join("fluffytarrot-runtime.sha256"), &status.runtime_sha256) {
-            return Err("The pinned local CPU runtime is not installed and verified.".into());
-        }
-        let executable = find_cli(&runtime_dir).ok_or_else(|| "The verified local runtime executable is missing.".to_owned())?;
-        let model = self.root.join("models").join(MODEL_NAME);
-        self.check_model(&model)?;
+        let endpoint = self.service.lock().map_err(|_| "Model service unavailable.")?.endpoint()?;
         let cancel = Arc::new(AtomicBool::new(false));
-        {
-            let mut active = self.inference_cancel.lock().map_err(|_| "The experimental inference state is unavailable.".to_owned())?;
-            if active.is_some() { return Err("An experimental interpretation is already running.".into()); }
-            *active = Some(cancel.clone());
-        }
+        *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? = Some(cancel.clone());
         if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
-        // Keep user-controlled JSON from emitting Qwen chat-template delimiters.
-        let user_json = user_json.replace('<', "\\u003c");
-        let prompt = format!(
-            "<|im_start|>system\n{system_prompt}\nReturn a short JSON answer and cite a supplied position/card ID pair.<|im_end|>\n<|im_start|>user\n{user_json}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n"
-        );
-        let result = run_llama_cancellable(&executable, &model, &prompt, &cancel, 768, Some(schema))
-            .and_then(|output| resolve(&output));
-        let inference_state = match &result {
-            Ok(_) => "completed",
-            Err(error) if error == "The experimental interpretation was cancelled." || cancel.load(Ordering::Relaxed) => "cancelled",
-            Err(_) => "failed",
+        let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, &cancel));
+        let (first, elapsed) = match &result {
+            Ok((_, first, elapsed)) => (*first, Some(*elapsed)),
+            Err(_) => (None, None),
         };
-        if let Ok(mut status) = self.state().lock() { status.inference_state = inference_state.into(); }
+        if let Ok(mut service) = self.service.lock() {
+            service.status.first_token_ms = first;
+            service.status.response_ms = elapsed;
+        }
+        let result = result.and_then(|(answer, _, _)| {
+            if cancel.load(Ordering::Acquire) { Err("Local generation was cancelled.".into()) }
+            else { resolve(answer.trim()) }
+        });
+        if let Ok(mut service) = self.service.lock() {
+            service.status.request_error = result.as_ref().err().cloned();
+        }
+        if let Ok(mut status) = self.state().lock() {
+            status.inference_state = if cancel.load(Ordering::Acquire) { "cancelled" }
+                else if result.is_ok() { "completed" } else { "failed" }.into();
+        }
         if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
         result
+    }
+
+    pub fn run_local_test(&self, prompt: &str) -> Result<LocalAiStatus, String> {
+        let prompt = prompt.trim();
+        if prompt.is_empty() || prompt.chars().count() > 400 { return Err("Enter a test prompt of up to 400 characters.".into()); }
+        if let Ok(mut status) = self.state().lock() {
+            if status.local_test_state == "running" { return Err("A model test is running.".into()); }
+            status.local_test_state = "running".into();
+            status.local_test_detail = None;
+        }
+        let input = qwen_prompt("Respond briefly, using the language of the test prompt.", &prompt.replace('<', "\\u003c"));
+        let result = self.request(&input, None, 128, |answer| {
+            if answer.is_empty() { Err("The local model returned no test output.".into()) } else { Ok(answer.to_owned()) }
+        });
+        if let Ok(mut status) = self.state().lock() {
+            status.local_test_state = if result.is_ok() { "passed" } else { "failed" }.into();
+            status.local_test_detail = Some(result.unwrap_or_else(|err| err));
+        }
+        Ok(self.status())
+    }
+
+    /// The default reading remains Classic. This uses the already-running service.
+    pub fn generate_experimental_interpretation<T>(
+        &self, system_prompt: &str, user_json: &str, schema: &str,
+        resolve: impl FnOnce(&str) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let concise = format!("{system_prompt}\nWrite one or two concise sentences. Never include card or position labels in the answer.");
+        let prompt = qwen_prompt(&concise, &user_json.replace('<', "\\u003c"));
+        self.request(&prompt, Some(schema), 768, resolve)
     }
 
     pub fn cancel_experimental_interpretation(&self) {
@@ -410,7 +614,22 @@ impl LocalAiManager {
 }
 
 #[tauri::command]
-pub fn get_local_ai_status(state: tauri::State<'_, LocalAiManager>) -> LocalAiStatus { state.status() }
+pub async fn get_local_ai_status(state: tauri::State<'_, LocalAiManager>) -> Result<LocalAiStatus, String> {
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || manager.status()).await.map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn start_local_model(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || manager.start_service()).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn stop_local_model(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || manager.stop_service()).await.map_err(|e| e.to_string())
+}
 #[tauri::command]
 pub fn download_experimental_model(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> { state.start_model_download() }
 #[tauri::command]
@@ -424,9 +643,36 @@ pub fn cancel_local_ai_runtime_download(state: tauri::State<'_, LocalAiManager>)
 #[tauri::command]
 pub fn delete_local_ai_runtime(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> { state.delete_runtime() }
 #[tauri::command]
-pub async fn run_local_ai_test(state: tauri::State<'_, LocalAiManager>) -> Result<LocalAiStatus, String> {
+pub async fn run_local_ai_test(state: tauri::State<'_, LocalAiManager>, prompt: String) -> Result<LocalAiStatus, String> {
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.run_local_test()).await.map_err(|error| error.to_string())?
+    tauri::async_runtime::spawn_blocking(move || manager.run_local_test(&prompt)).await.map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn choose_local_ai_location(app: tauri::AppHandle, state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    use tauri_plugin_dialog::DialogExt;
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(folder) = app.dialog().file().set_title("FluffyTarrot").blocking_pick_folder() else { return Ok(()) };
+        let path = folder.into_path().map_err(|error| error.to_string())?;
+        manager.change_location(path.join("FluffyTarrot-local-ai"))
+    }).await.map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn restore_local_ai_location(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || manager.change_location((*manager.default_root).clone()))
+        .await.map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn open_local_ai_location(app: tauri::AppHandle, state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    use tauri_plugin_opener::OpenerExt;
+    let root = state.root();
+    ai_storage::check_path(&root)?;
+    if !root.is_dir() { return Err("Local AI storage is unavailable.".into()); }
+    app.opener().open_path(root.to_string_lossy().into_owned(), None::<String>).map_err(|error| error.to_string())
 }
 
 #[cfg(test)]
@@ -449,6 +695,51 @@ mod storage_tests {
         manager.delete_runtime().unwrap();
         assert_eq!(LocalAiManager::new(dir.clone()).status().model_state, "not_installed");
         fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn verified_assets_migrate_and_serve_when_fixture_is_supplied() {
+        let Some(fixture) = std::env::var_os("FLUFFYTARROT_AI_TEST_FIXTURE") else { return; };
+        let fixture = PathBuf::from(fixture);
+        let temp = std::env::temp_dir().join(format!("fluffy-e2e-{}", getrandom::u64().unwrap()));
+        let profile = temp.join("profile");
+        let manager = LocalAiManager::new(profile.clone());
+        assert_eq!(manager.status().model_state, "not_installed");
+        let root = manager.root();
+        let model = root.join("models").join(MODEL_NAME);
+        fs::copy(fixture.join("models").join(MODEL_NAME), &model).unwrap();
+        assert_eq!(hash_file(&model).unwrap(), MODEL_SHA256);
+        write_marker(&root.join("models/qwen3-0.6b-installed.sha256"), MODEL_SHA256).unwrap();
+        let runtime = root.join("runtime/llama-b13043");
+        ai_storage::copy_runtime(&fixture.join("runtime/llama-b13043"), &runtime).unwrap();
+        write_marker(&runtime.join("fluffytarrot-runtime.sha256"), &runtime_release().1).unwrap();
+        let manager = LocalAiManager::new(profile.clone());
+        assert_eq!(manager.status().runtime_state, "installed");
+        let destination = temp.join("relocated");
+        manager.change_location(destination.clone()).unwrap();
+        assert!(model.is_file());
+        assert_eq!(LocalAiManager::new(profile.clone()).root(), destination);
+        manager.start_service().unwrap();
+        assert!(manager.delete_model().is_err());
+        assert!(manager.change_location(root.clone()).is_err());
+        assert_eq!(manager.status().service.unwrap().state, "ready");
+        let tested = manager.run_local_test("Say hello in one short English sentence.").unwrap();
+        assert_eq!(tested.local_test_state, "passed");
+        assert_eq!(tested.qualification_state, "rejected");
+        assert!(tested.service.as_ref().unwrap().first_token_ms.is_some());
+        let address = manager.service.lock().unwrap().endpoint().unwrap();
+        manager.stop_service();
+        assert_eq!(manager.status().service.unwrap().state, "stopped");
+        assert!(!tauri::async_runtime::block_on(address.ready()));
+        manager.change_location(root.clone()).unwrap();
+        assert_eq!(LocalAiManager::new(profile.clone()).root(), root);
+        assert!(destination.join("models").join(MODEL_NAME).is_file());
+        let corrupt = destination.join("models").join(MODEL_NAME);
+        fs::write(corrupt, b"corrupt fixture").unwrap();
+        assert!(manager.change_location(destination).is_err());
+        assert_eq!(LocalAiManager::new(profile).root(), root);
+        drop(manager);
+        fs::remove_dir_all(temp).unwrap();
     }
 
     #[test]
@@ -476,7 +767,7 @@ fn secure_client() -> Result<reqwest::Client, String> {
 }
 
 fn digest_hex(bytes: &[u8]) -> String { bytes.iter().map(|byte| format!("{byte:02x}")).collect() }
-fn hash_file(path: &Path) -> Result<String, String> {
+pub(super) fn hash_file(path: &Path) -> Result<String, String> {
     let mut file = File::open(path).map_err(display_io)?;
     let mut hash = Sha256::new();
     let mut buffer = [0; 64 * 1024];
@@ -489,8 +780,12 @@ fn hash_file(path: &Path) -> Result<String, String> {
 }
 fn marker_matches(path: &Path, expected: &str) -> bool { fs::read_to_string(path).ok().is_some_and(|value| value.trim() == expected) }
 fn write_marker(path: &Path, content: &str) -> Result<(), String> {
-    let temp = path.with_extension("tmp");
-    fs::write(&temp, content).map_err(display_io)?;
+    ai_storage::check_path(path)?;
+    let nonce = getrandom::u64().map_err(|e| e.to_string())?;
+    let temp = path.with_extension(format!("{nonce}.tmp"));
+    let mut file = File::options().write(true).create_new(true).open(&temp).map_err(display_io)?;
+    file.write_all(content.as_bytes()).and_then(|_| file.sync_all()).map_err(display_io)?;
+    drop(file);
     fs::rename(temp, path).map_err(display_io)
 }
 fn display_io(error: std::io::Error) -> String { error.to_string() }
@@ -506,54 +801,17 @@ fn runtime_release() -> (Option<String>, String) {
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn runtime_release() -> (Option<String>, String) { (None, String::new()) }
 
-fn find_cli(root: &Path) -> Option<PathBuf> {
-    let name = if cfg!(target_os = "windows") { "llama-completion.exe" } else { "llama-completion" };
-    let mut pending = vec![root.to_path_buf()];
-    while let Some(directory) = pending.pop() {
-        let entries = fs::read_dir(directory).ok()?;
-        for entry in entries.flatten() {
-            let path = entry.path();
-            let kind = entry.file_type().ok()?;
-            if kind.is_symlink() { continue; }
-            if kind.is_dir() { pending.push(path); }
-            else if path.file_name().is_some_and(|file| file == name) { return Some(path); }
-        }
-    }
-    None
+fn server_name() -> &'static str {
+    if cfg!(windows) { "llama-server.exe" } else { "llama-server" }
 }
 
-fn run_llama(executable: &Path, model: &Path, prompt: &str) -> Result<String, String> {
-    run_llama_cancellable(executable, model, prompt, &AtomicBool::new(false), 96, None)
+fn runtime_size(root: &Path) -> Option<u64> {
+    fs::read_dir(ai_storage::runtime_folder(root)).ok()?.try_fold(0_u64, |total, entry| {
+        let meta = entry?.path().symlink_metadata()?;
+        Ok::<_, std::io::Error>(total + if meta.is_file() { meta.len() } else { 0 })
+    }).ok()
 }
 
-fn run_llama_cancellable(executable: &Path, model: &Path, prompt: &str, cancel: &AtomicBool, max_tokens: u32, schema: Option<&str>) -> Result<String, String> {
-    let mut command = Command::new(executable);
-    if let Some(schema) = schema { command.arg("--json-schema").arg(schema); }
-    let threads = thread::available_parallelism().map_or(2, |n| n.get().min(6));
-    #[cfg(windows)]
-    std::os::windows::process::CommandExt::creation_flags(&mut command, 0x08000000);
-    let mut child = command
-        .arg("--model").arg(model).arg("--prompt").arg(prompt).arg("--predict").arg(max_tokens.to_string())
-        .args(["--no-conversation", "--offline", "--no-warmup", "--no-context-shift", "--no-display-prompt", "--temp", "0", "--ctx-size", "8192", "--threads"]).arg(threads.to_string())
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|error| format!("Could not start llama.cpp locally: {error}"))?;
-    let pipe = child.stdout.take().expect("stdout configured as a pipe");
-    let reader = thread::spawn(move || {
-        let mut output = Vec::new();
-        pipe.take(128 * 1024 + 1).read_to_end(&mut output).map_err(display_io)?;
-        if output.len() > 128 * 1024 { return Err("Local output exceeded its limit.".into()); }
-        String::from_utf8(output).map_err(|e| e.to_string())
-    });
-    let started = Instant::now();
-    loop {
-        if let Some(status) = child.try_wait().map_err(|error| format!("Could not inspect the local runtime: {error}"))? {
-            if !status.success() { return Err(format!("llama.cpp exited with status {status}.")); }
-            let output = reader.join().map_err(|_| "Local output reader failed.")??;
-            let output = output.trim();
-            return Ok(output.strip_suffix("[end of text]").unwrap_or(output).trim_end().to_owned());
-        }
-        if cancel.load(Ordering::Relaxed) { let _ = child.kill(); let _ = child.wait(); return Err("The experimental interpretation was cancelled.".into()); }
-        if started.elapsed() > Duration::from_secs(90) { let _ = child.kill(); let _ = child.wait(); return Err("The local model response exceeded its 90 second limit.".into()); }
-        thread::sleep(Duration::from_millis(200));
-    }
+fn qwen_prompt(system: &str, user: &str) -> String {
+    format!("<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n")
 }

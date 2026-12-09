@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "FluffyTarrot — offline-first tarot"
 authors = ["FluffyTarrot contributors"]
 edition = "2024"
-rust-version = "1.92"
+rust-version = "1.94"
 
 [lib]
 name = "furry_arcana_lib"
@@ -16,6 +16,9 @@ tauri-build = { version = "=2.8.0", features = [] }
 [dependencies]
 tauri = { version = "=2.13.0", features = [] }
 tauri-plugin-opener = "=2.7.2"
+tauri-plugin-dialog = "=2.9.0"
+fs2 = "=0.4.3"
+tokio = { version = "=1.54.1", features = ["time", "macros"] }
 rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 getrandom = "=0.4.3"
