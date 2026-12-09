@@ -31,7 +31,7 @@
       customWallpapersLoaded = true;
       const entries = await Promise.all(items.map(async (item) => [item.id, await loadCustomWallpaperUrl(item.id)] as const));
       customImageUrls = Object.fromEntries(entries.filter((entry): entry is readonly [string, string] => entry[1] !== null));
-    }).catch(() => { customWallpapersLoaded = true; importError = t(locale, 'wallpaperStorageError'); });
+    }).catch(() => { importError = t(locale, 'wallpaperStorageError'); });
   });
 
   $effect(() => {
@@ -108,7 +108,7 @@
           <span class="thumbnail-title">{wallpaper.title}</span>
           {#if appearance.wallpaperId === wallpaper.id}<span class="applied-badge">{t(locale, 'selectedWallpaper')}</span>{/if}
         </button>
-        <details class="custom-attribution"><summary>Credits to: {wallpaper.creator || t(locale, 'userProvidedImage')} <span aria-hidden="true">⌄</span></summary><div><p>{wallpaper.title}</p>{#if wallpaper.creator}<p>{t(locale, 'artist')}: {wallpaper.creator}</p>{/if}{#if wallpaper.sourceUrl}<p>{t(locale, 'source')}: <ExternalLink href={wallpaper.sourceUrl} {locale}>{t(locale, 'openSource')}</ExternalLink></p>{/if}</div></details>
+        <details class="custom-attribution"><summary>{t(locale, 'artist')}: {wallpaper.creator || t(locale, 'userProvidedImage')} <span aria-hidden="true">⌄</span></summary><div><p>{wallpaper.title}</p>{#if wallpaper.creator}<p>{t(locale, 'artist')}: {wallpaper.creator}</p>{/if}{#if wallpaper.sourceUrl}<p>{t(locale, 'source')}: <ExternalLink href={wallpaper.sourceUrl} {locale}>{t(locale, 'openSource')}</ExternalLink></p>{/if}</div></details>
         <button class="remove-button" type="button" onclick={() => void removeImage(wallpaper.id)}>{t(locale, 'removeWallpaper')}</button>
       </article>
     {/each}
@@ -128,7 +128,7 @@
         <div class="preview-overlay" style={`opacity:${appearance.wallpaperOverlay}`}></div>
         <strong>{previewWallpaper?.title[locale] ?? customWallpapers.find((item) => item.id === previewId)?.title}</strong>
       </div>
-      {#if previewWallpaper}<WallpaperAttribution wallpaper={previewWallpaper} {locale} />{:else}<details class="custom-attribution"><summary>Credits to: {customWallpapers.find((item) => item.id === previewId)?.creator || t(locale, 'userProvidedImage')} <span aria-hidden="true">⌄</span></summary><p>{customWallpapers.find((item) => item.id === previewId)?.title}</p></details>{/if}
+      {#if previewWallpaper}<WallpaperAttribution wallpaper={previewWallpaper} {locale} />{:else}<details class="custom-attribution"><summary>{t(locale, 'artist')}: {customWallpapers.find((item) => item.id === previewId)?.creator || t(locale, 'userProvidedImage')} <span aria-hidden="true">⌄</span></summary><p>{customWallpapers.find((item) => item.id === previewId)?.title}</p></details>{/if}
       <button class="apply-button" type="button" onclick={() => onAppearanceChange({ wallpaperId: previewId })}>{t(locale, 'applyWallpaper')}</button>
       <div class="controls">
         <label>{t(locale, 'wallpaperFit')}
