@@ -93,6 +93,7 @@ pub struct ReadingFlowService {
 
 impl ReadingFlowService {
     pub fn load(database_path: PathBuf) -> Result<Self, String> {
+        let started = std::time::Instant::now();
         let cards = CardCatalog::standard();
         let foundation: Value = serde_json::from_str(FOUNDATION_DECK_JSON).map_err(|error| format!("foundation content JSON: {error}"))?;
         let mut deck: DeckDefinition = serde_json::from_value(foundation.get("deck").cloned().ok_or("foundation deck is missing")?)
@@ -107,6 +108,8 @@ impl ReadingFlowService {
         let source_ids = sources.get("sources").and_then(Value::as_array).ok_or("source catalog has no sources array")?
             .iter().filter_map(|source| source.get("id").and_then(Value::as_str).map(str::to_owned)).collect::<HashSet<_>>();
         let knowledge = KnowledgeCatalog::from_json(KNOWLEDGE_JSON, &cards, &source_ids).map_err(|error| error.to_string())?;
+        crate::startup_checkpoint("classic-catalogs", started);
+        let started = std::time::Instant::now();
         let (history, history_startup_error) = match ReadingHistoryRepository::open(&database_path) {
             Ok(repository) => (Some(repository), None),
             Err(error) => {
@@ -129,6 +132,7 @@ impl ReadingFlowService {
                 (None, Some(startup_error))
             }
         };
+        crate::startup_checkpoint("sqlite", started);
         Ok(Self { cards, deck, spreads, knowledge, source_ids, readings: Mutex::new(VecDeque::new()), history, history_startup_error })
     }
 

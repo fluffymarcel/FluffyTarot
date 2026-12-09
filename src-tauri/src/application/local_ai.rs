@@ -10,7 +10,7 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    sync::{atomic::{AtomicBool, Ordering}, Arc, Mutex},
+    sync::{atomic::{AtomicBool, Ordering}, Arc, Mutex, OnceLock},
     thread,
     time::{Duration, Instant},
 };
@@ -54,7 +54,7 @@ pub struct LocalAiStatus {
 pub struct LocalAiManager {
     root: Arc<PathBuf>,
     execution: Arc<Mutex<()>>,
-    status: Arc<Mutex<LocalAiStatus>>,
+    status: Arc<OnceLock<Mutex<LocalAiStatus>>>,
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     runtime_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     inference_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
@@ -63,14 +63,17 @@ pub struct LocalAiManager {
 impl LocalAiManager {
     pub fn new(app_data: PathBuf) -> Self {
         let root = app_data.join("local-ai");
-        let status = Self::inspect_storage(&root);
         Self {
             root: Arc::new(root), execution: Default::default(),
-            status: Arc::new(Mutex::new(status)),
+            status: Default::default(),
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
             inference_cancel: Default::default(),
         }
+    }
+
+    fn state(&self) -> &Mutex<LocalAiStatus> {
+        self.status.get_or_init(|| Mutex::new(Self::inspect_storage(&self.root)))
     }
 
     fn inspect_storage(root: &Path) -> LocalAiStatus {
@@ -101,7 +104,7 @@ impl LocalAiManager {
     }
 
     pub fn status(&self) -> LocalAiStatus {
-        self.status.lock().map(|mut status| {
+        self.state().lock().map(|mut status| {
             if status.storage_error.is_some() { *status = Self::inspect_storage(&self.root); }
             status.clone()
         }).unwrap_or_else(|_| LocalAiStatus {
@@ -117,7 +120,7 @@ impl LocalAiManager {
     pub fn start_model_download(&self) -> Result<(), String> {
         let cancel = Arc::new(AtomicBool::new(false));
         {
-            let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+            let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
             if !matches!(status.model_state.as_str(), "not_installed" | "failed") { return Err("A model download is already active.".into()); }
             status.model_state = "downloading".into(); status.model_received = 0; status.model_total = None; status.model_error = None;
         }
@@ -143,7 +146,7 @@ impl LocalAiManager {
             let response = client.get(MODEL_URL).send().await.map_err(|error| format!("Model request failed: {error}"))?.error_for_status().map_err(|error| format!("Model server returned an error: {error}"))?;
             let total = response.content_length();
             if total.is_some_and(|size| size > MODEL_MAX_BYTES) { return Err("The pinned model response exceeds the 400 MB safety limit.".into()); }
-            if let Ok(mut status) = self.status.lock() { status.model_total = total; }
+            if let Ok(mut status) = self.state().lock() { status.model_total = total; }
             let mut stream = response.bytes_stream();
             let mut file = File::create(&partial).map_err(display_io)?;
             let mut hasher = Sha256::new();
@@ -155,11 +158,11 @@ impl LocalAiManager {
                 if received > MODEL_MAX_BYTES { return Err("The model response exceeded the 400 MB safety limit.".into()); }
                 file.write_all(&chunk).map_err(display_io)?;
                 hasher.update(&chunk);
-                if let Ok(mut status) = self.status.lock() { status.model_received = received; }
+                if let Ok(mut status) = self.state().lock() { status.model_received = received; }
             }
             file.sync_all().map_err(display_io)?;
             if total.is_some_and(|size| size != received) { return Err("The model transfer ended before its declared byte length.".into()); }
-            if let Ok(mut status) = self.status.lock() { status.model_state = "verifying".into(); }
+            if let Ok(mut status) = self.state().lock() { status.model_state = "verifying".into(); }
             let actual = digest_hex(hasher.finalize().as_slice());
             if actual != MODEL_SHA256 { return Err(format!("Model SHA-256 mismatch: received {actual}. The partial file will be deleted.")); }
             if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
@@ -173,16 +176,16 @@ impl LocalAiManager {
 
         if let Ok(mut active) = self.model_cancel.lock() { *active = None; }
         match result {
-            Ok(size) => if let Ok(mut status) = self.status.lock() { status.model_state = "installed".into(); status.model_size = Some(size); status.model_path = Some(final_path.to_string_lossy().into_owned()); status.model_error = None; },
-            Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.status.lock() { status.model_state = "not_installed".into(); status.model_error = None; status.model_received = 0; status.model_total = None; } },
-            Err(error) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.status.lock() { status.model_state = "failed".into(); status.model_error = Some(error); } },
+            Ok(size) => if let Ok(mut status) = self.state().lock() { status.model_state = "installed".into(); status.model_size = Some(size); status.model_path = Some(final_path.to_string_lossy().into_owned()); status.model_error = None; },
+            Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.state().lock() { status.model_state = "not_installed".into(); status.model_error = None; status.model_received = 0; status.model_total = None; } },
+            Err(error) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.state().lock() { status.model_state = "failed".into(); status.model_error = Some(error); } },
         }
 
     }
 
     pub fn delete_model(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let mut current = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+        let mut current = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if current.model_state == "downloading" || current.model_state == "verifying" || current.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
@@ -216,7 +219,7 @@ impl LocalAiManager {
         let (Some(url), hash) = runtime_release() else { return Err("No pinned CPU runtime is available for this platform.".into()); };
         let cancel = Arc::new(AtomicBool::new(false));
         {
-            let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+            let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
             if !matches!(status.runtime_state.as_str(), "not_installed" | "failed") { return Err("A runtime download is already active.".into()); }
             status.runtime_state = "downloading".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None;
         }
@@ -243,7 +246,7 @@ impl LocalAiManager {
             let response = client.get(&url).send().await.map_err(|error| format!("Runtime request failed: {error}"))?.error_for_status().map_err(|error| format!("Runtime server returned an error: {error}"))?;
             let total = response.content_length();
             if total.is_some_and(|size| size > RUNTIME_MAX_BYTES) { return Err("The runtime archive exceeds the 100 MB safety limit.".into()); }
-            if let Ok(mut status) = self.status.lock() { status.runtime_total = total; }
+            if let Ok(mut status) = self.state().lock() { status.runtime_total = total; }
             let mut stream = response.bytes_stream(); let mut file = File::create(&archive).map_err(display_io)?; let mut hasher = Sha256::new(); let mut received = 0_u64;
             while let Some(chunk) = stream.next().await {
                 if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
@@ -251,11 +254,11 @@ impl LocalAiManager {
                 received = received.saturating_add(chunk.len() as u64);
                 if received > RUNTIME_MAX_BYTES { return Err("The runtime archive exceeded the 100 MB safety limit.".into()); }
                 file.write_all(&chunk).map_err(display_io)?; hasher.update(&chunk);
-                if let Ok(mut status) = self.status.lock() { status.runtime_received = received; }
+                if let Ok(mut status) = self.state().lock() { status.runtime_received = received; }
             }
             file.sync_all().map_err(display_io)?;
             if total.is_some_and(|size| size != received) { return Err("The runtime transfer ended before its declared byte length.".into()); }
-            if let Ok(mut status) = self.status.lock() { status.runtime_state = "verifying".into(); }
+            if let Ok(mut status) = self.state().lock() { status.runtime_state = "verifying".into(); }
             let actual = digest_hex(hasher.finalize().as_slice());
             if actual != expected_hash { return Err(format!("Runtime SHA-256 mismatch: received {actual}.")); }
             fs::create_dir_all(&unpack_dir).map_err(display_io)?;
@@ -270,16 +273,16 @@ impl LocalAiManager {
         }.await;
         if let Ok(mut active) = self.runtime_cancel.lock() { *active = None; }
         match result {
-            Ok(()) => if let Ok(mut status) = self.status.lock() { status.runtime_state = "installed".into(); status.runtime_path = Some(final_dir.to_string_lossy().into_owned()); status.runtime_error = None; },
-            Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.status.lock() { status.runtime_state = "not_installed".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None; } },
-            Err(error) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.status.lock() { status.runtime_state = "failed".into(); status.runtime_error = Some(error); } },
+            Ok(()) => if let Ok(mut status) = self.state().lock() { status.runtime_state = "installed".into(); status.runtime_path = Some(final_dir.to_string_lossy().into_owned()); status.runtime_error = None; },
+            Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.state().lock() { status.runtime_state = "not_installed".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None; } },
+            Err(error) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.state().lock() { status.runtime_state = "failed".into(); status.runtime_error = Some(error); } },
         }
 
     }
 
     pub fn delete_runtime(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+        let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if status.runtime_state == "downloading" || status.runtime_state == "verifying" || status.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
@@ -311,7 +314,7 @@ impl LocalAiManager {
     fn check_model(&self, model: &Path) -> Result<(), String> {
         if hash_file(model)? == MODEL_SHA256 { return Ok(()); }
         let message = "Model integrity check failed. Delete the model and download it again.";
-        if let Ok(mut status) = self.status.lock() {
+        if let Ok(mut status) = self.state().lock() {
             status.model_state = "downloaded".into();
             status.model_error = Some(message.into());
         }
@@ -328,7 +331,7 @@ impl LocalAiManager {
         let executable = find_cli(&runtime_dir).ok_or_else(|| "The verified local runtime executable is missing.".to_owned())?;
         let model = self.root.join("models").join(MODEL_NAME);
         self.check_model(&model)?;
-        if let Ok(mut current) = self.status.lock() { current.local_test_state = "running".into(); current.local_test_detail = None; }
+        if let Ok(mut current) = self.state().lock() { current.local_test_state = "running".into(); current.local_test_detail = None; }
         let prompts = [
             ("ru", "Ответь одним коротким предложением по-русски: почему полезно сначала уточнить вопрос?"),
             ("uk", "Відповідай одним коротким реченням українською: чому корисно спочатку уточнити запитання?"),
@@ -347,11 +350,11 @@ impl LocalAiManager {
         })();
         match test_result {
             Ok(details) => {
-                if let Ok(mut current) = self.status.lock() { current.local_test_state = "passed".into(); current.local_test_detail = Some(details); }
+                if let Ok(mut current) = self.state().lock() { current.local_test_state = "passed".into(); current.local_test_detail = Some(details); }
                 Ok(self.status())
             }
             Err(error) => {
-                if let Ok(mut current) = self.status.lock() { current.local_test_state = "failed".into(); current.local_test_detail = Some(error.clone()); }
+                if let Ok(mut current) = self.state().lock() { current.local_test_state = "failed".into(); current.local_test_detail = Some(error.clone()); }
                 Err(error)
             }
         }
@@ -381,7 +384,7 @@ impl LocalAiManager {
             if active.is_some() { return Err("An experimental interpretation is already running.".into()); }
             *active = Some(cancel.clone());
         }
-        if let Ok(mut status) = self.status.lock() { status.inference_state = "running".into(); }
+        if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
         // Keep user-controlled JSON from emitting Qwen chat-template delimiters.
         let user_json = user_json.replace('<', "\\u003c");
         let prompt = format!(
@@ -394,7 +397,7 @@ impl LocalAiManager {
             Err(error) if error == "The experimental interpretation was cancelled." || cancel.load(Ordering::Relaxed) => "cancelled",
             Err(_) => "failed",
         };
-        if let Ok(mut status) = self.status.lock() { status.inference_state = inference_state.into(); }
+        if let Ok(mut status) = self.state().lock() { status.inference_state = inference_state.into(); }
         if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
         result
     }

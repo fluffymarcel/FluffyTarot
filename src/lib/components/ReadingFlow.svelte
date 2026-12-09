@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
+  import { onDestroy } from 'svelte';
   import { contextLabel, t } from '../i18n';
   import { invoke, ReadingApiError } from '../tauri';
   import type {
@@ -59,7 +59,10 @@
     return () => { disposed = true; window.clearTimeout(timer); };
   });
 
-  onMount(() => {
+  let catalogsRequested = false;
+  $effect(() => {
+    if (!active || catalogsRequested) return;
+    catalogsRequested = true;
     void invoke<void>('get_history_storage_status').catch((cause:unknown) => { storageUnavailable = true; if(cause instanceof ReadingApiError)storageFailure=cause; });
     void Promise.all([
       invoke<SpreadCatalog>('get_spread_catalog'),

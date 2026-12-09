@@ -1,18 +1,28 @@
 pub mod application;
 pub mod domain;
 
+fn startup_checkpoint(stage: &str, started: std::time::Instant) {
+    if std::env::var_os("FLUFFYTARROT_PROFILE_STARTUP").is_some() {
+        eprintln!("FluffyTarrot startup {stage}: {:.3} ms", started.elapsed().as_secs_f64() * 1000.0);
+    }
+}
+
 pub fn run() {
+    let started = std::time::Instant::now();
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .setup(|app| {
+        .setup(move |app| {
+            startup_checkpoint("tauri-setup-entry", started);
             use tauri::Manager;
             let app_data = app.path().app_data_dir()?;
             let database = app_data.join("reading-history.sqlite3");
             let service = application::reading_flow::ReadingFlowService::load(database)
                 .map_err(std::io::Error::other)?;
             app.manage(std::sync::Arc::new(service));
+            startup_checkpoint("classic-ready", started);
             let local_ai = application::local_ai::LocalAiManager::new(app_data);
             app.manage(local_ai);
+            startup_checkpoint("ai-state-registered", started);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

@@ -5,8 +5,6 @@
   import type { Locale } from './lib/reading-types';
   import ReadingFlow from './lib/components/ReadingFlow.svelte';
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
-  import CardCabinet from './lib/components/CardCabinet.svelte';
-  import Settings from './lib/components/Settings.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
   import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
@@ -146,9 +144,21 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {:else if activeSection === 'journal'}
       <ReadingHistory {locale} active={activeSection === 'journal'} onOpen={openReading} onNewReading={startNewReading} />
     {:else if activeSection === 'settings'}
-      <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
+      {#await import('./lib/components/Settings.svelte')}
+        <p role="status">{t(locale, 'settings')}</p>
+      {:then { default: Settings }}
+        <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
+      {:catch}
+        <p role="alert">{t(locale, 'genericError')}</p>
+      {/await}
     {:else if activeSection === 'cabinet'}
-      <CardCabinet {locale} visualDeckId={selectedVisualDeckId} frameId={selectedCardFrameId} showArtworkAuthors={appearance.showArtworkAuthors} />
+      {#await import('./lib/components/CardCabinet.svelte')}
+        <p role="status">{t(locale, 'cabinet')}</p>
+      {:then { default: CardCabinet }}
+        <CardCabinet {locale} visualDeckId={selectedVisualDeckId} frameId={selectedCardFrameId} showArtworkAuthors={appearance.showArtworkAuthors} />
+      {:catch}
+        <p role="alert">{t(locale, 'genericError')}</p>
+      {/await}
     {/if}
 
     <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
