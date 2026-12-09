@@ -156,7 +156,7 @@
     <ExternalLink href="https://github.com/fluffymarcel/FluffyTarrot/blob/main/CREDITS.md" {locale}>{t(locale, 'openCredits')}</ExternalLink>
     <details class="manifest-credits"><summary>{t(locale, 'cardArtworkCredits')} ({cardArtworkCredits.length})</summary>
       {#each cardArtworkCredits as credit (credit.id)}
-        <p><strong>{credit.title}</strong> · {#each credit.contributors as contributor, index (contributor.role + contributor.publicName)}{#if index} · {/if}{#if contributor.profileUrl}<ExternalLink href={contributor.profileUrl} {locale}>{contributor.publicName ?? contributor.handle ?? contributor.role}</ExternalLink>{:else}{contributor.publicName ?? contributor.handle ?? contributor.role}{/if}{/each} · <ExternalLink href={credit.discoverySourceUrl} {locale}>{t(locale, 'source')}</ExternalLink>{#if credit.originalPublicationUrl} · <ExternalLink href={credit.originalPublicationUrl} {locale}>{t(locale, 'originalPublication')}</ExternalLink>{/if} · {#if credit.license.url}<ExternalLink href={credit.license.url} {locale}>{credit.license.name}</ExternalLink>{:else}{credit.license.name}{/if} · {credit.license.allowedModifications.join(' ')}</p>
+        <details><summary>{credit.title}</summary><p>{#each credit.contributors as contributor, index (contributor.role + contributor.publicName)}{#if index} · {/if}{#if contributor.profileUrl}<ExternalLink href={contributor.profileUrl} {locale}>{contributor.publicName ?? contributor.handle ?? contributor.role}</ExternalLink>{:else}{contributor.publicName ?? contributor.handle ?? contributor.role}{/if}{/each} · <ExternalLink href={credit.discoverySourceUrl} {locale}>{t(locale, 'source')}</ExternalLink>{#if credit.originalPublicationUrl} · <ExternalLink href={credit.originalPublicationUrl} {locale}>{t(locale, 'originalPublication')}</ExternalLink>{/if} · {#if credit.license.url}<ExternalLink href={credit.license.url} {locale}>{credit.license.name}</ExternalLink>{:else}{credit.license.name}{/if} · {credit.license.allowedModifications.join(' ')}</p></details>
       {/each}
     </details>
     <h3>{t(locale, 'wallpaperCredits')}</h3>
@@ -236,7 +236,7 @@
   .manifest-credits { margin:14px 0; border-block:1px solid var(--line); }
   .manifest-credits summary { padding:12px 0; color:var(--accent-text); cursor:pointer; font-weight:650; }
   .manifest-credits p { margin:8px 0; padding:8px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; line-height:1.55; }
-  .manifest-credits strong { color:var(--ink); }
+  .manifest-credits details summary { color:var(--ink); }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 560px) { .color-row { grid-template-columns: 1fr; } .setting-group, fieldset { padding: 15px; } }
 </style>

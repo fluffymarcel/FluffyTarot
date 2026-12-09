@@ -10,13 +10,13 @@
 
 <details class="wallpaper-attribution">
   <summary>
-    <span>Credits to: {wallpaper.license.requiredCredit ?? wallpaper.creator.name}</span>
+    <span>{t(locale, 'artist')}: {wallpaper.license.requiredCredit ?? wallpaper.creator.name}</span>
     <span class="chevron" aria-hidden="true">⌄</span>
   </summary>
   <div class="credit-details">
     <p><strong>{t(locale, 'wallpaperArtwork')}:</strong> {wallpaper.title[locale]}</p>
     <p><strong>{t(locale, 'artist')}:</strong> <ExternalLink href={creatorUrl} {locale}>{wallpaper.creator.name}</ExternalLink></p>
-    <p><strong>{t(locale, 'source')}:</strong> <ExternalLink href={wallpaper.sourcePageUrl} {locale}>Wikimedia Commons</ExternalLink> · <ExternalLink href={wallpaper.originalFileUrl} {locale}>{t(locale, 'wallpaperOriginalFile')}</ExternalLink></p>
+    <p><strong>{t(locale, 'source')}:</strong> <ExternalLink href={wallpaper.sourcePageUrl} {locale}>{new URL(wallpaper.sourcePageUrl).hostname === 'npgallery.nps.gov' ? 'NPS Gallery' : 'Wikimedia Commons'}</ExternalLink> · <ExternalLink href={wallpaper.originalFileUrl} {locale}>{t(locale, 'wallpaperOriginalFile')}</ExternalLink></p>
     <p><strong>{t(locale, 'license')}:</strong> <ExternalLink href={wallpaper.license.url} {locale}>{wallpaper.license.name}</ExternalLink></p>
     <p><strong>{t(locale, 'wallpaperChanges')}:</strong> {wallpaper.runtime.modificationNotice}</p>
     {#if wallpaper.creditType === 'courtesy'}<p class="courtesy">{t(locale, 'courtesyCredit')}</p>{/if}
