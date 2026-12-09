@@ -42,6 +42,7 @@ pub struct LocalAiStatus {
     pub runtime_error: Option<String>,
     pub runtime_sha256: String,
     pub runtime_version: String,
+    pub storage_error: Option<String>,
     pub runtime_url: Option<String>,
     pub local_test_state: String,
     pub local_test_detail: Option<String>,
@@ -59,39 +60,55 @@ pub struct LocalAiManager {
 }
 
 impl LocalAiManager {
-    pub fn new(app_data: PathBuf) -> Result<Self, String> {
+    pub fn new(app_data: PathBuf) -> Self {
         let root = app_data.join("local-ai");
-        fs::create_dir_all(&root).map_err(|error| format!("Could not create the app-managed model directory: {error}"))?;
+        let status = Self::inspect_storage(&root);
+        Self {
+            root: Arc::new(root),
+            status: Arc::new(Mutex::new(status)),
+            model_cancel: Default::default(),
+            runtime_cancel: Default::default(),
+            inference_cancel: Default::default(),
+        }
+    }
+
+    fn inspect_storage(root: &Path) -> LocalAiStatus {
+        let storage_error = fs::create_dir_all(root)
+            .and_then(|_| fs::read_dir(root).map(drop))
+            .err()
+            .map(|error| format!("{}: {error}", root.display()));
         let model_path = root.join("models").join(MODEL_NAME);
         let model_marker = root.join("models").join("qwen3-0.6b-installed.sha256");
-        let model_installed = marker_matches(&model_marker, MODEL_SHA256) && model_path.is_file();
+        let model_installed = storage_error.is_none() && marker_matches(&model_marker, MODEL_SHA256) && model_path.is_file();
         let model_size = if model_installed { fs::metadata(&model_path).ok().map(|metadata| metadata.len()) } else { None };
         let (runtime_url, runtime_sha) = runtime_release();
         let runtime_dir = root.join("runtime").join("llama-b13043");
         let runtime_marker = runtime_dir.join("fluffytarrot-runtime.sha256");
-        let runtime_installed = marker_matches(&runtime_marker, &runtime_sha) && find_cli(&runtime_dir).is_some();
-        let status = LocalAiStatus {
-            model_state: if model_installed { "installed" } else { "not_installed" }.into(),
+        let runtime_installed = storage_error.is_none() && marker_matches(&runtime_marker, &runtime_sha) && find_cli(&runtime_dir).is_some();
+        LocalAiStatus {
+            model_state: if storage_error.is_some() { "unavailable" } else if model_installed { "installed" } else { "not_installed" }.into(),
             model_received: 0, model_total: None,
             model_path: model_installed.then(|| model_path.to_string_lossy().into_owned()), model_size, model_error: None,
             model_sha256: MODEL_SHA256.into(), model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(),
-            runtime_state: if runtime_installed { "installed" } else if runtime_url.is_some() { "not_installed" } else { "unavailable" }.into(),
+            runtime_state: if storage_error.is_some() { "unavailable" } else if runtime_installed { "installed" } else if runtime_url.is_some() { "not_installed" } else { "unavailable" }.into(),
             runtime_received: 0, runtime_total: None,
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
             local_test_state: "not_run".into(), local_test_detail: None,
-            qualification_state: "rejected".into(), inference_state: "idle".into(),
-        };
-        Ok(Self { root: Arc::new(root), status: Arc::new(Mutex::new(status)), model_cancel: Arc::new(Mutex::new(None)), runtime_cancel: Arc::new(Mutex::new(None)), inference_cancel: Arc::new(Mutex::new(None)) })
+            qualification_state: "rejected".into(), inference_state: "idle".into(), storage_error,
+        }
     }
 
     pub fn status(&self) -> LocalAiStatus {
-        self.status.lock().map(|status| status.clone()).unwrap_or_else(|_| LocalAiStatus {
+        self.status.lock().map(|mut status| {
+            if status.storage_error.is_some() { *status = Self::inspect_storage(&self.root); }
+            status.clone()
+        }).unwrap_or_else(|_| LocalAiStatus {
             model_state: "failed".into(), model_received: 0, model_total: None, model_path: None, model_size: None,
             model_error: Some("Local model manager state is unavailable.".into()), model_sha256: MODEL_SHA256.into(),
             model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(), runtime_state: "failed".into(),
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
-            runtime_version: RUNTIME_VERSION.into(), runtime_url: None, local_test_state: "failed".into(), local_test_detail: None,
+            runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), local_test_detail: None,
             qualification_state: "rejected".into(), inference_state: "failed".into(),
         })
     }
@@ -351,6 +368,30 @@ pub fn delete_local_ai_runtime(state: tauri::State<'_, LocalAiManager>) -> Resul
 pub async fn run_local_ai_test(state: tauri::State<'_, LocalAiManager>) -> Result<LocalAiStatus, String> {
     let manager = state.inner().clone();
     tauri::async_runtime::spawn_blocking(move || manager.run_local_test()).await.map_err(|error| error.to_string())?
+}
+
+#[cfg(test)]
+mod storage_tests {
+    use super::*;
+
+    #[test]
+    fn missing_conflicting_and_repaired_storage() {
+        let dir = std::env::temp_dir().join(format!("fluffy-storage-{}", getrandom::u64().unwrap()));
+        fs::create_dir(&dir).unwrap();
+        let root = dir.join("local-ai");
+        fs::write(&root, b"preserve").unwrap();
+        let manager = LocalAiManager::new(dir.clone());
+        let unavailable = manager.status();
+        assert!(unavailable.storage_error.is_some());
+        assert_eq!(unavailable.model_state, "unavailable");
+        assert_eq!(fs::read(&root).unwrap(), b"preserve");
+        fs::rename(&root, dir.join("owner-file")).unwrap();
+        let recovered = manager.status();
+        assert!(recovered.storage_error.is_none());
+        assert_eq!(recovered.model_state, "not_installed");
+        assert!(root.is_dir());
+        fs::remove_dir_all(dir).unwrap();
+    }
 }
 
 fn secure_client() -> Result<reqwest::Client, String> {

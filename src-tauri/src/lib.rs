@@ -6,12 +6,12 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             use tauri::Manager;
-            let database = app.path().app_data_dir()?.join("reading-history.sqlite3");
+            let app_data = app.path().app_data_dir()?;
+            let database = app_data.join("reading-history.sqlite3");
             let service = application::reading_flow::ReadingFlowService::load(database)
                 .map_err(std::io::Error::other)?;
             app.manage(std::sync::Arc::new(service));
-            let local_ai = application::local_ai::LocalAiManager::new(app.path().app_data_dir()?)
-                .map_err(std::io::Error::other)?;
+            let local_ai = application::local_ai::LocalAiManager::new(app_data);
             app.manage(local_ai);
             Ok(())
         })

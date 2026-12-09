@@ -6,6 +6,7 @@
   import ExternalLink from './ExternalLink.svelte';
 
   type ManagerStatus = {
+    storageError: string | null;
     modelState: string; modelReceived: number; modelTotal: number | null; modelPath: string | null;
     modelSize: number | null; modelError: string | null; modelSha256: string; modelRevision: string; modelUrl: string;
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
@@ -94,6 +95,7 @@
 
   {#if operationError}<p class="error" role="alert">{operationError}</p>{/if}
   {#if status}
+    {#if status.storageError}<p role="alert">{t(locale, 'aiUnavailable')} · {status.storageError}</p><button onclick={() => void refresh()}>{t(locale, 'aiRetry')}</button>{/if}
     <section class="asset-manager" aria-label={t(locale, 'aiCandidateName')}>
       <h3>{t(locale, 'aiCandidateName')}</h3>
       <p>{t(locale, 'aiCandidateDetails')} · {t(locale, 'aiListedSize')}</p>
