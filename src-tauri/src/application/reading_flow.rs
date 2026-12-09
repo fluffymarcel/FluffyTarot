@@ -427,10 +427,26 @@ pub async fn run_experimental_reading_interpretation(
         let prompt = AiInterpretationPrompt::from_reading(&analysis, &saved.snapshot, &classic, known, unknown)
             .map_err(|_| experimental_ai_error(locale))?;
         let user_json = prompt.user_message_json().map_err(|_| experimental_ai_error(locale))?;
-        let raw = local_ai.generate_experimental_interpretation(AI_SYSTEM_PROMPT_V2, &user_json, AI_RESPONSE_SCHEMA_V2)
-            .map_err(|_| experimental_ai_error(locale))?;
-        let response: AiInterpretationResponseV2 = serde_json::from_str(&raw).map_err(|_| experimental_ai_error(locale))?;
-        validate_and_resolve_response(&prompt, &saved.snapshot, &classic, response).map_err(|_| experimental_ai_error(locale))
+        let mut schema: Value = serde_json::from_str(AI_RESPONSE_SCHEMA_V2).map_err(|_| experimental_ai_error(locale))?;
+        let items = &mut schema["properties"]["references"]["items"]["properties"];
+        items["positionId"] = serde_json::json!({
+            "enum": prompt.positions.iter().map(|p| &p.position_id).collect::<Vec<_>>()
+        });
+        items["cardId"] = serde_json::json!({
+            "enum": prompt.positions.iter().map(|p| &p.card_id).collect::<Vec<_>>()
+        });
+        schema["properties"]["references"]["maxItems"] = prompt.positions.len().min(3).into();
+        local_ai.generate_experimental_interpretation(
+            AI_SYSTEM_PROMPT_V2,
+            &user_json,
+            &schema.to_string(),
+            |raw| {
+                let response: AiInterpretationResponseV2 = serde_json::from_str(raw)
+                    .map_err(|_| "The local model did not return a valid response.".to_owned())?;
+                validate_and_resolve_response(&prompt, &saved.snapshot, &classic, response)
+                    .map_err(|error| format!("Local response rejected: {error:?}"))
+            },
+        ).map_err(|_| experimental_ai_error(locale))
     }).await.map_err(|_| experimental_ai_error(locale))?
 }
 

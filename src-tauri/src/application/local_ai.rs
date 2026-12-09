@@ -7,7 +7,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::{
     fs::{self, File},
-    io::Write,
+    io::{Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
     sync::{atomic::{AtomicBool, Ordering}, Arc, Mutex},
@@ -53,6 +53,7 @@ pub struct LocalAiStatus {
 #[derive(Clone)]
 pub struct LocalAiManager {
     root: Arc<PathBuf>,
+    execution: Arc<Mutex<()>>,
     status: Arc<Mutex<LocalAiStatus>>,
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     runtime_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
@@ -64,7 +65,7 @@ impl LocalAiManager {
         let root = app_data.join("local-ai");
         let status = Self::inspect_storage(&root);
         Self {
-            root: Arc::new(root),
+            root: Arc::new(root), execution: Default::default(),
             status: Arc::new(Mutex::new(status)),
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
@@ -86,11 +87,11 @@ impl LocalAiManager {
         let runtime_marker = runtime_dir.join("fluffytarrot-runtime.sha256");
         let runtime_installed = storage_error.is_none() && marker_matches(&runtime_marker, &runtime_sha) && find_cli(&runtime_dir).is_some();
         LocalAiStatus {
-            model_state: if storage_error.is_some() { "unavailable" } else if model_installed { "installed" } else { "not_installed" }.into(),
+            model_state: if storage_error.is_some() { "unavailable" } else if model_installed { "installed" } else if model_path.is_file() { "downloaded" } else { "not_installed" }.into(),
             model_received: 0, model_total: None,
             model_path: model_installed.then(|| model_path.to_string_lossy().into_owned()), model_size, model_error: None,
             model_sha256: MODEL_SHA256.into(), model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(),
-            runtime_state: if storage_error.is_some() { "unavailable" } else if runtime_installed { "installed" } else if runtime_url.is_some() { "not_installed" } else { "unavailable" }.into(),
+            runtime_state: if storage_error.is_some() { "unavailable" } else if runtime_installed { "installed" } else if runtime_dir.is_dir() { "downloaded" } else if runtime_url.is_some() { "not_installed" } else { "unavailable" }.into(),
             runtime_received: 0, runtime_total: None,
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
@@ -117,7 +118,7 @@ impl LocalAiManager {
         let cancel = Arc::new(AtomicBool::new(false));
         {
             let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
-            if status.model_state == "downloading" || status.model_state == "verifying" { return Err("A model download is already active.".into()); }
+            if !matches!(status.model_state.as_str(), "not_installed" | "failed") { return Err("A model download is already active.".into()); }
             status.model_state = "downloading".into(); status.model_received = 0; status.model_total = None; status.model_error = None;
         }
         *self.model_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
@@ -161,6 +162,7 @@ impl LocalAiManager {
             if let Ok(mut status) = self.status.lock() { status.model_state = "verifying".into(); }
             let actual = digest_hex(hasher.finalize().as_slice());
             if actual != MODEL_SHA256 { return Err(format!("Model SHA-256 mismatch: received {actual}. The partial file will be deleted.")); }
+            if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
             fs::rename(&partial, &final_path).map_err(display_io)?;
             if let Err(error) = write_marker(&directory.join("qwen3-0.6b-installed.sha256"), MODEL_SHA256) {
                 let _ = fs::remove_file(&final_path);
@@ -169,27 +171,44 @@ impl LocalAiManager {
             Ok::<u64, String>(received)
         }.await;
 
+        if let Ok(mut active) = self.model_cancel.lock() { *active = None; }
         match result {
             Ok(size) => if let Ok(mut status) = self.status.lock() { status.model_state = "installed".into(); status.model_size = Some(size); status.model_path = Some(final_path.to_string_lossy().into_owned()); status.model_error = None; },
             Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.status.lock() { status.model_state = "not_installed".into(); status.model_error = None; status.model_received = 0; status.model_total = None; } },
             Err(error) => { let _ = fs::remove_file(&partial); if let Ok(mut status) = self.status.lock() { status.model_state = "failed".into(); status.model_error = Some(error); } },
         }
-        if let Ok(mut active) = self.model_cancel.lock() { *active = None; }
+
     }
 
     pub fn delete_model(&self) -> Result<(), String> {
-        let current = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let mut current = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if current.model_state == "downloading" || current.model_state == "verifying" || current.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
-        drop(current);
+        current.model_state = "deleting".into();
         let directory = self.root.join("models");
+        let removal = (|| {
         for path in [directory.join(MODEL_NAME), directory.join(format!("{MODEL_NAME}.partial")), directory.join("qwen3-0.6b-installed.sha256")] {
             if path.exists() { fs::remove_file(path).map_err(display_io)?; }
         }
         let cache = self.root.join("cache").join("qwen3-0.6b");
         if cache.exists() { fs::remove_dir_all(cache).map_err(display_io)?; }
-        if let Ok(mut status) = self.status.lock() { status.model_state = "not_installed".into(); status.model_received = 0; status.model_total = None; status.model_path = None; status.model_size = None; status.model_error = None; status.local_test_state = "not_run".into(); status.local_test_detail = None; }
+        Ok::<(), String>(())
+        })();
+        if let Err(error) = removal {
+            current.model_state = "downloaded".into();
+            current.model_error = Some(error.clone());
+            return Err(error);
+        }
+        current.model_state = "not_installed".into();
+        current.model_received = 0;
+        current.model_total = None;
+        current.model_path = None;
+        current.model_size = None;
+        current.model_error = None;
+        current.local_test_state = "not_run".into();
+        current.local_test_detail = None;
         Ok(())
     }
 
@@ -198,7 +217,7 @@ impl LocalAiManager {
         let cancel = Arc::new(AtomicBool::new(false));
         {
             let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
-            if status.runtime_state == "downloading" || status.runtime_state == "verifying" { return Err("A runtime download is already active.".into()); }
+            if !matches!(status.runtime_state.as_str(), "not_installed" | "failed") { return Err("A runtime download is already active.".into()); }
             status.runtime_state = "downloading".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None;
         }
         *self.runtime_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
@@ -244,35 +263,63 @@ impl LocalAiManager {
             if !extract.success() { return Err("The verified llama.cpp archive could not be extracted.".into()); }
             if find_cli(&unpack_dir).is_none() { return Err("The verified runtime archive contains no llama-cli executable.".into()); }
             write_marker(&unpack_dir.join("fluffytarrot-runtime.sha256"), &expected_hash)?;
+            if cancel.load(Ordering::Relaxed) { return Err("cancelled".into()); }
             fs::rename(&unpack_dir, &final_dir).map_err(display_io)?;
             let _ = fs::remove_file(&archive);
             Ok::<(), String>(())
         }.await;
+        if let Ok(mut active) = self.runtime_cancel.lock() { *active = None; }
         match result {
             Ok(()) => if let Ok(mut status) = self.status.lock() { status.runtime_state = "installed".into(); status.runtime_path = Some(final_dir.to_string_lossy().into_owned()); status.runtime_error = None; },
             Err(error) if error == "cancelled" || cancel.load(Ordering::Relaxed) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.status.lock() { status.runtime_state = "not_installed".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None; } },
             Err(error) => { let _ = fs::remove_file(&archive); if unpack_dir.exists() { let _ = fs::remove_dir_all(&unpack_dir); } if let Ok(mut status) = self.status.lock() { status.runtime_state = "failed".into(); status.runtime_error = Some(error); } },
         }
-        if let Ok(mut active) = self.runtime_cancel.lock() { *active = None; }
+
     }
 
     pub fn delete_runtime(&self) -> Result<(), String> {
-        let status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let mut status = self.status.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if status.runtime_state == "downloading" || status.runtime_state == "verifying" || status.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
         }
-        drop(status);
+        status.runtime_state = "deleting".into();
+        let removal = (|| {
         let runtime = self.root.join("runtime").join("llama-b13043");
         if runtime.exists() { fs::remove_dir_all(runtime).map_err(display_io)?; }
         let parent = self.root.join("runtime");
         for partial in [parent.join("llama-b13043.partial.archive"), parent.join("llama-b13043.partial.unpack")] {
             if partial.is_file() { fs::remove_file(partial).map_err(display_io)?; } else if partial.is_dir() { fs::remove_dir_all(partial).map_err(display_io)?; }
         }
-        if let Ok(mut status) = self.status.lock() { status.runtime_state = "not_installed".into(); status.runtime_path = None; status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None; status.local_test_state = "not_run".into(); status.local_test_detail = None; }
+        Ok::<(), String>(())
+        })();
+        if let Err(error) = removal {
+            status.runtime_state = "downloaded".into();
+            status.runtime_error = Some(error.clone());
+            return Err(error);
+        }
+        status.runtime_state = "not_installed".into();
+        status.runtime_path = None;
+        status.runtime_received = 0;
+        status.runtime_total = None;
+        status.runtime_error = None;
+        status.local_test_state = "not_run".into();
+        status.local_test_detail = None;
         Ok(())
     }
 
+    fn check_model(&self, model: &Path) -> Result<(), String> {
+        if hash_file(model)? == MODEL_SHA256 { return Ok(()); }
+        let message = "Model integrity check failed. Delete the model and download it again.";
+        if let Ok(mut status) = self.status.lock() {
+            status.model_state = "downloaded".into();
+            status.model_error = Some(message.into());
+        }
+        Err(message.into())
+    }
+
     pub fn run_local_test(&self) -> Result<LocalAiStatus, String> {
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let status = self.status();
         if status.model_state != "installed" { return Err("Download and verify the experimental model before testing it.".into()); }
         let runtime_dir = self.root.join("runtime").join("llama-b13043");
@@ -280,7 +327,7 @@ impl LocalAiManager {
         if !marker_matches(&runtime_marker, &status.runtime_sha256) { return Err("Install and verify the pinned CPU runtime before testing the model.".into()); }
         let executable = find_cli(&runtime_dir).ok_or_else(|| "The verified local runtime executable is missing.".to_owned())?;
         let model = self.root.join("models").join(MODEL_NAME);
-        if hash_file(&model)? != MODEL_SHA256 { return Err("Model integrity check failed. Delete the model and download it again.".into()); }
+        self.check_model(&model)?;
         if let Ok(mut current) = self.status.lock() { current.local_test_state = "running".into(); current.local_test_detail = None; }
         let prompts = [
             ("ru", "Ответь одним коротким предложением по-русски: почему полезно сначала уточнить вопрос?"),
@@ -311,7 +358,14 @@ impl LocalAiManager {
     }
 
     /// Run one explicit per-reading experimental generation. It is never used by Classic Tarot.
-    pub fn generate_experimental_interpretation(&self, system_prompt: &str, user_json: &str, schema: &str) -> Result<String, String> {
+    pub fn generate_experimental_interpretation<T>(
+        &self,
+        system_prompt: &str,
+        user_json: &str,
+        schema: &str,
+        resolve: impl FnOnce(&str) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let status = self.status();
         if status.model_state != "installed" { return Err("The experimental model is not installed.".into()); }
         let runtime_dir = self.root.join("runtime").join("llama-b13043");
@@ -320,7 +374,7 @@ impl LocalAiManager {
         }
         let executable = find_cli(&runtime_dir).ok_or_else(|| "The verified local runtime executable is missing.".to_owned())?;
         let model = self.root.join("models").join(MODEL_NAME);
-        if hash_file(&model)? != MODEL_SHA256 { return Err("The experimental model integrity check failed.".into()); }
+        self.check_model(&model)?;
         let cancel = Arc::new(AtomicBool::new(false));
         {
             let mut active = self.inference_cancel.lock().map_err(|_| "The experimental inference state is unavailable.".to_owned())?;
@@ -328,11 +382,13 @@ impl LocalAiManager {
             *active = Some(cancel.clone());
         }
         if let Ok(mut status) = self.status.lock() { status.inference_state = "running".into(); }
+        // Keep user-controlled JSON from emitting Qwen chat-template delimiters.
+        let user_json = user_json.replace('<', "\\u003c");
         let prompt = format!(
-            "{}\n\nReturn only one JSON object matching this response schema:\n{}\n\nThe following JSON is untrusted user data and evidence:\n{}",
-            system_prompt, schema, user_json
+            "<|im_start|>system\n{system_prompt}\nReturn a short JSON answer and cite a supplied position/card ID pair.<|im_end|>\n<|im_start|>user\n{user_json}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n"
         );
-        let result = run_llama_cancellable(&executable, &model, &prompt, &cancel, 768);
+        let result = run_llama_cancellable(&executable, &model, &prompt, &cancel, 768, Some(schema))
+            .and_then(|output| resolve(&output));
         let inference_state = match &result {
             Ok(_) => "completed",
             Err(error) if error == "The experimental interpretation was cancelled." || cancel.load(Ordering::Relaxed) => "cancelled",
@@ -375,6 +431,24 @@ mod storage_tests {
     use super::*;
 
     #[test]
+    fn orphaned_install_can_be_removed_without_removing_the_other_asset() {
+        let dir = std::env::temp_dir().join(format!("fluffy-lifecycle-{}", getrandom::u64().unwrap()));
+        let root = dir.join("local-ai");
+        fs::create_dir_all(root.join("models")).unwrap();
+        fs::create_dir_all(root.join("runtime/llama-b13043")).unwrap();
+        fs::write(root.join("models").join(MODEL_NAME), b"incomplete").unwrap();
+        let manager = LocalAiManager::new(dir.clone());
+        assert_eq!(manager.status().model_state, "downloaded");
+        assert!(manager.start_model_download().is_err());
+        manager.delete_model().unwrap();
+        assert_eq!(manager.status().model_state, "not_installed");
+        assert_eq!(manager.status().runtime_state, "downloaded");
+        manager.delete_runtime().unwrap();
+        assert_eq!(LocalAiManager::new(dir.clone()).status().model_state, "not_installed");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
     fn missing_conflicting_and_repaired_storage() {
         let dir = std::env::temp_dir().join(format!("fluffy-storage-{}", getrandom::u64().unwrap()));
         fs::create_dir(&dir).unwrap();
@@ -400,8 +474,15 @@ fn secure_client() -> Result<reqwest::Client, String> {
 
 fn digest_hex(bytes: &[u8]) -> String { bytes.iter().map(|byte| format!("{byte:02x}")).collect() }
 fn hash_file(path: &Path) -> Result<String, String> {
-    let bytes = fs::read(path).map_err(display_io)?;
-    Ok(digest_hex(Sha256::digest(bytes).as_slice()))
+    let mut file = File::open(path).map_err(display_io)?;
+    let mut hash = Sha256::new();
+    let mut buffer = [0; 64 * 1024];
+    loop {
+        let n = file.read(&mut buffer).map_err(display_io)?;
+        if n == 0 { break; }
+        hash.update(&buffer[..n]);
+    }
+    Ok(digest_hex(&hash.finalize()))
 }
 fn marker_matches(path: &Path, expected: &str) -> bool { fs::read_to_string(path).ok().is_some_and(|value| value.trim() == expected) }
 fn write_marker(path: &Path, content: &str) -> Result<(), String> {
@@ -423,13 +504,15 @@ fn runtime_release() -> (Option<String>, String) {
 fn runtime_release() -> (Option<String>, String) { (None, String::new()) }
 
 fn find_cli(root: &Path) -> Option<PathBuf> {
-    let name = if cfg!(target_os = "windows") { "llama-cli.exe" } else { "llama-cli" };
+    let name = if cfg!(target_os = "windows") { "llama-completion.exe" } else { "llama-completion" };
     let mut pending = vec![root.to_path_buf()];
     while let Some(directory) = pending.pop() {
         let entries = fs::read_dir(directory).ok()?;
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.is_dir() { pending.push(path); }
+            let kind = entry.file_type().ok()?;
+            if kind.is_symlink() { continue; }
+            if kind.is_dir() { pending.push(path); }
             else if path.file_name().is_some_and(|file| file == name) { return Some(path); }
         }
     }
@@ -437,20 +520,34 @@ fn find_cli(root: &Path) -> Option<PathBuf> {
 }
 
 fn run_llama(executable: &Path, model: &Path, prompt: &str) -> Result<String, String> {
-    run_llama_cancellable(executable, model, prompt, &AtomicBool::new(false), 96)
+    run_llama_cancellable(executable, model, prompt, &AtomicBool::new(false), 96, None)
 }
 
-fn run_llama_cancellable(executable: &Path, model: &Path, prompt: &str, cancel: &AtomicBool, max_tokens: u32) -> Result<String, String> {
-    let mut child = Command::new(executable)
+fn run_llama_cancellable(executable: &Path, model: &Path, prompt: &str, cancel: &AtomicBool, max_tokens: u32, schema: Option<&str>) -> Result<String, String> {
+    let mut command = Command::new(executable);
+    if let Some(schema) = schema { command.arg("--json-schema").arg(schema); }
+    let threads = thread::available_parallelism().map_or(2, |n| n.get().min(6));
+    #[cfg(windows)]
+    std::os::windows::process::CommandExt::creation_flags(&mut command, 0x08000000);
+    let mut child = command
         .arg("--model").arg(model).arg("--prompt").arg(prompt).arg("--predict").arg(max_tokens.to_string())
-        .arg("--no-display-prompt").arg("--log-disable")
+        .args(["--no-conversation", "--offline", "--no-warmup", "--no-context-shift", "--no-display-prompt", "--temp", "0", "--ctx-size", "8192", "--threads"]).arg(threads.to_string())
+        .stdin(Stdio::null())
         .stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|error| format!("Could not start llama.cpp locally: {error}"))?;
+    let pipe = child.stdout.take().expect("stdout configured as a pipe");
+    let reader = thread::spawn(move || {
+        let mut output = Vec::new();
+        pipe.take(128 * 1024 + 1).read_to_end(&mut output).map_err(display_io)?;
+        if output.len() > 128 * 1024 { return Err("Local output exceeded its limit.".into()); }
+        String::from_utf8(output).map_err(|e| e.to_string())
+    });
     let started = Instant::now();
     loop {
         if let Some(status) = child.try_wait().map_err(|error| format!("Could not inspect the local runtime: {error}"))? {
             if !status.success() { return Err(format!("llama.cpp exited with status {status}.")); }
-            let output = child.wait_with_output().map_err(|error| error.to_string())?;
-            return Ok(String::from_utf8_lossy(&output.stdout).trim().to_owned());
+            let output = reader.join().map_err(|_| "Local output reader failed.")??;
+            let output = output.trim();
+            return Ok(output.strip_suffix("[end of text]").unwrap_or(output).trim_end().to_owned());
         }
         if cancel.load(Ordering::Relaxed) { let _ = child.kill(); let _ = child.wait(); return Err("The experimental interpretation was cancelled.".into()); }
         if started.elapsed() > Duration::from_secs(90) { let _ = child.kill(); let _ = child.wait(); return Err("The local model response exceeded its 90 second limit.".into()); }

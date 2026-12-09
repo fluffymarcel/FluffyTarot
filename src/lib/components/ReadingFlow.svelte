@@ -11,7 +11,7 @@
   import SpreadChooser from './SpreadChooser.svelte';
   import type { CardFrameId } from '../visual-assets';
 
-  let { locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
+  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { active: boolean; locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
 
   type Stage = 'loading' | 'question' | 'analyzing' | 'clarification' | 'outside' | 'selection' | 'confirmation' | 'drawing' | 'interpreting' | 'reading' | 'failed-draw' | 'failed-save' | 'failed-restore' | 'failed-interpretation' | 'failed-reservation' | 'unavailable';
   let stage = $state<Stage>('loading');
@@ -41,9 +41,26 @@
   let storageFailure = $state<ReadingApiError | null>(null);
   let lastNewReadingToken = $state<number | null>(null);
 
+  $effect(() => {
+    if (!active) return;
+    let disposed = false;
+    let timer: number | undefined;
+    async function refreshAssets() {
+      try {
+        const status = await invoke<{ modelState: string; runtimeState: string }>('get_local_ai_status');
+        if (disposed) return;
+        experimentalAvailable = status.modelState === 'installed' && status.runtimeState === 'installed';
+        if ([status.modelState, status.runtimeState].some(state => ['downloading','verifying','deleting'].includes(state))) {
+          timer = window.setTimeout(refreshAssets, 650);
+        }
+      } catch { if (!disposed) experimentalAvailable = false; }
+    }
+    void refreshAssets();
+    return () => { disposed = true; window.clearTimeout(timer); };
+  });
+
   onMount(() => {
     void invoke<void>('get_history_storage_status').catch((cause:unknown) => { storageUnavailable = true; if(cause instanceof ReadingApiError)storageFailure=cause; });
-    void invoke<{modelState:string;runtimeState:string}>('get_local_ai_status').then((status) => { experimentalAvailable = status.modelState === 'installed' && status.runtimeState === 'installed'; }).catch(() => { experimentalAvailable = false; });
     void Promise.all([
       invoke<SpreadCatalog>('get_spread_catalog'),
       invoke<CardCatalog>('get_card_catalog'),

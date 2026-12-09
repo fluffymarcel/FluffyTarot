@@ -14,6 +14,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
   let activeSection = $state<Section>('archive');
+  const localeKey = 'fluffytarrot.locale.v1';
   let locale = $state<Locale>('en');
   let restoreReadingId = $state<{ id: string; nonce: number; question: string; spreadName: string } | null>(null);
   let newReadingToken = $state(0);
@@ -31,6 +32,8 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   onMount(() => {
     try {
+      const language = window.localStorage.getItem(localeKey);
+      if (language === 'en' || language === 'ru' || language === 'uk') locale = language;
       const saved = window.localStorage.getItem('furry-arcana.visual-deck');
       let savedDeck: { id?: unknown; version?: unknown } | null = null;
       if (saved) {
@@ -117,7 +120,10 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     <header class="topline">
       <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="header" />
       <label class="language-control"><span>{t(locale, 'language')}</span>
-        <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => (locale = event.currentTarget.value as Locale)}>
+        <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => {
+          locale = event.currentTarget.value as Locale;
+          try { window.localStorage.setItem(localeKey, locale); } catch { /* Session preference remains available. */ }
+        }}>
           <option value="en">EN</option><option value="ru">RU</option><option value="uk">UK</option>
         </select>
       </label>
@@ -139,7 +145,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {/if}
 
     <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
-      <ReadingFlow {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
+      <ReadingFlow active={activeSection === 'reading'} {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
     </section>
 
   </main>

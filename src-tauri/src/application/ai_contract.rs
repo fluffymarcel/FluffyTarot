@@ -189,7 +189,20 @@ impl AiInterpretationPrompt {
     /// system message. This is a boundary improvement, not a guarantee against
     /// prompt injection; all model output still requires validation.
     pub fn user_message_json(&self) -> Result<String, AiContractError> {
-        let json = serde_json::to_string(self).map_err(|_| AiContractError::InvalidEvidence)?;
+        let mut evidence = serde_json::to_value(self).map_err(|_| AiContractError::InvalidEvidence)?;
+        let mut json = evidence.to_string();
+        if json.chars().count() > 12_000 {
+            // Keep the verbatim question, facts and every drawn position. The Classic
+            // synthesis and per-position question links repeat that same evidence.
+            let object = evidence.as_object_mut().ok_or(AiContractError::InvalidEvidence)?;
+            object.remove("classicSynthesis");
+            for position in object["positions"].as_array_mut().ok_or(AiContractError::InvalidEvidence)? {
+                let fields = position.as_object_mut().ok_or(AiContractError::InvalidEvidence)?;
+                fields.remove("questionLink");
+                fields.remove("contextualMeaning");
+            }
+            json = evidence.to_string();
+        }
         if json.chars().count() > 12_000 { return Err(AiContractError::InvalidEvidence); }
         Ok(json)
     }
@@ -579,6 +592,23 @@ mod tests {
                 position_id: position_id.into(),
                 card_id: CardId::new(card_id).unwrap(),
             }],
+        }
+    }
+
+    #[test]
+    fn ten_card_payload_preserves_verbatim_question_and_position_evidence() {
+        let mut input = prompt();
+        input.positions = (0..10).map(|index| {
+            let mut p = input.positions[0].clone();
+            p.position_id = format!("position-{index}");
+            p.question_link = "Repeated question context. ".repeat(100);
+            p
+        }).collect();
+        let compact: serde_json::Value = serde_json::from_str(&input.user_message_json().unwrap()).unwrap();
+        assert_eq!(compact["question"]["originalQuestion"], input.question.original_question);
+        for (index, p) in input.positions.iter().enumerate() {
+            assert_eq!(compact["positions"][index]["positionId"], p.position_id);
+            assert_eq!(compact["positions"][index]["meaning"], p.meaning);
         }
     }
 

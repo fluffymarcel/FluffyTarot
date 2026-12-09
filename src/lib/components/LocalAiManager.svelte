@@ -3,6 +3,7 @@
   import { t } from '../i18n';
   import type { Locale } from '../reading-types';
   import { invoke } from '../tauri';
+  import { assetAction } from '../ai-lifecycle';
   import ExternalLink from './ExternalLink.svelte';
 
   type ManagerStatus = {
@@ -19,6 +20,7 @@
   let status = $state<ManagerStatus | null>(null);
   let operationError = $state('');
   let pending = $state(false);
+  let requestVersion = 0;
   let pollTimer: number | undefined;
   let disposed = false;
 
@@ -27,7 +29,7 @@
   const bytes = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${t(locale, 'aiBytes')}`;
   const stateText = (value: string) => {
     const keys: Record<string, Parameters<typeof t>[1]> = {
-      not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
+      downloaded: 'aiNeedsRepair', deleting: 'aiDeleting', not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
       failed: 'aiFailed', unavailable: 'aiUnavailable', running: 'aiLocalTestRunning', passed: 'aiLocalTestPassed',
       not_run: 'aiTestNotRun',
     };
@@ -35,7 +37,7 @@
   };
   const assetStateText = (value: string) => {
     const keys: Record<string, Parameters<typeof t>[1]> = {
-      not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
+      downloaded: 'aiNeedsRepair', deleting: 'aiDeleting', not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
       failed: 'aiFailed', unavailable: 'aiUnavailable',
     };
     return t(locale, keys[value] ?? 'aiUnavailable');
@@ -47,9 +49,12 @@
   };
 
   async function refresh(): Promise<void> {
+    const version = ++requestVersion;
+    window.clearTimeout(pollTimer);
     try {
-      status = await invoke<ManagerStatus>('get_local_ai_status');
-      operationError = '';
+      const current = await invoke<ManagerStatus>('get_local_ai_status');
+      if (disposed || version !== requestVersion) return;
+      status = current;
     } catch {
       operationError = t(locale, 'aiManagerUnavailable');
     }
@@ -64,14 +69,15 @@
   });
 
   async function run(command: string): Promise<void> {
+    if (pending) return;
     pending = true;
     operationError = '';
     try {
       const result = await invoke<ManagerStatus | void>(command);
       if (result && typeof result === 'object' && 'modelState' in result) status = result;
       await refresh();
-    } catch {
-      operationError = t(locale, 'aiOperationFailed');
+    } catch (error) {
+      operationError = typeof error === 'string' ? error : t(locale, 'aiOperationFailed');
       await refresh();
     } finally {
       pending = false;
@@ -95,13 +101,13 @@
 
   {#if operationError}<p class="error" role="alert">{operationError}</p>{/if}
   {#if status}
-    {#if status.storageError}<p role="alert">{t(locale, 'aiUnavailable')} · {status.storageError}</p><button onclick={() => void refresh()}>{t(locale, 'aiRetry')}</button>{/if}
+    {#if status.storageError}<p role="alert">{t(locale, 'aiUnavailable')} · {status.storageError}</p><button onclick={() => void refresh()}>{t(locale, 'aiRefresh')}</button>{/if}
     <section class="asset-manager" aria-label={t(locale, 'aiCandidateName')}>
       <h3>{t(locale, 'aiCandidateName')}</h3>
       <p>{t(locale, 'aiCandidateDetails')} · {t(locale, 'aiListedSize')}</p>
       <p class="state"><strong>{t(locale, 'aiModelState')}:</strong> {assetStateText(status.modelState)}</p>
       <p class="state"><strong>{t(locale, 'aiQualification')}:</strong> {qualificationText(status.qualificationState)}</p>
-      <p class="state"><strong>{t(locale, 'aiInferenceStatus')}:</strong> {inferenceText(status.inferenceState)}</p>
+      <p class="state"><strong>{t(locale, 'aiInferenceStatus')}:</strong> {status.modelState === 'installed' && status.runtimeState === 'installed' ? inferenceText(status.inferenceState) : t(locale, 'aiUnavailable')}</p>
       {#if developerTools}<dl><div><dt>SHA-256</dt><dd><code>{status.modelSha256}</code></dd></div><div><dt>Revision</dt><dd><code>{status.modelRevision}</code></dd></div></dl>{/if}
       <nav class="links" aria-label={t(locale, 'aiModelCard')}>
         <ExternalLink href={status.modelUrl} {locale}>{t(locale, 'aiModelCard')}</ExternalLink>
@@ -114,11 +120,11 @@
         </div>
       {/if}
       {#if developerTools && status.modelPath}<p class="installed">{t(locale, 'aiInstalledPath')}: <code>{status.modelPath}</code>{#if status.modelSize} · {bytes(status.modelSize)}{/if}</p>{/if}
-      {#if developerTools && status.modelError}<p class="error" role="status">{status.modelError}</p>{/if}
+      {#if status.modelError}<p class="error" role="status">{status.modelError}</p>{/if}
       <div class="actions">
-        {#if active(status.modelState)}<button type="button" onclick={() => void run('cancel_experimental_model_download')}>{t(locale, 'aiCancel')}</button>
-        {:else if status.modelState === 'installed'}<button type="button" disabled={pending || active(status.runtimeState)} onclick={removeModel}>{t(locale, 'aiDelete')}</button>
-        {:else if developerTools}<button type="button" disabled={pending || status.modelState === 'unavailable'} onclick={() => void run('download_experimental_model')}>{status.modelState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiDownload')}</button>{/if}
+        {#if assetAction(status.modelState) === 'cancel'}<button type="button" onclick={() => void run('cancel_experimental_model_download')}>{t(locale, 'aiCancel')}</button>
+        {:else if assetAction(status.modelState) === 'delete'}<button type="button" disabled={pending || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={removeModel}>{t(locale, 'aiDelete')}</button>
+        {:else if assetAction(status.modelState)}<button type="button" disabled={pending} onclick={() => void run('download_experimental_model')}>{status.modelState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiDownload')}</button>{/if}
       </div>
     </section>
 
@@ -135,11 +141,11 @@
       {/if}
       {#if developerTools && status.runtimePath}<p class="installed">{t(locale, 'aiInstalledPath')}: <code>{status.runtimePath}</code></p>{/if}
       {#if status.runtimeUrl}<ExternalLink href={status.runtimeUrl} {locale}>{t(locale, 'aiRuntimeRelease')}</ExternalLink>{/if}
-      {#if developerTools && status.runtimeError}<p class="error" role="status">{status.runtimeError}</p>{/if}
+      {#if status.runtimeError}<p class="error" role="status">{status.runtimeError}</p>{/if}
       <div class="actions">
-        {#if active(status.runtimeState)}<button type="button" onclick={() => void run('cancel_local_ai_runtime_download')}>{t(locale, 'aiCancel')}</button>
-        {:else if status.runtimeState === 'installed'}<button type="button" disabled={pending || active(status.modelState)} onclick={removeRuntime}>{t(locale, 'aiDeleteRuntime')}</button>
-        {:else if developerTools}<button type="button" disabled={pending || status.runtimeState === 'unavailable'} onclick={() => void run('download_local_ai_runtime')}>{status.runtimeState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiRuntimeDownload')}</button>{/if}
+        {#if assetAction(status.runtimeState) === 'cancel'}<button type="button" onclick={() => void run('cancel_local_ai_runtime_download')}>{t(locale, 'aiCancel')}</button>
+        {:else if assetAction(status.runtimeState) === 'delete'}<button type="button" disabled={pending || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={removeRuntime}>{t(locale, 'aiDeleteRuntime')}</button>
+        {:else if assetAction(status.runtimeState)}<button type="button" disabled={pending} onclick={() => void run('download_local_ai_runtime')}>{status.runtimeState === 'failed' ? t(locale, 'aiRetry') : t(locale, 'aiRuntimeDownload')}</button>{/if}
       </div>
     </section>
 
