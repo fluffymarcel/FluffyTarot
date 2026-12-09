@@ -125,3 +125,9 @@ The locally bundled runtime copies are byte-identical to the archive's WebP file
 ## Cyberpunk Tarot references and rights status
 
 No Cyberpunk game artwork is bundled, displayed as a deck, or included in release packages. The requested research pack containing the 26 exact source-page references and rights note was not present in the supplied files or workspace during this release-preparation pass. Do not invent or redistribute those references or images. The Cyberpunk game-art deck remains rights-pending until the original file-reference manifest is recovered and written permission for this product and public redistribution is documented. The separate neon CSS/SVG frame is original application artwork and contains no game imagery.
+
+## Application icon and interface
+
+The owner confirmed redistribution permission for the supplied application icon and derived platform sizes. The icon visibly identifies Erin Haldane and The Heartspun Tarot. The card artwork has its own documented permission scope and attribution. [Artwork records](docs/ASSET_CATALOG.md) · [Icon permission record](docs/ROADMAP.md).
+
+The card frames and interface ornaments are original SVG and CSS. Fonts resolve against installed system fonts. [Third-party notices](THIRD_PARTY_NOTICES.md).

@@ -2,7 +2,7 @@
 
 FluffyTarrot application code is provided under the MIT License in `LICENSE`. Artwork and other content have separate rights and are listed in `CREDITS.md` and the asset catalog.
 
-The following direct software dependencies are used by the current locked manifests. Their transitive dependencies have their own licenses; this concise inventory is not a substitute for the full generated license inventory required before a public release.
+The package includes [THIRD_PARTY_LICENSES.txt](src-tauri/resources/THIRD_PARTY_LICENSES.txt) with identifiers, declared licenses, upstream license texts and notices for the locked Cargo graph and the installed Windows frontend packages. The statically linked WebView2 loader matches Microsoft SDK 1.0.3800.47. Its upstream LICENSE and NOTICE are included. The Evergreen runtime is installed separately.
 
 | Component | Locked version | License | Project |
 | --- | --- | --- | --- |
@@ -16,8 +16,6 @@ The following direct software dependencies are used by the current locked manife
 | TypeScript | 6.0.3 | Apache-2.0 | [typescriptlang.org](https://www.typescriptlang.org/) |
 | SQLite amalgamation (bundled by rusqlite) | determined by locked rusqlite build | Public domain | [sqlite.org](https://sqlite.org/) |
 
-The application does not include telemetry SDKs. Optional model downloads are a user-initiated network operation; normal tarot readings and saved reading history remain local. The current experimental model candidate is not approved for normal readings, and user-facing download controls remain gated pending the quality and size requirements.
+The base package contains no font binaries or model weights. The app uses system fonts, and optional GGUF weights and the llama.cpp CPU runtime are separate downloads. The model remains experimental. The runtime's original notices stay with it.
 
-## Release gate
-
-Before distributing a public release, generate and review a complete notice inventory for every package in `pnpm-lock.yaml` and `src-tauri/Cargo.lock`, including transitive dependencies and bundled system components. Verify the license metadata against the upstream package sources and preserve any required notices. This repository file intentionally does not claim that transitive-license review has been completed.
+The [artwork credits](CREDITS.md) record the Heartspun permission scope, RWS archive, wallpaper publications and derived images, and the app icon's owner-confirmed permission. Interface frames and ornaments are original SVG and CSS.

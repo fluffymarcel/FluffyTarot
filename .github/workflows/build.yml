@@ -133,6 +133,8 @@ jobs:
           Copy-Item -LiteralPath (Join-Path $PWD 'PORTABLE_README.txt') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'CREDITS.md') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'THIRD_PARTY_NOTICES.md') -Destination $stage
+          Copy-Item -LiteralPath (Join-Path $PWD 'LICENSE') -Destination $stage
+          Copy-Item -LiteralPath (Join-Path $PWD 'src-tauri/resources/THIRD_PARTY_LICENSES.txt') -Destination $stage
           Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -CompressionLevel Optimal
           $bytes = (Get-Item -LiteralPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip')).Length
           if ($bytes -ge 200000000) { throw "Windows portable ZIP exceeds the 200,000,000-byte limit: $bytes bytes." }

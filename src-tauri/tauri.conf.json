@@ -29,6 +29,12 @@
     "active": true,
     "targets": ["appimage"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": {
+      "resources/THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt",
+      "../LICENSE": "LICENSE",
+      "../CREDITS.md": "CREDITS.md",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+    },
     "category": "Lifestyle",
     "shortDescription": "A local tarot reading companion",
     "longDescription": "Tarot readings with saved cards and reading history."
