@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount, isCyberpunkCard, importCyberpunkImages, loadCyberpunkImages } from '../cyberpunk-art.svelte';
+  import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
   import { DEFAULT_APPEARANCE } from '../appearance';
@@ -24,28 +23,6 @@
     onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
   } = $props();
 
-  let importing = $state(false);
-  let importStatus = $state<Parameters<typeof t>[1] | null>(null);
-  onMount(() => { void loadCyberpunkImages().catch(() => { importStatus = 'cyberpunkStorageError'; }); });
-
-  async function importDeck(event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const files = Array.from(input.files ?? []);
-    if (!files.length || importing) return;
-    importing = true;
-    importStatus = null;
-    try {
-      const canonical = visualDeckRegistry.find(deck => deck.id === 'rider_waite_smith');
-      await importCyberpunkImages(files, new Set(Object.keys(canonical?.cardToAssetId ?? {}).filter(isCyberpunkCard)));
-      try { localStorage.setItem('fluffytarrot.cyberpunk-import.v1', '1'); } catch { /* Artwork already committed. */ }
-      importStatus = 'cyberpunkImportSuccess';
-    } catch (error) {
-      importStatus = error instanceof Error && error.message === 'duplicate' ? 'cyberpunkDuplicate' : 'cyberpunkImportError';
-    } finally {
-      input.value = '';
-      importing = false;
-    }
-  }
 
   const themes: Array<{ id: ThemeId; key: Parameters<typeof t>[1]; description: Parameters<typeof t>[1]; swatch: string }> = [
     { id: 'lavender-sky', key: 'themeLavender', description: 'themeLavenderDescription', swatch: '#b7addd' },
@@ -157,10 +134,7 @@
         </button>
       {/each}
     </div>
-    <p>{t(locale, 'cyberpunkImportHelp')}</p>
     <ExternalLink href={CYBERPUNK_SOURCE} {locale}>{t(locale, 'originalPublication')}</ExternalLink>
-    <p><label>{t(locale, 'cyberpunkImport')} <input type="file" multiple accept="image/png,image/jpeg,image/webp" disabled={importing} onchange={importDeck} /></label></p>
-    {#if importStatus}<p role="status">{t(locale, importStatus)}</p>{/if}
   </section>
 
   <section class="setting-group" aria-labelledby="frame-title">

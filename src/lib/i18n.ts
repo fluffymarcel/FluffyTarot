@@ -174,33 +174,15 @@ const localAiManagerCopy = {
 const cyberpunkCopy = {
   en: {
     cyberpunkDeck: 'Cyberpunk 2077 Tarot',
-    cyberpunkDeckDetails: 'In-game Major Arcana and court cards. Artwork comes from local imports.',
-    cyberpunkImport: 'Import Cyberpunk card images',
-    cyberpunkImportHelp: 'Use PNG, JPEG, or WebP images you are permitted to use. Name each file with its card ID, for example major-00-the-fool.webp. Cards with no imported image use a text-only fallback.',
-    cyberpunkImportSuccess: 'Card artwork saved on this device.',
-    cyberpunkImportError: 'Could not import these files. Check the filenames, image formats, and storage.',
-    cyberpunkDuplicate: 'The same image was assigned to more than one card. No files were imported.',
-    cyberpunkStorageError: 'Local card artwork storage could not be opened.',
+    cyberpunkDeckDetails: 'In-game Major Arcana and court cards. This build ships without the game illustrations.',
   },
   ru: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из игры. Изображения импортируются локально.',
-    cyberpunkImport: 'Импортировать изображения карт Cyberpunk',
-    cyberpunkImportHelp: 'Выберите PNG, JPEG или WebP, которые вам разрешено использовать. Назовите файлы по идентификаторам карт, например major-00-the-fool.webp. Для карт без изображения выводится текст.',
-    cyberpunkImportSuccess: 'Изображения карт сохранены на этом устройстве.',
-    cyberpunkImportError: 'Не удалось импортировать файлы. Проверьте имена, форматы изображений и хранилище.',
-    cyberpunkDuplicate: 'Одно изображение назначено нескольким картам. Импорт отменён.',
-    cyberpunkStorageError: 'Не удалось открыть локальное хранилище изображений карт.',
+    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из игры. Иллюстрации в этой сборке недоступны.',
   },
   uk: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старші аркани й придворні карти з гри. Зображення імпортуються локально.',
-    cyberpunkImport: 'Імпортувати зображення карт Cyberpunk',
-    cyberpunkImportHelp: 'Виберіть PNG, JPEG або WebP, які вам дозволено використовувати. Назвіть файли за ідентифікаторами карт, наприклад major-00-the-fool.webp. Для карт без зображення виводиться текст.',
-    cyberpunkImportSuccess: 'Зображення карт збережено на цьому пристрої.',
-    cyberpunkImportError: 'Не вдалося імпортувати файли. Перевірте назви, формати зображень і сховище.',
-    cyberpunkDuplicate: 'Одне зображення призначено кільком картам. Імпорт скасовано.',
-    cyberpunkStorageError: 'Не вдалося відкрити локальне сховище зображень карт.',
+    cyberpunkDeckDetails: 'Старші аркани й придворні карти з гри. Ілюстрації в цій збірці недоступні.',
   },
 } as const;
 
