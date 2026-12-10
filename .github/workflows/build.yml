@@ -122,7 +122,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm cpio zstd
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm libarchive-tools zstd
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
       - name: Check candidate version against application metadata
@@ -216,7 +216,7 @@ jobs:
               depends=$(rpm -qp --requires "$package")
               grep -F 'libwebkit2gtk-4.1.so.0' <<< "$depends"
               grep -F 'libgtk-3.so.0' <<< "$depends"
-              (cd "$inspect" && rpm2cpio "$package" | cpio -id --quiet)
+              bsdtar -xf "$package" -C "$inspect"
               payload="$inspect"
               ;;
             pacman)
