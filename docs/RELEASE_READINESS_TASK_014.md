@@ -36,17 +36,15 @@
   keep and back up that folder. Appearance preferences remain in the Windows
   user profile. Windows requires the Microsoft Edge WebView2 Evergreen Runtime;
   it is not bundled.
-- Linux distribution is an x86_64 AppImage built on Ubuntu 24.04 with
-  WebKitGTK 4.1 development libraries. Host compatibility and runtime
-  dependencies still require acceptance on the target Linux systems.
-- The workflow is configured to verify Svelte/TypeScript, Vite, Rust
-  compilation, Rust tests, and both platform package jobs. It has not yet run
-  on GitHub. A tagged release is gated on the repository variable
-  `MANUAL_ACCEPTANCE_APPROVED=true`. Do not enable that variable or create a
-  versioned release until owner acceptance and artwork-rights review are
-  complete.
+- Linux x86_64 packages are AppImage, DEB, RPM and Pacman. WebKitGTK 4.1
+  compatibility and runtime dependencies still require acceptance on real hosts.
+- The owner authorized the first public Preview (`v0.1.0`) after
+  frontend, Rust, artwork, packaging and integrity gates pass. The workflow
+  checks the five uploaded packages against the integrity manifest before making
+  the release public on the stable update channel. Other tags retain the separate
+  manual acceptance gate.
 
-## Owner acceptance remains required
+## Desktop runtime acceptance
 
 1. Run the extracted Windows ZIP from outside the repository and confirm the
    app opens, saves a reading, restarts, and restores the same cards/order/

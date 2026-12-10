@@ -11,7 +11,7 @@ Last verified source-register baseline on GitHub main was `61fc97dd0c92baa37baca
 | Local AI | Pinned CPU runtime, loopback service, and per-user storage verified. Model qualification and the AI Manager redesign are postponed. The current model failed experimental grounding. |
 | Cyberpunk Tarot | Phase F.2 is blocked on written permission and approved files. All 38 file sources are identified. Acquired originals and visually verified files both total zero. Public installations show 0/38. |
 | Performance | Partially complete. Cold/warm Archive startup measured 2.471/1.477 s, model readiness 3.524 s, optimized Rust build 9 min 39 s, and Svelte HMR 190 ms. The startup targets remain open. The historical 30-minute delay remains unreproduced. |
-| Release readiness | Pending final platform verification and owner acceptance. |
+| Release readiness | The owner authorized `0.1.0 Preview` on the public stable update channel after CI packaging and integrity verification. Full desktop runtime acceptance remains open. |
 
 ## Current milestone
 

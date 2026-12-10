@@ -8,6 +8,10 @@ See the [FluffyTarrot Credits](CREDITS.md) page for artwork creators and origina
 
 Code is offered under the MIT License; artwork rights are separate. Heartspun and original 1909 Rider–Waite–Smith artwork are available as independent visual decks. A separate original CSS/SVG card-frame selector never changes deck artwork. Research candidates are not permissions. Cyberpunk game artwork is not bundled; any related deck remains rights-pending. Review [Credits](CREDITS.md), [Third-Party Notices](THIRD_PARTY_NOTICES.md), the [asset catalog](docs/ASSET_CATALOG.md), and the [attribution policy](docs/ASSET_ATTRIBUTION_POLICY.md) before redistributing a build.
 
+## Public Preview
+
+See [GitHub Releases](https://github.com/fluffymarcel/FluffyTarrot/releases) for the Windows x64 Portable ZIP, Linux x86_64 AppImage, DEB, RPM, Pacman package, and SHA-256 manifest. Extract the Windows ZIP to a writable folder and keep its `app-data` folder when upgrading. The app requires Microsoft Edge WebView2 Evergreen Runtime on Windows. Linux packages need runtime validation on their target distributions. The in-app checker looks for stable releases, and downloads are manual.
+
 ## Development
 
 Install Node.js, pnpm, Rust, and the platform prerequisites listed in the [Tauri guide](https://v2.tauri.app/start/prerequisites/).
@@ -18,8 +22,6 @@ pnpm tauri dev
 ```
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for current implementation status and [Task 014 release readiness](docs/RELEASE_READINESS_TASK_014.md) for portable-build limits and owner acceptance steps.
-
-The intended Windows package is a portable ZIP and requires the Microsoft Edge WebView2 Evergreen Runtime. The Linux package is an x86_64 AppImage built against WebKitGTK 4.1; test it on each intended host distribution. Neither package is verified until its build and runtime acceptance are complete.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the application boundaries.
 
