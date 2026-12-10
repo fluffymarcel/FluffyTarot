@@ -61,6 +61,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
+      - name: Verify original Cyberpunk Tarot export hashes and dimensions
+        run: node tools/cyberpunk-artwork.mjs --verify-production
       - name: Test Cyberpunk artwork validation and CI exclusions
         run: node --test tools/test-cyberpunk-artwork.mjs
       - name: Check Svelte and TypeScript

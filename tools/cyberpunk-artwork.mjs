@@ -101,6 +101,88 @@ export function loadPrivateArtwork(root, ids) {
   });
 }
 
+function webpDimensions(bytes) {
+  if (bytes.length < 30 || bytes.toString('ascii', 0, 4) !== 'RIFF'
+    || bytes.toString('ascii', 8, 12) !== 'WEBP' || bytes.readUInt32LE(4) + 8 !== bytes.length) {
+    throw new Error('Invalid WebP container.');
+  }
+  const type = bytes.toString('ascii', 12, 16);
+  if (type === 'VP8X' && bytes.readUInt32LE(16) === 10 && !(bytes[20] & 2)) {
+    return { width: 1 + bytes.readUIntLE(24, 3), height: 1 + bytes.readUIntLE(27, 3) };
+  }
+  if (type === 'VP8 ' && bytes.readUInt32LE(16) >= 10 && bytes.readUIntLE(23, 3) === 0x2a019d) {
+    return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+  }
+  throw new Error('Expected an unanimated WebP export.');
+}
+
+const permission = 'owner_confirmed_project_use_and_free_public_app_distribution';
+
+export function loadProductionArtwork(root, ids, sourceRoot) {
+  const manifestPath = join(root, 'manifest.json');
+  if (!lstatSync(manifestPath).isFile() || lstatSync(manifestPath).size > 128 * 1024) {
+    throw new Error('Invalid Cyberpunk production manifest path or size.');
+  }
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  if (manifest.schemaVersion !== 1 || manifest.deckId !== 'cyberpunk_2077_game'
+    || manifest.permission !== permission || !Array.isArray(manifest.cards) || manifest.cards.length !== 38) {
+    throw new Error('Invalid Cyberpunk production manifest.');
+  }
+  const expected = new Set(ids);
+  const exports = new Set();
+  const originals = new Set();
+  return manifest.cards.map(card => {
+    if (!card || !expected.delete(card.id) || card.file !== 'exports/' + card.id + '.webp'
+      || card.sourceFile !== card.id + '.png' || !/^[0-9a-f]{64}$/.test(card.sourceSha256 ?? '')
+      || originals.has(card.sourceSha256) || exports.has(card.sha256)
+      || !Number.isInteger(card.sourceBytes) || card.sourceBytes < 1 || card.sourceBytes > maxBytes
+      || !Array.isArray(card.crop) || card.crop.length !== 4 || card.crop[2] !== card.width || card.crop[3] !== card.height
+      || !card.crop.every(value => Number.isInteger(value) && value >= 0)
+      || !card.attribution?.trim() || !card.atlas || !card.texture || !card.part || !card.archive) {
+      throw new Error('Invalid or duplicate Cyberpunk production record for ' + card?.id + '.');
+    }
+    const source = new URL(card.source);
+    if (source.origin !== 'https://cyberpunk.fandom.com' || source.username || source.password
+      || !source.pathname.startsWith('/wiki/File:')) {
+      throw new Error('Unexpected Cyberpunk artwork reference for ' + card.id + '.');
+    }
+    const path = join(root, card.file);
+    const stat = lstatSync(path);
+    if (!stat.isFile() || stat.size !== card.bytes || stat.size < 30 || stat.size > maxBytes) {
+      throw new Error('Invalid Cyberpunk WebP size for ' + card.id + '.');
+    }
+    const bytes = readFileSync(path);
+    const { width, height } = webpDimensions(bytes);
+    if (width < 900 || height < 1800 || width * height > 24_000_000
+      || width !== card.width || height !== card.height
+      || createHash('sha256').update(bytes).digest('hex') !== card.sha256) {
+      throw new Error('Cyberpunk WebP dimensions or digest differ for ' + card.id + '.');
+    }
+    if (sourceRoot) {
+      const originalPath = join(sourceRoot, card.sourceFile);
+      const originalStat = lstatSync(originalPath);
+      if (!originalStat.isFile() || originalStat.size !== card.sourceBytes) {
+        throw new Error('Invalid Cyberpunk original PNG for ' + card.id + '.');
+      }
+      const original = readFileSync(originalPath);
+      const dimensions = pngDimensions(original);
+      if (dimensions.width !== width || dimensions.height !== height
+        || createHash('sha256').update(original).digest('hex') !== card.sourceSha256) {
+        throw new Error('Cyberpunk original dimensions or digest differ for ' + card.id + '.');
+      }
+    }
+    originals.add(card.sourceSha256);
+    exports.add(card.sha256);
+    return { id: card.id, bytes, attribution: card.attribution, source: card.source };
+  });
+}
+
+function productionIds() {
+  const canonicalIds = JSON.parse(readFileSync(join(project, 'content/decks/heartspun_tarot.json'), 'utf8')).cardIds;
+  return expectedCardIds(readFileSync(join(project, 'docs/CYBERPUNK_GAME_ART_INVENTORY.csv'), 'utf8'), canonicalIds);
+}
+
+
 export function cyberpunkArtwork({ enabled, ci, command }) {
   if (enabled && (ci || command !== 'build')) {
     throw new Error('Private Cyberpunk artwork is supported only in an explicit local production build.');
@@ -145,16 +227,23 @@ export function artworkPluginFor(command) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const target = process.env.CARGO_TARGET_DIR;
-  if (process.env.FLUFFYTARROT_PRIVATE_CYBERPUNK !== '1' || process.env.CI || process.env.GITHUB_ACTIONS
-    || !target || relative(target, resolve(project, 'private-artwork/cyberpunk-target'))) {
-    throw new Error('The private build requires explicit opt-in and an isolated private Cargo target.');
+  if (process.argv[2] === '--verify-production') {
+    const sourceRoot = process.argv[3];
+    const verified = loadProductionArtwork(resolve(project, 'assets/tarot/cyberpunk-2077'), productionIds(), sourceRoot);
+    console.log('Verified ' + verified.length + ' original Cyberpunk WebP assets' + (sourceRoot ? ' and source PNGs.' : '.'));
+  } else {
+
+    const target = process.env.CARGO_TARGET_DIR;
+    if (process.env.FLUFFYTARROT_PRIVATE_CYBERPUNK !== '1' || process.env.CI || process.env.GITHUB_ACTIONS
+      || !target || relative(target, resolve(project, 'private-artwork/cyberpunk-target'))) {
+      throw new Error('The private build requires explicit opt-in and an isolated private Cargo target.');
+    }
+    rejectRedirectedDirectory(resolve(project, 'private-artwork'));
+    rejectRedirectedDirectory(target);
+    const build = spawnSync(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'build'], {
+      cwd: project, stdio: 'inherit',
+    });
+    if (build.error) throw build.error;
+    process.exitCode = build.status ?? 1;
   }
-  rejectRedirectedDirectory(resolve(project, 'private-artwork'));
-  rejectRedirectedDirectory(target);
-  const build = spawnSync(process.execPath, [join(project, 'node_modules/vite/bin/vite.js'), 'build'], {
-    cwd: project, stdio: 'inherit',
-  });
-  if (build.error) throw build.error;
-  process.exitCode = build.status ?? 1;
 }

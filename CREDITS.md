@@ -122,9 +122,9 @@ The locally bundled runtime copies are byte-identical to the archive's WebP file
 
 **Per-file provenance limitation:** the checked-in mapping records each card ID, downloaded file URL, archive source page, byte count, hash, creator, and Public Domain Mark reference. The individual Wikimedia Commons file pages and their metadata were not independently verified for all 78 records in this workspace. Do not interpret the archive-level statement as proof that every Commons page has been checked.
 
-## Cyberpunk Tarot references and rights status
+## Cyberpunk 2077 Tarot artwork
 
-The Cyberpunk 2077 Tarot choice accepts private, local imports named by canonical card ID. The project distributes no Cyberpunk artwork. The in-game collection comprises 22 base-game Major Arcana, four Phantom Liberty Kings and 12 further court cards added in update 2.5. The physical 78-card Tarot Deck & Guidebook uses separately commissioned artwork by Jakub Rebelka. The original neon frame is independent. [Inventory and import instructions](docs/CYBERPUNK_ART.md).
+The 38 original in-game cards comprise 22 base-game Major Arcana, four Phantom Liberty Kings and 12 court cards from Update 2.5. The separate physical 78-card Tarot Deck & Guidebook is outside this collection. CD PROJEKT S.A. is credited for the original Major Arcana art. Jakub Rebelka is credited for the four Phantom Liberty Kings, with CD PROJEKT RED credited as the publisher. The Update 2.5 references identify the publisher, and the individual artist credits remain unverified. The project owner confirmed agreed project use and free public app distribution. See the [per-card provenance and artwork credits](docs/CYBERPUNK_ART.md).
 
 ## Application icon and interface
 
