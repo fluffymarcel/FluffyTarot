@@ -13,6 +13,8 @@ Contributions are welcome as the project develops. Before starting a large chang
 
 ## Local setup
 
-Install Node.js LTS, pnpm, Rust stable/MSVC, and the platform prerequisites in the official [Tauri guide](https://v2.tauri.app/start/prerequisites/). Then run `pnpm install` and `pnpm tauri dev`.
+Install Node.js LTS, pnpm, Rust stable/MSVC, and the platform prerequisites. Reuse the existing dependencies or run `pnpm install --frozen-lockfile` in the repository root when restoration is needed. Start the app with `pnpm tauri dev`. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+
+Use the shared build locations and cleanup checkpoints in the [project storage policy](AGENTS.md#storage-hygiene).
 
 Please describe the change and any manual verification in your pull request. Do not report a platform build as verified unless it was built on that platform.
