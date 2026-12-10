@@ -174,7 +174,7 @@
 
     <section class="asset-manager" aria-labelledby="ai-running-title">
       <h3 id="ai-running-title">{t(locale, 'aiRunningModel')}</h3>
-      <p class="state" role="status">{t(locale, serviceState === 'ready' && status.inferenceState === 'running' ? 'aiInferenceRunning' : serviceText[serviceState] ?? 'aiServiceFailed')}</p>
+      <p class="state" role="status" data-service-state={serviceState}>{t(locale, serviceState === 'ready' && status.inferenceState === 'running' ? 'aiInferenceRunning' : serviceText[serviceState] ?? 'aiServiceFailed')}</p>
       <p>{t(locale, 'aiServiceWorkflow')}</p>
       {#if status.service?.error}<p class="error" role="alert">{status.service.error}</p>{/if}
       {#if serviceState === 'ready' && status.inferenceState !== 'idle'}

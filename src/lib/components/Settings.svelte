@@ -37,6 +37,7 @@
     { id: 'moonlit-ink', key: 'themeMoonlit', description: 'themeMoonlitDescription', swatch: '#26334c' },
     { id: 'rose-quartz', key: 'themeRose', description: 'themeRoseDescription', swatch: '#d8aab9' },
     { id: 'forest-oracle', key: 'themeForest', description: 'themeForestDescription', swatch: '#6e9d83' },
+    { id: 'cyberpunk-neon', key: 'themeCyberpunk', description: 'themeCyberpunkDescription', swatch: 'linear-gradient(135deg,#10080e 28%,#ff003c 30% 56%,#2e0d25 58% 78%,#72eaf8 80%)' },
     { id: 'high-contrast', key: 'themeContrast', description: 'themeContrastDescription', swatch: '#000000' },
     { id: 'custom', key: 'themeCustom', description: 'themeCustomDescription', swatch: 'conic-gradient(#fb4b4b,#ffd642,#55be73,#54b8ef,#a469df,#fb4b4b)' },
   ];

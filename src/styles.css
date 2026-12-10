@@ -58,7 +58,7 @@ h1 em { color: var(--accent); font-weight: 400; }
 .back-link { margin-top: 18px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); color: var(--accent); background: transparent; cursor: pointer; }
 .page-footer { display: none; }
 
-/* Reading surfaces follow all six palettes. */
+/* Reading surfaces follow the selected palette. */
 .card-position, .notices, .observations, .relationship-section, .guidance, .state-panel, .reading-facts, .saved-draw, .layout-cell, .context-row, .spread-option, .spread-detail, .confirmation-step, .status-panel, .card-detail { border-color: var(--line) !important; background-color: color-mix(in srgb, var(--surface) 88%, transparent) !important; color: var(--ink); }
 .position-meaning p, .reflection-block p, .card-detail p, .card-detail li, .summary, .notices p, .observations li, .relationship-section li, .guidance li, .state-panel p, .spread-summary, .detail-copy { color: var(--ink) !important; font: 400 1rem/1.65 Inter, "Segoe UI", system-ui, sans-serif !important; }
 .reading-facts strong, .layout-cell strong, .spread-option, .question-link, .position-description { color: var(--ink) !important; }
@@ -80,6 +80,50 @@ textarea::placeholder { color: var(--muted); }
 .app-shell .history .entry p { font-size: 1rem !important; line-height: 1.65 !important; color: var(--ink) !important; }
 .app-shell :is(.spread-meta, .reason-list, .position-list span, .position-list small, .layout-cell span, .layout-cell small) { font-size: .88rem !important; line-height: 1.5 !important; color: var(--muted) !important; }
 .app-shell .reading-result :is(.reading-facts span, .saved-draw small) { font-family: Inter, "Segoe UI", system-ui, sans-serif !important; font-size: .88rem !important; letter-spacing: normal !important; text-transform: none !important; }
+
+.app-shell[data-theme="cyberpunk-neon"] {
+  color-scheme: dark;
+  accent-color: var(--accent-text);
+  --panel-raised: #2e1828;
+  --status-caution: #f3e600;
+  --status-ready: #47d58b;
+}
+.app-shell[data-theme="cyberpunk-neon"]::after {
+  background: linear-gradient(155deg, #09070b 8%, #200b1a 48%, #340d25);
+}
+.app-shell[data-theme="cyberpunk-neon"] .main-panel {
+  background: radial-gradient(ellipse at 78% 4%, #ff003c14, transparent 54%);
+}
+.app-shell[data-theme="cyberpunk-neon"] .rail {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.app-shell[data-theme="cyberpunk-neon"] :is(.welcome, .settings .preview, .settings .setting-group) {
+  border-color: var(--line);
+  background: linear-gradient(150deg, var(--panel-raised), var(--surface) 72%);
+  box-shadow: inset 0 1px 0 #72eaf82e, 0 0 18px #ff003c12;
+}
+.app-shell[data-theme="cyberpunk-neon"] .settings fieldset { min-width: 0; }
+.app-shell[data-theme="cyberpunk-neon"] :is(.nav-item.active, .theme-choice.selected, .deck-choice.selected, .frame-choice.selected) {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent-text);
+}
+.app-shell[data-theme="cyberpunk-neon"] :is(.wordmark, .eyebrow, .back-link, .position-number, .orientation, h1 em) {
+  color: var(--accent-text) !important;
+}
+.app-shell[data-theme="cyberpunk-neon"] :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.app-shell[data-theme="cyberpunk-neon"] .rail .nav-item:focus-visible { outline-offset: -3px; }
+.app-shell[data-theme="cyberpunk-neon"] :is([data-update-status="updateCurrent"], [data-service-state="ready"]) { color: var(--status-ready); }
+.app-shell[data-theme="cyberpunk-neon"] :is([data-update-status="updateAvailable"], [data-update-status="updateRateLimited"], [data-service-state="starting"], [data-service-state="loading"]) { color: var(--status-caution); }
+.app-shell[data-theme="cyberpunk-neon"] button:disabled {
+  opacity: 1;
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: none;
+}
 
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

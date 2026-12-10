@@ -19,4 +19,4 @@ The [asset inventory](CYBERPUNK_GAME_ART_INVENTORY.csv) records canonical mappin
 
 ## Next milestone
 
-Phase F.4 adds an application theme and five ornamental styles. The Cyberpunk Tarot deck already has two selectable card skins and can still use the generic card frame. Fixed Tarot diagnostics for the experimental model follow the visual work.
+Phase F.4 has added the Cyberpunk Neon application theme and two selectable Cyberpunk Tarot card skins alongside the generic frame. Five ornamental styles are next. Fixed Tarot diagnostics for the experimental model follow the visual work.

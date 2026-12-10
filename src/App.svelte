@@ -103,7 +103,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
   <meta name="color-scheme" content="light dark" />
 </svelte:head>
 
-<div class="app-shell" style={shellStyle}>
+<div class="app-shell" data-theme={appearance.theme} style={shellStyle}>
   <aside class="rail" aria-label={t(locale, 'archive')}>
     <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="sidebar" />
     <a class="wordmark" href="#archive" onclick={() => (activeSection = 'archive')} aria-label={`FluffyTarrot · ${t(locale, 'archive')}`}>

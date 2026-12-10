@@ -1,4 +1,4 @@
-export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'custom';
+export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'cyberpunk-neon' | 'custom';
 export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal';
 export type CyberpunkCardSkin = 'original' | 'night-city-neon';
 export interface CustomPalette { background: string; surface: string; accent: string }
@@ -42,6 +42,7 @@ const themes: Record<Exclude<ThemeId, 'custom'>, { background: string; surface: 
   'moonlit-ink': { background: '#171c2b', surface: '#222a3c', accent: '#a8c4f2', ink: '#f0f3fa', muted: '#c0c9dc', line: '#48566e', danger: '#ff9ba8' },
   'rose-quartz': { background: '#f5e9ed', surface: '#fffafc', accent: '#a84f75', ink: '#382733', muted: '#685360', line: '#e4cbd6', danger: '#9e283b' },
   'forest-oracle': { background: '#e9eee7', surface: '#f9fbf7', accent: '#3b795e', ink: '#20352d', muted: '#526a5c', line: '#cbd8cd', danger: '#9c3033' },
+  'cyberpunk-neon': { background: '#10080e', surface: '#20121d', accent: '#ff003c', ink: '#eeeaf0', muted: '#bfb2c0', line: '#9b6885', danger: '#ff829e' },
   'high-contrast': { background: '#000000', surface: '#111111', accent: '#ffe600', ink: '#ffffff', muted: '#f1f1f1', line: '#ffffff', danger: '#ff8080' },
 };
 
@@ -54,7 +55,7 @@ export function loadAppearance(storage: Storage): AppearancePreferences {
     if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_APPEARANCE);
     const value = parsed as Partial<AppearancePreferences>;
     return {
-      theme: value.theme && ['lavender-sky','moonlit-ink','rose-quartz','forest-oracle','high-contrast','custom'].includes(value.theme) ? value.theme : DEFAULT_APPEARANCE.theme,
+      theme: value.theme && (value.theme === 'custom' || Object.hasOwn(themes, value.theme)) ? value.theme : DEFAULT_APPEARANCE.theme,
       custom: value.custom && validHex(value.custom.background) && validHex(value.custom.surface) && validHex(value.custom.accent) ? value.custom : structuredClone(DEFAULT_APPEARANCE.custom),
       ornamentStyle: value.ornamentStyle && ['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
       cyberpunkCardSkin: value.cyberpunkCardSkin === 'original' || value.cyberpunkCardSkin === 'night-city-neon' ? value.cyberpunkCardSkin : null,
@@ -94,7 +95,9 @@ export function appearanceStyle(appearance: AppearancePreferences): string {
     const muted = ink;
     palette = { background, surface, accent, ink, muted, line: luminance(surface) > .38 ? '#b5aec5' : '#5b5668', danger: '#c23852' };
   } else palette = themes[appearance.theme];
-  const accentInk = contrast(palette.accent, '#171426') >= contrast(palette.accent, '#ffffff') ? '#171426' : '#ffffff';
-  const accentText = contrast(palette.accent, palette.surface) >= 4.5 ? palette.accent : palette.ink;
+  const accentInk = appearance.theme === 'cyberpunk-neon' ? '#070409'
+    : contrast(palette.accent, '#171426') >= contrast(palette.accent, '#ffffff') ? '#171426' : '#ffffff';
+  const accentText = appearance.theme === 'cyberpunk-neon' ? '#72eaf8'
+    : contrast(palette.accent, palette.surface) >= 4.5 ? palette.accent : palette.ink;
   return `--background:${palette.background};--surface:${palette.surface};--accent:${palette.accent};--accent-ink:${accentInk};--accent-text:${accentText};--brass:${accentText};--ink:${palette.ink};--muted:${palette.muted};--dim:${palette.muted};--line:${palette.line};--danger:${palette.danger}`;
 }

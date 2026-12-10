@@ -36,7 +36,7 @@
 <button type="button" disabled={updates.checking} onclick={() => void checkForUpdates()}>
   {t(locale, 'updateCheckButton')}
 </button>
-<p role="status">{t(locale, status)}</p>
+<p role="status" data-update-status={status}>{t(locale, status)}</p>
 {#if updates.error && updates.preferences.retry && updates.preferences.retry.until > Date.now()}
   <p>{t(locale, 'updateRetryAfter')} {formatter.format(updates.preferences.retry.until)}</p>
 {/if}
