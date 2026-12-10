@@ -1,4 +1,4 @@
-import { CYBERPUNK_DECK, cyberpunkImage, cyberpunkImageCount } from './cyberpunk-art.svelte';
+import { CYBERPUNK_DECK, cyberpunkAttribution, cyberpunkImage, cyberpunkImageCount } from './cyberpunk-art.svelte';
 import { isProductionAsset, type AssetRecord } from './assets';
 import type { ProductionAsset } from './assets';
 
@@ -53,7 +53,7 @@ export const visualDeckRegistry: readonly VisualDeckDefinition[] = [
   },
   {
     id: CYBERPUNK_DECK, version: 1, nameKey: 'cyberpunkDeck', descriptionKey: 'cyberpunkDeckDetails',
-    get available() { return cyberpunkImageCount() > 0; },
+    available: cyberpunkImageCount() === 38,
     cardCount: 38, previewCardIds: ['major-00-the-fool', 'minor-wands-queen', 'minor-cups-king'], cardToAssetId: {},
   },
 ];
@@ -70,16 +70,18 @@ export function visualDeckById(id: string): VisualDeckDefinition | undefined {
   return visualDeckRegistry.find((deck) => deck.id === id);
 }
 
-export function availableVisualDeck(id: string, version?: number): VisualDeckDefinition | undefined {
+export function availableVisualDeck(id: string, version?: number, historical = false): VisualDeckDefinition | undefined {
   if (id === 'heartspun_cyberpunk') id = 'heartspun_tarot'; // Keep old saved reading IDs renderable.
   const deck = visualDeckById(id);
-  return deck?.available && (version === undefined || version === deck.version) ? deck : undefined;
+  return deck && (deck.available || (historical && deck.id === CYBERPUNK_DECK))
+    && (version === undefined || version === deck.version) ? deck : undefined;
 }
 
 export interface VisualArtwork {
   asset: AssetRecord | null;
   url: string;
   frame: CardFrameId;
+  attribution?: string;
 }
 
 export function artworkForCard(
@@ -88,12 +90,12 @@ export function artworkForCard(
   frame: CardFrameId = visualDeck?.id === 'heartspun_cyberpunk' ? 'neon-cyberpunk' : 'classic-antique',
 ): VisualArtwork | null {
   const deck = visualDeck
-    ? availableVisualDeck(visualDeck.id, visualDeck.version)
+    ? availableVisualDeck(visualDeck.id, visualDeck.version, true)
     : availableVisualDeck('heartspun_tarot', 1);
   if (!deck) return null;
   if (deck.id === CYBERPUNK_DECK) {
     const url = cyberpunkImage(cardId);
-    return url ? { asset: null, url, frame } : null;
+    return url ? { asset: null, url, frame, attribution: cyberpunkAttribution(cardId) } : null;
   }
   const assetId = deck.cardToAssetId[cardId];
   if (!assetId) return null;

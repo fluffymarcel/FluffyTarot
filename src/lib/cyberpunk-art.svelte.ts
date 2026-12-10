@@ -1,3 +1,5 @@
+import builtInArtwork from 'virtual:cyberpunk-artwork';
+
 export const CYBERPUNK_DECK = 'cyberpunk_2077_game' as const;
 export const CYBERPUNK_SOURCE = 'https://www.cyberpunk.net/en/news/52120/check-out-whats-coming-to-night-city-in-the-edgerunners-2-update-for-cyberpunk-2077/';
 const DATABASE = 'fluffytarrot-cyberpunk-art-v1';
@@ -6,8 +8,9 @@ type CardImage = { id: string; blob: Blob };
 let images = $state.raw(new Map<string, string>());
 let loading: Promise<void> | undefined;
 
-export const cyberpunkImage = (id: string): string | undefined => images.get(id);
-export const cyberpunkImageCount = (): number => images.size;
+export const cyberpunkImage = (id: string): string | undefined => builtInArtwork[id]?.url ?? images.get(id);
+export const cyberpunkAttribution = (id: string): string | undefined => builtInArtwork[id]?.attribution;
+export const cyberpunkImageCount = (): number => Object.keys(builtInArtwork).length;
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

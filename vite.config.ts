@@ -1,8 +1,9 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
+import { artworkPluginFor } from './tools/cyberpunk-artwork.mjs';
 
 export default defineConfig(({ command }) => ({
-  plugins: [svelte()],
+  plugins: [svelte(), artworkPluginFor(command)],
   clearScreen: false,
   // Keep this in lockstep with src-tauri/tauri.conf.json's devUrl.
   // Bind to loopback only and fail rather than silently selecting another port.

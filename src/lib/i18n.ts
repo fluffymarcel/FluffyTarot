@@ -174,15 +174,15 @@ const localAiManagerCopy = {
 const cyberpunkCopy = {
   en: {
     cyberpunkDeck: 'Cyberpunk 2077 Tarot',
-    cyberpunkDeckDetails: 'In-game Major Arcana and court cards. This build ships without the game illustrations.',
+    cyberpunkDeckDetails: 'Major Arcana and court cards from Cyberpunk 2077.',
   },
   ru: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из игры. Иллюстрации в этой сборке недоступны.',
+    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из Cyberpunk 2077.',
   },
   uk: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старші аркани й придворні карти з гри. Ілюстрації в цій збірці недоступні.',
+    cyberpunkDeckDetails: 'Старші аркани й придворні карти з Cyberpunk 2077.',
   },
 } as const;
 

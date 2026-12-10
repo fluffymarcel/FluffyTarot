@@ -39,7 +39,7 @@
   const displayDeck = $derived.by((): VisualDeckIdentity | null => {
     if (historical) {
       if (!snapshot.visualDeck) return { id: 'heartspun_tarot', version: 1 };
-      const savedDeck = availableVisualDeck(snapshot.visualDeck.id, snapshot.visualDeck.version);
+      const savedDeck = availableVisualDeck(snapshot.visualDeck.id, snapshot.visualDeck.version, true);
       return savedDeck ? { id: savedDeck.id, version: savedDeck.version } : null;
     }
     const selected = visualDeckById(selectedVisualDeckId);

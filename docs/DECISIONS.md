@@ -114,3 +114,7 @@ The game artwork is a separate visual deck with stable ID `cyberpunk_2077_game` 
 Classic Tarot remains the default. An explicit Start loads verified optional assets into one app-owned llama.cpp process for the profile. Rust owns the authenticated loopback connection, accepts experimental requests for a single immutable draw and validates each result before showing it. The location pointer remains in app data and changes only after a verified copy. Startup does not initialize model storage or load a model. See [the local model service record](LOCAL_AI_SERVICE.md).
 
 The AI data directory now uses the platform's per-user local data path under the Tauri identifier. Windows Portable keeps readings and WebView preferences beside the executable. A versioned AI location record preserves custom roots. The manager verifies and copies an older Portable model and runtime on first access, only commits the new location after verification, and keeps the old assets. CPU remains the supported runtime.
+
+## ADR-016 — Private build-time Cyberpunk artwork
+
+An explicit local Vite build validates the complete canonical inventory and emits the reviewed PNG bytes as static assets in a Git-ignored frontend directory. The private Portable configuration uses an isolated Cargo target. Public builds and CI omit the private set. Older profiles can still render their locally stored artwork in saved readings. The public deck selector counts only verified built-in art. See [the artwork record](CYBERPUNK_ART.md).

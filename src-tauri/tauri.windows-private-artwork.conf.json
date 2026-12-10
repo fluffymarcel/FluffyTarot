@@ -1,0 +1,9 @@
+{
+  "build": {
+    "beforeBuildCommand": "node tools/cyberpunk-artwork.mjs",
+    "frontendDist": "../private-artwork/cyberpunk-dist"
+  },
+  "app": {
+    "appDirectoriesOverride": "./app-data"
+  }
+}

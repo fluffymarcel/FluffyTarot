@@ -7,7 +7,7 @@
   import { CYBERPUNK_SOURCE } from '../cyberpunk-art.svelte';
   import type { CardFrameId } from '../visual-assets';
 
-  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', frame = 'classic-antique' }: {
+  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', attribution, frame = 'classic-antique' }: {
     asset: AssetRecord | null;
     src: string;
     alt: string;
@@ -15,6 +15,7 @@
     orientation: CardOrientation;
     showAuthor?: boolean;
     artworkTitle?: string;
+    attribution?: string;
     frame?: CardFrameId;
   } = $props();
 
@@ -42,6 +43,8 @@
       <CardFrame {frame}><img {src} {alt} loading="lazy" decoding="async" /></CardFrame>
       {#if showAuthor && primaryCreator?.profileUrl}
         <a class="image-author" href={primaryCreator.profileUrl} onclick={(event) => void follow(event, primaryCreator.profileUrl!)}>{primaryCreator.publicName}</a>
+      {:else if showAuthor && attribution}
+        <span class="image-author">{attribution}</span>
       {/if}
       <button class="chevron" type="button" aria-label={expanded ? t(locale, 'hideArtworkInfo') : t(locale, 'artworkInfo')} aria-expanded={expanded} onclick={() => (expanded = !expanded)}><span aria-hidden="true">⌄</span></button>
     </div>
@@ -54,7 +57,7 @@
         <p><span>{t(locale, 'license')}:</span>{#if productionAsset.license.url}<a href={productionAsset.license.url} onclick={(event) => void follow(event, productionAsset.license.url!)}>{productionAsset.license.name}</a>{:else}{productionAsset.license.name}{/if}</p>
         {#if productionAsset.license.allowedModifications.length}<p><span>{t(locale, 'artworkChanges')}:</span> {productionAsset.license.allowedModifications.join(' ')}</p>{/if}
         {:else}
-          <p>{t(locale, 'cyberpunkDeckDetails')}</p>
+          {#if attribution}<p>{attribution}</p>{/if}
           <a href={CYBERPUNK_SOURCE} onclick={(event) => void follow(event, CYBERPUNK_SOURCE)}>{t(locale, 'originalPublication')}</a>
         {/if}
       </figcaption>
