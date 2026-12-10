@@ -1,10 +1,12 @@
 export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'custom';
 export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal';
+export type CyberpunkCardSkin = 'original' | 'night-city-neon';
 export interface CustomPalette { background: string; surface: string; accent: string }
 export interface AppearancePreferences {
   theme: ThemeId;
   custom: CustomPalette;
   ornamentStyle: OrnamentStyle;
+  cyberpunkCardSkin: CyberpunkCardSkin | null;
   ornamentIntensity: number;
   showArtworkAuthors: boolean;
   showYumikoIdentity: boolean;
@@ -22,6 +24,7 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   theme: 'lavender-sky',
   custom: { background: '#eeebf8', surface: '#ffffff', accent: '#7489d8' },
   ornamentStyle: 'floral',
+  cyberpunkCardSkin: null,
   ornamentIntensity: 0.48,
   showArtworkAuthors: false,
   showYumikoIdentity: true,
@@ -54,6 +57,7 @@ export function loadAppearance(storage: Storage): AppearancePreferences {
       theme: value.theme && ['lavender-sky','moonlit-ink','rose-quartz','forest-oracle','high-contrast','custom'].includes(value.theme) ? value.theme : DEFAULT_APPEARANCE.theme,
       custom: value.custom && validHex(value.custom.background) && validHex(value.custom.surface) && validHex(value.custom.accent) ? value.custom : structuredClone(DEFAULT_APPEARANCE.custom),
       ornamentStyle: value.ornamentStyle && ['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
+      cyberpunkCardSkin: value.cyberpunkCardSkin === 'original' || value.cyberpunkCardSkin === 'night-city-neon' ? value.cyberpunkCardSkin : null,
       ornamentIntensity: typeof value.ornamentIntensity === 'number' && Number.isFinite(value.ornamentIntensity) ? clamp(value.ornamentIntensity) : DEFAULT_APPEARANCE.ornamentIntensity,
       showArtworkAuthors: value.showArtworkAuthors === true,
       showYumikoIdentity: value.showYumikoIdentity !== false,

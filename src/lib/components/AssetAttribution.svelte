@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { CyberpunkCardSkin } from '../appearance';
   import { isProductionAsset, type AssetRecord } from '../assets';
   import type { Locale, CardOrientation } from '../reading-types';
   import { t } from '../i18n';
@@ -7,7 +8,7 @@
   import { CYBERPUNK_SOURCE } from '../cyberpunk-art.svelte';
   import type { CardFrameId } from '../visual-assets';
 
-  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', attribution, source = CYBERPUNK_SOURCE, frame = 'classic-antique' }: {
+  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', attribution, source = CYBERPUNK_SOURCE, frame = 'classic-antique', skin = null }: {
     asset: AssetRecord | null;
     src: string;
     alt: string;
@@ -18,6 +19,7 @@
     attribution?: string;
     source?: string;
     frame?: CardFrameId;
+    skin?: CyberpunkCardSkin | null;
   } = $props();
 
   let productionAsset = $derived(asset && isProductionAsset(asset) ? asset : null);
@@ -41,7 +43,7 @@
 {#if productionAsset || asset === null}
   <figure class="credited-asset">
     <div class="image-frame" class:reversed={orientation === 'reversed'}>
-      <CardFrame {frame}><img {src} {alt} loading="lazy" decoding="async" /></CardFrame>
+      <CardFrame {frame} {skin}><img {src} {alt} loading="lazy" decoding="async" /></CardFrame>
       {#if showAuthor && primaryCreator?.profileUrl}
         <a class="image-author" href={primaryCreator.profileUrl} onclick={(event) => void follow(event, primaryCreator.profileUrl!)}>{primaryCreator.publicName}</a>
       {:else if showAuthor && attribution}

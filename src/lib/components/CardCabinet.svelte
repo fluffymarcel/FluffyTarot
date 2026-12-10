@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { CyberpunkCardSkin } from '../appearance';
   import { onMount } from 'svelte';
   import catalogJson from '../../../content/knowledge/rider_waite_smith.json';
   import { contextLabel, t } from '../i18n';
@@ -24,7 +25,7 @@
   const records = (catalogJson.records as KnowledgeRecord[]);
   const recordById = new Map(records.map((record) => [record.cardId, record]));
   const contexts: ContextLens[] = ['general', 'relationships', 'career', 'education', 'finances', 'personalDevelopment', 'decisions', 'goalsCompetition'];
-  let { locale, visualDeckId, frameId = 'classic-antique', showArtworkAuthors }: { locale: Locale; visualDeckId: VisualDeckIdentity['id']; frameId?: CardFrameId; showArtworkAuthors: boolean } = $props();
+  let { locale, visualDeckId, frameId = 'classic-antique', cyberpunkCardSkin = null, showArtworkAuthors }: { locale: Locale; visualDeckId: VisualDeckIdentity['id']; frameId?: CardFrameId; cyberpunkCardSkin?: CyberpunkCardSkin | null; showArtworkAuthors: boolean } = $props();
   let catalog = $state<CardCatalog | null>(null);
   let selectedId = $state('major-00-the-fool');
   let query = $state('');
@@ -48,7 +49,7 @@
       && (suitFilter === 'all' || card.suit === suitFilter)
       && name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
   }));
-  const selectedArtwork = $derived(artworkForCard({ id: visualDeckId, version: visualDeckById(visualDeckId)?.version ?? 0 }, selectedId, frameId));
+  const selectedArtwork = $derived(artworkForCard({ id: visualDeckId, version: visualDeckById(visualDeckId)?.version ?? 0 }, selectedId, frameId, cyberpunkCardSkin));
   const selectedIndex = $derived(visibleCards.findIndex((card) => card.id === selectedId));
   const viewerKnowledge = $derived.by(() => selectedRecord);
 
@@ -112,9 +113,9 @@
     <div class="gallery-scroll">
       <div class="card-grid" role="list" aria-label={t(locale, 'cardList')}>
         {#each visibleCards as card (card.id)}
-          {@const thumbnail = artworkForCard({ id: visualDeckId, version: visualDeckById(visualDeckId)?.version ?? 0 }, card.id, frameId)}
+          {@const thumbnail = artworkForCard({ id: visualDeckId, version: visualDeckById(visualDeckId)?.version ?? 0 }, card.id, frameId, cyberpunkCardSkin)}
           <button class="card-tile" type="button" aria-label={`${card.name[locale] ?? card.name.en}, ${card.arcana === 'major' ? t(locale, 'majorArcana') : t(locale, card.suit ?? 'allSuits')}`} onclick={(event) => openViewer(card.id, event.currentTarget)}>
-            <span class="thumbnail">{#if thumbnail}<CardFrame frame={frameId} class="thumbnail-frame"><img src={thumbnail.url} alt="" loading="lazy" decoding="async" /></CardFrame>{:else}<span class="unavailable">{t(locale, 'assetUnavailable')}</span>{/if}</span>
+            <span class="thumbnail">{#if thumbnail}<CardFrame frame={thumbnail.frame} skin={thumbnail.skin} class="thumbnail-frame"><img src={thumbnail.url} alt="" loading="lazy" decoding="async" /></CardFrame>{:else}<span class="unavailable">{t(locale, 'assetUnavailable')}</span>{/if}</span>
             <span class="tile-title">{card.name[locale] ?? card.name.en}</span>
             <small>{card.arcana === 'major' ? t(locale, 'majorArcana') : t(locale, card.suit ?? 'allSuits')}</small>
           </button>
@@ -130,7 +131,7 @@
           <div class="viewer-controls"><button type="button" aria-label={t(locale, 'previousCard')} onclick={() => stepViewer(-1)}>←</button><span>{selectedIndex + 1} / {visibleCards.length}</span><button type="button" aria-label={t(locale, 'nextCard')} onclick={() => stepViewer(1)}>→</button><button bind:this={closeButton} type="button" aria-label={t(locale, 'close')} onclick={closeViewer}>×</button></div>
         </header>
         <div class="viewer-body">
-          <div class="viewer-art">{#if selectedArtwork}<AssetAttribution asset={selectedArtwork.asset} attribution={selectedArtwork.attribution} source={selectedArtwork.source} src={selectedArtwork.url} alt={selectedRecord.identity[locale]} {locale} {orientation} showAuthor={showArtworkAuthors} artworkTitle={selectedArtwork.asset?.title ?? selectedRecord.identity[locale]} frame={selectedArtwork.frame} />{:else}<div class="viewer-unavailable">{selectedRecord.identity[locale]}<small>{t(locale, 'assetUnavailable')}</small></div>{/if}</div>
+          <div class="viewer-art">{#if selectedArtwork}<AssetAttribution asset={selectedArtwork.asset} attribution={selectedArtwork.attribution} source={selectedArtwork.source} src={selectedArtwork.url} alt={selectedRecord.identity[locale]} {locale} {orientation} showAuthor={showArtworkAuthors} artworkTitle={selectedArtwork.asset?.title ?? selectedRecord.identity[locale]} frame={selectedArtwork.frame} skin={selectedArtwork.skin} />{:else}<div class="viewer-unavailable">{selectedRecord.identity[locale]}<small>{t(locale, 'assetUnavailable')}</small></div>{/if}</div>
           <div class="viewer-info" id="viewer-summary">
             <label>{t(locale, 'cardMeaning')}<select bind:value={orientation}><option value="upright">{t(locale, 'orientationUpright')}</option><option value="reversed">{t(locale, 'orientationReversed')}</option></select></label>
             <label>{t(locale, 'context')}<select bind:value={context}>{#each contexts as item}<option value={item}>{contextLabel(locale, item)}</option>{/each}</select></label>

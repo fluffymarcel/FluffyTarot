@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { CyberpunkCardSkin } from '../appearance';
   import { onDestroy } from 'svelte';
   import { contextLabel, t } from '../i18n';
   import { invoke, ReadingApiError } from '../tauri';
@@ -11,7 +12,7 @@
   import SpreadChooser from './SpreadChooser.svelte';
   import type { CardFrameId } from '../visual-assets';
 
-  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { active: boolean; locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
+  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', cyberpunkCardSkin = null, restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { active: boolean; locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; cyberpunkCardSkin?: CyberpunkCardSkin | null; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
 
   type Stage = 'loading' | 'question' | 'analyzing' | 'clarification' | 'outside' | 'selection' | 'confirmation' | 'drawing' | 'interpreting' | 'reading' | 'failed-draw' | 'failed-save' | 'failed-restore' | 'failed-interpretation' | 'failed-reservation' | 'unavailable';
   let stage = $state<Stage>('loading');
@@ -401,6 +402,7 @@
       {experimentalResult}
       {selectedVisualDeckId}
       selectedCardFrameId={frameId}
+      {cyberpunkCardSkin}
       historical={isHistorical}
       onRetry={() => void interpretCurrent(true)}
       onTryExperimental={() => void tryExperimental()}

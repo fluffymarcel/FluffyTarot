@@ -159,14 +159,14 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
       {#await import('./lib/components/CardCabinet.svelte')}
         <p role="status">{t(locale, 'cabinet')}</p>
       {:then { default: CardCabinet }}
-        <CardCabinet {locale} visualDeckId={selectedVisualDeckId} frameId={selectedCardFrameId} showArtworkAuthors={appearance.showArtworkAuthors} />
+        <CardCabinet {locale} visualDeckId={selectedVisualDeckId} frameId={selectedCardFrameId} cyberpunkCardSkin={appearance.cyberpunkCardSkin} showArtworkAuthors={appearance.showArtworkAuthors} />
       {:catch}
         <p role="alert">{t(locale, 'genericError')}</p>
       {/await}
     {/if}
 
     <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
-      <ReadingFlow active={activeSection === 'reading'} {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
+      <ReadingFlow active={activeSection === 'reading'} {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} cyberpunkCardSkin={appearance.cyberpunkCardSkin} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
     </section>
 
   </main>

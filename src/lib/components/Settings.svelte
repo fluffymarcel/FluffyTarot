@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
-  import type { AppearancePreferences, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
+  import type { AppearancePreferences, CyberpunkCardSkin, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
   import { DEFAULT_APPEARANCE } from '../appearance';
   import { t } from '../i18n';
   import { wallpaperCatalog } from '../wallpapers';
@@ -24,6 +24,13 @@
     onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
   } = $props();
 
+
+  const cyberpunkSkins: Array<{ id: CyberpunkCardSkin | null; label: Parameters<typeof t>[1] }> = [
+    { id: null, label: 'cyberpunkSkinUseFrame' },
+    { id: 'original', label: 'cyberpunkSkinOriginal' },
+    { id: 'night-city-neon', label: 'cyberpunkSkinNeon' },
+  ];
+  const cyberpunkDeck = visualDeckRegistry.find((deck) => deck.id === CYBERPUNK_DECK);
 
   const themes: Array<{ id: ThemeId; key: Parameters<typeof t>[1]; description: Parameters<typeof t>[1]; swatch: string }> = [
     { id: 'lavender-sky', key: 'themeLavender', description: 'themeLavenderDescription', swatch: '#b7addd' },
@@ -124,8 +131,12 @@
         <button class="deck-choice" class:selected={selectedVisualDeckId === deck.id} type="button" role="radio" aria-checked={selectedVisualDeckId === deck.id} disabled={!deck.available} onclick={() => onDeckChange(deck.id)}>
           <span class="deck-previews" aria-label={t(locale, deck.id === CYBERPUNK_DECK ? 'cyberpunkPreviews' : 'deckPreviewCards')}>
             {#each deck.previewCardIds as cardId (cardId)}
-              {@const previewArt = artworkForCard({ id: deck.id, version: deck.version }, cardId)}
-              {#if previewArt}<img src={previewArt.url} alt="" loading="lazy" />{/if}
+              {@const previewArt = artworkForCard({ id: deck.id, version: deck.version }, cardId, selectedCardFrameId, appearance.cyberpunkCardSkin)}
+              {#if previewArt?.skin}
+                <CardFrame frame={previewArt.frame} skin={previewArt.skin} class="deck-skin-preview"><img src={previewArt.url} alt="" loading="lazy" /></CardFrame>
+              {:else if previewArt}
+                <img src={previewArt.url} alt="" loading="lazy" />
+              {/if}
             {/each}
           </span>
           <strong>{t(locale, deck.nameKey as Parameters<typeof t>[1])}</strong>
@@ -152,6 +163,24 @@
       {/each}
     </div>
   </section>
+
+  {#if cyberpunkDeck}
+    <section class="setting-group" aria-labelledby="cyberpunk-skin-title">
+      <h2 id="cyberpunk-skin-title">{t(locale, 'cyberpunkCardSkin')}</h2>
+      <div class="frame-grid">
+        {#each cyberpunkSkins as skin (skin.id)}
+          {@const preview = artworkForCard(cyberpunkDeck, cyberpunkDeck.previewCardIds[0], selectedCardFrameId, skin.id)}
+          <label class="frame-choice" class:selected={appearance.cyberpunkCardSkin === skin.id}>
+            <span class="frame-sample" aria-hidden="true">
+              {#if preview}<CardFrame frame={preview.frame} skin={preview.skin} class="frame-sample-art"><img src={preview.url} alt="" loading="lazy" /></CardFrame>{/if}
+            </span>
+            <strong>{t(locale, skin.label)}</strong>
+            <input type="radio" name="cyberpunk-card-skin" checked={appearance.cyberpunkCardSkin === skin.id} onchange={() => onAppearanceChange({ cyberpunkCardSkin: skin.id })} />
+          </label>
+        {/each}
+      </div>
+    </section>
+  {/if}
 
   <section class="setting-group" aria-labelledby="local-ai-title"><LocalAiManager {locale} /></section>
 
@@ -188,6 +217,8 @@
   .deck-choice > span:not(.deck-previews):not(.deck-selected-badge) { color: var(--muted); font-size: .9rem; line-height: 1.45; }
   .deck-choice small { color: var(--muted); }
   .deck-previews { display: flex; align-items: center; gap: 6px; min-height: 112px; padding: 4px; }
+  .deck-previews :global(.deck-skin-preview) { width: clamp(46px, 5vw, 68px); flex: none; }
+  .deck-previews :global(.deck-skin-preview img) { width: 100%; border: 0; border-radius: 0; }
   .deck-previews img { display: block; width: clamp(46px, 5vw, 68px); height: auto; max-height: 108px; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #111; box-shadow: 0 4px 10px rgb(24 18 37 / 16%); }
   .frame-choice { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 6px 13px; min-height: 112px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
   .frame-choice.selected { border: 2px solid var(--accent); }

@@ -1,4 +1,5 @@
 import { CYBERPUNK_DECK, cyberpunkAttribution, cyberpunkImage, cyberpunkImageCount, cyberpunkSource } from './cyberpunk-art.svelte';
+import type { CyberpunkCardSkin } from './appearance';
 import { isProductionAsset, type AssetRecord } from './assets';
 import type { ProductionAsset } from './assets';
 
@@ -81,6 +82,7 @@ export interface VisualArtwork {
   asset: AssetRecord | null;
   url: string;
   frame: CardFrameId;
+  skin?: CyberpunkCardSkin | null;
   attribution?: string;
   source?: string;
 }
@@ -89,6 +91,7 @@ export function artworkForCard(
   visualDeck: VisualDeckIdentity | null | undefined,
   cardId: string,
   frame: CardFrameId = visualDeck?.id === 'heartspun_cyberpunk' ? 'neon-cyberpunk' : 'classic-antique',
+  skin: CyberpunkCardSkin | null = null,
 ): VisualArtwork | null {
   const deck = visualDeck
     ? availableVisualDeck(visualDeck.id, visualDeck.version, true)
@@ -96,7 +99,7 @@ export function artworkForCard(
   if (!deck) return null;
   if (deck.id === CYBERPUNK_DECK) {
     const url = cyberpunkImage(cardId);
-    return url ? { asset: null, url, frame, attribution: cyberpunkAttribution(cardId), source: cyberpunkSource(cardId) } : null;
+    return url ? { asset: null, url, frame, skin, attribution: cyberpunkAttribution(cardId), source: cyberpunkSource(cardId) } : null;
   }
   const assetId = deck.cardToAssetId[cardId];
   if (!assetId) return null;

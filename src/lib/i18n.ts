@@ -324,10 +324,17 @@ const updatesCopy = {
   },
 };
 
-export type MessageKey = keyof typeof updatesCopy.en | keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
+const cyberpunkSkinCopy = {
+  en: { cyberpunkCardSkin: 'Cyberpunk Tarot card skin', cyberpunkSkinUseFrame: 'Use card frame', cyberpunkSkinOriginal: 'Cyberpunk 2077 Original', cyberpunkSkinNeon: 'Night City Neon' },
+  ru: { cyberpunkCardSkin: 'Оформление карт Таро Cyberpunk', cyberpunkSkinUseFrame: 'Использовать рамку карты', cyberpunkSkinOriginal: 'Cyberpunk 2077 — оригинал', cyberpunkSkinNeon: 'Неон Найт-Сити' },
+  uk: { cyberpunkCardSkin: 'Оформлення карт Таро Cyberpunk', cyberpunkSkinUseFrame: 'Використовувати рамку картки', cyberpunkSkinOriginal: 'Cyberpunk 2077 — оригінал', cyberpunkSkinNeon: 'Неон Найт-Сіті' },
+};
+
+export type MessageKey = keyof typeof cyberpunkSkinCopy.en | keyof typeof updatesCopy.en | keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
 export function t(locale: Locale, key: MessageKey): string {
   if (key in updatesCopy[locale]) return updatesCopy[locale][key as keyof typeof updatesCopy.en];
   if (key in modelServiceCopy[locale]) return modelServiceCopy[locale][key as keyof typeof modelServiceCopy.en];
+  if (key in cyberpunkSkinCopy[locale]) return cyberpunkSkinCopy[locale][key as keyof typeof cyberpunkSkinCopy.en];
   if (key in cyberpunkCopy[locale]) return cyberpunkCopy[locale][key as keyof typeof cyberpunkCopy.en];
   if (key in localAiManagerCopy[locale]) return localAiManagerCopy[locale][key as keyof typeof localAiManagerCopy[typeof locale]];
   if (key in visualFixCopy[locale]) return visualFixCopy[locale][key as keyof typeof visualFixCopy[typeof locale]];
