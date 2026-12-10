@@ -11,7 +11,7 @@ All notable changes to FURRY ARCANA are documented here.
 - The optional Local AI Manager is experimental and Local AI is unapproved for normal reading generation. AI answers and deterministic interpretations may need further refinement.
 - Cyberpunk 2077 artwork awaits permission (0/38 authorized images). Full persistent Yumiko conversations and beginner lessons are still pending.
 
-### Earlier development
+## Earlier development
 
 - Established the Phase 0 repository, application shell, architecture and content schemas.
 - Added artwork research and explicit licensing records.

@@ -288,6 +288,11 @@ jobs:
         with:
           name: verified-release-set
           path: ${{ runner.temp }}/release-assets
+      - name: Read the verified changelog notes
+        shell: bash
+        run: |
+          python3 -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["notes"])' \
+            "$RUNNER_TEMP/release-assets/FluffyTarrot-release-manifest.json" > "$RUNNER_TEMP/release-notes.md"
       - name: Upload, verify and publish the authorized first Preview
         if: github.ref_name == 'v0.1.0'
         env:
@@ -295,10 +300,8 @@ jobs:
         shell: bash
         run: |
           assets="$RUNNER_TEMP/release-assets"
-          sed -n '/^## 0\.1\.0 Preview$/,/^### Earlier development$/{ /^#/d; p; }' CHANGELOG.md > "$RUNNER_TEMP/preview-notes.md"
-          test -s "$RUNNER_TEMP/preview-notes.md"
           gh release create "$GITHUB_REF_NAME" "$assets"/* --verify-tag --draft \
-            --title 'FluffyTarrot 0.1.0 Preview' --notes-file "$RUNNER_TEMP/preview-notes.md"
+            --title 'FluffyTarrot 0.1.0 Preview' --notes-file "$RUNNER_TEMP/release-notes.md"
           release_id=$(gh release view "$GITHUB_REF_NAME" --json databaseId,isDraft,isPrerelease \
             --jq 'select(.isDraft and (.isPrerelease | not)) | .databaseId')
           test -n "$release_id"
@@ -310,7 +313,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ runner.temp }}/release-assets/*
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/release-notes.md
           draft: true
           prerelease: true
           fail_on_unmatched_files: true

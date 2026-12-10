@@ -11,7 +11,7 @@
   const result = $derived(successful?.check.currentVersion === updates.currentVersion ? successful?.check.result : null);
   const errors = {
     offline: 'updateOffline', timeout: 'updateTimeout', rateLimited: 'updateRateLimited',
-    http: 'updateServiceError', invalidMetadata: 'updateInvalidMetadata',
+    http: 'updateServiceError', manifestMissing: 'updateManifestMissing', invalidMetadata: 'updateInvalidMetadata',
   } satisfies Record<string, MessageKey>;
   const status = $derived(
     updates.checking ? 'updateChecking'
@@ -37,10 +37,15 @@
   {t(locale, 'updateCheckButton')}
 </button>
 <p role="status">{t(locale, status)}</p>
+{#if updates.error && updates.preferences.retry && updates.preferences.retry.until > Date.now()}
+  <p>{t(locale, 'updateRetryAfter')} {formatter.format(updates.preferences.retry.until)}</p>
+{/if}
 {#if result?.status === 'available'}
   <dl>
     <div><dt>{t(locale, 'updateAvailableVersion')}</dt><dd>{result.release.versionLabel}</dd></div>
-    <div><dt>{t(locale, 'updatePublished')}</dt><dd>{formatter.format(result.release.publishedAt)}</dd></div>
+    {#if result.release.publishedAt !== null}
+      <div><dt>{t(locale, 'updatePublished')}</dt><dd>{formatter.format(result.release.publishedAt)}</dd></div>
+    {/if}
   </dl>
   <details>
     <summary>{t(locale, 'updateNotes')}</summary>

@@ -2,12 +2,16 @@
 import argparse
 import hashlib
 import json
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 from shutil import copy2
 
 FORMATS = {"windows-zip": ".zip", "appimage": ".AppImage", "deb": ".deb", "rpm": ".rpm", "pacman": ".pkg.tar.zst"}
 RELEASE_MANIFEST = "FluffyTarrot-release-manifest.json"
 SIZE_LIMIT = 200_000_000
+RELEASE_TAG_URL = "https://github.com/fluffymarcel/FluffyTarrot/releases/tag/"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def digest(path):
@@ -49,14 +53,33 @@ def verify(directory, expected, version):
     return [records[kind] for kind in FORMATS if kind in records]
 
 
+def release_notes(version):
+    changelog = (PROJECT_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    entry = re.escape(version)
+    sections = re.split(r"(?m)^## ", changelog)[1:]
+    matches = [section.partition("\n")[2].strip() for section in sections
+               if re.match(rf"(?:\[{entry}\]|{entry})(?:\s|$)", section.partition("\n")[0])]
+    if len(matches) != 1 or not 0 < len(matches[0]) <= 32_000:
+        raise ValueError(f"Expected one nonempty CHANGELOG entry for {version}")
+    return matches[0]
+
+
 def collect(directory, output, records, version):
+    manifest = json.dumps({
+        "schemaVersion": 1,
+        "version": version,
+        "builtAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "notes": release_notes(version),
+        "releaseUrl": f"{RELEASE_TAG_URL}v{version}",
+        "packages": records,
+    }, ensure_ascii=False, indent=2) + "\n"
+    if len(manifest.encode("utf-8")) > 256 * 1024:
+        raise ValueError("Release manifest exceeds the desktop download limit")
     output.mkdir()
     for data in records:
         name = data["file"]
         copy2(directory / name, output / name)
-    (output / RELEASE_MANIFEST).write_text(
-        json.dumps({"version": version, "packages": records}, indent=2) + "\n", encoding="utf-8"
-    )
+    (output / RELEASE_MANIFEST).write_text(manifest, encoding="utf-8")
 
 
 def verify_upload(directory, assets_path, version):
@@ -83,7 +106,7 @@ if __name__ == "__main__":
     mode.add_argument("--collect", type=Path)
     mode.add_argument("--check-upload", type=Path)
     args = parser.parse_args()
-    version = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())["version"]
+    version = json.loads((PROJECT_ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     if args.check_upload:
         verify_upload(args.directory, args.check_upload, version)
     elif args.write:

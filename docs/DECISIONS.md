@@ -118,3 +118,7 @@ The AI data directory now uses the platform's per-user local data path under the
 ## ADR-016 — Private build-time Cyberpunk artwork
 
 An explicit local Vite build validates the complete canonical inventory and emits the reviewed PNG bytes as static assets in a Git-ignored frontend directory. The private Portable configuration uses an isolated Cargo target. Public builds and CI omit the private set. Older profiles can still render their locally stored artwork in saved readings. The public deck selector counts only verified built-in art. See [the artwork record](CYBERPUNK_ART.md).
+
+## ADR-017 — Stable update discovery via the release manifest
+
+Desktop clients read the integrity manifest from GitHub’s latest stable release asset URL. Bounded HTTPS requests allow only GitHub release hosts and honor server retry instructions. Manifest schema 1 adds the release build time, official release URL and notes from the matching changelog entry. The 0.1.0 manifest remains readable without a build time or notes.
