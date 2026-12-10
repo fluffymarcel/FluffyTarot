@@ -1,10 +1,13 @@
-"""Write and verify the package, checksum and manifest triplet from each matrix job."""
+"""Verify matrix packages, assemble release assets, and check uploaded metadata."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
+from shutil import copy2
 
-FORMATS = {"windows-zip": ".zip", "appimage": ".AppImage", "deb": ".deb", "rpm": ".rpm", "pacman": ".pkg.tar"}
+FORMATS = {"windows-zip": ".zip", "appimage": ".AppImage", "deb": ".deb", "rpm": ".rpm", "pacman": ".pkg.tar.zst"}
+RELEASE_MANIFEST = "FluffyTarrot-release-manifest.json"
+SIZE_LIMIT = 200_000_000
 
 
 def digest(path):
@@ -16,23 +19,22 @@ def paths(package):
     return package.with_name(package.name + ".sha256"), package.with_name(package.name + ".manifest.json")
 
 
-def matches(name, kind):
-    return name.endswith(FORMATS[kind]) if kind != "pacman" else (".pkg.tar." in name or name.endswith(".pkg.tar"))
-
-
 def record(package, kind, version):
-    if not matches(package.name, kind):
+    if not package.name.endswith(FORMATS[kind]):
         raise ValueError(f"Unexpected {kind} package name: {package.name}")
-    return {"file": package.name, "format": kind, "version": version, "bytes": package.stat().st_size,
+    size = package.stat().st_size
+    if size <= 0 or (kind in ("windows-zip", "appimage") and size >= SIZE_LIMIT):
+        raise ValueError(f"Invalid package size: {package.name} ({size} bytes)")
+    return {"file": package.name, "format": kind, "version": version, "bytes": size,
             "platform": "windows-x64" if kind == "windows-zip" else "linux-x86_64", "sha256": digest(package)}
 
 
 def verify(directory, expected, version):
-    seen, files = set(), set()
+    records, files = {}, set()
     for manifest in directory.glob("*.manifest.json"):
         data = json.loads(manifest.read_text(encoding="utf-8"))
         name, kind = data["file"], data["format"]
-        if Path(name).name != name or kind not in expected or kind in seen:
+        if Path(name).name != name or kind not in expected or kind in records:
             raise ValueError(f"Unexpected or duplicate artifact: {manifest.name}")
         package = directory / name
         checksum, canonical = paths(package)
@@ -40,27 +42,61 @@ def verify(directory, expected, version):
             raise ValueError(f"Manifest mismatch: {manifest.name}")
         if checksum.read_text(encoding="utf-8").splitlines() != [f"{data['sha256']}  {name}"]:
             raise ValueError(f"Checksum mismatch: {name}")
-        seen.add(kind)
+        records[kind] = data
         files.update((package, checksum, manifest))
-    if seen != expected or files != set(directory.iterdir()):
+    if records.keys() != expected or files != set(directory.iterdir()):
         raise ValueError("Missing or unexpected release artifacts")
+    return [records[kind] for kind in FORMATS if kind in records]
+
+
+def collect(directory, output, records, version):
+    output.mkdir()
+    for data in records:
+        name = data["file"]
+        copy2(directory / name, output / name)
+    (output / RELEASE_MANIFEST).write_text(
+        json.dumps({"version": version, "packages": records}, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def verify_upload(directory, assets_path, version):
+    manifest = directory / RELEASE_MANIFEST
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    packages = data["packages"]
+    if data["version"] != version or len(packages) != len(FORMATS) or {p["format"] for p in packages} != set(FORMATS):
+        raise ValueError("Invalid published release manifest")
+    expected = {p["file"]: (p["bytes"], f"sha256:{p['sha256']}") for p in packages}
+    if len(expected) != len(FORMATS):
+        raise ValueError("Duplicate package filename in the release manifest")
+    expected[manifest.name] = (manifest.stat().st_size, f"sha256:{digest(manifest)}")
+    assets = json.loads(assets_path.read_text(encoding="utf-8"))
+    uploaded = {a["name"]: (a["size"], a["digest"]) for a in assets if a["state"] == "uploaded"}
+    if len(assets) != len(expected) or uploaded != expected:
+        raise ValueError("Uploaded asset set, sizes or SHA-256 digests do not match the verified release")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--write", choices=FORMATS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", choices=FORMATS)
+    mode.add_argument("--collect", type=Path)
+    mode.add_argument("--check-upload", type=Path)
     args = parser.parse_args()
     version = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())["version"]
-    if args.write:
+    if args.check_upload:
+        verify_upload(args.directory, args.check_upload, version)
+    elif args.write:
         packages = list(args.directory.iterdir())
         if len(packages) != 1 or not packages[0].is_file():
             parser.error("expected exactly one package before creating metadata")
         package = packages[0]
         data = record(package, args.write, version)
-        if args.write in ("appimage", "windows-zip") and data["bytes"] >= 200_000_000:
-            parser.error("portable package exceeds size budget")
         checksum, manifest = paths(package)
         checksum.write_text(f"{data['sha256']}  {package.name}\n", encoding="utf-8")
         manifest.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    verify(args.directory, {args.write} if args.write else set(FORMATS), version)
+        verify(args.directory, {args.write}, version)
+    else:
+        records = verify(args.directory, set(FORMATS), version)
+        if args.collect:
+            collect(args.directory, args.collect, records, version)

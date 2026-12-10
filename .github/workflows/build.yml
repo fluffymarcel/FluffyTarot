@@ -40,6 +40,9 @@ jobs:
   verify:
     needs: artwork-reproducibility
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.release-version.outputs.version }}
+      preview-pending: ${{ steps.release-version.outputs.preview-pending }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify Heartspun WebP assets and source provenance
@@ -70,10 +73,19 @@ jobs:
         run: cargo check --locked --manifest-path src-tauri/Cargo.toml
       - name: Test Rust
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - name: Export the verified application version
+        id: release-version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$version" = 0.1.0 ]; then
+            tag=$(git ls-remote --tags origin refs/tags/v0.1.0)
+            if [ -z "$tag" ]; then echo 'preview-pending=true' >> "$GITHUB_OUTPUT"; fi
+          fi
 
   package:
     needs: verify
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.verify.outputs.preview-pending == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -84,20 +96,18 @@ jobs:
           - platform: ubuntu-22.04
             artifact: FluffyTarrot-Linux-AppImage-x86_64
             bundle: appimage
-            bundle-dir: appimage
           - platform: ubuntu-22.04
             artifact: FluffyTarrot-Linux-DEB-x86_64
             bundle: deb
-            bundle-dir: deb
           - platform: ubuntu-22.04
             artifact: FluffyTarrot-Linux-RPM-x86_64
             bundle: rpm
-            bundle-dir: rpm
           - platform: ubuntu-22.04
             artifact: FluffyTarrot-Linux-Pacman-x86_64
             bundle: pacman
-            bundle-dir: pacman
     runs-on: ${{ matrix.platform }}
+    env:
+      REQUESTED_VERSION: ${{ inputs.version || (github.ref_type == 'tag' && github.ref_name) || needs.verify.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -112,12 +122,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot rpm cpio zstd
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
       - name: Check candidate version against application metadata
-        env:
-          REQUESTED_VERSION: ${{ inputs.version || github.ref_name }}
         run: node tools/check-release-version.mjs
       - name: Build Windows executable without an installer
         if: runner.os == 'Windows'
@@ -128,39 +136,116 @@ jobs:
         run: |
           $releaseRoot = Join-Path $PWD 'src-tauri/target/release'
           $binary = Get-Item -LiteralPath (Join-Path $releaseRoot 'furry-arcana.exe') -ErrorAction Stop
-          $stage = Join-Path $PWD 'portable-stage'
-          $output = Join-Path $PWD 'release-output'
-          New-Item -ItemType Directory -Path $stage,$output -Force | Out-Null
+          $stage = Join-Path $env:RUNNER_TEMP 'portable-stage'
+          $output = Join-Path $env:RUNNER_TEMP 'release-output'
+          New-Item -ItemType Directory -Path $stage,$output | Out-Null
           Copy-Item -LiteralPath $binary.FullName -Destination (Join-Path $stage 'FluffyTarrot.exe')
           Copy-Item -LiteralPath (Join-Path $PWD 'PORTABLE_README.txt') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'CREDITS.md') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'THIRD_PARTY_NOTICES.md') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'LICENSE') -Destination $stage
           Copy-Item -LiteralPath (Join-Path $PWD 'src-tauri/resources/THIRD_PARTY_LICENSES.txt') -Destination $stage
-          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip') -CompressionLevel Optimal
-          $bytes = (Get-Item -LiteralPath (Join-Path $output 'FluffyTarrot-Windows-x64.zip')).Length
-          if ($bytes -ge 200000000) { throw "Windows portable ZIP exceeds the 200,000,000-byte limit: $bytes bytes." }
+          $zip = Join-Path $output 'FluffyTarrot-Windows-x64.zip'
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+          $extracted = Join-Path $env:RUNNER_TEMP 'portable-extracted'
+          Expand-Archive -LiteralPath $zip -DestinationPath $extracted
+          $expected = 'FluffyTarrot.exe','PORTABLE_README.txt','CREDITS.md','THIRD_PARTY_NOTICES.md','LICENSE','THIRD_PARTY_LICENSES.txt'
+          $actual = @(Get-ChildItem -LiteralPath $extracted -Force | Select-Object -ExpandProperty Name)
+          if (Compare-Object $expected $actual) { throw 'Unexpected Windows ZIP contents' }
+          $exe = Get-Item -LiteralPath (Join-Path $extracted 'FluffyTarrot.exe')
+          if ($exe.VersionInfo.ProductVersion -cne $env:REQUESTED_VERSION.TrimStart('v')) { throw "Unexpected Windows product version $($exe.VersionInfo.ProductVersion)" }
+          $pe = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead($exe.FullName))
+          try {
+            if ($pe.ReadUInt16() -ne 0x5A4D) { throw 'Executable is missing its DOS header' }
+            $pe.BaseStream.Position = 0x3C
+            $pe.BaseStream.Position = $pe.ReadUInt32()
+            if ($pe.ReadUInt32() -ne 0x4550 -or $pe.ReadUInt16() -ne 0x8664) { throw 'Executable is not Windows x64 PE' }
+          } finally { $pe.Dispose() }
+          if ((Get-FileHash -LiteralPath $exe.FullName).Hash -ne (Get-FileHash -LiteralPath $binary.FullName).Hash) { throw 'ZIP executable does not match the build' }
       - name: Build Linux package format
         if: runner.os == 'Linux'
         run: pnpm tauri build --bundles ${{ matrix.bundle }}
-      - name: Collect Linux package and write integrity manifest
-        if: runner.os == 'Linux'
+      - name: Build installable Pacman package from the Tauri recipe
+        if: matrix.bundle == 'pacman'
         shell: bash
         run: |
-          mkdir -p release-output
-          mapfile -t packages < <(find "src-tauri/target/release/bundle/${{ matrix.bundle-dir }}" -maxdepth 1 -type f -print)
+          recipe="$RUNNER_TEMP/pacman-recipe"
+          mkdir "$recipe"
+          cp src-tauri/target/release/bundle/pacman/{PKGBUILD,*.tar.gz} "$recipe/"
+          docker run --rm --network none -v "$recipe:/recipe" -w /recipe \
+            archlinux:base-devel@sha256:6fffcf3bdd36db50c688ec6dbb3cbf563eea7386f952bff0d697af98077ff2a3 \
+            bash -euc 'useradd -m -u "$1" builder; runuser -u builder -- makepkg --nodeps --noconfirm' _ "$(id -u)"
+      - name: Verify and collect the Linux package
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          FORMAT: ${{ matrix.bundle }}
+        run: |
+          version=${REQUESTED_VERSION#v}
+          source_dir="src-tauri/target/release/bundle/$FORMAT"
+          if [ "$FORMAT" = pacman ]; then source_dir="$RUNNER_TEMP/pacman-recipe"; fi
+          case "$FORMAT" in
+            appimage) extension='*.AppImage' ;;
+            deb) extension='*.deb' ;;
+            rpm) extension='*.rpm' ;;
+            pacman) extension='*.pkg.tar.zst' ;;
+          esac
+          mapfile -t packages < <(find "$source_dir" -maxdepth 1 -type f -name "$extension" -print)
           test "${#packages[@]}" -eq 1
-          cp "${packages[0]}" release-output/
+          package=$(realpath "${packages[0]}")
+          inspect="$RUNNER_TEMP/package-inspect"
+          mkdir "$inspect"
+          case "$FORMAT" in
+            appimage)
+              test "$(basename "$package")" = "FluffyTarrot_${version}_amd64.AppImage"
+              (cd "$inspect" && "$package" --appimage-extract > /dev/null)
+              payload="$inspect/squashfs-root"
+              ;;
+            deb)
+              test "$(dpkg-deb -f "$package" Version)" = "$version"
+              test "$(dpkg-deb -f "$package" Architecture)" = amd64
+              depends=$(dpkg-deb -f "$package" Depends)
+              grep -F 'libwebkit2gtk-4.1-0' <<< "$depends"
+              grep -F 'libgtk-3-0' <<< "$depends"
+              dpkg-deb -x "$package" "$inspect"
+              payload="$inspect"
+              ;;
+            rpm)
+              rpm_version=$(printf '%s' "$version" | sed -e 's/-/~/' -e 's/-/./g')
+              test "$(rpm -qp --qf '%{VERSION} %{ARCH}' "$package")" = "$rpm_version x86_64"
+              depends=$(rpm -qp --requires "$package")
+              grep -F 'libwebkit2gtk-4.1.so.0' <<< "$depends"
+              grep -F 'libgtk-3.so.0' <<< "$depends"
+              (cd "$inspect" && rpm2cpio "$package" | cpio -id --quiet)
+              payload="$inspect"
+              ;;
+            pacman)
+              tar --zstd -xf "$package" -C "$inspect"
+              grep -Fx "pkgver = ${version//-/_}-1" "$inspect/.PKGINFO"
+              grep -Fx 'arch = x86_64' "$inspect/.PKGINFO"
+              grep -Fx 'depend = webkit2gtk-4.1' "$inspect/.PKGINFO"
+              grep -Fx 'depend = gtk3' "$inspect/.PKGINFO"
+              payload="$inspect"
+              ;;
+          esac
+          readelf -h "$payload/usr/bin/furry-arcana" | grep 'Machine:.*X86-64'
+          dependencies=$(ldd "$payload/usr/bin/furry-arcana")
+          grep -F 'libwebkit2gtk-4.1.so.0' <<< "$dependencies"
+          grep -F 'libgtk-3.so.0' <<< "$dependencies"
+          if grep -F 'not found' <<< "$dependencies"; then exit 1; fi
+          test -z "$(find "$payload" \( -iname app-data -o -iname '*.gguf' -o -iname '*.sqlite*' -o -iname '*.db' \) -print -quit)"
+          mkdir "$RUNNER_TEMP/release-output"
+          cp "$package" "$RUNNER_TEMP/release-output/"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Write and verify package integrity metadata
-        run: python tools/release_artifacts.py release-output --write ${{ matrix.bundle || 'windows-zip' }}
+        run: python tools/release_artifacts.py "${{ runner.temp }}/release-output" --write ${{ matrix.bundle || 'windows-zip' }}
       - name: Upload portable artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: release-output/*
+          path: ${{ runner.temp }}/release-output/*
           if-no-files-found: error
 
   verify-release-set:
@@ -171,38 +256,60 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: FluffyTarrot-*
-          path: release-jobs
+          path: ${{ runner.temp }}/release-jobs
       - name: Collect unique files and verify all five packages
         shell: bash
         run: |
-          mkdir release-assets
-          for file in release-jobs/*/*; do
-            dest="release-assets/$(basename "$file")"
+          merged="$RUNNER_TEMP/release-verified"
+          mkdir "$merged"
+          for file in "$RUNNER_TEMP"/release-jobs/*/*; do
+            dest="$merged/$(basename "$file")"
             test ! -e "$dest"
             cp "$file" "$dest"
           done
-          python3 tools/release_artifacts.py release-assets
+          python3 tools/release_artifacts.py "$merged" --collect "$RUNNER_TEMP/release-assets"
       - uses: actions/upload-artifact@v4
         with:
           name: verified-release-set
-          path: release-assets/*
+          path: ${{ runner.temp }}/release-assets/*
           if-no-files-found: error
 
   publish-release:
-    if: startsWith(github.ref, 'refs/tags/v') && vars.MANUAL_ACCEPTANCE_APPROVED == 'true'
+    if: startsWith(github.ref, 'refs/tags/v') && (github.ref_name == 'v0.1.0' || vars.MANUAL_ACCEPTANCE_APPROVED == 'true')
     needs: verify-release-set
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: verified-release-set
-          path: release-assets
+          path: ${{ runner.temp }}/release-assets
+      - name: Upload, verify and publish the authorized first Preview
+        if: github.ref_name == 'v0.1.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          assets="$RUNNER_TEMP/release-assets"
+          sed -n '/^## 0\.1\.0 Preview$/,/^### Earlier development$/{ /^#/d; p; }' CHANGELOG.md > "$RUNNER_TEMP/preview-notes.md"
+          test -s "$RUNNER_TEMP/preview-notes.md"
+          gh release create "$GITHUB_REF_NAME" "$assets"/* --verify-tag --draft \
+            --title 'FluffyTarrot 0.1.0 Preview' --notes-file "$RUNNER_TEMP/preview-notes.md"
+          release_id=$(gh release view "$GITHUB_REF_NAME" --json databaseId,isDraft,isPrerelease \
+            --jq 'select(.isDraft and (.isPrerelease | not)) | .databaseId')
+          test -n "$release_id"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" > "$RUNNER_TEMP/uploaded-assets.json"
+          python3 tools/release_artifacts.py "$assets" --check-upload "$RUNNER_TEMP/uploaded-assets.json"
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
       - name: Create versioned release after owner acceptance
+        if: github.ref_name != 'v0.1.0'
         uses: softprops/action-gh-release@v2
         with:
-          files: release-assets/*
+          files: ${{ runner.temp }}/release-assets/*
           generate_release_notes: true
           draft: true
           prerelease: true
