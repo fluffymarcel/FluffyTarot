@@ -58,6 +58,8 @@ pub fn run() {
             application::local_ai::cancel_local_ai_runtime_download,
             application::local_ai::delete_local_ai_runtime,
             application::local_ai::run_local_ai_test,
+            application::updates::get_application_version,
+            application::updates::check_for_updates,
         ])
         .build(tauri::generate_context!())
         .expect("error while building FluffyTarrot")

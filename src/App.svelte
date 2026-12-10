@@ -61,6 +61,10 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     } catch {
       selectedVisualDeckId = 'heartspun_tarot';
     }
+    const updateTimer = window.setTimeout(() => {
+      void import('./lib/updates.svelte').then(({ checkForUpdates }) => checkForUpdates(true)).catch(() => {});
+    }, 3000);
+    return () => window.clearTimeout(updateTimer);
   });
 
   function chooseVisualDeck(deckId: string): void {

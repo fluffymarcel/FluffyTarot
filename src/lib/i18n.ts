@@ -237,8 +237,78 @@ const modelServiceCopy = {
   },
 } as const;
 
-export type MessageKey = keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
+const updatesCopy = {
+  en: {
+    updatesTitle: 'Updates',
+    updateAutomatic: 'Automatically check for updates',
+    updateCurrentVersion: 'Current version',
+    updateLastCheck: 'Last successful check',
+    updateCheckButton: 'Check for updates',
+    updateChecking: 'Checking for updates…',
+    updateAvailable: 'An update is available.',
+    updateCurrent: 'You have the latest stable version.',
+    updateNoReleases: 'GitHub has no published stable releases.',
+    updateNotChecked: 'No successful check for this version yet.',
+    updateOffline: 'Could not reach GitHub. Check your internet connection.',
+    updateTimeout: 'GitHub took too long to respond. Try again later.',
+    updateRateLimited: 'GitHub has limited requests. Try again later.',
+    updateServiceError: 'GitHub could not complete the update check. Try again later.',
+    updateInvalidMetadata: 'GitHub returned invalid release information.',
+    updateAvailableVersion: 'Available version',
+    updatePublished: 'Published',
+    updateNotes: 'Release notes',
+    updateNoNotes: 'This release has no notes.',
+    updateReleaseLink: 'Open official release on GitHub',
+  },
+  ru: {
+    updatesTitle: 'Обновления',
+    updateAutomatic: 'Автоматически проверять обновления',
+    updateCurrentVersion: 'Текущая версия',
+    updateLastCheck: 'Последняя успешная проверка',
+    updateCheckButton: 'Проверить обновления',
+    updateChecking: 'Проверяем обновления…',
+    updateAvailable: 'Доступно обновление.',
+    updateCurrent: 'Установлена последняя стабильная версия.',
+    updateNoReleases: 'На GitHub пока нет опубликованных стабильных релизов.',
+    updateNotChecked: 'Для этой версии ещё не было успешной проверки.',
+    updateOffline: 'Не удалось связаться с GitHub. Проверьте подключение к интернету.',
+    updateTimeout: 'GitHub не ответил вовремя. Повторите попытку позже.',
+    updateRateLimited: 'GitHub ограничил число запросов. Повторите попытку позже.',
+    updateServiceError: 'Не удалось проверить обновления через GitHub. Повторите попытку позже.',
+    updateInvalidMetadata: 'GitHub вернул некорректные сведения о релизе.',
+    updateAvailableVersion: 'Доступная версия',
+    updatePublished: 'Дата публикации',
+    updateNotes: 'Примечания к релизу',
+    updateNoNotes: 'Для этого релиза нет примечаний.',
+    updateReleaseLink: 'Открыть официальный релиз на GitHub',
+  },
+  uk: {
+    updatesTitle: 'Оновлення',
+    updateAutomatic: 'Автоматично перевіряти оновлення',
+    updateCurrentVersion: 'Поточна версія',
+    updateLastCheck: 'Остання успішна перевірка',
+    updateCheckButton: 'Перевірити оновлення',
+    updateChecking: 'Перевіряємо оновлення…',
+    updateAvailable: 'Доступне оновлення.',
+    updateCurrent: 'Установлено останню стабільну версію.',
+    updateNoReleases: 'На GitHub поки немає опублікованих стабільних випусків.',
+    updateNotChecked: 'Для цієї версії ще не було успішної перевірки.',
+    updateOffline: 'Не вдалося зв’язатися з GitHub. Перевірте підключення до інтернету.',
+    updateTimeout: 'GitHub не відповів вчасно. Спробуйте пізніше.',
+    updateRateLimited: 'GitHub обмежив кількість запитів. Спробуйте пізніше.',
+    updateServiceError: 'Не вдалося перевірити оновлення через GitHub. Спробуйте пізніше.',
+    updateInvalidMetadata: 'GitHub повернув некоректні відомості про випуск.',
+    updateAvailableVersion: 'Доступна версія',
+    updatePublished: 'Дата публікації',
+    updateNotes: 'Примітки до випуску',
+    updateNoNotes: 'Для цього випуску немає приміток.',
+    updateReleaseLink: 'Відкрити офіційний випуск на GitHub',
+  },
+};
+
+export type MessageKey = keyof typeof updatesCopy.en | keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
 export function t(locale: Locale, key: MessageKey): string {
+  if (key in updatesCopy[locale]) return updatesCopy[locale][key as keyof typeof updatesCopy.en];
   if (key in modelServiceCopy[locale]) return modelServiceCopy[locale][key as keyof typeof modelServiceCopy.en];
   if (key in cyberpunkCopy[locale]) return cyberpunkCopy[locale][key as keyof typeof cyberpunkCopy.en];
   if (key in localAiManagerCopy[locale]) return localAiManagerCopy[locale][key as keyof typeof localAiManagerCopy[typeof locale]];

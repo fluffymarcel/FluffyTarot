@@ -11,6 +11,7 @@
   import AppOrnament from './AppOrnament.svelte';
   import { approvedVisualAssets, artworkForCard, cardFrames, visualDeckRegistry, type CardFrameId, type VisualDeckId } from '../visual-assets';
   import LocalAiManager from './LocalAiManager.svelte';
+  import Updates from './Updates.svelte';
   import CardFrame from './CardFrame.svelte';
 
   let { locale, selectedVisualDeckId, selectedCardFrameId, appearance, onDeckChange, onFrameChange, onAppearanceChange }: {
@@ -153,6 +154,8 @@
   </section>
 
   <section class="setting-group" aria-labelledby="local-ai-title"><LocalAiManager {locale} /></section>
+
+  <section class="setting-group" aria-labelledby="updates-title"><Updates {locale} /></section>
 
   <section class="setting-group credits" aria-labelledby="credits-title">
     <h2 id="credits-title">{t(locale, 'credits')}</h2>

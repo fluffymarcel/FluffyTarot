@@ -25,7 +25,7 @@ These checks establish local compilation and static asset consistency. They do n
 
 ## Release blockers
 
-- The repository and its local Git history contain no classic Rider-Waite-Smith card images. Heartspun is the current visual deck; RWS is the interpretation tradition. Do not describe RWS artwork as integrated until all 78 files, mapping, per-file rights, and attribution are verified.
+- At the Task 012 baseline, Heartspun was the only visual deck. The app now includes separate 78-card Heartspun Tarot and Rider–Waite–Smith (1909) visual decks. RWS interpretation remains available with either deck.
 - `assets/fonts/` has no font binaries. The UI uses system fallbacks; licensed Cinzel Decorative and Inter files remain outstanding.
 - No authorized Yumiko artwork is available. The deterministic engine can identify Yumiko in copy without artwork; do not present generated or unlicensed character art as production art.
 - App icon redistribution rights remain unverified.

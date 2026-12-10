@@ -61,10 +61,16 @@
 
 ## Known artwork and font limits
 
-The approved Heartspun Tarot artwork and attribution stay unchanged. Classic
-Rider-Waite-Smith artwork is not included. Yumiko artwork is not included until
-authorized original assets and attribution are available. Cinzel Decorative
-and Inter font files are not bundled; the UI uses its declared system fallbacks.
-The owner confirmed the app icon's redistribution permission. Missing licensed
-classic RWS art, font binaries, and authorized Yumiko art remain documented
-content limits; they are not represented as integrated assets.
+Heartspun Tarot and Rider–Waite–Smith (1909) are included as separate local visual
+decks with 78 cards each. Yumiko artwork remains pending authorized originals
+and attribution. The UI uses system font fallbacks for Cinzel Decorative and
+Inter. The owner confirmed the app icon's redistribution permission.
+
+## Update check release gate
+
+In Settings, confirm the app shows its packaged version and preserves the
+automatic-check preference after restarting. A startup check runs in the
+background at most once per 24 hours. A manual check can run earlier. Verify
+offline startup and check the status in EN, RU, and UK. When a newer stable
+release exists, verify its version, publication date, plain-text notes, and
+official GitHub link. The Windows Portable ZIP remains a manual download.

@@ -5,8 +5,9 @@ Last verified source-register baseline on GitHub main was `61fc97dd0c92baa37baca
 | Phase | Status |
 | --- | --- |
 | Foundation | Complete. Tauri 2, Rust Tarot domain, Svelte, and deterministic Classic readings. |
-| Product foundation | Complete. Card Cabinet, saved readings and Journal, EN/RU/UK, themes, frames, and wallpapers. Heartspun and Rider–Waite–Smith previews both rendered in the Phase F Windows Portable check. |
+| Product foundation | Complete. Card Cabinet, saved readings and Journal, EN/RU/UK, themes, frames, and wallpapers. Heartspun Tarot and Rider–Waite–Smith (1909) are separate local visual decks with 78 cards each. Both previews rendered in the Phase F Windows Portable check. |
 | Portable | Implemented and verified on Windows. EXE replacement and folder relocation preserved readings, preferences, and existing AI assets. |
+| Update checks | Settings offers manual checks and an opt-out startup check for published stable GitHub releases. Users open the official release page to obtain updates. |
 | Local AI | Pinned CPU runtime, loopback service, and per-user storage verified. Model qualification and the AI Manager redesign are postponed. The current model failed experimental grounding. |
 | Cyberpunk Tarot | Phase F.2 is blocked on written permission and approved files. All 38 file sources are identified. Acquired originals and visually verified files both total zero. Public installations show 0/38. |
 | Performance | Partially complete. Cold/warm Archive startup measured 2.471/1.477 s, model readiness 3.524 s, optimized Rust build 9 min 39 s, and Svelte HMR 190 ms. The startup targets remain open. The historical 30-minute delay remains unreproduced. |
