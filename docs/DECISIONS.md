@@ -108,3 +108,9 @@
 ## ADR-014 — Local artwork for Cyberpunk 2077 Tarot
 
 The game artwork is a separate visual deck with stable ID `cyberpunk_2077_game` and version 1. Its expected scope is the 38 canonical IDs present in the documented in-game collection. The original neon frame and legacy Heartspun snapshots retain their meaning. User-provided image bytes live in a dedicated IndexedDB store. Only validated filenames and raster files enter the store, and the artwork choice never modifies canonical card identities, Classic interpretation, or SQLite snapshots. Missing images use the existing named fallback. The source distribution includes the inventory and no Cyberpunk images. See [the artwork record](CYBERPUNK_ART.md).
+
+## ADR-015 — Explicit local model service lifecycle
+
+Classic Tarot remains the default. An explicit Start loads verified optional assets into one app-owned llama.cpp process for the profile. Rust owns the authenticated loopback connection, accepts experimental requests for a single immutable draw and validates each result before showing it. The location pointer remains in app data and changes only after a verified copy. Startup does not initialize model storage or load a model. See [the local model service record](LOCAL_AI_SERVICE.md).
+
+The AI data directory now uses the platform's per-user local data path under the Tauri identifier. Windows Portable keeps readings and WebView preferences beside the executable. A versioned AI location record preserves custom roots. The manager verifies and copies an older Portable model and runtime on first access, only commits the new location after verification, and keeps the old assets. CPU remains the supported runtime.
