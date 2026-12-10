@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { OrnamentStyle } from '../appearance';
+  import { isIllustratedOrnament, type OrnamentStyle } from '../appearance';
+  import OrnamentMotif from './OrnamentMotif.svelte';
 
   let { ornamentStyle = 'floral', intensity = 0.48, preview = false, placement = 'preview' }: {
     ornamentStyle: OrnamentStyle;
@@ -8,10 +9,31 @@
     placement?: 'preview' | 'sidebar' | 'header';
   } = $props();
   const corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+  const sides = ['left', 'right'];
+  const illustrated = $derived(isIllustratedOrnament(ornamentStyle) ? ornamentStyle : null);
 </script>
 
-<div class="ornament-layer" class:preview={preview || placement === 'preview'} class:sidebar={placement === 'sidebar'} class:header={placement === 'header'} style={`--ornament-intensity:${intensity}`} aria-hidden="true">
-  {#if placement === 'sidebar'}
+<div class="ornament-layer" class:illustrated data-ornament={ornamentStyle} class:preview={preview || placement === 'preview'} class:sidebar={placement === 'sidebar'} class:header={placement === 'header'} style={`--ornament-intensity:${intensity}`} aria-hidden="true">
+  {#if illustrated}
+    {#if placement === 'sidebar'}
+      {#each sides as side (side)}
+        <svg class={`illustrated-side ${side}`} viewBox="0 0 40 600" preserveAspectRatio="none" focusable="false">
+          <path class="illustrated-stem" d="M9 4 C35 54 8 100 25 150S8 246 25 300 8 396 25 450 8 548 24 596" />
+          {#each Array.from({ length: 7 }, (_, i) => i) as index (index)}
+            <svg x={index % 2 ? 12 : 0} y={16 + index * 86} width="27" height="29" viewBox="0 0 96 72">
+              <OrnamentMotif style={illustrated} />
+            </svg>
+          {/each}
+        </svg>
+      {/each}
+    {:else}
+      {#each corners as corner (corner)}
+        <svg class={`ornament-corner illustrated-corner ${corner}`} viewBox="0 0 96 72" focusable="false">
+          <OrnamentMotif style={illustrated} />
+        </svg>
+      {/each}
+    {/if}
+  {:else if placement === 'sidebar'}
     <svg class="sidebar-vine left" viewBox="0 0 42 700" preserveAspectRatio="none" focusable="false">
       <path class="side-stem" d="M7 0 C34 65 8 110 27 171 S5 277 26 348 S7 468 28 532 S8 640 20 700" />
       {#each Array.from({ length: 9 }, (_, index) => index) as bloom (bloom)}
@@ -51,7 +73,7 @@
       {/each}
     </svg>
   {/if}
-  {#each corners as corner (corner)}
+  {#each illustrated ? [] : corners as corner (corner)}
     <svg class={`ornament-corner ${corner} ${ornamentStyle}`} viewBox="0 0 260 190" preserveAspectRatio="xMinYMin meet" focusable="false">
       {#if ornamentStyle === 'floral'}
         <path class="vine" d="M8 174 C42 143 17 113 66 91 C94 79 117 91 137 70 C157 49 149 25 181 15 C205 7 225 19 249 6" />
@@ -137,5 +159,16 @@
   .ornament-layer.header .top-left,.ornament-layer.header .top-right { top: -32px; }
   .ornament-layer.header .bottom-left,.ornament-layer.header .bottom-right { display: none; }
   @media (max-width: 760px) { .ornament-layer.sidebar { display:none; } .ornament-layer.header { height: 54px; width: 105px; } .ornament-layer.header .ornament-corner { width: 76px; } }
+  .illustrated { color: var(--accent-text); }
+  .illustrated .illustrated-corner { transform: none; width: clamp(58px, 15%, 108px); }
+  .illustrated.header .illustrated-corner { top: 5px; width: 82px; }
+  .illustrated-side { position: absolute; top: 2%; height: 96%; width: 39px; }
+  .illustrated-side.left { left: 1px; }
+  .illustrated-side.right { right: 1px; }
+  .illustrated-stem { stroke: currentColor; stroke-width: 1.5; stroke-opacity: .45; fill: none; }
+  @media (max-width: 760px) {
+    .illustrated.header .illustrated-corner { width: 64px; }
+    .illustrated.header .top-right { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .ornament-layer, .ornament-layer * { animation: none !important; transition: none !important; } }
 </style>

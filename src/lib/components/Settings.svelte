@@ -2,13 +2,14 @@
   import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, CyberpunkCardSkin, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
-  import { DEFAULT_APPEARANCE } from '../appearance';
+  import { DEFAULT_APPEARANCE, isIllustratedOrnament } from '../appearance';
   import { t } from '../i18n';
   import { wallpaperCatalog } from '../wallpapers';
   import ExternalLink from './ExternalLink.svelte';
   import WallpaperAttribution from './WallpaperAttribution.svelte';
   import WallpaperGallery from './WallpaperGallery.svelte';
   import AppOrnament from './AppOrnament.svelte';
+  import OrnamentMotif from './OrnamentMotif.svelte';
   import { approvedVisualAssets, artworkForCard, cardFrames, visualDeckRegistry, type CardFrameId, type VisualDeckId } from '../visual-assets';
   import LocalAiManager from './LocalAiManager.svelte';
   import Updates from './Updates.svelte';
@@ -47,6 +48,11 @@
     { id: 'lightning', key: 'ornamentLightning' },
     { id: 'neon', key: 'ornamentNeon' },
     { id: 'minimal', key: 'ornamentMinimal' },
+    { id: 'paw-trails', key: 'ornamentPawTrails' },
+    { id: 'paws-and-hearts', key: 'ornamentPawsHearts' },
+    { id: 'kitten-garden', key: 'ornamentKittenGarden' },
+    { id: 'unicorn-dreams', key: 'ornamentUnicornDreams' },
+    { id: 'pastel-magic', key: 'ornamentPastelMagic' },
   ];
 
   function updatePalette(key: keyof CustomPalette, value: string): void {
@@ -81,7 +87,13 @@
       {#each ornaments as item}
         <label class="ornament-choice" class:selected={appearance.ornamentStyle === item.id}>
           <input type="radio" name="ornament-style" value={item.id} checked={appearance.ornamentStyle === item.id} onchange={() => onAppearanceChange({ ornamentStyle: item.id })} />
-          <span class="ornament-swatch" class:floral={item.id === 'floral'} class:celestial={item.id === 'celestial'} class:lightning={item.id === 'lightning'} class:neon={item.id === 'neon'} class:minimal={item.id === 'minimal'} aria-hidden="true"></span>
+          {#if isIllustratedOrnament(item.id)}
+            <span class="ornament-swatch illustrated-swatch" aria-hidden="true">
+              <svg viewBox="0 0 96 72" focusable="false"><OrnamentMotif style={item.id} /></svg>
+            </span>
+          {:else}
+            <span class="ornament-swatch" class:floral={item.id === 'floral'} class:celestial={item.id === 'celestial'} class:lightning={item.id === 'lightning'} class:neon={item.id === 'neon'} class:minimal={item.id === 'minimal'} aria-hidden="true"></span>
+          {/if}
           <span>{t(locale, item.key)}</span>
         </label>
       {/each}
@@ -234,6 +246,8 @@
   .ornament-choice { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
   .ornament-choice.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .ornament-swatch { width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid var(--line); border-radius: 7px; color: var(--accent-text); background-color: var(--surface); position: relative; overflow: hidden; }
+  .illustrated-swatch { width: 32px; flex-basis: 32px; color: var(--ink); }
+  .illustrated-swatch svg { display: block; width: 100%; height: 100%; }
   .ornament-swatch::before, .ornament-swatch::after { content: ''; position: absolute; left: 50%; top: 2px; height: 18px; transform: translateX(-50%); }
   .ornament-swatch.floral::before { width: 10px; border-left: 1px solid currentColor; border-radius: 50%; }
   .ornament-swatch.floral::after { width: 3px; height: 3px; top: 9px; border: 1px solid currentColor; border-radius: 50%; box-shadow: -4px 0 currentColor, 4px 0 currentColor; }

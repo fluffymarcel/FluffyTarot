@@ -1,5 +1,11 @@
 export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'cyberpunk-neon' | 'custom';
-export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal';
+export const illustratedOrnamentStyles = ['paw-trails', 'paws-and-hearts', 'kitten-garden', 'unicorn-dreams', 'pastel-magic'] as const;
+export type IllustratedOrnamentStyle = (typeof illustratedOrnamentStyles)[number];
+export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal' | IllustratedOrnamentStyle;
+
+export function isIllustratedOrnament(style: OrnamentStyle): style is IllustratedOrnamentStyle {
+  return illustratedOrnamentStyles.some((id) => id === style);
+}
 export type CyberpunkCardSkin = 'original' | 'night-city-neon';
 export interface CustomPalette { background: string; surface: string; accent: string }
 export interface AppearancePreferences {
@@ -57,7 +63,7 @@ export function loadAppearance(storage: Storage): AppearancePreferences {
     return {
       theme: value.theme && (value.theme === 'custom' || Object.hasOwn(themes, value.theme)) ? value.theme : DEFAULT_APPEARANCE.theme,
       custom: value.custom && validHex(value.custom.background) && validHex(value.custom.surface) && validHex(value.custom.accent) ? value.custom : structuredClone(DEFAULT_APPEARANCE.custom),
-      ornamentStyle: value.ornamentStyle && ['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
+      ornamentStyle: value.ornamentStyle && (['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) || isIllustratedOrnament(value.ornamentStyle)) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
       cyberpunkCardSkin: value.cyberpunkCardSkin === 'original' || value.cyberpunkCardSkin === 'night-city-neon' ? value.cyberpunkCardSkin : null,
       ornamentIntensity: typeof value.ornamentIntensity === 'number' && Number.isFinite(value.ornamentIntensity) ? clamp(value.ornamentIntensity) : DEFAULT_APPEARANCE.ornamentIntensity,
       showArtworkAuthors: value.showArtworkAuthors === true,
