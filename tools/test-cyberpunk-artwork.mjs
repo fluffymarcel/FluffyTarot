@@ -60,10 +60,21 @@ test('inventory covers exactly the 22 Major Arcana and 16 canonical court cards'
   assert.throws(() => expectedCardIds(csv.replace('minor-cups-king', 'minor-cups-ace'), canonical), /38 canonical/);
 });
 
-test('public build emits an empty module and CI rejects private mode', () => {
+test('public build emits exactly the mapped WebPs and CI rejects private mode', () => {
   const plugin = cyberpunkArtwork({ enabled: false, ci: true, command: 'build' });
   const module = plugin.resolveId('virtual:cyberpunk-artwork');
-  assert.equal(plugin.load(module), 'export default {};');
+  const emitted = new Map();
+  const result = plugin.load.call({ emitFile({ name, source }) {
+    assert.ok(!emitted.has(name));
+    emitted.set(name, source);
+    return emitted.size.toString();
+  } }, module);
+  assert.equal(emitted.size, 38);
+  for (const id of ids) {
+    const file = 'cyberpunk-' + id + '.webp';
+    assert.deepEqual(emitted.get(file), readFileSync(new URL('../assets/tarot/cyberpunk-2077/exports/' + id + '.webp', import.meta.url)));
+    assert.ok(result.includes(JSON.stringify(id)));
+  }
   assert.throws(() => cyberpunkArtwork({ enabled: true, ci: true, command: 'build' }), /explicit local/);
   assert.throws(() => cyberpunkArtwork({ enabled: true, ci: false, command: 'serve' }), /explicit local/);
   const privatePlugin = cyberpunkArtwork({ enabled: true, ci: false, command: 'build' });
@@ -153,11 +164,11 @@ test('Vite emits all 38 fixture PNGs only into the private frontend', async () =
       assert.ok(bundle.includes(file), id);
       assert.deepEqual(readFileSync(join(output, file)), readFileSync(join(root, 'private-artwork/cyberpunk', id + '.png')));
     }
-    await build({
-      configFile: false, root, logLevel: 'error',
+    // A public build must fail rather than packaging the fixture PNGs as public artwork.
+    await assert.rejects(() => build({
+      configFile: false, root, logLevel: 'silent',
       plugins: [fixturePlugin({ enabled: false, ci: true, command: 'build' })],
-    });
-    assert.ok(readdirSync(join(root, 'dist/assets')).every(file => file.endsWith('.js')));
+    }), /manifest\.json/);
     const redirect = join(root, 'private-artwork/cyberpunk-dist');
     rmSync(redirect, { recursive: true });
     symlinkSync(join(root, 'dist'), redirect, process.platform === 'win32' ? 'junction' : 'dir');

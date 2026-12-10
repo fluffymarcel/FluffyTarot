@@ -6,7 +6,7 @@ FluffyTarrot is an offline-first tarot reading desktop app built with Tauri, Rus
 
 See the [FluffyTarrot Credits](CREDITS.md) page for artwork creators and original sources.
 
-Code is offered under the MIT License; artwork rights are separate. Heartspun and original 1909 Rider–Waite–Smith artwork are available as independent visual decks. A separate original CSS/SVG card-frame selector never changes deck artwork. Research candidates are not permissions. Cyberpunk game artwork is not bundled; any related deck remains rights-pending. Review [Credits](CREDITS.md), [Third-Party Notices](THIRD_PARTY_NOTICES.md), the [asset catalog](docs/ASSET_CATALOG.md), and the [attribution policy](docs/ASSET_ATTRIBUTION_POLICY.md) before redistributing a build.
+Code is offered under the MIT License; artwork rights are separate. Heartspun and original 1909 Rider–Waite–Smith artwork are available as independent visual decks. A separate original CSS/SVG card-frame selector never changes deck artwork. The separate Cyberpunk 2077 visual deck includes the 38 authorized in-game illustrations. Draws still use the 78-card interpretation catalog. Review [Credits](CREDITS.md), [Third-Party Notices](THIRD_PARTY_NOTICES.md), the [asset catalog](docs/ASSET_CATALOG.md), and the [attribution policy](docs/ASSET_ATTRIBUTION_POLICY.md) before redistributing a build.
 
 ## Public Preview
 

@@ -7,7 +7,7 @@
   import { CYBERPUNK_SOURCE } from '../cyberpunk-art.svelte';
   import type { CardFrameId } from '../visual-assets';
 
-  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', attribution, frame = 'classic-antique' }: {
+  let { asset, src, alt, locale, orientation, showAuthor = false, artworkTitle = '', attribution, source = CYBERPUNK_SOURCE, frame = 'classic-antique' }: {
     asset: AssetRecord | null;
     src: string;
     alt: string;
@@ -16,6 +16,7 @@
     showAuthor?: boolean;
     artworkTitle?: string;
     attribution?: string;
+    source?: string;
     frame?: CardFrameId;
   } = $props();
 
@@ -58,7 +59,7 @@
         {#if productionAsset.license.allowedModifications.length}<p><span>{t(locale, 'artworkChanges')}:</span> {productionAsset.license.allowedModifications.join(' ')}</p>{/if}
         {:else}
           {#if attribution}<p>{attribution}</p>{/if}
-          <a href={CYBERPUNK_SOURCE} onclick={(event) => void follow(event, CYBERPUNK_SOURCE)}>{t(locale, 'originalPublication')}</a>
+          <a href={source} onclick={(event) => void follow(event, source)}>{t(locale, 'originalPublication')}</a>
         {/if}
       </figcaption>
     {/if}

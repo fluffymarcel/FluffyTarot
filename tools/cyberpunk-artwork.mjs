@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crc32 } from 'node:zlib';
@@ -205,13 +205,17 @@ export function cyberpunkArtwork({ enabled, ci, command }) {
     resolveId(id) { return id === moduleId ? '\0' + id : undefined; },
     load(id) {
       if (id !== '\0' + moduleId) return;
-      if (!enabled) return 'export default {};';
-      const canonicalIds = JSON.parse(readFileSync(join(project, 'content/decks/heartspun_tarot.json'), 'utf8')).cardIds;
-      const ids = expectedCardIds(readFileSync(join(project, 'docs/CYBERPUNK_GAME_ART_INVENTORY.csv'), 'utf8'), canonicalIds);
-      const artwork = loadPrivateArtwork(resolve(project, 'private-artwork/cyberpunk'), ids);
-      const entries = artwork.map(({ id, bytes, attribution }) => {
-        const ref = this.emitFile({ type: 'asset', name: `cyberpunk-${id}.png`, source: bytes });
-        return `${JSON.stringify(id)}:{url:import.meta.ROLLUP_FILE_URL_${ref},attribution:${JSON.stringify(attribution)}}`;
+      const ids = productionIds();
+      const artwork = enabled
+        ? loadPrivateArtwork(resolve(project, 'private-artwork/cyberpunk'), ids)
+        : loadProductionArtwork(resolve(project, 'assets/tarot/cyberpunk-2077'), ids);
+      const extension = enabled ? 'png' : 'webp';
+      const entries = artwork.map(({ id, bytes, attribution, source }) => {
+        if (command === 'serve') {
+          return `${JSON.stringify(id)}:${JSON.stringify({ url: '/assets/tarot/cyberpunk-2077/exports/' + id + '.webp', attribution, source })}`;
+        }
+        const ref = this.emitFile({ type: 'asset', name: `cyberpunk-${id}.${extension}`, source: bytes });
+        return `${JSON.stringify(id)}:{url:import.meta.ROLLUP_FILE_URL_${ref},attribution:${JSON.stringify(attribution)},source:${JSON.stringify(source)}}`;
       });
       return `export default {${entries.join(',')}};`;
     }
@@ -227,7 +231,19 @@ export function artworkPluginFor(command) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  if (process.argv[2] === '--verify-production') {
+  if (process.argv[2] === '--verify-dist') {
+    const dist = resolve(project, 'dist/assets');
+    const files = readdirSync(dist).filter(file => file.startsWith('cyberpunk-'));
+    const artwork = loadProductionArtwork(resolve(project, 'assets/tarot/cyberpunk-2077'), productionIds());
+    if (files.length !== artwork.length) throw new Error('Public build must contain exactly 38 Cyberpunk WebPs.');
+    for (const { id, bytes } of artwork) {
+      const matches = files.filter(file => file.startsWith('cyberpunk-' + id + '-') && file.endsWith('.webp'));
+      if (matches.length !== 1 || !readFileSync(join(dist, matches[0])).equals(bytes)) {
+        throw new Error('Cyberpunk build asset differs for ' + id + '.');
+      }
+    }
+    console.log('Verified 38 published-eligible Cyberpunk build assets (' + artwork.reduce((size, asset) => size + asset.bytes.length, 0) + ' bytes).');
+  } else if (process.argv[2] === '--verify-production') {
     const sourceRoot = process.argv[3];
     const verified = loadProductionArtwork(resolve(project, 'assets/tarot/cyberpunk-2077'), productionIds(), sourceRoot);
     console.log('Verified ' + verified.length + ' original Cyberpunk WebP assets' + (sourceRoot ? ' and source PNGs.' : '.'));

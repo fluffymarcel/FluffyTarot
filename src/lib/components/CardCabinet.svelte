@@ -5,6 +5,7 @@
   import type { CardCatalog, ContextLens, Locale } from '../reading-types';
   import { invoke } from '../tauri';
   import { artworkForCard, visualDeckById, type CardFrameId, type VisualDeckIdentity } from '../visual-assets';
+  import { CYBERPUNK_DECK, hasBuiltInCyberpunkImage } from '../cyberpunk-art.svelte';
   import AssetAttribution from './AssetAttribution.svelte';
   import CardFrame from './CardFrame.svelte';
 
@@ -39,7 +40,9 @@
   let bodyOverflow = '';
   const selectedRecord = $derived(recordById.get(selectedId) ?? null);
   const selectedCard = $derived(catalog?.cards.find((card) => card.id === selectedId) ?? null);
-  const visibleCards = $derived((catalog?.cards ?? []).filter((card) => {
+  const cyberpunk = $derived(visualDeckId === CYBERPUNK_DECK);
+  const deckCards = $derived((catalog?.cards ?? []).filter((card) => !cyberpunk || hasBuiltInCyberpunkImage(card.id)));
+  const visibleCards = $derived(deckCards.filter((card) => {
     const name = card.name[locale] ?? card.name.en ?? '';
     return (arcanaFilter === 'all' || card.arcana === arcanaFilter)
       && (suitFilter === 'all' || card.suit === suitFilter)
@@ -98,7 +101,7 @@
 <svelte:window onkeydown={handleViewerKeys} />
 
 <section class="cabinet" aria-labelledby="cabinet-title">
-  <header class="cabinet-header"><div><p class="eyebrow">{t(locale, 'cabinet')}</p><h1 id="cabinet-title">{t(locale, 'cabinetTitle')}</h1><p>{t(locale, 'cabinetIntro')}</p></div><span class="count">{catalog?.cards.length ?? '—'} / 78</span></header>
+  <header class="cabinet-header"><div><p class="eyebrow">{t(locale, 'cabinet')}</p><h1 id="cabinet-title">{t(locale, cyberpunk ? 'cyberpunkCabinetTitle' : 'cabinetTitle')}</h1><p>{t(locale, cyberpunk ? 'cyberpunkCabinetIntro' : 'cabinetIntro')}</p></div><span class="count">{catalog ? deckCards.length : '—'} / {cyberpunk ? 38 : 78}</span></header>
   {#if error}<p role="alert" class="error">{error}</p>{/if}
   <div class="toolbar" aria-label={t(locale, 'cardList')}>
     <label class="search-label">{t(locale, 'searchCards')}<input bind:this={searchInput} type="search" bind:value={query} /></label>
@@ -127,7 +130,7 @@
           <div class="viewer-controls"><button type="button" aria-label={t(locale, 'previousCard')} onclick={() => stepViewer(-1)}>←</button><span>{selectedIndex + 1} / {visibleCards.length}</span><button type="button" aria-label={t(locale, 'nextCard')} onclick={() => stepViewer(1)}>→</button><button bind:this={closeButton} type="button" aria-label={t(locale, 'close')} onclick={closeViewer}>×</button></div>
         </header>
         <div class="viewer-body">
-          <div class="viewer-art">{#if selectedArtwork}<AssetAttribution asset={selectedArtwork.asset} attribution={selectedArtwork.attribution} src={selectedArtwork.url} alt={selectedRecord.identity[locale]} {locale} {orientation} showAuthor={showArtworkAuthors} artworkTitle={selectedArtwork.asset?.title ?? selectedRecord.identity[locale]} frame={selectedArtwork.frame} />{:else}<div class="viewer-unavailable">{selectedRecord.identity[locale]}<small>{t(locale, 'assetUnavailable')}</small></div>{/if}</div>
+          <div class="viewer-art">{#if selectedArtwork}<AssetAttribution asset={selectedArtwork.asset} attribution={selectedArtwork.attribution} source={selectedArtwork.source} src={selectedArtwork.url} alt={selectedRecord.identity[locale]} {locale} {orientation} showAuthor={showArtworkAuthors} artworkTitle={selectedArtwork.asset?.title ?? selectedRecord.identity[locale]} frame={selectedArtwork.frame} />{:else}<div class="viewer-unavailable">{selectedRecord.identity[locale]}<small>{t(locale, 'assetUnavailable')}</small></div>{/if}</div>
           <div class="viewer-info" id="viewer-summary">
             <label>{t(locale, 'cardMeaning')}<select bind:value={orientation}><option value="upright">{t(locale, 'orientationUpright')}</option><option value="reversed">{t(locale, 'orientationReversed')}</option></select></label>
             <label>{t(locale, 'context')}<select bind:value={context}>{#each contexts as item}<option value={item}>{contextLabel(locale, item)}</option>{/each}</select></label>

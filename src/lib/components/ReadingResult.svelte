@@ -2,6 +2,7 @@
   import { contextLabel, t } from '../i18n';
   import type { CardCatalog, ContextLens, Locale, ReadingInterpretation, ReadingSnapshot, ResolvedAiInterpretation, SpreadDefinition } from '../reading-types';
   import CardPosition from './CardPosition.svelte';
+  import { CYBERPUNK_DECK } from '../cyberpunk-art.svelte';
   import { artworkForCard, availableVisualDeck, visualDeckById, type CardFrameId, type VisualDeckIdentity } from '../visual-assets';
 
   let { locale, context, question, followUpContext = '', snapshot, spread, cardCatalog, result, showArtworkAuthors = false, showYumikoIdentity = true, selectedVisualDeckId, selectedCardFrameId = 'classic-antique', historical = false, experimentalAvailable = false, experimentalBusy = false, experimentalError = '', experimentalResult = null, onTryExperimental, onCancelExperimental, onRetry, onNewReading }: {
@@ -115,7 +116,7 @@
       {#each result.positions as interpretation (interpretation.positionId)}
         {@const position = spread.positions.find((item) => item.id === interpretation.positionId)}
         {@const artwork = displayDeck ? artworkForCard(displayDeck, interpretation.cardId, displayFrame) : null}
-        {#if position}<CardPosition locale={locale} card={interpretation} {position} {artwork} {showArtworkAuthors} visualFrame={displayFrame} unavailableMessage={historical ? t(locale, 'historicalDeckUnavailable') : t(locale, 'assetUnavailable')} />{/if}
+        {#if position}<CardPosition locale={locale} card={interpretation} {position} {artwork} {showArtworkAuthors} visualFrame={displayFrame} unavailableMessage={t(locale, displayDeck?.id === CYBERPUNK_DECK ? 'cyberpunkCardUnsupported' : historical ? 'historicalDeckUnavailable' : 'assetUnavailable')} />{/if}
       {/each}
     </div>
 

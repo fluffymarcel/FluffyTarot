@@ -17,7 +17,7 @@ The recorded image host did not serve the original PNGs to this environment. The
 
 The owner confirmed direct permission with CD PROJEKT RED for agreed project use and free public application distribution. The source register records this as owner-confirmed. Confidential correspondence remains outside Git. The 22 base-game cards carry the collection-level CD PROJEKT S.A. credit. The four Phantom Liberty Kings credit Jakub Rebelka (artist) and CD PROJEKT RED (publisher). The Update 2.5 entries retain the publisher reference and indicate that individual artists remain unverified.
 
-The artwork acquisition commit preserves the existing runtime behavior until production integration is verified.
+The production build validates all 38 WebPs against the manifest and bundles them locally. Settings makes this visual deck selectable after validation. The Card Cabinet shows those 38 cards when this deck is selected. Tarot draws still use the full 78-card interpretation deck, with a named illustration fallback for the 40 cards outside the in-game collection. The Journal restores the saved visual deck ID and version.
 
 
 ## Private Windows Portable build
@@ -32,6 +32,6 @@ $env:CARGO_TARGET_DIR = Join-Path (Get-Location) 'private-artwork/cyberpunk-targ
 pnpm tauri build --no-bundle --config src-tauri/tauri.windows-private-artwork.conf.json
 ```
 
-The private executable is written to `private-artwork/cyberpunk-target/release/furry-arcana.exe`. Public builds emit an empty Cyberpunk artwork module. Private mode fails in CI or if directed to a public frontend output directory. Keep the private executable and its assets out of public packages.
+The private executable is written to `private-artwork/cyberpunk-target/release/furry-arcana.exe`. Public builds emit the verified production WebPs. Private mode fails in CI or if directed to a public frontend output directory. Keep the private executable and its assets out of public packages.
 
 The [permission request](CYBERPUNK_ART_PERMISSION_REQUEST.md) remains in the repository as a historical record of the earlier research phase.

@@ -10,6 +10,8 @@ let loading: Promise<void> | undefined;
 
 export const cyberpunkImage = (id: string): string | undefined => builtInArtwork[id]?.url ?? images.get(id);
 export const cyberpunkAttribution = (id: string): string | undefined => builtInArtwork[id]?.attribution;
+export const cyberpunkSource = (id: string): string | undefined => builtInArtwork[id]?.source;
+export const hasBuiltInCyberpunkImage = (id: string): boolean => Object.hasOwn(builtInArtwork, id);
 export const cyberpunkImageCount = (): number => Object.keys(builtInArtwork).length;
 
 function open(): Promise<IDBDatabase> {

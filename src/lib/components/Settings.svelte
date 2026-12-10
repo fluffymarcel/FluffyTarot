@@ -122,7 +122,7 @@
     <div class="deck-grid" role="radiogroup" aria-label={t(locale, 'visualDeck')}>
       {#each visualDeckRegistry as deck (deck.id)}
         <button class="deck-choice" class:selected={selectedVisualDeckId === deck.id} type="button" role="radio" aria-checked={selectedVisualDeckId === deck.id} disabled={!deck.available} onclick={() => onDeckChange(deck.id)}>
-          <span class="deck-previews" aria-label={t(locale, 'deckPreviewCards')}>
+          <span class="deck-previews" aria-label={t(locale, deck.id === CYBERPUNK_DECK ? 'cyberpunkPreviews' : 'deckPreviewCards')}>
             {#each deck.previewCardIds as cardId (cardId)}
               {@const previewArt = artworkForCard({ id: deck.id, version: deck.version }, cardId)}
               {#if previewArt}<img src={previewArt.url} alt="" loading="lazy" />{/if}

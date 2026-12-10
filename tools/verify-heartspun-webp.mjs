@@ -125,7 +125,8 @@ if (process.argv.includes('--check-dist')) {
     }
   }
   await collectImages(distRoot);
-  const bundledWebp = bundledNames.filter((name) => name.endsWith('.webp')).length;
+  // The Cyberpunk verifier validates its separately named exports independently.
+  const bundledWebp = bundledNames.filter((name) => name.endsWith('.webp') && !name.startsWith('cyberpunk-')).length;
   const bundledJpeg = bundledNames.filter((name) => /\.jpe?g$/i.test(name)).length;
   const rws = JSON.parse(await readFile(path.join(root, 'assets', 'tarot', 'rider-waite-smith', 'visual-deck-manifest-v1.json'), 'utf8'));
   const missingDeckMappings = rws.cards.filter((entry) => bundledNames.filter((name) => name.startsWith(`${entry.cardId}-`) && name.endsWith('.webp')).length !== 2);

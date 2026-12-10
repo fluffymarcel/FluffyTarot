@@ -71,6 +71,8 @@ jobs:
         run: pnpm build
       - name: Verify optimized production artwork bundle
         run: node tools/verify-heartspun-webp.mjs --check-dist
+      - name: Verify the Cyberpunk WebPs in the public frontend build
+        run: node tools/cyberpunk-artwork.mjs --verify-dist
       - name: Check Rust
         run: cargo check --locked --manifest-path src-tauri/Cargo.toml
       - name: Test Rust

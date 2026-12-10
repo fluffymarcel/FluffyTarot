@@ -174,15 +174,27 @@ const localAiManagerCopy = {
 const cyberpunkCopy = {
   en: {
     cyberpunkDeck: 'Cyberpunk 2077 Tarot',
-    cyberpunkDeckDetails: 'Major Arcana and court cards from Cyberpunk 2077.',
+    cyberpunkDeckDetails: '38 original in-game illustrations for Major Arcana and court cards. The other 40 cards have no game illustration.',
+    cyberpunkCabinetTitle: 'Cyberpunk 2077 Tarot',
+    cyberpunkCabinetIntro: 'Browse the 38 original in-game cards and their Rider–Waite–Smith meanings.',
+    cyberpunkPreviews: 'Fool, Queen of Wands, and King of Cups previews',
+    cyberpunkCardUnsupported: 'The in-game collection has no illustration for this card.',
   },
   ru: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старшие арканы и придворные карты из Cyberpunk 2077.',
+    cyberpunkDeckDetails: '38 оригинальных игровых иллюстраций старших арканов и придворных карт. У остальных 40 карт игровых иллюстраций нет.',
+    cyberpunkCabinetTitle: 'Таро Cyberpunk 2077',
+    cyberpunkCabinetIntro: '38 оригинальных карт из игры и их значения по системе Райдера—Уэйта—Смит.',
+    cyberpunkPreviews: 'Примеры: Шут, Королева Жезлов и Король Кубков',
+    cyberpunkCardUnsupported: 'В игровой коллекции нет иллюстрации для этой карты.',
   },
   uk: {
     cyberpunkDeck: 'Таро Cyberpunk 2077',
-    cyberpunkDeckDetails: 'Старші аркани й придворні карти з Cyberpunk 2077.',
+    cyberpunkDeckDetails: '38 оригінальних ігрових ілюстрацій старших арканів і придворних карт. Решта 40 карт не має ігрових ілюстрацій.',
+    cyberpunkCabinetTitle: 'Таро Cyberpunk 2077',
+    cyberpunkCabinetIntro: '38 оригінальних ігрових карт і їхні значення за системою Райдера—Вейта—Сміт.',
+    cyberpunkPreviews: 'Приклади: Блазень, Королева Жезлів і Король Кубків',
+    cyberpunkCardUnsupported: 'В ігровій колекції немає ілюстрації для цієї карти.',
   },
 } as const;
 

@@ -16,7 +16,7 @@
     </span>
   </div>
   {#if artwork}
-    <AssetAttribution asset={artwork.asset} attribution={artwork.attribution} src={artwork.url} alt={`${card.cardName} · ${card.orientation === 'upright' ? t(locale, 'orientationUpright') : t(locale, 'orientationReversed')}`} {locale} orientation={card.orientation} showAuthor={showArtworkAuthors} artworkTitle={card.cardName} frame={artwork.frame} />
+    <AssetAttribution asset={artwork.asset} attribution={artwork.attribution} source={artwork.source} src={artwork.url} alt={`${card.cardName} · ${card.orientation === 'upright' ? t(locale, 'orientationUpright') : t(locale, 'orientationReversed')}`} {locale} orientation={card.orientation} showAuthor={showArtworkAuthors} artworkTitle={card.cardName} frame={artwork.frame} />
   {:else}
     <div class="card-face" class:cyberpunk={visualFrame === 'neon-cyberpunk'} aria-label={`${card.cardName} · ${card.orientation === 'upright' ? t(locale, 'orientationUpright') : t(locale, 'orientationReversed')}`}>
       <span class="card-star" aria-hidden="true">✦</span>
