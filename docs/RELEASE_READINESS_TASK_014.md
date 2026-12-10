@@ -38,7 +38,7 @@
   it is not bundled.
 - Linux x86_64 packages are AppImage, DEB, RPM and Pacman. WebKitGTK 4.1
   compatibility and runtime dependencies still require acceptance on real hosts.
-- The owner authorized the first public Preview (`v0.1.0`) after
+- The owner authorized `v0.1.0` and `v0.1.1` Preview publication after
   frontend, Rust, artwork, packaging and integrity gates pass. The workflow
   checks the five uploaded packages against the integrity manifest before making
   the release public on the stable update channel. Other tags retain the separate

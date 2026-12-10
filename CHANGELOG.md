@@ -2,6 +2,14 @@
 
 All notable changes to FURRY ARCANA are documented here.
 
+## 0.1.1 Preview
+
+- Includes all 38 original Cyberpunk 2077 in-game Tarot illustrations: 22 Major Arcana, four Phantom Liberty Kings, and twelve Update 2.5 court cards. The 40 remaining cards have no Cyberpunk illustration.
+- Includes the separate 78-card Heartspun and Rider–Waite–Smith visual decks, offline deterministic readings, saved readings, the Journal, and Card Cabinet. Available in English, Russian, and Ukrainian.
+- Update checks read the stable release manifest from GitHub. Downloads remain manual.
+- Windows x64 ships as a Portable ZIP. Linux x86_64 packages are AppImage, DEB, RPM, and Pacman. Linux desktop runtime compatibility remains unverified.
+- The optional Local AI Manager is experimental. AI is not approved for normal readings, and answers may need refinement. Persistent Yumiko conversations and beginner lessons are still pending.
+
 ## 0.1.0 Preview
 
 - Offline deterministic tarot readings, a 78-card knowledge catalog, and separate 78-card Heartspun and Rider–Waite–Smith visual decks.
