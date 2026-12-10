@@ -108,12 +108,12 @@ pub(super) fn copy_runtime(source: &Path, destination: &Path) -> Result<(), Stri
     Ok(())
 }
 
-pub(super) fn save_location(config: &Path, root: &Path) -> Result<(), String> {
+pub(super) fn save_location(config: &Path, location: &impl serde::Serialize) -> Result<(), String> {
     check_path(config)?;
     let nonce = getrandom::u64().map_err(|e| e.to_string())?;
     let partial = config.with_extension(format!("{nonce}.tmp"));
     let mut file = File::options().write(true).create_new(true).open(&partial).map_err(|e| e.to_string())?;
-    let bytes = serde_json::to_vec(root).map_err(|e| e.to_string())?;
+    let bytes = serde_json::to_vec(location).map_err(|e| e.to_string())?;
     file.write_all(&bytes).and_then(|_| file.sync_all()).map_err(|e| e.to_string())?;
     drop(file);
     fs::rename(&partial, config).map_err(|e| e.to_string())

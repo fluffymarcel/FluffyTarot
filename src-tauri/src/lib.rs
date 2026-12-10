@@ -21,7 +21,10 @@ pub fn run() {
                 .map_err(std::io::Error::other)?;
             app.manage(std::sync::Arc::new(service));
             startup_checkpoint("classic-ready", started);
-            let local_ai = application::local_ai::LocalAiManager::new(app_data);
+            let local_ai_data = app.path().local_data_dir()
+                .map(|root| root.join(&app.config().identifier).join("FluffyTarrot"))
+                .unwrap_or_default();
+            let local_ai = application::local_ai::LocalAiManager::new(app_data, local_ai_data);
             app.manage(local_ai);
             startup_checkpoint("ai-state-registered", started);
             Ok(())

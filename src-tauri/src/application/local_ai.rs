@@ -23,6 +23,22 @@ const MODEL_REVISION: &str = "060ae942940c11394cfb1a7313ddcb92c2c4db11";
 const RUNTIME_VERSION: &str = "llama.cpp b13043 (CPU)";
 const RUNTIME_MAX_BYTES: u64 = 100_000_000;
 const MODEL_MAX_BYTES: u64 = 400_000_000;
+const MODEL_MARKER: &str = "models/qwen3-0.6b-installed.sha256";
+const RUNTIME_DIRECTORY: &str = "runtime/llama-b13043";
+const RUNTIME_MARKER: &str = "fluffytarrot-runtime.sha256";
+
+#[derive(serde::Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct StorageLocation {
+    schema_version: u32,
+    root: PathBuf,
+    model_path: PathBuf,
+    model_revision: String,
+    model_sha256: String,
+    runtime_path: PathBuf,
+    runtime_version: String,
+    runtime_archive_sha256: String,
+}
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -59,7 +75,9 @@ pub struct LocalAiStatus {
 #[derive(Clone)]
 pub struct LocalAiManager {
     default_root: Arc<PathBuf>,
+    legacy_root: Arc<PathBuf>,
     root: Arc<OnceLock<RwLock<PathBuf>>>,
+    migration_warning: Arc<Mutex<Option<String>>>,
     service: Arc<Mutex<Service>>,
     execution: Arc<Mutex<()>>,
     status: Arc<OnceLock<Mutex<LocalAiStatus>>>,
@@ -69,11 +87,12 @@ pub struct LocalAiManager {
 }
 
 impl LocalAiManager {
-    pub fn new(app_data: PathBuf) -> Self {
-        let root = app_data.join("local-ai");
+    pub fn new(legacy_app_data: PathBuf, stable_app_data: PathBuf) -> Self {
         Self {
-            default_root: Arc::new(root),
+            default_root: Arc::new(stable_app_data.join("local-ai")),
+            legacy_root: Arc::new(legacy_app_data.join("local-ai")),
             root: Default::default(), service: Default::default(), execution: Default::default(),
+            migration_warning: Default::default(),
             status: Default::default(),
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
@@ -86,14 +105,73 @@ impl LocalAiManager {
     }
 
     fn location(&self) -> &RwLock<PathBuf> {
-        self.root.get_or_init(|| {
-            let config = self.location_file();
-            let saved = ai_storage::check_path(&config).ok()
-                .and_then(|_| fs::read(&config).ok())
-                .and_then(|bytes| serde_json::from_slice::<PathBuf>(&bytes).ok())
-                .filter(|path| path.is_absolute());
-            RwLock::new(saved.unwrap_or_else(|| (*self.default_root).clone()))
+        self.root.get_or_init(|| RwLock::new(self.initial_location()))
+    }
+
+    fn remember_location(&self, root: &Path) -> Result<(), String> {
+        let file = self.location_file();
+        ai_storage::check_path(&file)?;
+        fs::create_dir_all(file.parent().ok_or("Missing local AI data directory.")?).map_err(display_io)?;
+        ai_storage::save_location(&file, &StorageLocation {
+            schema_version: 1,
+            root: root.to_path_buf(),
+            model_path: Path::new("models").join(MODEL_NAME),
+            model_revision: MODEL_REVISION.into(),
+            model_sha256: MODEL_SHA256.into(),
+            runtime_path: RUNTIME_DIRECTORY.into(),
+            runtime_version: RUNTIME_VERSION.into(),
+            runtime_archive_sha256: runtime_release().1,
         })
+    }
+
+    fn initial_location(&self) -> PathBuf {
+        let config = self.location_file();
+        let legacy = self.legacy_root.as_ref();
+        let mut fallback = self.default_root.as_ref();
+        let mut discover = || -> Result<Option<PathBuf>, String> {
+            ai_storage::check_path(&config)?;
+            if config.try_exists().map_err(display_io)? {
+                let saved: StorageLocation = serde_json::from_slice(&fs::read(&config).map_err(display_io)?)
+                    .map_err(|error| format!("The saved AI location could not be read: {error}"))?;
+                if saved.schema_version != 1 || !saved.root.is_absolute() {
+                    return Err("The saved AI location has an unsupported format.".into());
+                }
+                return Ok(Some(saved.root));
+            }
+            if legacy == self.default_root.as_ref() { return Ok(None); }
+            let previous = legacy.with_file_name("local-ai-location.json");
+            ai_storage::check_path(&previous)?;
+            if previous.try_exists().map_err(display_io)? {
+                let saved: PathBuf = serde_json::from_slice(&fs::read(previous).map_err(display_io)?)
+                    .map_err(|error| format!("The previous AI location could not be read: {error}"))?;
+                if !saved.is_absolute() { return Err("The previous AI location is invalid.".into()); }
+                if saved.file_name().is_some_and(|name| name != "local-ai") {
+                    let _lock = self.profile_lock()?;
+                    self.remember_location(&saved)?;
+                    return Ok(Some(saved));
+                }
+            }
+            ai_storage::check_path(legacy)?;
+            if !legacy.try_exists().map_err(display_io)? { return Ok(None); }
+            fallback = legacy;
+            // An older Settings visit may have created empty directories.
+            if !legacy.join("models").join(MODEL_NAME).exists() && !legacy.join(RUNTIME_DIRECTORY).exists() {
+                return Ok(None);
+            }
+            let _lock = self.profile_lock()?;
+            Self::copy_installation(legacy, &self.default_root)?;
+            self.remember_location(&self.default_root)?;
+            Ok(None)
+        };
+        match discover() {
+            Ok(root) => root.unwrap_or_else(|| (*self.default_root).clone()),
+            Err(error) => {
+                if let Ok(mut warning) = self.migration_warning.lock() {
+                    *warning = Some(format!("Local AI storage migration paused. Existing files were retained. {error}"));
+                }
+                fallback.clone()
+            }
+        }
     }
 
     fn root(&self) -> PathBuf {
@@ -109,13 +187,18 @@ impl LocalAiManager {
             .err()
             .map(|error| format!("{}: {error}", root.display()));
         let model_path = root.join("models").join(MODEL_NAME);
-        let model_marker = root.join("models").join("qwen3-0.6b-installed.sha256");
-        let model_installed = storage_error.is_none() && marker_matches(&model_marker, MODEL_SHA256) && model_path.is_file();
+        let model_marker = root.join(MODEL_MARKER);
+        let model_installed = storage_error.is_none() && ai_storage::check_path(&model_path).is_ok() && model_path.is_file()
+            && (marker_matches(&model_marker, MODEL_SHA256)
+                || (verify_model(&model_path).is_ok() && write_marker(&model_marker, MODEL_SHA256).is_ok()));
         let model_size = if model_installed { fs::metadata(&model_path).ok().map(|metadata| metadata.len()) } else { None };
         let (runtime_url, runtime_sha) = runtime_release();
-        let runtime_dir = root.join("runtime").join("llama-b13043");
-        let runtime_marker = runtime_dir.join("fluffytarrot-runtime.sha256");
-        let runtime_installed = storage_error.is_none() && marker_matches(&runtime_marker, &runtime_sha) && ai_storage::runtime_folder(&runtime_dir).join(server_name()).is_file();
+        let runtime_dir = root.join(RUNTIME_DIRECTORY);
+        let runtime_marker = runtime_dir.join(RUNTIME_MARKER);
+        let runtime_installed = storage_error.is_none() && ai_storage::check_path(&runtime_dir).is_ok()
+            && ai_storage::runtime_folder(&runtime_dir).join(server_name()).is_file()
+            && (marker_matches(&runtime_marker, &runtime_sha)
+                || (ai_storage::verified_server(&runtime_dir).is_ok() && write_marker(&runtime_marker, &runtime_sha).is_ok()));
         LocalAiStatus {
             model_state: if storage_error.is_some() { "unavailable" } else if model_installed { "installed" } else if model_path.is_file() { "downloaded" } else { "not_installed" }.into(),
             model_received: 0, model_total: None,
@@ -154,20 +237,28 @@ impl LocalAiManager {
         snapshot.storage_path = root.to_string_lossy().into_owned();
         snapshot.default_storage_path = self.default_root.to_string_lossy().into_owned();
         snapshot.available_bytes = fs2::available_space(&root).ok();
+        if let Ok(warning) = self.migration_warning.lock() {
+            if snapshot.model_error.is_none() { snapshot.model_error = warning.clone(); }
+        }
         snapshot
     }
 
     pub fn start_model_download(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let state = self.state();
+        let lock = self.download_lock()?;
         let cancel = Arc::new(AtomicBool::new(false));
         {
-            let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+            let mut status = state.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
             if !matches!(status.model_state.as_str(), "not_installed" | "failed") { return Err("A model download is already active.".into()); }
             status.model_state = "downloading".into(); status.model_received = 0; status.model_total = None; status.model_error = None;
         }
         *self.model_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
         let manager = self.clone();
-        tauri::async_runtime::spawn(async move { manager.download_model(cancel).await; });
+        tauri::async_runtime::spawn(async move {
+            let _lock = lock;
+            manager.download_model(cancel).await;
+        });
         Ok(())
     }
 
@@ -230,6 +321,7 @@ impl LocalAiManager {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         self.require_stopped()?;
         ai_storage::check_path(&self.root().join("models"))?;
+        let _lock = self.profile_lock()?;
         let mut current = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if current.model_state == "downloading" || current.model_state == "verifying" || current.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
@@ -263,15 +355,20 @@ impl LocalAiManager {
     pub fn start_runtime_download(&self) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let (Some(url), hash) = runtime_release() else { return Err("No pinned CPU runtime is available for this platform.".into()); };
+        let state = self.state();
+        let lock = self.download_lock()?;
         let cancel = Arc::new(AtomicBool::new(false));
         {
-            let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
+            let mut status = state.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
             if !matches!(status.runtime_state.as_str(), "not_installed" | "failed") { return Err("A runtime download is already active.".into()); }
             status.runtime_state = "downloading".into(); status.runtime_received = 0; status.runtime_total = None; status.runtime_error = None;
         }
         *self.runtime_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
         let manager = self.clone();
-        tauri::async_runtime::spawn(async move { manager.download_runtime(url, hash, cancel).await; });
+        tauri::async_runtime::spawn(async move {
+            let _lock = lock;
+            manager.download_runtime(url, hash, cancel).await;
+        });
         Ok(())
     }
 
@@ -332,6 +429,7 @@ impl LocalAiManager {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         self.require_stopped()?;
         ai_storage::check_path(&self.root().join("runtime"))?;
+        let _lock = self.profile_lock()?;
         let mut status = self.state().lock().map_err(|_| "Local model manager state is unavailable.".to_owned())?;
         if status.runtime_state == "downloading" || status.runtime_state == "verifying" || status.local_test_state == "running" {
             return Err("Wait for the local model operation to finish before deleting it.".into());
@@ -363,8 +461,7 @@ impl LocalAiManager {
     }
 
     fn check_model(&self, model: &Path) -> Result<(), String> {
-        ai_storage::check_path(model)?;
-        if hash_file(model)? == MODEL_SHA256 { return Ok(()); }
+        if verify_model(model).is_ok() { return Ok(()); }
         let message = "Model integrity check failed. Delete the model and download it again.";
         if let Ok(mut status) = self.state().lock() {
             status.model_state = "downloaded".into();
@@ -376,9 +473,22 @@ impl LocalAiManager {
     fn profile_lock(&self) -> Result<File, String> {
         let path = self.default_root.with_file_name("local-ai-operation.lock");
         ai_storage::check_path(&path)?;
+        fs::create_dir_all(path.parent().ok_or("Missing local AI data directory.")?).map_err(display_io)?;
         let file = File::options().read(true).write(true).create(true).truncate(false).open(path).map_err(display_io)?;
         file.try_lock().map_err(|_| "Another FluffyTarrot instance is using the local runtime.")?;
         Ok(file)
+    }
+
+    fn download_lock(&self) -> Result<File, String> {
+        let root = self.root();
+        if root == *self.legacy_root && self.legacy_root != self.default_root {
+            return Err("Choose a persistent AI location before downloading additional assets.".into());
+        }
+        let lock = self.profile_lock()?;
+        if !self.location_file().try_exists().map_err(display_io)? {
+            self.remember_location(&root)?;
+        }
+        Ok(lock)
     }
 
     fn require_stopped(&self) -> Result<(), String> {
@@ -391,13 +501,34 @@ impl LocalAiManager {
     fn change_location(&self, destination: PathBuf) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         self.require_stopped()?;
-        let _lock = self.profile_lock()?;
         let status = self.status();
+        let _lock = self.profile_lock()?;
         if [status.model_state.as_str(), status.runtime_state.as_str()].iter()
             .any(|state| matches!(*state, "downloading" | "verifying" | "deleting")) {
             return Err("Wait for the download or deletion to finish before changing storage.".into());
         }
         let source = self.root();
+        let restoring_unavailable = destination == *self.default_root
+            && status.storage_error.is_some()
+            && (ai_storage::check_path(&source).is_err() || !source.is_dir());
+        if !restoring_unavailable {
+            Self::copy_installation(&source, &destination)?;
+        }
+        let next = Self::inspect_storage(&destination);
+        if let Some(error) = &next.storage_error { return Err(error.clone()); }
+        self.remember_location(&destination)?;
+        let mut status = self.state().lock().map_err(|_| "Local AI status unavailable.")?;
+        *self.location().write().map_err(|_| "Local AI location unavailable.")? = destination;
+        *status = next;
+        if let Ok(mut warning) = self.migration_warning.lock() {
+            *warning = restoring_unavailable.then(|| {
+                "The previous AI location is unavailable. Its files were left in place.".into()
+            });
+        }
+        Ok(())
+    }
+
+    fn copy_installation(source: &Path, destination: &Path) -> Result<(), String> {
         ai_storage::check_path(&destination)?;
         if destination == source || (destination.exists() && destination.canonicalize().ok() == source.canonicalize().ok()) {
             return Ok(());
@@ -406,32 +537,29 @@ impl LocalAiManager {
             return Err("Choose a folder outside the current local AI directory.".into());
         }
         let old_model = source.join("models").join(MODEL_NAME);
-        let old_runtime = source.join("runtime/llama-b13043");
+        let old_runtime = source.join(RUNTIME_DIRECTORY);
+        ai_storage::check_path(&old_model)?;
+        ai_storage::check_path(&old_runtime)?;
         let model_present = old_model.exists();
         let runtime_present = old_runtime.exists();
         let (_, runtime_pin) = runtime_release();
-        if model_present { self.check_model(&old_model)?; }
+        if model_present { verify_model(&old_model)?; }
         let runtime_bytes = if runtime_present {
-            ai_storage::check_path(&old_runtime.join("fluffytarrot-runtime.sha256"))?;
-            if !marker_matches(&old_runtime.join("fluffytarrot-runtime.sha256"), &runtime_pin) {
-                return Err("Source runtime manifest is missing or invalid.".into());
-            }
             ai_storage::verified_server(&old_runtime)?.1
         } else { 0 };
 
         ai_storage::prepare(&destination)?;
         let new_model = destination.join("models").join(MODEL_NAME);
-        let new_marker = destination.join("models/qwen3-0.6b-installed.sha256");
-        let new_runtime = destination.join("runtime/llama-b13043");
-        let new_runtime_marker = new_runtime.join("fluffytarrot-runtime.sha256");
+        let new_marker = destination.join(MODEL_MARKER);
+        let new_runtime = destination.join(RUNTIME_DIRECTORY);
+        let new_runtime_marker = new_runtime.join(RUNTIME_MARKER);
         for path in [&new_model, &new_marker, &new_runtime, &new_runtime_marker] {
             ai_storage::check_path(path)?;
         }
-        if new_model.exists() && hash_file(&new_model)? != MODEL_SHA256 {
-            return Err("The destination contains a different model file.".into());
+        if new_model.exists() {
+            verify_model(&new_model).map_err(|_| "The destination contains a different model file.")?;
         }
         if new_runtime.exists() {
-            if !marker_matches(&new_runtime_marker, &runtime_pin) { return Err("Destination runtime manifest is invalid.".into()); }
             ai_storage::verified_server(&new_runtime)?;
         }
         let copy_model = model_present && !new_model.exists();
@@ -456,7 +584,7 @@ impl LocalAiManager {
                 let runtime = staged.join("runtime");
                 ai_storage::copy_runtime(&old_runtime, &runtime)?;
                 ai_storage::verified_server(&runtime)?;
-                write_marker(&runtime.join("fluffytarrot-runtime.sha256"), &runtime_pin)?;
+                write_marker(&runtime.join(RUNTIME_MARKER), &runtime_pin)?;
                 fs::rename(runtime, &new_runtime).map_err(display_io)?;
             }
             let _ = fs::remove_dir(&staged);
@@ -464,15 +592,14 @@ impl LocalAiManager {
         if new_model.exists() && !marker_matches(&new_marker, MODEL_SHA256) {
             write_marker(&new_marker, MODEL_SHA256)?;
         }
+        if new_runtime.exists() && !marker_matches(&new_runtime_marker, &runtime_pin) {
+            write_marker(&new_runtime_marker, &runtime_pin)?;
+        }
         let next = Self::inspect_storage(&destination);
         if (model_present && next.model_state != "installed") || (runtime_present && next.runtime_state != "installed")
             || next.storage_error.is_some() {
             return Err("The new storage could not be verified. The previous location was retained.".into());
         }
-        ai_storage::save_location(&self.location_file(), &destination)?;
-        let mut status = self.state().lock().map_err(|_| "Local AI status unavailable.")?;
-        *self.location().write().map_err(|_| "Local AI location unavailable.")? = destination;
-        *status = next;
         Ok(())
     }
 
@@ -655,7 +782,18 @@ pub async fn choose_local_ai_location(app: tauri::AppHandle, state: tauri::State
     tauri::async_runtime::spawn_blocking(move || {
         let Some(folder) = app.dialog().file().set_title("FluffyTarrot").blocking_pick_folder() else { return Ok(()) };
         let path = folder.into_path().map_err(|error| error.to_string())?;
-        manager.change_location(path.join("FluffyTarrot-local-ai"))
+        let destination = path.join("FluffyTarrot-local-ai");
+        if app.config().app.app_directories_override.is_some() {
+            ai_storage::check_path(&destination)?;
+            let executable = std::env::current_exe().map_err(display_io)?;
+            let portable = executable.parent().ok_or("Missing portable application folder.")?
+                .canonicalize().map_err(display_io)?;
+            let selected = path.canonicalize().map_err(display_io)?.join("FluffyTarrot-local-ai");
+            if selected.starts_with(portable) {
+                return Err("Choose an AI location outside the portable application folder.".into());
+            }
+        }
+        manager.change_location(destination)
     }).await.map_err(|error| error.to_string())?
 }
 
@@ -686,14 +824,14 @@ mod storage_tests {
         fs::create_dir_all(root.join("models")).unwrap();
         fs::create_dir_all(root.join("runtime/llama-b13043")).unwrap();
         fs::write(root.join("models").join(MODEL_NAME), b"incomplete").unwrap();
-        let manager = LocalAiManager::new(dir.clone());
+        let manager = LocalAiManager::new(dir.clone(), dir.clone());
         assert_eq!(manager.status().model_state, "downloaded");
         assert!(manager.start_model_download().is_err());
         manager.delete_model().unwrap();
         assert_eq!(manager.status().model_state, "not_installed");
         assert_eq!(manager.status().runtime_state, "downloaded");
         manager.delete_runtime().unwrap();
-        assert_eq!(LocalAiManager::new(dir.clone()).status().model_state, "not_installed");
+        assert_eq!(LocalAiManager::new(dir.clone(), dir.clone()).status().model_state, "not_installed");
         fs::remove_dir_all(dir).unwrap();
     }
 
@@ -703,7 +841,7 @@ mod storage_tests {
         let fixture = PathBuf::from(fixture);
         let temp = std::env::temp_dir().join(format!("fluffy-e2e-{}", getrandom::u64().unwrap()));
         let profile = temp.join("profile");
-        let manager = LocalAiManager::new(profile.clone());
+        let manager = LocalAiManager::new(profile.clone(), profile.clone());
         assert_eq!(manager.status().model_state, "not_installed");
         let root = manager.root();
         let model = root.join("models").join(MODEL_NAME);
@@ -713,12 +851,12 @@ mod storage_tests {
         let runtime = root.join("runtime/llama-b13043");
         ai_storage::copy_runtime(&fixture.join("runtime/llama-b13043"), &runtime).unwrap();
         write_marker(&runtime.join("fluffytarrot-runtime.sha256"), &runtime_release().1).unwrap();
-        let manager = LocalAiManager::new(profile.clone());
+        let manager = LocalAiManager::new(profile.clone(), profile.clone());
         assert_eq!(manager.status().runtime_state, "installed");
         let destination = temp.join("relocated");
         manager.change_location(destination.clone()).unwrap();
         assert!(model.is_file());
-        assert_eq!(LocalAiManager::new(profile.clone()).root(), destination);
+        assert_eq!(LocalAiManager::new(profile.clone(), profile.clone()).root(), destination);
         manager.start_service().unwrap();
         assert!(manager.delete_model().is_err());
         assert!(manager.change_location(root.clone()).is_err());
@@ -732,12 +870,12 @@ mod storage_tests {
         assert_eq!(manager.status().service.unwrap().state, "stopped");
         assert!(!tauri::async_runtime::block_on(address.ready()));
         manager.change_location(root.clone()).unwrap();
-        assert_eq!(LocalAiManager::new(profile.clone()).root(), root);
+        assert_eq!(LocalAiManager::new(profile.clone(), profile.clone()).root(), root);
         assert!(destination.join("models").join(MODEL_NAME).is_file());
         let corrupt = destination.join("models").join(MODEL_NAME);
         fs::write(corrupt, b"corrupt fixture").unwrap();
         assert!(manager.change_location(destination).is_err());
-        assert_eq!(LocalAiManager::new(profile).root(), root);
+        assert_eq!(LocalAiManager::new(profile.clone(), profile).root(), root);
         drop(manager);
         fs::remove_dir_all(temp).unwrap();
     }
@@ -748,7 +886,7 @@ mod storage_tests {
         fs::create_dir(&dir).unwrap();
         let root = dir.join("local-ai");
         fs::write(&root, b"preserve").unwrap();
-        let manager = LocalAiManager::new(dir.clone());
+        let manager = LocalAiManager::new(dir.clone(), dir.clone());
         let unavailable = manager.status();
         assert!(unavailable.storage_error.is_some());
         assert_eq!(unavailable.model_state, "unavailable");
@@ -758,6 +896,62 @@ mod storage_tests {
         assert!(recovered.storage_error.is_none());
         assert_eq!(recovered.model_state, "not_installed");
         assert!(root.is_dir());
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn upgraded_install_and_custom_location_survive_portable_relocation() {
+        let Some(fixture) = std::env::var_os("FLUFFYTARROT_AI_TEST_FIXTURE") else { return; };
+        let fixture = PathBuf::from(fixture);
+        let temp = std::env::temp_dir().join(format!("fluffy-relocation-{}", getrandom::u64().unwrap()));
+        let old_app_data = temp.join("portable/app-data");
+        let stable_app_data = temp.join("user-data/FluffyTarrot");
+        let legacy = old_app_data.join("local-ai");
+        ai_storage::prepare(&legacy).unwrap();
+        let old_model = legacy.join("models").join(MODEL_NAME);
+        fs::copy(fixture.join("models").join(MODEL_NAME), &old_model).unwrap();
+        ai_storage::copy_runtime(&fixture.join(RUNTIME_DIRECTORY), &legacy.join(RUNTIME_DIRECTORY)).unwrap();
+        let manager = LocalAiManager::new(old_app_data.clone(), stable_app_data.clone());
+        let migrated = manager.status();
+        assert_eq!(migrated.model_state, "installed");
+        assert_eq!(migrated.runtime_state, "installed");
+        assert_eq!(manager.root(), stable_app_data.join("local-ai"));
+        assert_eq!(hash_file(&old_model).unwrap(), MODEL_SHA256);
+        assert!(!legacy.join(MODEL_MARKER).exists());
+        assert!(!legacy.join(RUNTIME_DIRECTORY).join(RUNTIME_MARKER).exists());
+        let moved_app_data = temp.join("moved/app-data");
+        fs::create_dir_all(moved_app_data.parent().unwrap()).unwrap();
+        fs::rename(&old_app_data, &moved_app_data).unwrap();
+        let relocated = LocalAiManager::new(moved_app_data.clone(), stable_app_data.clone());
+        assert_eq!(relocated.status().model_state, "installed");
+        assert_eq!(relocated.status().runtime_state, "installed");
+        let alternate = temp.join("FluffyTarrot-local-ai");
+        relocated.change_location(alternate.clone()).unwrap();
+        let newer = LocalAiManager::new(temp.join("elsewhere/app-data"), stable_app_data.clone());
+        assert_eq!(newer.root(), alternate);
+        assert_eq!(newer.status().model_state, "installed");
+        let old_custom_config = moved_app_data.join("local-ai-location.json");
+        ai_storage::save_location(&old_custom_config, &alternate).unwrap();
+        let reused = LocalAiManager::new(moved_app_data, temp.join("another-user"));
+        assert_eq!(reused.status().runtime_state, "installed");
+        assert_eq!(reused.root(), alternate);
+        fs::remove_dir_all(temp).unwrap();
+    }
+
+    #[test]
+    fn an_unavailable_custom_location_can_be_restored_without_touching_it() {
+        let dir = std::env::temp_dir().join(format!("fluffy-unavailable-ai-{}", getrandom::u64().unwrap()));
+        fs::create_dir(&dir).unwrap();
+        let blocked = dir.join("blocked");
+        let stable = dir.join("stable");
+        fs::write(&blocked, b"keep owner data").unwrap();
+        let manager = LocalAiManager::new(dir.clone(), stable.clone());
+        manager.remember_location(&blocked).unwrap();
+        assert!(manager.status().storage_error.is_some());
+        manager.change_location(stable.join("local-ai")).unwrap();
+        assert!(manager.status().storage_error.is_none());
+        assert_eq!(fs::read(blocked).unwrap(), b"keep owner data");
+        assert_eq!(LocalAiManager::new(dir.clone(), stable.clone()).root(), stable.join("local-ai"));
         fs::remove_dir_all(dir).unwrap();
     }
 }
@@ -778,7 +972,19 @@ pub(super) fn hash_file(path: &Path) -> Result<String, String> {
     }
     Ok(digest_hex(&hash.finalize()))
 }
-fn marker_matches(path: &Path, expected: &str) -> bool { fs::read_to_string(path).ok().is_some_and(|value| value.trim() == expected) }
+fn verify_model(path: &Path) -> Result<(), String> {
+    ai_storage::check_path(path)?;
+    let size = fs::metadata(path).map_err(display_io)?.len();
+    if size == 0 || size > MODEL_MAX_BYTES || hash_file(path)? != MODEL_SHA256 {
+        return Err("The pinned model failed SHA-256 verification.".into());
+    }
+    Ok(())
+}
+
+fn marker_matches(path: &Path, expected: &str) -> bool {
+    ai_storage::check_path(path).is_ok()
+        && fs::read_to_string(path).ok().is_some_and(|value| value.trim() == expected)
+}
 fn write_marker(path: &Path, content: &str) -> Result<(), String> {
     ai_storage::check_path(path)?;
     let nonce = getrandom::u64().map_err(|e| e.to_string())?;
