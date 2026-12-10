@@ -1,4 +1,4 @@
-# Permission request draft
+# Permission request ready for approval
 
 **To** legal@cdprojektred.com
 
@@ -8,12 +8,16 @@ Hello CD PROJEKT RED Legal team,
 
 I maintain FluffyTarrot, an independent offline tarot desktop application with a public source repository at [fluffymarcel/FluffyTarrot](https://github.com/fluffymarcel/FluffyTarrot). I’m asking for written permission to include the 38 original in-game Cyberpunk 2077 tarot illustrations as an optional visual deck. The set comprises the 22 base-game Major Arcana, the four Phantom Liberty Kings, and the 12 cards added in Update 2.5. The [inventory](https://github.com/fluffymarcel/FluffyTarrot/blob/main/docs/CYBERPUNK_GAME_ART_INVENTORY.csv) identifies each illustration.
 
-Could you indicate separately whether you authorize these uses?
+Could you indicate separately whether you authorize each requested use?
 
-1. **Private local builds.** The maintainer would copy and display approved image files in a local, offline verification build. The executable and image files would remain private.
-2. **Public distribution.** The project would include and display approved images in free Windows and Linux desktop packages distributed through the project’s official GitHub Releases. The repository and public CI would contain code and reference metadata. The illustrations would be distributed only inside the approved app packages.
+1. **Personal local builds.** The maintainer would embed and display the approved files in an offline build used on the maintainer’s own devices.
+2. **Private testing.** Selected testers would receive an offline Windows Portable build containing the illustrations through a private channel for evaluation. Please specify any limits on recipients, delivery, or test duration.
+3. **Public GitHub repository.** The repository and public CI would contain application code, credits, and source references. The original files would stay in private storage.
+4. **Public application packages.** If separately approved, the project would distribute the illustrations inside free Windows and Linux desktop packages through the project’s official GitHub Releases.
 
-The app would credit the rights holder and artists using your required wording. Could you confirm who can authorize each group, any restrictions and required notices, and which original files or approved source we should use? If the scope needs to be narrower, please let me know which cards or uses you can approve.
+Commercial use is outside this request. We would seek a separate written agreement before pursuing it.
+
+Could you confirm who holds the rights and can grant permission for each card group? If you can approve any of the uses above, please provide the original files or direct us to an approved source-quality set and specify the required credit wording, notices, and any conditions on display size, resizing, cropping, or conversion to PNG. Please let me know if permission is limited to particular cards or uses.
 
 Thank you,
 
