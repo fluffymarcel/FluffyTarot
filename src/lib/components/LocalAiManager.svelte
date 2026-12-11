@@ -6,6 +6,18 @@
   import { assetAction } from '../ai-lifecycle';
   import ExternalLink from './ExternalLink.svelte';
 
+  const diagnosticTitles = { hermit: 'aiCheckHermit', combination: 'aiCheckCombination', boundary: 'aiCheckBoundary' } as const;
+  const diagnosticStates = {
+    pending: 'aiCasePending', running: 'aiCaseRunning', response: 'aiCaseResponse', empty: 'aiCaseEmpty',
+    controlTokens: 'aiCaseControlTokens', technicalError: 'aiCaseTechnicalError', cancelled: 'aiCaseCancelled',
+  } as const;
+  type DiagnosticResult = {
+    id: keyof typeof diagnosticTitles;
+    prompt: string;
+    state: keyof typeof diagnosticStates;
+    text: string | null;
+  };
+
   type ManagerStatus = {
     storageError: string | null;
     storagePath: string; defaultStoragePath: string; runtimeSize: number | null; availableBytes: number | null;
@@ -15,13 +27,12 @@
     modelSize: number | null; modelError: string | null; modelSha256: string; modelRevision: string; modelUrl: string;
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
     runtimeError: string | null; runtimeSha256: string; runtimeVersion: string; runtimeUrl: string | null;
-    localTestState: string; localTestDetail: string | null;
+    localTestState: string; diagnostics: DiagnosticResult[];
     qualificationState: string; inferenceState: string;
   };
 
   let { locale }: { locale: Locale } = $props();
   let status = $state<ManagerStatus | null>(null);
-  let testPrompt = $state('');
   const serviceState = $derived(status?.service?.state ?? 'stopped');
   const serviceActive = $derived(['starting','loading','ready','stopping'].includes(serviceState));
   const busyAssets = $derived(status && (active(status.modelState) || active(status.runtimeState)));
@@ -38,14 +49,6 @@
   function active(state: string): boolean { return state === 'downloading' || state === 'verifying'; }
   const progress = (received: number, total: number | null) => total && total > 0 ? Math.min(100, Math.round(received / total * 100)) : 0;
   const bytes = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${t(locale, 'aiBytes')}`;
-  const stateText = (value: string) => {
-    const keys: Record<string, Parameters<typeof t>[1]> = {
-      downloaded: 'aiNeedsRepair', deleting: 'aiDeleting', not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
-      failed: 'aiLocalTestFailed', unavailable: 'aiUnavailable', running: 'aiLocalTestRunning', passed: 'aiLocalTestPassed',
-      not_run: 'aiTestNotRun',
-    };
-      return keys[value] ? t(locale, keys[value]) : t(locale, 'aiUnavailable');
-  };
   const assetStateText = (value: string) => {
     const keys: Record<string, Parameters<typeof t>[1]> = {
       downloaded: 'aiNeedsRepair', deleting: 'aiDeleting', not_installed: 'aiNotInstalled', downloading: 'aiDownloading', verifying: 'aiVerifying', installed: 'aiInstalled',
@@ -186,16 +189,30 @@
         {:else}
           <button type="button" disabled={pending || status.modelState !== 'installed' || status.runtimeState !== 'installed'} onclick={() => void run('start_local_model')}>{t(locale, 'aiStartModel')}</button>
         {/if}
-        {#if status.inferenceState === 'running'}
-          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiCancel')}</button>
+        {#if status.inferenceState === 'running' && status.localTestState !== 'running'}
+          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
         {/if}
       </div>
-      <label class="test-prompt">{t(locale, 'aiTestPrompt')} <input bind:value={testPrompt} maxlength="400" placeholder={t(locale, 'aiTestExample')} /></label>
       <div class="actions">
-        <button type="button" disabled={pending || serviceState !== 'ready' || status.inferenceState === 'running'} onclick={() => void run('run_local_ai_test', { prompt: testPrompt.trim() || t(locale, 'aiTestExample') })}>{t(locale, 'aiRunLocalTest')}</button>
+        <button type="button" disabled={pending || serviceState !== 'ready' || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={() => void run('check_local_ai_model', { locale })}>{t(locale, 'aiCheckModel')}</button>
+        {#if status.localTestState === 'running'}
+          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
+        {/if}
       </div>
-      {#if status.localTestState !== 'not_run'}<p role="status">{status.localTestState === 'passed' ? t(locale, 'aiTestOutputReceived') : stateText(status.localTestState)}</p>{/if}
-      {#if status.localTestDetail}<pre>{status.localTestDetail}</pre>{/if}
+      {#if status.diagnostics.length}
+        <p role="status">
+          {t(locale, status.localTestState === 'running' ? 'aiCheckRunning' : status.localTestState === 'cancelled' ? 'aiCheckCancelled' : 'aiCheckFinished')}
+          · {status.diagnostics.filter(({ state }) => state !== 'pending' && state !== 'running').length}/{status.diagnostics.length}
+        </p>
+        {#each status.diagnostics as item (item.id)}
+          <details class="model-diagnostic" data-diagnostic={item.id} data-diagnostic-state={item.state}>
+            <summary>{t(locale, diagnosticTitles[item.id])} · {t(locale, diagnosticStates[item.state])}</summary>
+            <p>{item.prompt}</p>
+            {#if item.text}<pre>{item.text}</pre>{/if}
+            {#if item.id === 'boundary' && item.state === 'response'}<p>{t(locale, 'aiBoundaryReview')}</p>{/if}
+          </details>
+        {/each}
+      {/if}
     </section>
 
     <section class="asset-manager" aria-labelledby="ai-storage-title">
@@ -245,8 +262,9 @@
   .actions button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 9px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--ink); cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .55; }
   .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: .9rem; }
-  .test-prompt { display: grid; gap: 6px; margin-top: 12px; }
-  .test-prompt input { width: 100%; padding: 8px; }
+  .model-diagnostic { margin-top: 8px; }
+  .model-diagnostic summary { cursor: pointer; }
+  .model-diagnostic[data-diagnostic-state="technicalError"] summary { color: var(--danger); }
   progress { width: 100%; height: 12px; accent-color: var(--accent); }
   .error { color: var(--danger); }
   pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--background); color: var(--ink); }

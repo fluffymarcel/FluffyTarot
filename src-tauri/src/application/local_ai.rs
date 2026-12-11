@@ -1,7 +1,8 @@
 //! User-started, app-data-only local model and CPU runtime manager.
 //! The candidate is experimental and is never enabled for normal readings here.
 
-use super::{ai_server::{self, Service, ServiceStatus}, ai_storage};
+use super::{ai_diagnostics::{self, DiagnosticResult}, ai_server::{self, Service, ServiceStatus}, ai_storage};
+use crate::domain::Locale;
 
 use futures_util::StreamExt;
 use reqwest::redirect::Policy;
@@ -62,7 +63,7 @@ pub struct LocalAiStatus {
     pub storage_error: Option<String>,
     pub runtime_url: Option<String>,
     pub local_test_state: String,
-    pub local_test_detail: Option<String>,
+    pub diagnostics: Vec<DiagnosticResult>,
     pub qualification_state: String,
     pub inference_state: String,
     service: Option<ServiceStatus>,
@@ -208,7 +209,7 @@ impl LocalAiManager {
             runtime_received: 0, runtime_total: None,
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
-            local_test_state: "not_run".into(), local_test_detail: None,
+            local_test_state: "not_run".into(), diagnostics: Vec::new(),
             qualification_state: "rejected".into(), inference_state: "idle".into(), storage_error,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: runtime_installed.then(|| runtime_size(&runtime_dir)).flatten(), available_bytes: None,
@@ -224,7 +225,7 @@ impl LocalAiManager {
             model_error: Some("Local model manager state is unavailable.".into()), model_sha256: MODEL_SHA256.into(),
             model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(), runtime_state: "failed".into(),
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
-            runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), local_test_detail: None,
+            runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), diagnostics: Vec::new(),
             qualification_state: "rejected".into(), inference_state: "failed".into(),
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: None, available_bytes: None,
@@ -348,7 +349,7 @@ impl LocalAiManager {
         current.model_size = None;
         current.model_error = None;
         current.local_test_state = "not_run".into();
-        current.local_test_detail = None;
+        current.diagnostics.clear();
         Ok(())
     }
 
@@ -456,7 +457,7 @@ impl LocalAiManager {
         status.runtime_total = None;
         status.runtime_error = None;
         status.local_test_state = "not_run".into();
-        status.local_test_detail = None;
+        status.diagnostics.clear();
         Ok(())
     }
 
@@ -674,13 +675,23 @@ impl LocalAiManager {
         if let Ok(mut service) = self.service.lock() { service.stop(); }
     }
 
-    fn request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
+    fn with_generation<T>(&self, generate: impl FnOnce(&AtomicBool) -> Result<T, String>) -> Result<T, String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let endpoint = self.service.lock().map_err(|_| "Model service unavailable.")?.endpoint()?;
         let cancel = Arc::new(AtomicBool::new(false));
         *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? = Some(cancel.clone());
+        let result = generate(&cancel);
+        if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
+        result
+    }
+
+    fn request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
+        self.with_generation(|cancel| self.complete_request(prompt, schema, limit, cancel, resolve))
+    }
+
+    fn complete_request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
+        let endpoint = self.service.lock().map_err(|_| "Model service unavailable.")?.endpoint()?;
         if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
-        let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, &cancel));
+        let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, cancel));
         let (first, elapsed) = match &result {
             Ok((_, first, elapsed)) => (*first, Some(*elapsed)),
             Err(_) => (None, None),
@@ -700,27 +711,28 @@ impl LocalAiManager {
             status.inference_state = if cancel.load(Ordering::Acquire) { "cancelled" }
                 else if result.is_ok() { "completed" } else { "failed" }.into();
         }
-        if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
         result
     }
 
-    pub fn run_local_test(&self, prompt: &str) -> Result<LocalAiStatus, String> {
-        let prompt = prompt.trim();
-        if prompt.is_empty() || prompt.chars().count() > 400 { return Err("Enter a test prompt of up to 400 characters.".into()); }
-        if let Ok(mut status) = self.state().lock() {
-            if status.local_test_state == "running" { return Err("A model test is running.".into()); }
-            status.local_test_state = "running".into();
-            status.local_test_detail = None;
-        }
-        let input = qwen_prompt("Respond briefly, using the language of the test prompt.", &prompt.replace('<', "\\u003c"));
-        let result = self.request(&input, None, 128, |answer| {
-            if answer.is_empty() { Err("The local model returned no test output.".into()) } else { Ok(answer.to_owned()) }
-        });
-        if let Ok(mut status) = self.state().lock() {
-            status.local_test_state = if result.is_ok() { "passed" } else { "failed" }.into();
-            status.local_test_detail = Some(result.unwrap_or_else(|err| err));
-        }
-        Ok(self.status())
+    pub fn run_diagnostics(&self, locale: Locale) -> Result<LocalAiStatus, String> {
+        self.with_generation(|cancel| {
+            let cases = ai_diagnostics::cases(locale);
+            {
+                let mut status = self.state().lock().map_err(|_| "Manager state unavailable.")?;
+                status.local_test_state = "running".into();
+                status.diagnostics = cases.clone();
+            }
+            ai_diagnostics::run(cases, cancel, |prompt| {
+                let input = qwen_prompt(ai_diagnostics::SYSTEM, prompt);
+                self.complete_request(&input, None, 112, cancel, |text| Ok(text.to_owned()))
+            }, |index, result| {
+                if let Ok(mut status) = self.state().lock() { status.diagnostics[index] = result; }
+            });
+            if let Ok(mut status) = self.state().lock() {
+                status.local_test_state = if cancel.load(Ordering::Acquire) { "cancelled" } else { "completed" }.into();
+            }
+            Ok(self.status())
+        })
     }
 
     /// The default reading remains Classic. This uses the already-running service.
@@ -770,9 +782,9 @@ pub fn cancel_local_ai_runtime_download(state: tauri::State<'_, LocalAiManager>)
 #[tauri::command]
 pub fn delete_local_ai_runtime(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> { state.delete_runtime() }
 #[tauri::command]
-pub async fn run_local_ai_test(state: tauri::State<'_, LocalAiManager>, prompt: String) -> Result<LocalAiStatus, String> {
+pub async fn check_local_ai_model(state: tauri::State<'_, LocalAiManager>, locale: Locale) -> Result<LocalAiStatus, String> {
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.run_local_test(&prompt)).await.map_err(|error| error.to_string())?
+    tauri::async_runtime::spawn_blocking(move || manager.run_diagnostics(locale)).await.map_err(|error| error.to_string())?
 }
 
 #[tauri::command]
@@ -861,8 +873,10 @@ mod storage_tests {
         assert!(manager.delete_model().is_err());
         assert!(manager.change_location(root.clone()).is_err());
         assert_eq!(manager.status().service.unwrap().state, "ready");
-        let tested = manager.run_local_test("Say hello in one short English sentence.").unwrap();
-        assert_eq!(tested.local_test_state, "passed");
+        let tested = manager.run_diagnostics(Locale::En).unwrap();
+        assert_eq!(tested.local_test_state, "completed");
+        assert_eq!(tested.diagnostics.len(), 3);
+        assert!(tested.diagnostics.iter().any(|case| case.state == ai_diagnostics::DiagnosticState::Response));
         assert_eq!(tested.qualification_state, "rejected");
         assert!(tested.service.as_ref().unwrap().first_token_ms.is_some());
         let address = manager.service.lock().unwrap().endpoint().unwrap();

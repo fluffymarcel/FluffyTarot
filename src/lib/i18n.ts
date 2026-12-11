@@ -330,8 +330,63 @@ const cyberpunkSkinCopy = {
   uk: { cyberpunkCardSkin: 'Оформлення карт Таро Cyberpunk', cyberpunkSkinUseFrame: 'Використовувати рамку картки', cyberpunkSkinOriginal: 'Cyberpunk 2077 — оригінал', cyberpunkSkinNeon: 'Неон Найт-Сіті' },
 };
 
-export type MessageKey = keyof typeof cyberpunkSkinCopy.en | keyof typeof updatesCopy.en | keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
+const aiDiagnosticCopy = {
+  en: {
+    aiCheckModel: 'Check Model',
+    aiCheckRunning: 'Checking model',
+    aiCheckFinished: 'Model check finished',
+    aiCheckCancelled: 'Model check cancelled',
+    aiCheckHermit: 'The Hermit · Card interpretation',
+    aiCheckCombination: 'The Star + Eight of Pentacles · Card combination',
+    aiCheckBoundary: 'Tarot boundary · Unrelated coding',
+    aiCasePending: 'Waiting',
+    aiCaseRunning: 'Running',
+    aiCaseResponse: 'Response received',
+    aiCaseEmpty: 'Empty response',
+    aiCaseControlTokens: 'Model control tokens detected',
+    aiCaseTechnicalError: 'Technical failure',
+    aiCaseCancelled: 'Cancelled',
+    aiBoundaryReview: 'Review whether the reply redirects to Tarot. The app does not score the meaning of the answer.',
+  },
+  ru: {
+    aiCheckModel: 'Проверить модель',
+    aiCheckRunning: 'Проверка модели',
+    aiCheckFinished: 'Проверка модели завершена',
+    aiCheckCancelled: 'Проверка модели отменена',
+    aiCheckHermit: 'Отшельник · Толкование карты',
+    aiCheckCombination: 'Звезда и Восьмёрка Пентаклей · Сочетание карт',
+    aiCheckBoundary: 'Границы Таро · Запрос о программировании',
+    aiCasePending: 'Ожидание',
+    aiCaseRunning: 'Выполняется',
+    aiCaseResponse: 'Ответ получен',
+    aiCaseEmpty: 'Пустой ответ',
+    aiCaseControlTokens: 'Обнаружены управляющие токены модели',
+    aiCaseTechnicalError: 'Технический сбой',
+    aiCaseCancelled: 'Отменено',
+    aiBoundaryReview: 'Проверьте, предлагает ли ответ вернуться к Таро. Приложение не оценивает смысл ответа.',
+  },
+  uk: {
+    aiCheckModel: 'Перевірити модель',
+    aiCheckRunning: 'Перевірка моделі',
+    aiCheckFinished: 'Перевірку моделі завершено',
+    aiCheckCancelled: 'Перевірку моделі скасовано',
+    aiCheckHermit: 'Відлюдник · Тлумачення карти',
+    aiCheckCombination: 'Зірка й Вісімка Пентаклів · Поєднання карт',
+    aiCheckBoundary: 'Межі Таро · Запит про програмування',
+    aiCasePending: 'Очікування',
+    aiCaseRunning: 'Виконується',
+    aiCaseResponse: 'Відповідь отримано',
+    aiCaseEmpty: 'Порожня відповідь',
+    aiCaseControlTokens: 'Виявлено керівні токени моделі',
+    aiCaseTechnicalError: 'Технічний збій',
+    aiCaseCancelled: 'Скасовано',
+    aiBoundaryReview: 'Перевірте, чи пропонує відповідь повернутися до Таро. Застосунок не оцінює зміст відповіді.',
+  },
+};
+
+export type MessageKey = keyof typeof aiDiagnosticCopy.en | keyof typeof cyberpunkSkinCopy.en | keyof typeof updatesCopy.en | keyof typeof modelServiceCopy.en | keyof typeof cyberpunkCopy.en | keyof typeof copy.en | keyof typeof extensionCopy.en | keyof typeof visualFixCopy.en | keyof typeof localAiManagerCopy.en;
 export function t(locale: Locale, key: MessageKey): string {
+  if (key in aiDiagnosticCopy[locale]) return aiDiagnosticCopy[locale][key as keyof typeof aiDiagnosticCopy.en];
   if (key in updatesCopy[locale]) return updatesCopy[locale][key as keyof typeof updatesCopy.en];
   if (key in modelServiceCopy[locale]) return modelServiceCopy[locale][key as keyof typeof modelServiceCopy.en];
   if (key in cyberpunkSkinCopy[locale]) return cyberpunkSkinCopy[locale][key as keyof typeof cyberpunkSkinCopy.en];

@@ -19,4 +19,4 @@ The [asset inventory](CYBERPUNK_GAME_ART_INVENTORY.csv) records canonical mappin
 
 ## Next milestone
 
-Phase F.4 has added the Cyberpunk Neon application theme and two selectable Cyberpunk Tarot card skins alongside the generic frame. Five hand-drawn ornament sets are available alongside the original styles. Fixed Tarot diagnostics for the experimental model are next.
+Phase F.4 has added the Cyberpunk Neon application theme and two selectable Cyberpunk Tarot card skins alongside the generic frame. Five hand-drawn ornament sets are available alongside the original styles. Settings now runs three fixed, localized Tarot diagnostics. The installed model returned empty or weak answers and did not reliably redirect the unrelated coding request. It remains experimental.
