@@ -2,8 +2,9 @@
 
 ## Product behavior
 
-- The bundled interpretation is deterministic and local. The application does
-  not include a language model, remote AI provider, or chat service. Question
+- Classic interpretation is deterministic and local. The base package ships
+  without model weights. The optional Local AI Manager can run a separately
+  installed model on the device and remains experimental. Question
   classification and spread synthesis use the user's saved question, saved
   card snapshot, localized knowledge catalog, spread positions, and curated
   card/spread relations. A rebuilt interpretation keeps the saved draw.
@@ -46,6 +47,10 @@
 
 ## Desktop runtime acceptance
 
+Windows Portable passed launch, save and restore, executable replacement, and
+folder relocation checks. The Linux packages passed CI. Linux desktop runtime
+acceptance remains open. Use this checklist for further runtime validation.
+
 1. Run the extracted Windows ZIP from outside the repository and confirm the
    app opens, saves a reading, restarts, and restores the same cards/order/
    orientations/positions.
@@ -60,9 +65,10 @@
 ## Known artwork and font limits
 
 Heartspun Tarot and Rider–Waite–Smith (1909) are included as separate local visual
-decks with 78 cards each. Yumiko artwork remains pending authorized originals
-and attribution. The UI uses system font fallbacks for Cinzel Decorative and
-Inter. The owner confirmed the app icon's redistribution permission.
+decks with 78 cards each. Cyberpunk 2077 ships with 38 authorized in-game
+illustrations. The other 40 cards use the illustration fallback. Yumiko artwork
+remains pending authorized originals and attribution. The UI uses system font
+fallbacks for Cinzel Decorative and Inter. The owner confirmed the app icon's redistribution permission.
 
 ## Update check release gate
 

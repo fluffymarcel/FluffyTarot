@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to FURRY ARCANA are documented here.
+Notable changes to FluffyTarrot.
 
 ## 0.1.1 Preview
 
@@ -17,7 +17,7 @@ All notable changes to FURRY ARCANA are documented here.
 - Manual and automatic checks for stable updates. Download updates manually from GitHub Releases.
 - Windows x64 Portable ZIP for extraction and use without an installer. Linux x86_64 AppImage, DEB, RPM and Pacman packages still need real-host runtime validation.
 - The optional Local AI Manager is experimental and Local AI is unapproved for normal reading generation. AI answers and deterministic interpretations may need further refinement.
-- Cyberpunk 2077 artwork awaits permission (0/38 authorized images). Full persistent Yumiko conversations and beginner lessons are still pending.
+- At the time of this release, Cyberpunk 2077 artwork was awaiting permission (0/38 authorized images). All 38 in-game illustrations were integrated in 0.1.1 Preview. Persistent Yumiko conversations and beginner lessons were still pending.
 
 ## Earlier development
 

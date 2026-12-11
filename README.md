@@ -1,37 +1,26 @@
 # FluffyTarrot
 
-FluffyTarrot is an offline-first tarot reading desktop app built with Tauri, Rust, Svelte, and SQLite. It includes the complete 78-card Rider-Waite-Smith knowledge catalog and locally bundled 78-card Rider–Waite–Smith and Heartspun artwork decks, secure saved readings, and searchable card meanings.
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md)
 
-## Credits
+FluffyTarrot is a little Tarot app I’m building for Windows and Linux. It works offline, so you can pull a card, look up its meaning, or revisit a reading whenever you like. Yumiko is the fluffy companion along the way.
 
-See the [FluffyTarrot Credits](CREDITS.md) page for artwork creators and original sources.
+## Download 0.1.1 Preview
 
-Code is offered under the MIT License; artwork rights are separate. Heartspun and original 1909 Rider–Waite–Smith artwork are available as independent visual decks. A separate original CSS/SVG card-frame selector never changes deck artwork. The separate Cyberpunk 2077 visual deck includes the 38 authorized in-game illustrations. Draws still use the 78-card interpretation catalog. Review [Credits](CREDITS.md), [Third-Party Notices](THIRD_PARTY_NOTICES.md), the [asset catalog](docs/ASSET_CATALOG.md), and the [attribution policy](docs/ASSET_ATTRIBUTION_POLICY.md) before redistributing a build.
+- **Windows x64** — Extract the Portable ZIP into a folder you can write to, then open `FluffyTarrot.exe`. It needs Microsoft Edge WebView2 Evergreen Runtime. Keep and back up the `app-data` folder beside the executable when upgrading. [Portable guide](PORTABLE_README.txt)
+- **Linux x86_64** — AppImage, DEB, RPM, and Pacman packages are available. Package builds passed. Desktop runtime acceptance on Linux is still open.
 
-## Public Preview
+Choose your package and find its SHA-256 checksum on the [latest release page](https://github.com/fluffymarcel/FluffyTarot/releases/latest). The app checks GitHub’s stable release channel. You download and install updates yourself.
 
-See [GitHub Releases](https://github.com/fluffymarcel/FluffyTarrot/releases) for the Windows x64 Portable ZIP, Linux x86_64 AppImage, DEB, RPM, Pacman package, and SHA-256 manifest. Extract the Windows ZIP to a writable folder and keep its `app-data` folder when upgrading. The app requires Microsoft Edge WebView2 Evergreen Runtime on Windows. Linux packages need runtime validation on their target distributions. The in-app checker looks for stable releases, and downloads are manual.
+## What’s inside
 
-## Development
+- Classic readings use the complete 78-card Rider–Waite–Smith interpretation catalog and give deterministic results offline. Save a reading, revisit it in the Journal, or browse meanings and illustrations in the Card Cabinet.
+- Rider–Waite–Smith and Heartspun are separate 78-card illustrated decks. Cyberpunk 2077 has 38 authorized in-game illustrations. Cards outside those 38 still work and show an illustration placeholder when you use that deck.
+- The interface is available in English, Russian, and Ukrainian. The Preview has themes, frames, wallpapers, and appearance settings. Since the Preview, `main` has gained two Cyberpunk card skins, a Cyberpunk Neon theme, and five hand-drawn ornament styles.
 
-Install Node.js, pnpm, Rust, and the platform prerequisites listed in the [Tauri guide](https://v2.tauri.app/start/prerequisites/).
+The optional Local AI Manager is experimental. The model isn’t approved for normal readings, and Classic remains the default. Ongoing chats with Yumiko and beginner lessons are still on the list.
 
-```powershell
-pnpm install
-pnpm tauri dev
-```
+## Behind the scenes
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for current implementation status and [Task 014 release readiness](docs/RELEASE_READINESS_TASK_014.md) for portable-build limits and owner acceptance steps.
+Built with Tauri, Rust, Svelte, and SQLite. See the [roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), and [contribution guide](CONTRIBUTING.md) if you’re curious about how it fits together.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the application boundaries.
-
-## Local verification
-
-```powershell
-pnpm check
-pnpm build
-cargo check --locked --manifest-path src-tauri/Cargo.toml
-cargo test --locked --manifest-path src-tauri/Cargo.toml
-```
-
-The Rust and frontend checks are automated locally. Tauri desktop packaging and owner acceptance scenarios are tracked separately in the roadmap; a successful build does not imply runtime acceptance.
+The code is [MIT-licensed](LICENSE). The illustrations have their own permissions. [Artwork credits](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
