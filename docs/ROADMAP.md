@@ -22,3 +22,41 @@ The 38-file Vite fixture verifies private asset emission and an empty public bui
 ## Next milestone
 
 Once authorized originals are available, verify their identity and hashes, create the 38-card contact sheet, and test a 38/38 Windows Portable build in Settings, Cabinet, ReadingFlow and Journal while offline. Public distribution rights and final platform acceptance are separate release gates.
+
+## Theme and visual compatibility roadmap
+
+### Existing appearance inventory
+
+Source audited at `0ee99fdf1df7d550c0c37f7e9d60e98448719d7d` with the local Cyberpunk Neon changes present.
+
+| Choice | Stable ID | Source status and visual characteristics |
+| --- | --- | --- |
+| Lavender Sky | `lavender-sky` | Committed default. Light lavender background, white surfaces, and blue accents. |
+| Moonlit Ink | `moonlit-ink` | Committed. Midnight-blue background, slate panels, and cool silver-blue accents. |
+| Rose Quartz | `rose-quartz` | Committed. Warm blush background, off-white panels, and rose-plum accents. |
+| Forest Oracle | `forest-oracle` | Committed. Pale green background, ivory surfaces, and muted jade accents. |
+| High Contrast | `high-contrast` | Committed. Black background, near-black panels, white text and borders, and vivid yellow controls. |
+| Cyberpunk Neon | `cyberpunk-neon` | Implemented in the current uncommitted worktree. Dark graphite, cyan controls, and soft magenta highlights. Includes distinct selection, focus, disabled, and error styling. |
+| Custom Palette | `custom` | Committed editable choice. Background, surface, and accent colors use a picker or HEX/RGB input. Foreground and border choices are derived. |
+
+Settings uses localized radio choices and previews. The app persists the selected theme ID and custom colors in WebView local storage under `fluffytarrot.appearance.v1`. Named palettes already cover light, dark, and high-contrast appearances. The shell advertises `light dark` for native controls, and the worktree's Cyberpunk Neon explicitly sets a dark scheme. The source has no separate System, Light, or Dark selector, and no listener for OS color-scheme changes.
+
+`appearance.ts` emits shell-level color and contrast custom properties. Global CSS and Svelte components consume those properties, with additional literal typography, spacing, radii, shadows, and interaction styles. The worktree's Cyberpunk Neon adds selector-level overrides, and wallpaper settings have separate CSS variables. The current Custom Palette edits three values and has no stylesheet importer. Preserve every named preset, its ID, its visual identity, and compatibility with saved preferences when expanding this system. [Appearance data](../src/lib/appearance.ts) · [Theme controls](../src/lib/components/Settings.svelte) · [Application styles](../src/styles.css)
+
+### Linux compatibility evidence
+
+A Linux layout problem was reported with a screenshot reference. The screenshot was unavailable during this audit, so the affected screen, visible symptoms, build, window geometry, scale, and platform details still need confirmation. Current source shows a shared UI for Windows WebView2 and Linux WebKitGTK. Tauri opens a resizable 1280 × 820 window, with an 800 × 600 minimum and no configured maximum. The shell caps its content width at 1720 px and uses a 218 px sticky rail above the 760 px breakpoint. That breakpoint is below the configured native minimum in an unscaled viewport. Additional content changes at 560 px and component-specific breakpoints may behave differently under WebView zoom or desktop scaling. These are reproduction leads. [Tauri configuration](../src-tauri/tauri.conf.json) · [Shared layout](../src/styles.css)
+
+### Ordered backlog
+
+All stages below are planned.
+
+| Order | Scope and dependencies | Acceptance criteria |
+| --- | --- | --- |
+| 1. Preserve and baseline existing themes | Use this inventory and the current worktree. Record reference views for each preset, Custom Palette, wallpaper on/off, and default and upgraded preferences. Keep Cyberpunk Neon as a distinct worktree baseline. | Each theme has a stable ID and a visual reference on representative screens. The baseline distinguishes committed behavior from worktree-only changes. |
+| 2. Unify semantic tokens | Depends on 1. Centralize color and surface roles, type and fallback stacks, borders, radius, shadow, spacing, and hover, focus, selected, disabled, and error states. Route built-in palettes and Custom Palette through one token contract. Replace scattered theme overrides incrementally, including equivalent Neon tokens. | Existing selections, custom colors, wallpaper behavior, component functionality, visual identities, readable contrast, keyboard focus, and reduced-motion behavior survive the change. |
+| 3. Add System, Light, and Dark choices | Depends on 2. Resolve System with `prefers-color-scheme` at startup and on OS changes. Persist the selected mode. Start with Lavender Sky and Moonlit Ink as the proposed Light and Dark defaults, and retain direct selection of every named theme. | System updates without restart on both platforms. Explicit Light, Dark, and named choices stay fixed when the OS changes. Existing profiles keep their choice across upgrade and restart. Native controls follow the resolved scheme. |
+| 4. Correct Linux layout and WebView compatibility | Depends on 1. Reproduction can run in parallel with 2 and 3. Obtain the screenshot and capture distro, desktop session, package and build, WebKitGTK version, window and CSS viewport, zoom, scale, and installed fonts. Compare Windows WebView2. Check minimum and maximum usable sizes, overflow, clipping, rail/content proportions, font fallback, dialogs, and dropdown positioning. | Reproduce the reported issue before choosing a fix. At the supported minimum and at larger sizes and scale factors, navigation stays reachable, content and dialogs remain operable, and labels and dropdowns fit or scroll correctly. Record before/after Linux evidence and a Windows regression check. |
+| 5. Add a controlled custom CSS manager | Depends on 2. Import, preview, enable, disable, export, and delete `.css` themes in a dedicated persistent application-data directory. Parse CSS as data and allow only approved semantic tokens and bounded values. Apply validated tokens to an isolated preview first, then the theme scope. Reject arbitrary selectors, script or HTML injection, remote imports, resource URLs, and indirect resource-loading syntax. Keep the existing CSP and a known-good fallback theme. | A valid theme round-trips through export and import, survives restart, and can be disabled or deleted safely. Invalid or malicious input cannot execute code, load external resources, hide controls, or change the active theme. |
+| 6. Add built-in Cyberpunk 2077 | Depends on 2 and local font distribution review. Use Patryk Bielanin’s supplied `cyberpunk2077.theme.css` v2.0.2 as visual reference for Rajdhani, burgundy and black surfaces, neon red, electric cyan, and yellow and green status colors. Adapt the tokens to FluffyTarrot navigation, cards, readings, Journal, Settings, dialogs, and Yumiko. Use locally licensed typography with Cyrillic fallbacks. Implement app-native styles without BetterDiscord selectors, variables, scripts, or remote imports. Give the theme a new stable ID and keep Cyberpunk Neon selectable separately. Tarot artwork permissions remain a separate task. | Both cyberpunk presets retain distinct palettes and independently persist. The new theme renders offline in EN, RU, and UK with readable labels, status states, and focus across all target views. |
+| 7. Cross-theme regression and manual acceptance | Depends on 2–6. Review both WebViews with every built-in theme, Custom Palette, representative imported themes, each scheme mode, and wallpaper variations. Include keyboard-only navigation, reduced motion, restart, and upgrade checks. | Results cover the intended window sizes and all three locales. Record remaining differences explicitly before marking compatibility complete. |
