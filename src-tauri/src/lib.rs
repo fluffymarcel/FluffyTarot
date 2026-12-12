@@ -59,6 +59,9 @@ pub fn run() {
             application::local_ai::cancel_local_ai_runtime_download,
             application::local_ai::delete_local_ai_runtime,
             application::local_ai::run_local_ai_test,
+            application::yumiko_chat::get_yumiko_chat_readiness,
+            application::yumiko_chat::generate_yumiko_chat,
+            application::yumiko_chat::cancel_yumiko_chat,
             application::updates::get_application_version,
             application::updates::check_for_updates,
         ])

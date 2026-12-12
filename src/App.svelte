@@ -7,6 +7,7 @@
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
   import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
+  import YumikoChat from './lib/components/YumikoChat.svelte';
   import { initializeYumikoAi } from './lib/yumiko-ai.svelte';
   import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
@@ -132,6 +133,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
   <main id="archive" class="main-panel">
     <header class="topline">
       <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="header" />
+      <YumikoChat {locale} />
       <label class="language-control"><span>{t(locale, 'language')}</span>
         <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => {
           locale = event.currentTarget.value as Locale;

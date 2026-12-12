@@ -17,7 +17,7 @@
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
     runtimeError: string | null; runtimeSha256: string; runtimeVersion: string; runtimeUrl: string | null;
     localTestState: string; localTestDetail: string | null;
-    qualificationState: string; inferenceState: string;
+    qualificationState: string; inferenceState: string; chatGenerating: boolean;
   };
 
   let { locale }: { locale: Locale } = $props();
@@ -216,7 +216,7 @@
         {:else}
           <button type="button" disabled={pending || status.modelState !== 'installed' || status.runtimeState !== 'installed'} onclick={() => void run('start_local_model')}>{t(locale, 'aiStartModel')}</button>
         {/if}
-        {#if status.inferenceState === 'running'}
+        {#if status.inferenceState === 'running' && !status.chatGenerating}
           <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiCancel')}</button>
         {/if}
       </div>

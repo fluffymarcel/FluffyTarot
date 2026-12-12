@@ -3,6 +3,7 @@ pub mod reading_history;
 pub mod ai_contract;
 pub mod local_ai;
 pub mod updates;
+pub mod yumiko_chat;
 mod ai_server;
 mod ai_storage;
 

@@ -117,6 +117,8 @@ The AI data directory now uses the platform's per-user local data path under the
 
 Yumiko AI requires an explicit opt-in. The versioned WebView preference defaults to off for new and upgraded profiles and is independent of the visual companion. Rust starts each session disabled and checks the current authorization for model start and inference. Disabling cancels active inference, stops the owned process, and invalidates work authorized before the change. Asset management remains available through explicit actions. Enabling grants permission to use the existing experimental service after a separate Start.
 
+Yumiko chat shares that service, with a dedicated prompt, bounded turns, and request-specific cancellation. Rust receives conversation text and roles only, with no access to saved readings through chat. The WebView holds one temporary conversation in memory. Closing the panel cancels its generation and keeps the service available. New chat clears the conversation.
+
 ## ADR-016 — Private build-time Cyberpunk artwork
 
 An explicit local Vite build validates the complete canonical inventory and emits the reviewed PNG bytes as static assets in a Git-ignored frontend directory. The private Portable configuration uses an isolated Cargo target. Public builds and CI omit the private set. Older profiles can still render their locally stored artwork in saved readings. The public deck selector counts only verified built-in art. See [the artwork record](CYBERPUNK_ART.md).

@@ -1,7 +1,7 @@
 //! User-started, app-data-only local model and CPU runtime manager.
 //! The candidate is experimental and is never enabled for normal readings here.
 
-use super::{ai_server::{self, Service, ServiceStatus}, ai_storage};
+use super::{ai_server::{self, Service, ServiceStatus}, ai_storage, yumiko_chat::ChatJobs};
 
 use futures_util::StreamExt;
 use reqwest::redirect::Policy;
@@ -26,6 +26,12 @@ const MODEL_MAX_BYTES: u64 = 400_000_000;
 const MODEL_MARKER: &str = "models/qwen3-0.6b-installed.sha256";
 const RUNTIME_DIRECTORY: &str = "runtime/llama-b13043";
 const RUNTIME_MARKER: &str = "fluffytarrot-runtime.sha256";
+pub(super) const INFERENCE_BUSY: &str = "A local AI operation is active.";
+
+struct ActiveInference {
+    cancel: Arc<AtomicBool>,
+    chat: bool,
+}
 
 #[derive(serde::Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -65,6 +71,7 @@ pub struct LocalAiStatus {
     pub local_test_detail: Option<String>,
     pub qualification_state: String,
     pub inference_state: String,
+    pub chat_generating: bool,
     service: Option<ServiceStatus>,
     pub storage_path: String,
     pub default_storage_path: String,
@@ -83,7 +90,8 @@ pub struct LocalAiManager {
     status: Arc<OnceLock<Mutex<LocalAiStatus>>>,
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     runtime_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
-    inference_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
+    inference_cancel: Arc<Mutex<Option<ActiveInference>>>,
+    pub(super) chat_jobs: Arc<ChatJobs>,
 }
 
 impl LocalAiManager {
@@ -97,6 +105,7 @@ impl LocalAiManager {
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
             inference_cancel: Default::default(),
+            chat_jobs: Default::default(),
         }
     }
 
@@ -209,7 +218,7 @@ impl LocalAiManager {
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
             local_test_state: "not_run".into(), local_test_detail: None,
-            qualification_state: "rejected".into(), inference_state: "idle".into(), storage_error,
+            qualification_state: "rejected".into(), inference_state: "idle".into(), chat_generating: false, storage_error,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: runtime_installed.then(|| runtime_size(&runtime_dir)).flatten(), available_bytes: None,
         }
@@ -225,7 +234,7 @@ impl LocalAiManager {
             model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(), runtime_state: "failed".into(),
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
             runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), local_test_detail: None,
-            qualification_state: "rejected".into(), inference_state: "failed".into(),
+            qualification_state: "rejected".into(), inference_state: "failed".into(), chat_generating: false,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: None, available_bytes: None,
         });
@@ -233,6 +242,8 @@ impl LocalAiManager {
             service.poll();
             snapshot.service = Some(service.status.clone());
         }
+        snapshot.chat_generating = self.inference_cancel.lock()
+            .is_ok_and(|active| active.as_ref().is_some_and(|request| request.chat));
         let root = self.root();
         snapshot.storage_path = root.to_string_lossy().into_owned();
         snapshot.default_storage_path = self.default_root.to_string_lossy().into_owned();
@@ -692,24 +703,29 @@ impl LocalAiManager {
     }
 
     fn stop_process(&self, service: &mut Service) {
-        self.cancel_experimental_interpretation();
+        self.chat_jobs.cancel_active();
+        self.cancel_inference(true);
         service.stop();
     }
 
     pub(crate) fn shutdown(&self) {
         self.cancel_model_download();
         self.cancel_runtime_download();
-        if let Ok(mut service) = self.service.lock() { service.stop(); }
+        if let Ok(mut service) = self.service.lock() { self.stop_process(&mut service); }
     }
 
-    fn request<T>(&self, authorization: u64, prompt: &str, schema: Option<&str>, limit: usize, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let cancel = Arc::new(AtomicBool::new(false));
+    fn request<T>(&self, authorization: u64, prompt: &str, schema: Option<&str>, limit: usize,
+        chat_cancel: Option<Arc<AtomicBool>>, resolve: impl FnOnce(&str) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let _guard = self.execution.try_lock().map_err(|_| INFERENCE_BUSY)?;
+        let chat = chat_cancel.is_some();
+        let cancel = chat_cancel.unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
         let endpoint = {
             let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
             service.check_authorization(authorization)?;
             let endpoint = service.endpoint()?;
-            *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? = Some(cancel.clone());
+            *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? =
+                Some(ActiveInference { cancel: cancel.clone(), chat });
             if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
             endpoint
         };
@@ -750,7 +766,7 @@ impl LocalAiManager {
             }
         }
         let input = qwen_prompt("Respond briefly, using the language of the test prompt.", &prompt.replace('<', "\\u003c"));
-        let result = self.request(authorization, &input, None, 128, |answer| {
+        let result = self.request(authorization, &input, None, 128, None, |answer| {
             if answer.is_empty() { Err("The local model returned no test output.".into()) } else { Ok(answer.to_owned()) }
         });
         {
@@ -771,13 +787,33 @@ impl LocalAiManager {
     ) -> Result<T, String> {
         let concise = format!("{system_prompt}\nWrite one or two concise sentences. Never include card or position labels in the answer.");
         let prompt = qwen_prompt(&concise, &user_json.replace('<', "\\u003c"));
-        self.request(authorization, &prompt, Some(schema), 768, resolve)
+        self.request(authorization, &prompt, Some(schema), 768, None, resolve)
     }
 
     pub fn cancel_experimental_interpretation(&self) {
+        self.cancel_inference(false);
+    }
+
+    fn cancel_inference(&self, include_chat: bool) {
         if let Ok(active) = self.inference_cancel.lock() {
-            if let Some(cancel) = active.as_ref() { cancel.store(true, Ordering::Relaxed); }
+            if let Some(request) = active.as_ref().filter(|request| include_chat || !request.chat) {
+                request.cancel.store(true, Ordering::Release);
+            }
         }
+    }
+
+    pub(super) fn chat_authorization(&self) -> Result<u64, &'static str> {
+        let mut service = self.service.lock().map_err(|_| "unavailable")?;
+        let authorization = service.authorization().map_err(|_| "disabled")?;
+        service.endpoint().map_err(|_| "unavailable")?;
+        Ok(authorization)
+    }
+
+    pub(super) fn generate_chat(
+        &self, authorization: u64, prompt: &str, cancel: Arc<AtomicBool>, limit: usize,
+        resolve: impl FnOnce(&str) -> Result<String, String>,
+    ) -> Result<String, String> {
+        self.request(authorization, prompt, None, limit, Some(cancel), resolve)
     }
 }
 
