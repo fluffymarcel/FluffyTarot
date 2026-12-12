@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { spriteTrackDuration, yumikoStyles, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition } from '../yumiko-animation';
+  import { spriteTrackDuration, yumikoStyles, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
   let { style, label }: { style: YumikoStyle; label: string } = $props();
@@ -15,11 +15,13 @@
     movementFinished: boolean;
     spriteFinished: boolean;
   }>();
+  let greeting = $state(false);
   let jumping = $state(false);
 
   function stopSequence(): void {
     const current = run;
     run = undefined;
+    greeting = false;
     jumping = false;
     if (!current) return;
 
@@ -39,6 +41,7 @@
     }
 
     updateMotion();
+    greeting = !reducedMotion && typeof Element.prototype.animate === 'function';
     motion.addEventListener('change', updateMotion);
     return () => {
       motion.removeEventListener('change', updateMotion);
@@ -54,7 +57,7 @@
     jumping = !reducedMotion && (definition.jump?.frames.length ?? 0) > 1;
   }
 
-  function handlePlaybackEnd(state: 'running' | 'jump', outcome: 'finished' | 'cancelled'): void {
+  function handlePlaybackEnd(state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled'): void {
     if (state === 'running' && run) {
       if (outcome === 'cancelled') {
         stopSequence();
@@ -64,11 +67,13 @@
       advanceAfterRun();
     } else if (state === 'jump') {
       jumping = false;
+    } else if (state === 'waving') {
+      greeting = false;
     }
   }
 
   function startRun({ currentTarget: button }: MouseEvent & { currentTarget: HTMLButtonElement }): void {
-    if (run || jumping || reducedMotion || !lane || typeof button.animate !== 'function') return;
+    if (greeting || run || jumping || reducedMotion || !lane || typeof button.animate !== 'function') return;
     if (lane.getBoundingClientRect().width - button.getBoundingClientRect().width < 1) return;
 
     const from = position;
@@ -106,14 +111,14 @@
     class="companion"
     type="button"
     aria-label={label}
-    aria-disabled={reducedMotion}
+    aria-disabled={reducedMotion || greeting}
     onclick={startRun}
     style:left={`${position * 100}%`}
     style:transform={`translateX(${-position * 100}%)`}
   >
     <YumikoSprite
       {style}
-      state={run ? 'running' : jumping ? 'jump' : 'idle'}
+      state={greeting ? 'waving' : run ? 'running' : jumping ? 'jump' : 'idle'}
       direction={run?.direction}
       runOnce
       onPlaybackEnd={handlePlaybackEnd}

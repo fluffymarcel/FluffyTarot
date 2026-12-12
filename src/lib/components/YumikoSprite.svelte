@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    spriteTrackDuration, yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition,
+    spriteTrackDuration, yumikoStyles, type YumikoAnimationState, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition,
   } from '../yumiko-animation';
 
   let { style, state = 'idle', direction = 'right', runOnce = false, onPlaybackEnd }: {
@@ -8,27 +8,32 @@
     state?: YumikoAnimationState;
     direction?: YumikoDirection;
     runOnce?: boolean;
-    onPlaybackEnd?: (state: 'running' | 'jump', outcome: 'finished' | 'cancelled') => void;
+    onPlaybackEnd?: (state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled') => void;
   } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
-  let { atlas, idle, walk, running, jump } = $derived(definition);
-  let jumpConsumed = $state(false);
-  let jumping = $derived(state === 'jump' && !jumpConsumed && jump !== undefined);
-  let completingState = $derived(jumping ? 'jump' : state === 'running' && runOnce && running?.[direction] ? 'running' : undefined);
+  let { atlas, idle, walk, running, jump, waving } = $derived(definition);
+  let columns = $derived(atlas.columns);
+  let rows = $derived(atlas.rows);
+  let consumedReaction = $state<YumikoReaction>();
+  let reaction = $derived(
+    state !== consumedReaction && (state === 'waving' || (state === 'jump' && jump !== undefined)) ? state : undefined,
+  );
+  let completingState = $derived(reaction ?? (state === 'running' && runOnce && running?.[direction] ? 'running' : undefined));
   let track = $derived.by(() => {
-    if (jumping) return jump ?? idle;
+    if (reaction === 'jump') return jump ?? idle;
+    if (reaction === 'waving') return waving;
     if (state === 'running') return running?.[direction] ?? idle;
     if (state === 'walk') return walk ?? idle;
     return idle;
   });
   let sprite = $state<HTMLSpanElement>();
 
-  // A new jump is armed only after the caller leaves the jump state.
+  // A completed reaction stays idle until the caller leaves that state.
   $effect(() => {
-    if (state !== 'jump') jumpConsumed = false;
+    if (state !== consumedReaction) consumedReaction = undefined;
   });
 
-  function position(column: number, row: number, { columns, rows }: SpriteAtlas): string {
+  function position(column: number, row: number): string {
     // Background-position percentages are relative to the image's overflow.
     return `${100 * column / Math.max(1, columns - 1)}% ${100 * row / Math.max(1, rows - 1)}%`;
   }
@@ -44,7 +49,7 @@
     const keyframes: Keyframe[] = frames.map(({ column, durationMs }) => {
       const offset = elapsed / duration;
       elapsed += durationMs;
-      return { offset, backgroundPosition: position(column, track.row, atlas), easing: 'steps(1, end)' };
+      return { offset, backgroundPosition: position(column, track.row), easing: 'steps(1, end)' };
     });
     keyframes.push({
       offset: 1,
@@ -63,7 +68,7 @@
     function updateMotion(): void {
       cancelPlayback();
       if (motion.matches) {
-        if (completing === 'jump') jumpConsumed = true;
+        if (completing && completing !== 'running') consumedReaction = completing;
         return;
       }
 
@@ -76,13 +81,13 @@
       if (completing && playback) {
         playback.onfinish = () => {
           if (animation !== playback) return;
-          if (completing === 'jump') jumpConsumed = true;
+          if (completing !== 'running') consumedReaction = completing;
           onPlaybackEnd?.(completing, 'finished');
         };
         playback.oncancel = () => {
           if (animation !== playback) return;
           animation = undefined;
-          if (completing === 'jump') jumpConsumed = true;
+          if (completing !== 'running') consumedReaction = completing;
           onPlaybackEnd?.(completing, 'cancelled');
         };
       }
@@ -103,7 +108,7 @@
   style:aspect-ratio={`${atlas.cellWidth} / ${atlas.cellHeight}`}
   style:background-image={`url("${atlas.url}")`}
   style:background-size={`${atlas.columns * 100}% ${atlas.rows * 100}%`}
-  style:background-position={position(track.frames[0]?.column ?? 0, track.row, atlas)}
+  style:background-position={position(track.frames[0]?.column ?? 0, track.row)}
   aria-hidden="true"
 ></span>
 
