@@ -11,16 +11,16 @@ export interface SpriteTrack {
   frames: readonly { column: number; durationMs: number }[];
 }
 
-// Geometry from the Main archive README. Frame order and delay from previews/00_idle.gif.
-export const yumikoMainAtlas: SpriteAtlas = {
-  url: new URL('../../assets/companion/yumiko/spritesheet.webp', import.meta.url).href,
+// All four v1 archive READMEs specify the same geometry.
+const geometry = {
   columns: 8,
   rows: 9,
   cellWidth: 192,
   cellHeight: 208,
 };
 
-export const yumikoMainIdle: SpriteTrack = {
+// Each style's original previews/00_idle.gif uses this same order and timing.
+const idle: SpriteTrack = {
   row: 0,
   frames: [
     { column: 0, durationMs: 280 },
@@ -31,3 +31,28 @@ export const yumikoMainIdle: SpriteTrack = {
     { column: 5, durationMs: 320 },
   ],
 };
+
+export const yumikoStyles = {
+  main: {
+    atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/spritesheet.webp', import.meta.url).href },
+    idle,
+  },
+  capri: {
+    atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/capri.webp', import.meta.url).href },
+    idle,
+  },
+  misty: {
+    atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/misty.webp', import.meta.url).href },
+    idle,
+  },
+  unicorn: {
+    atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/unicorn.webp', import.meta.url).href },
+    idle,
+  },
+} satisfies Record<string, { atlas: SpriteAtlas; idle: SpriteTrack }>;
+
+export type YumikoStyle = keyof typeof yumikoStyles;
+
+export function isYumikoStyle(value: unknown): value is YumikoStyle {
+  return typeof value === 'string' && Object.hasOwn(yumikoStyles, value);
+}

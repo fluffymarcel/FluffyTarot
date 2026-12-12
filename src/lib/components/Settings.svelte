@@ -3,7 +3,8 @@
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
   import { DEFAULT_APPEARANCE } from '../appearance';
-  import { t } from '../i18n';
+  import { t, type MessageKey } from '../i18n';
+  import { isYumikoStyle, type YumikoStyle } from '../yumiko-animation';
   import { wallpaperCatalog } from '../wallpapers';
   import ExternalLink from './ExternalLink.svelte';
   import WallpaperAttribution from './WallpaperAttribution.svelte';
@@ -13,6 +14,7 @@
   import LocalAiManager from './LocalAiManager.svelte';
   import Updates from './Updates.svelte';
   import CardFrame from './CardFrame.svelte';
+  import YumikoSprite from './YumikoSprite.svelte';
 
   let { locale, selectedVisualDeckId, selectedCardFrameId, appearance, onDeckChange, onFrameChange, onAppearanceChange }: {
     locale: Locale;
@@ -24,6 +26,12 @@
     onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
   } = $props();
 
+  const yumikoStyleLabels: Record<YumikoStyle, MessageKey> = {
+    main: 'yumikoStyleMain',
+    capri: 'yumikoStyleCapri',
+    misty: 'yumikoStyleMisty',
+    unicorn: 'yumikoStyleUnicorn',
+  };
 
   const themes: Array<{ id: ThemeId; key: Parameters<typeof t>[1]; description: Parameters<typeof t>[1]; swatch: string }> = [
     { id: 'lavender-sky', key: 'themeLavender', description: 'themeLavenderDescription', swatch: '#b7addd' },
@@ -102,6 +110,20 @@
     <label class="check-row"><input type="checkbox" checked={appearance.showArtworkAuthors} onchange={(event) => onAppearanceChange({ showArtworkAuthors: event.currentTarget.checked })} /><span>{t(locale, 'showArtworkAuthors')}</span></label>
     <label class="check-row"><input type="checkbox" checked={appearance.showYumikoIdentity} onchange={(event) => onAppearanceChange({ showYumikoIdentity: event.currentTarget.checked })} /><span>{t(locale, 'showYumikoIdentity')}</span></label>
     <label class="check-row"><input type="checkbox" checked={appearance.showMascot} onchange={(event) => onAppearanceChange({ showMascot: event.currentTarget.checked })} /><span>{t(locale, 'mascot')}</span></label>
+    <label class="check-row">
+      <span>{t(locale, 'yumikoStyle')}</span>
+      <select value={appearance.yumikoStyle} onchange={(event) => {
+        const style = event.currentTarget.value;
+        if (isYumikoStyle(style)) onAppearanceChange({ yumikoStyle: style });
+      }}>
+        {#each Object.entries(yumikoStyleLabels) as [id, label] (id)}
+          <option value={id}>{t(locale, label)}</option>
+        {/each}
+      </select>
+    </label>
+    {#if appearance.showMascot}
+      <YumikoSprite style={appearance.yumikoStyle} />
+    {/if}
     <div class="preview" aria-label={t(locale, 'themePreview')}>
       <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} preview />
       <span>{t(locale, 'themePreview')}</span><strong>{t(locale, 'readingReady')}</strong><p>{t(locale, 'welcomeBody')}</p>

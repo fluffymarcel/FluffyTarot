@@ -1,3 +1,5 @@
+import { isYumikoStyle, type YumikoStyle } from './yumiko-animation';
+
 export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'custom';
 export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal';
 export interface CustomPalette { background: string; surface: string; accent: string }
@@ -15,6 +17,7 @@ export interface AppearancePreferences {
   wallpaperFit: 'cover' | 'contain';
   wallpaperPosition: 'center' | 'top' | 'bottom' | 'left' | 'right';
   showMascot: boolean;
+  yumikoStyle: YumikoStyle;
 }
 
 export const APPEARANCE_STORAGE_KEY = 'fluffytarrot.appearance.v1';
@@ -32,6 +35,7 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   wallpaperFit: 'cover',
   wallpaperPosition: 'center',
   showMascot: false,
+  yumikoStyle: 'main',
 };
 
 const themes: Record<Exclude<ThemeId, 'custom'>, { background: string; surface: string; accent: string; ink: string; muted: string; line: string; danger: string }> = {
@@ -64,6 +68,7 @@ export function loadAppearance(storage: Storage): AppearancePreferences {
       wallpaperFit: value.wallpaperFit === 'contain' ? 'contain' : 'cover',
       wallpaperPosition: value.wallpaperPosition && ['center', 'top', 'bottom', 'left', 'right'].includes(value.wallpaperPosition) ? value.wallpaperPosition : DEFAULT_APPEARANCE.wallpaperPosition,
       showMascot: value.showMascot === true,
+      yumikoStyle: isYumikoStyle(value.yumikoStyle) ? value.yumikoStyle : DEFAULT_APPEARANCE.yumikoStyle,
     };
   } catch { return structuredClone(DEFAULT_APPEARANCE); }
 }

@@ -3,6 +3,7 @@ import type { ContextLens, Locale, SpreadDifficulty } from './reading-types';
 const copy = {
   en: {
     archive: 'The Archive', reading: 'A Reading', cabinet: 'Card Cabinet', journal: 'Reading Journal', settings: 'Settings',
+    yumikoStyle: 'Yumiko style', yumikoStyleMain: 'Main', yumikoStyleCapri: 'Capri', yumikoStyleMisty: 'Misty', yumikoStyleUnicorn: 'Unicorn',
     eyebrow: 'Reading', welcomeTitle: 'Begin with a question',
     welcomeBody: 'Use the cards to explore a situation and consider a practical next step.',
     startReading: 'Begin a reading',
@@ -38,6 +39,7 @@ const copy = {
   },
   ru: {
     archive: 'Архив', reading: 'Расклад', cabinet: 'Карты', journal: 'История раскладов', settings: 'Настройки',
+    yumikoStyle: 'Стиль Юмико', yumikoStyleMain: 'Основной', yumikoStyleCapri: 'Капри', yumikoStyleMisty: 'Мисти', yumikoStyleUnicorn: 'Единорог',
     eyebrow: 'Расклад', welcomeTitle: 'Начните с вопроса',
     welcomeBody: 'Используйте карты, чтобы исследовать ситуацию и выбрать практический следующий шаг.',
     startReading: 'Начать расклад',
@@ -73,6 +75,7 @@ const copy = {
   },
   uk: {
     archive: 'Архів', reading: 'Розклад', cabinet: 'Карти', journal: 'Історія розкладів', settings: 'Налаштування',
+    yumikoStyle: 'Стиль Юміко', yumikoStyleMain: 'Основний', yumikoStyleCapri: 'Капрі', yumikoStyleMisty: 'Місті', yumikoStyleUnicorn: 'Єдиноріг',
     eyebrow: 'Розклад', welcomeTitle: 'Почніть із запитання',
     welcomeBody: 'Використайте карти, щоб дослідити ситуацію та визначити практичний наступний крок.',
     startReading: 'Почати розклад',
