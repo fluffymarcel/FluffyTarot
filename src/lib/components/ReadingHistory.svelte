@@ -3,38 +3,47 @@
   import { contextLabel, t } from '../i18n';
   import { invoke, ReadingApiError } from '../tauri';
   import type { ContextLens, Locale } from '../reading-types';
-  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {}, onLoadingChange }: {
+  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {}, onLoadStateChange }: {
     locale: Locale;
     active: boolean;
     onOpen: (readingId: string, context: { question: string; spreadName: string }) => void;
     onNewReading: () => void;
     compact?: boolean;
     onViewAll?: () => void;
-    onLoadingChange?: (loading: boolean) => void;
+    onLoadStateChange?: (loading: boolean, failedRequest?: number) => void;
   } = $props();
   type Entry = { readingId:string; requestId:string; question:string; title:string; createdAtUtcUnixMs:number; spreadId:string; spreadName:string; spreadVersion:number; cardCount:number; context:string; locale:string; status:string };
   type UnknownReservation={requestId:string;question:string;context:string;spreadName:string;createdAtUtcUnixMs:number};
   let items = $state<Entry[]>([]);
   let unknownRequests=$state<UnknownReservation[]>([]);
   let loading = $state(false);
+  let failedRequest = $state<number>();
   let error = $state('');
   let loaded = $state(false);
   let loadedLocale = $state('');
   let refreshGeneration = 0;
-  $effect(() => { onLoadingChange?.(loading); });
-  onDestroy(() => onLoadingChange?.(false));
+  $effect(() => { onLoadStateChange?.(loading, failedRequest); });
+  onDestroy(() => {
+    refreshGeneration += 1;
+    onLoadStateChange?.(false);
+  });
   $effect(() => { if (active && (!loaded || loadedLocale !== locale)) void refresh(); });
   async function refresh(): Promise<void> {
     const requestedLocale=locale;
     const generation=++refreshGeneration;
     const isCurrent=()=>generation===refreshGeneration&&requestedLocale===locale;
     loading = true; error = '';
+    failedRequest = undefined;
     try {
       const [response,unknown]=await Promise.all([invoke<Entry[]>('list_reading_history', { locale:requestedLocale }),invoke<UnknownReservation[]>('list_unknown_reading_reservations',{locale:requestedLocale})]);
       if(!isCurrent())return;
       items=response;unknownRequests=unknown;loaded=true; loadedLocale=requestedLocale;
     }
-    catch (cause) { if(isCurrent())error = cause instanceof ReadingApiError ? cause.localized(locale) : t(locale, 'genericError'); }
+    catch (cause) {
+      if (!isCurrent()) return;
+      error = cause instanceof ReadingApiError ? cause.localized(locale) : t(locale, 'genericError');
+      failedRequest = generation;
+    }
     finally { if(isCurrent())loading = false; }
   }
   async function remove(entry: Entry): Promise<void> {

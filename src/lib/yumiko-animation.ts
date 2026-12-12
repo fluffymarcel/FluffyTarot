@@ -15,7 +15,7 @@ export function spriteTrackDuration(track: SpriteTrack): number {
   return track.frames.reduce((total, frame) => total + frame.durationMs, 0);
 }
 
-export type YumikoReaction = 'jump' | 'waving';
+export type YumikoReaction = 'jump' | 'waving' | 'failed';
 export type YumikoAnimationState = 'idle' | 'walk' | 'running' | 'waiting' | YumikoReaction;
 export type YumikoDirection = 'left' | 'right';
 
@@ -26,6 +26,7 @@ export interface YumikoStyleDefinition {
   running?: Partial<Record<YumikoDirection, SpriteTrack>>;
   jump?: SpriteTrack;
   waving: SpriteTrack;
+  failed: SpriteTrack;
   waiting: SpriteTrack;
 }
 
@@ -69,6 +70,12 @@ const jump: SpriteTrack = {
   frames: [140, 140, 140, 140, 280].map((durationMs, column) => ({ column, durationMs })),
 };
 
+// The original v1 failed previews use row 5. Keep Misty's repeated closing pose.
+const failed: SpriteTrack = {
+  row: 5,
+  frames: [140, 140, 140, 140, 140, 140, 140, 240].map((durationMs, column) => ({ column, durationMs })),
+};
+
 // The original v1 waiting previews use row 6. Keep Misty's repeated closing pose.
 const waiting: SpriteTrack = {
   row: 6,
@@ -83,6 +90,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    failed,
     waiting,
   },
   capri: {
@@ -91,6 +99,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    failed,
     waiting,
   },
   misty: {
@@ -99,6 +108,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    failed,
     waiting,
   },
   unicorn: {
@@ -107,6 +117,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    failed,
     waiting,
   },
 } satisfies Record<string, YumikoStyleDefinition>;

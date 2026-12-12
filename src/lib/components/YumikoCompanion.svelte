@@ -1,12 +1,21 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { spriteTrackDuration, yumikoStyles, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition } from '../yumiko-animation';
+  import {
+    spriteTrackDuration, yumikoStyles, type YumikoAnimationState, type YumikoDirection, type YumikoReaction, type YumikoStyle,
+    type YumikoStyleDefinition,
+  } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { style, label, waiting = false }: { style: YumikoStyle; label: string; waiting?: boolean } = $props();
+  let { style, label, waiting = false, failedRequest }: {
+    style: YumikoStyle;
+    label: string;
+    waiting?: boolean;
+    failedRequest?: number;
+  } = $props();
   let lane = $state<HTMLDivElement>();
   let position = $state(0);
   let reducedMotion = $state(true);
+  let canAnimate = $state(false);
   let run = $state.raw<{
     animation: Animation;
     from: number;
@@ -17,6 +26,21 @@
   }>();
   let greeting = $state(false);
   let jumping = $state(false);
+  let handledFailure = $state<number>();
+  let failurePending = $derived(
+    canAnimate && !reducedMotion && failedRequest !== undefined && failedRequest !== handledFailure,
+  );
+  let spriteState = $derived.by((): YumikoAnimationState => {
+    if (greeting) return 'waving';
+    if (run) return 'running';
+    if (jumping) return 'jump';
+    if (failurePending) return 'failed';
+    return waiting ? 'waiting' : 'idle';
+  });
+
+  $effect(() => {
+    if (reducedMotion) handledFailure = failedRequest;
+  });
 
   function stopSequence(): void {
     const current = run;
@@ -37,11 +61,17 @@
 
     function updateMotion(): void {
       reducedMotion = motion.matches;
-      if (reducedMotion) stopSequence();
+      if (reducedMotion) {
+        handledFailure = failedRequest;
+        stopSequence();
+      }
     }
 
+    // A failure that predates this appearance should not be replayed.
+    handledFailure = failedRequest;
+    canAnimate = typeof Element.prototype.animate === 'function';
     updateMotion();
-    greeting = !reducedMotion && typeof Element.prototype.animate === 'function';
+    greeting = !reducedMotion && canAnimate;
     motion.addEventListener('change', updateMotion);
     return () => {
       motion.removeEventListener('change', updateMotion);
@@ -69,11 +99,13 @@
       jumping = false;
     } else if (state === 'waving') {
       greeting = false;
+    } else if (state === 'failed') {
+      handledFailure = failedRequest;
     }
   }
 
   function startRun({ currentTarget: button }: MouseEvent & { currentTarget: HTMLButtonElement }): void {
-    if (greeting || run || jumping || reducedMotion || !lane || typeof button.animate !== 'function') return;
+    if (greeting || run || jumping || failurePending || reducedMotion || !lane || typeof button.animate !== 'function') return;
     if (lane.getBoundingClientRect().width - button.getBoundingClientRect().width < 1) return;
 
     const from = position;
@@ -111,14 +143,14 @@
     class="companion"
     type="button"
     aria-label={label}
-    aria-disabled={reducedMotion || greeting}
+    aria-disabled={reducedMotion || greeting || failurePending}
     onclick={startRun}
     style:left={`${position * 100}%`}
     style:transform={`translateX(${-position * 100}%)`}
   >
     <YumikoSprite
       {style}
-      state={greeting ? 'waving' : run ? 'running' : jumping ? 'jump' : waiting ? 'waiting' : 'idle'}
+      state={spriteState}
       direction={run?.direction}
       runOnce
       onPlaybackEnd={handlePlaybackEnd}
