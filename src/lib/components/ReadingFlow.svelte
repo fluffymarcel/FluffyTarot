@@ -12,6 +12,7 @@
   import YumikoCompanion from './YumikoCompanion.svelte';
   import type { CardFrameId } from '../visual-assets';
   import type { YumikoStyle } from '../yumiko-animation';
+  import { yumikoAi } from '../yumiko-ai.svelte';
 
   let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0,
     showArtworkAuthors = false, showYumikoIdentity = true, mascotStyle, onReturnHistory }: {
@@ -70,7 +71,10 @@
   }
 
   $effect(() => {
-    if (!active) return;
+    if (!active || !yumikoAi.yumikoAiEnabled) {
+      experimentalAvailable = false;
+      return;
+    }
     let disposed = false;
     let timer: number | undefined;
     async function refreshAssets() {
@@ -83,6 +87,15 @@
     }
     void refreshAssets();
     return () => { disposed = true; window.clearTimeout(timer); };
+  });
+
+  $effect(() => {
+    if (!yumikoAi.yumikoAiEnabled) {
+      experimentalRun++;
+      experimentalResult = null;
+      experimentalError = '';
+      experimentalBusy = false;
+    }
   });
 
   let catalogsRequested = false;
@@ -309,8 +322,10 @@
   }
 
   async function tryExperimental(): Promise<void> {
-    if (!session || !result || experimentalBusy || result.outcome !== 'complete') return;
+    if (!yumikoAi.yumikoAiEnabled || !experimentalAvailable || !session || !result || experimentalBusy || result.outcome !== 'complete') return;
     const run = ++experimentalRun;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => run === experimentalRun && yumikoAi.yumikoAiEnabled && consentGeneration === yumikoAi.generation;
     experimentalBusy = true; experimentalCancelled = false; experimentalError = ''; experimentalResult = null;
     try {
       const generated = await invoke<ResolvedAiInterpretation>('run_experimental_reading_interpretation', {
@@ -318,11 +333,11 @@
         snapshot: session.snapshot,
         locale,
       });
-      if (run === experimentalRun) experimentalResult = generated;
+      if (isCurrent() && !experimentalCancelled) experimentalResult = generated;
     } catch (error: unknown) {
-      if (run === experimentalRun && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
+      if (isCurrent() && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
     } finally {
-      if (run === experimentalRun) {
+      if (isCurrent()) {
         experimentalBusy = false;
         if (experimentalCancelled) experimentalError = '';
       }
@@ -466,10 +481,10 @@
       spread={selectedSpread}
       {cardCatalog}
       {result}
-      {experimentalAvailable}
-      {experimentalBusy}
-      {experimentalError}
-      {experimentalResult}
+      experimentalAvailable={yumikoAi.yumikoAiEnabled && experimentalAvailable}
+      experimentalBusy={yumikoAi.yumikoAiEnabled && experimentalBusy}
+      experimentalError={yumikoAi.yumikoAiEnabled ? experimentalError : ''}
+      experimentalResult={yumikoAi.yumikoAiEnabled ? experimentalResult : null}
       {selectedVisualDeckId}
       selectedCardFrameId={frameId}
       historical={isHistorical}

@@ -4,6 +4,7 @@
   import type { Locale } from '../reading-types';
   import { invoke } from '../tauri';
   import { assetAction } from '../ai-lifecycle';
+  import { setYumikoAiEnabled, yumikoAi } from '../yumiko-ai.svelte';
   import ExternalLink from './ExternalLink.svelte';
 
   type ManagerStatus = {
@@ -21,7 +22,9 @@
 
   let { locale }: { locale: Locale } = $props();
   let status = $state<ManagerStatus | null>(null);
+  let statusGeneration = $state(-1);
   let testPrompt = $state('');
+  const aiReady = $derived(yumikoAi.yumikoAiEnabled && !yumikoAi.changing && statusGeneration === yumikoAi.generation);
   const serviceState = $derived(status?.service?.state ?? 'stopped');
   const serviceActive = $derived(['starting','loading','ready','stopping'].includes(serviceState));
   const busyAssets = $derived(status && (active(status.modelState) || active(status.runtimeState)));
@@ -61,12 +64,16 @@
 
   async function refresh(): Promise<void> {
     const version = ++requestVersion;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => !disposed && version === requestVersion && consentGeneration === yumikoAi.generation;
     window.clearTimeout(pollTimer);
     try {
       const current = await invoke<ManagerStatus>('get_local_ai_status');
-      if (disposed || version !== requestVersion) return;
+      if (!isCurrent()) return;
       status = current;
+      statusGeneration = consentGeneration;
     } catch {
+      if (!isCurrent()) return;
       operationError = t(locale, 'aiManagerUnavailable');
     }
     if (!disposed && status && (pending || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','stopping'].includes(status.service?.state ?? ''))) {
@@ -74,22 +81,27 @@
     }
   }
 
-  onMount(() => {
-    void refresh();
-    return () => { disposed = true; if (pollTimer !== undefined) window.clearTimeout(pollTimer); };
+  $effect(() => {
+    if (!yumikoAi.changing) void refresh();
   });
+  onMount(() => () => { disposed = true; window.clearTimeout(pollTimer); });
 
   async function run(command: string, args?: Record<string, unknown>): Promise<void> {
-    if (pending) return;
+    const inferenceAction = command === 'start_local_model' || command === 'run_local_ai_test';
+    if (pending || (inferenceAction && !aiReady)) return;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => !disposed && (!inferenceAction || consentGeneration === yumikoAi.generation);
     pending = true;
     operationError = '';
     try {
       const job = commandInvoke<ManagerStatus | void>(command, args);
       void refresh();
       const result = await job;
+      if (!isCurrent()) return;
       if (result && typeof result === 'object' && 'modelState' in result) status = result;
       await refresh();
     } catch (error) {
+      if (!isCurrent()) return;
       operationError = typeof error === 'string' ? error : t(locale, 'aiOperationFailed');
       await refresh();
     } finally {
@@ -117,6 +129,23 @@
 
 <section class="manager" aria-labelledby="local-ai-title">
   <h2 id="local-ai-title">{t(locale, 'localAiManager')}</h2>
+  <label>
+    <input
+      type="checkbox"
+      checked={yumikoAi.yumikoAiEnabled}
+      disabled={yumikoAi.changing}
+      aria-describedby="yumiko-ai-description yumiko-ai-status"
+      onchange={(event) => {
+        const enabled = event.currentTarget.checked;
+        event.currentTarget.checked = yumikoAi.yumikoAiEnabled;
+        void setYumikoAiEnabled(enabled);
+      }}
+    />
+    {t(locale, 'yumikoAiEnable')}
+  </label>
+  <p id="yumiko-ai-description">{t(locale, 'yumikoAiDescription')}</p>
+  <p id="yumiko-ai-status" role="status">{t(locale, yumikoAi.yumikoAiEnabled ? 'yumikoAiEnabled' : 'yumikoAiDisabled')}</p>
+  {#if yumikoAi.error}<p class="error" role="alert">{t(locale, 'yumikoAiPreferenceError')}</p>{/if}
   <p class="notice">{t(locale, 'aiOptionalLocalOnly')}</p>
   <p>{t(locale, 'aiExperimentalNotice')}</p>
   <p>{t(locale, 'aiNoApprovedModel')}</p>
@@ -172,6 +201,7 @@
       </div>
     </section>
 
+    {#if aiReady}
     <section class="asset-manager" aria-labelledby="ai-running-title">
       <h3 id="ai-running-title">{t(locale, 'aiRunningModel')}</h3>
       <p class="state" role="status">{t(locale, serviceState === 'ready' && status.inferenceState === 'running' ? 'aiInferenceRunning' : serviceText[serviceState] ?? 'aiServiceFailed')}</p>
@@ -197,6 +227,7 @@
       {#if status.localTestState !== 'not_run'}<p role="status">{status.localTestState === 'passed' ? t(locale, 'aiTestOutputReceived') : stateText(status.localTestState)}</p>{/if}
       {#if status.localTestDetail}<pre>{status.localTestDetail}</pre>{/if}
     </section>
+    {/if}
 
     <section class="asset-manager" aria-labelledby="ai-storage-title">
       <h3 id="ai-storage-title">{t(locale, 'aiManagedStorage')}</h3>
@@ -217,10 +248,10 @@
     <details>
       <summary>{t(locale, 'aiDiagnostics')}</summary>
       <p>{t(locale, 'aiServiceTimings')}</p>
-      {#if status.service?.requestError}<p>{status.service.requestError}</p>{/if}
+      {#if aiReady && status.service?.requestError}<p>{status.service.requestError}</p>{/if}
       <dl>
         {#each [['aiTimeProcess', status.service?.processMs], ['aiTimeReady', status.service?.readyMs], ['aiTimeFirstToken', status.service?.firstTokenMs], ['aiTimeResponse', status.service?.responseMs], ['aiTimeStop', status.service?.stopMs]] as [label, value]}
-          {#if value != null}<div><dt>{t(locale, label as Parameters<typeof t>[1])}</dt><dd>{value}</dd></div>{/if}
+          {#if aiReady && value != null}<div><dt>{t(locale, label as Parameters<typeof t>[1])}</dt><dd>{value}</dd></div>{/if}
         {/each}
         <div><dt>SHA-256</dt><dd><code>{status.modelSha256}</code></dd></div>
       </dl>

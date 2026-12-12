@@ -1,6 +1,6 @@
 # Local model service
 
-Classic Tarot stays the default. In Settings → Local AI, download the verified GGUF and CPU runtime separately. Select **Start model** to load the model into the app-managed service. The UI shows Ready after the runtime returns a successful health check and passes authenticated API checks. **Run model test** displays a short local response. The experimental action on a completed reading applies to that reading and keeps the saved Classic interpretation. Stop the service before deleting artifacts or changing the storage location.
+Classic Tarot stays the default. In Settings → Local AI, download the verified GGUF and CPU runtime separately. Turn on **Enable Yumiko AI**, then select **Start model** to load the model into the app-managed service. The opt-in is saved for the profile. Start is required each session. The UI shows Ready after the runtime returns a successful health check and passes authenticated API checks. **Run model test** displays a short local response. The experimental action on a completed reading applies to that reading and keeps the saved Classic interpretation. Turning AI off cancels inference and stops the service. The installed assets stay available for later use.
 
 ## Runtime and qualification
 

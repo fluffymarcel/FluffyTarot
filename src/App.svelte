@@ -7,6 +7,7 @@
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
   import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
+  import { initializeYumikoAi } from './lib/yumiko-ai.svelte';
   import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
   import { getWallpaper } from './lib/wallpapers';
@@ -32,6 +33,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
   const sections: Section[] = ['archive', 'reading', 'cabinet', 'journal', 'settings'];
 
   onMount(() => {
+    initializeYumikoAi();
     try {
       const language = window.localStorage.getItem(localeKey);
       if (language === 'en' || language === 'ru' || language === 'uk') locale = language;

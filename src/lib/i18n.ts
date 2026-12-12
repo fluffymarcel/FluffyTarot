@@ -2,6 +2,11 @@ import type { ContextLens, Locale, SpreadDifficulty } from './reading-types';
 
 const copy = {
   en: {
+    yumikoAiEnable: 'Enable Yumiko AI',
+    yumikoAiDescription: 'Allows local model tests and experimental readings. Download and start the model separately.',
+    yumikoAiEnabled: 'Yumiko AI is enabled.',
+    yumikoAiDisabled: 'Yumiko AI is disabled.',
+    yumikoAiPreferenceError: 'FluffyTarrot could not apply or save the AI preference.',
     archive: 'The Archive', reading: 'A Reading', cabinet: 'Card Cabinet', journal: 'Reading Journal', settings: 'Settings',
     yumikoStyle: 'Yumiko style', yumikoStyleMain: 'Main', yumikoStyleCapri: 'Capri', yumikoStyleMisty: 'Misty', yumikoStyleUnicorn: 'Unicorn',
     moveYumiko: 'Move Yumiko',
@@ -39,6 +44,11 @@ const copy = {
     historyTitle: 'Reading history', historyLoading: 'Loading reading history…', historyEmpty: 'No readings have been saved yet.', refreshHistory: 'Refresh', openReading: 'Open reading', deleteReading: 'Delete', deleteConfirm: 'Delete this saved reading? This cannot be undone.', savePendingTitle: 'Your drawn cards are still here', savePendingDetail: 'History could not be written yet. Keep the app open and retry; these cards will not be drawn again.', retrySave: 'Retry saving', readingStatus: 'Status', statusComplete: 'Complete', statusIncomplete: 'Incomplete', statusNeedsClarification: 'Needs clarification', statusOutsideTarot: 'Outside tarot scope', statusDrawSaved: 'Draw saved', renameReading: 'Rename', titlePrompt: 'Enter a title for this reading', restoreFailedTitle: 'This saved reading could not be restored', restoreFailedDetail: 'The saved record may be unavailable or incompatible. Its cards were not redrawn or replaced.', failedReadingId: 'Reading ID', returnHistory: 'Return to Reading History', reservationUnknownTitle: 'This request has an uncertain draw state', reservationUnknownDetail: 'For safety, this request will not draw again. Start a new reading to make a new request.', storageUnavailable: 'History storage is unavailable or belongs to a newer app version. The database was left untouched; saving and history are disabled.',
   },
   ru: {
+    yumikoAiEnable: 'Включить ИИ Юмико',
+    yumikoAiDescription: 'Разрешает проверять локальную модель и использовать её в экспериментальных раскладах. Загрузка и запуск модели выполняются отдельно.',
+    yumikoAiEnabled: 'ИИ Юмико включён.',
+    yumikoAiDisabled: 'ИИ Юмико выключен.',
+    yumikoAiPreferenceError: 'Не удалось применить или сохранить настройку ИИ.',
     archive: 'Архив', reading: 'Расклад', cabinet: 'Карты', journal: 'История раскладов', settings: 'Настройки',
     yumikoStyle: 'Стиль Юмико', yumikoStyleMain: 'Основной', yumikoStyleCapri: 'Капри', yumikoStyleMisty: 'Мисти', yumikoStyleUnicorn: 'Единорог',
     moveYumiko: 'Переместить Юмико',
@@ -76,6 +86,11 @@ const copy = {
     historyTitle: 'История раскладов', historyLoading: 'Загружаем историю раскладов…', historyEmpty: 'Сохранённых раскладов пока нет.', refreshHistory: 'Обновить', openReading: 'Открыть расклад', deleteReading: 'Удалить', deleteConfirm: 'Удалить сохранённый расклад? Это действие нельзя отменить.', savePendingTitle: 'Вытянутые карты сохранены в памяти', savePendingDetail: 'Не удалось записать историю. Не закрывайте приложение и повторите сохранение: карты не будут вытянуты заново.', retrySave: 'Повторить сохранение', readingStatus: 'Статус', statusComplete: 'Завершено', statusIncomplete: 'Не полностью', statusNeedsClarification: 'Нужно уточнение', statusOutsideTarot: 'Вне области таро', statusDrawSaved: 'Карты сохранены', renameReading: 'Переименовать', titlePrompt: 'Введите название расклада', restoreFailedTitle: 'Не удалось восстановить сохранённый расклад', restoreFailedDetail: 'Запись отсутствует или несовместима. Карты не вытягивались повторно и не заменялись.', failedReadingId: 'ID расклада', returnHistory: 'Вернуться к истории раскладов', reservationUnknownTitle: 'Состояние запроса неизвестно', reservationUnknownDetail: 'В целях безопасности карты не будут вытягиваться для этого запроса. Начните новый расклад, чтобы создать новый запрос.', storageUnavailable: 'Хранилище истории недоступно или создано более новой версией приложения. База не изменена; сохранение и история отключены.',
   },
   uk: {
+    yumikoAiEnable: 'Увімкнути ШІ Юміко',
+    yumikoAiDescription: 'Дозволяє перевіряти локальну модель і використовувати її в експериментальних розкладах. Завантаження та запуск моделі виконуються окремо.',
+    yumikoAiEnabled: 'ШІ Юміко увімкнено.',
+    yumikoAiDisabled: 'ШІ Юміко вимкнено.',
+    yumikoAiPreferenceError: 'Не вдалося застосувати або зберегти налаштування ШІ.',
     archive: 'Архів', reading: 'Розклад', cabinet: 'Карти', journal: 'Історія розкладів', settings: 'Налаштування',
     yumikoStyle: 'Стиль Юміко', yumikoStyleMain: 'Основний', yumikoStyleCapri: 'Капрі', yumikoStyleMisty: 'Місті', yumikoStyleUnicorn: 'Єдиноріг',
     moveYumiko: 'Перемістити Юміко',

@@ -46,6 +46,7 @@ pub fn run() {
             application::reading_flow::delete_reading,
             application::reading_flow::get_history_storage_status,
             application::local_ai::get_local_ai_status,
+            application::local_ai::set_yumiko_ai_enabled,
             application::local_ai::start_local_model,
             application::local_ai::stop_local_model,
             application::local_ai::choose_local_ai_location,

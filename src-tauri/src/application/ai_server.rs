@@ -29,6 +29,8 @@ pub(super) struct ServiceStatus {
 pub(super) struct Service {
     pub status: ServiceStatus,
     pub generation: u64,
+    enabled: bool,
+    authorization_generation: u64,
     process: Option<Process>,
 }
 
@@ -60,6 +62,8 @@ impl Default for Service {
                 first_token_ms: None, response_ms: None, stop_ms: None, request_error: None,
             },
             generation: 0,
+            enabled: false,
+            authorization_generation: 0,
             process: None,
         }
     }
@@ -70,6 +74,21 @@ pub(super) fn milliseconds(started: Instant) -> u64 {
 }
 
 impl Service {
+    pub fn set_enabled(&mut self, enabled: bool) -> bool {
+        if self.enabled == enabled { return false; }
+        self.enabled = enabled;
+        self.authorization_generation += 1;
+        true
+    }
+
+    pub fn authorization(&self) -> Result<u64, String> {
+        if self.enabled { Ok(self.authorization_generation) } else { Err("Yumiko AI is disabled.".into()) }
+    }
+
+    pub fn check_authorization(&self, generation: u64) -> Result<(), String> {
+        if self.authorization()? == generation { Ok(()) } else { Err("Yumiko AI authorization changed.".into()) }
+    }
+
     pub fn begin(&mut self) -> Result<u64, String> {
         self.poll();
         if !matches!(self.status.state, "stopped" | "failed") {
