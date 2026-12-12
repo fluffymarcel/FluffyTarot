@@ -1,10 +1,16 @@
 <script lang="ts">
-  import { yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoStyle, type YumikoStyleDefinition } from '../yumiko-animation';
+  import {
+    yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition,
+  } from '../yumiko-animation';
 
-  let { style, state = 'idle' }: { style: YumikoStyle; state?: YumikoAnimationState } = $props();
+  let { style, state = 'idle', direction = 'right' }: {
+    style: YumikoStyle;
+    state?: YumikoAnimationState;
+    direction?: YumikoDirection;
+  } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
-  let { atlas, idle, walk } = $derived(definition);
-  let track = $derived(state === 'walk' ? walk ?? idle : idle);
+  let { atlas, idle, walk, running } = $derived(definition);
+  let track = $derived((state === 'running' ? running?.[direction] : state === 'walk' ? walk : idle) ?? idle);
   let sprite = $state<HTMLSpanElement>();
 
   function position(column: number, row: number, { columns, rows }: SpriteAtlas): string {

@@ -11,12 +11,14 @@ export interface SpriteTrack {
   frames: readonly { column: number; durationMs: number }[];
 }
 
-export type YumikoAnimationState = 'idle' | 'walk';
+export type YumikoAnimationState = 'idle' | 'walk' | 'running';
+export type YumikoDirection = 'left' | 'right';
 
 export interface YumikoStyleDefinition {
   atlas: SpriteAtlas;
   idle: SpriteTrack;
   walk?: SpriteTrack;
+  running?: Partial<Record<YumikoDirection, SpriteTrack>>;
 }
 
 // All four v1 archive READMEs specify the same geometry.
@@ -40,23 +42,34 @@ const idle: SpriteTrack = {
   ],
 };
 
-// The archive has directional running rows and no dedicated walking sequence.
+// All four v1 running previews use eight columns in order with these delays.
+const runningFrames = [120, 120, 120, 120, 120, 120, 120, 220].map((durationMs, column) => ({ column, durationMs }));
+const running: Record<YumikoDirection, SpriteTrack> = {
+  right: { row: 1, frames: runningFrames },
+  left: { row: 2, frames: runningFrames },
+};
+
+// The archive has no dedicated walking sequence.
 export const yumikoStyles = {
   main: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/spritesheet.webp', import.meta.url).href },
     idle,
+    running,
   },
   capri: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/capri.webp', import.meta.url).href },
     idle,
+    running,
   },
   misty: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/misty.webp', import.meta.url).href },
     idle,
+    running,
   },
   unicorn: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/unicorn.webp', import.meta.url).href },
     idle,
+    running,
   },
 } satisfies Record<string, YumikoStyleDefinition>;
 
