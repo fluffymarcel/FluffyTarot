@@ -6,7 +6,7 @@
   import ReadingFlow from './lib/components/ReadingFlow.svelte';
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
-  import YumikoSprite from './lib/components/YumikoSprite.svelte';
+  import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
   import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
   import { getWallpaper } from './lib/wallpapers';
@@ -142,7 +142,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {#if activeSection === 'archive'}
       <section class="welcome" aria-labelledby="welcome-heading">
         {#if appearance.showMascot}
-          <YumikoSprite style={appearance.yumikoStyle} />
+          <YumikoCompanion style={appearance.yumikoStyle} label={t(locale, 'moveYumiko')} />
         {/if}
         <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
         <p class="intro">{t(locale, 'welcomeBody')}</p>

@@ -11,6 +11,10 @@ export interface SpriteTrack {
   frames: readonly { column: number; durationMs: number }[];
 }
 
+export function spriteTrackDuration(track: SpriteTrack): number {
+  return track.frames.reduce((total, frame) => total + frame.durationMs, 0);
+}
+
 export type YumikoAnimationState = 'idle' | 'walk' | 'running';
 export type YumikoDirection = 'left' | 'right';
 

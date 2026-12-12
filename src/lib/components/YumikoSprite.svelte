@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition,
+    spriteTrackDuration, yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition,
   } from '../yumiko-animation';
 
   let { style, state = 'idle', direction = 'right' }: {
@@ -23,7 +23,7 @@
     const frames = track.frames;
     if (!element || frames.length < 2 || typeof element.animate !== 'function') return;
 
-    const duration = frames.reduce((total, frame) => total + frame.durationMs, 0);
+    const duration = spriteTrackDuration(track);
     let elapsed = 0;
     const keyframes: Keyframe[] = frames.map(({ column, durationMs }) => {
       const offset = elapsed / duration;
