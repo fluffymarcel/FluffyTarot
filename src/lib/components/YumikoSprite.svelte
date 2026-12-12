@@ -3,15 +3,18 @@
     spriteTrackDuration, yumikoStyles, type SpriteAtlas, type YumikoAnimationState, type YumikoDirection, type YumikoStyle, type YumikoStyleDefinition,
   } from '../yumiko-animation';
 
-  let { style, state = 'idle', direction = 'right' }: {
+  let { style, state = 'idle', direction = 'right', runOnce = false, onPlaybackEnd }: {
     style: YumikoStyle;
     state?: YumikoAnimationState;
     direction?: YumikoDirection;
+    runOnce?: boolean;
+    onPlaybackEnd?: (state: 'running' | 'jump', outcome: 'finished' | 'cancelled') => void;
   } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
   let { atlas, idle, walk, running, jump } = $derived(definition);
   let jumpConsumed = $state(false);
   let jumping = $derived(state === 'jump' && !jumpConsumed && jump !== undefined);
+  let completingState = $derived(jumping ? 'jump' : state === 'running' && runOnce && running?.[direction] ? 'running' : undefined);
   let track = $derived.by(() => {
     if (jumping) return jump ?? idle;
     if (state === 'running') return running?.[direction] ?? idle;
@@ -33,7 +36,7 @@
   $effect(() => {
     const element = sprite;
     const frames = track.frames;
-    const oneShot = jumping;
+    const completing = completingState;
     if (!element || frames.length < 2 || typeof element.animate !== 'function') return;
 
     const duration = spriteTrackDuration(track);
@@ -45,29 +48,42 @@
     });
     keyframes.push({
       offset: 1,
-      backgroundPosition: keyframes[oneShot ? keyframes.length - 1 : 0].backgroundPosition,
+      backgroundPosition: keyframes[completing ? keyframes.length - 1 : 0].backgroundPosition,
     });
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let animation: Animation | undefined;
 
-    function updateMotion(): void {
-      animation?.cancel();
+    function cancelPlayback(): void {
+      const playback = animation;
       animation = undefined;
+      playback?.cancel();
+    }
+
+    function updateMotion(): void {
+      cancelPlayback();
       if (motion.matches) {
-        if (oneShot) jumpConsumed = true;
+        if (completing === 'jump') jumpConsumed = true;
         return;
       }
 
       const playback = element?.animate(keyframes, {
         duration,
-        iterations: oneShot ? 1 : Infinity,
-        fill: oneShot ? 'forwards' : 'none',
+        iterations: completing ? 1 : Infinity,
+        fill: completing ? 'forwards' : 'none',
       });
       animation = playback;
-      if (oneShot && playback) {
+      if (completing && playback) {
         playback.onfinish = () => {
-          if (animation === playback) jumpConsumed = true;
+          if (animation !== playback) return;
+          if (completing === 'jump') jumpConsumed = true;
+          onPlaybackEnd?.(completing, 'finished');
+        };
+        playback.oncancel = () => {
+          if (animation !== playback) return;
+          animation = undefined;
+          if (completing === 'jump') jumpConsumed = true;
+          onPlaybackEnd?.(completing, 'cancelled');
         };
       }
     }
@@ -76,8 +92,7 @@
     motion.addEventListener('change', updateMotion);
     return () => {
       motion.removeEventListener('change', updateMotion);
-      animation?.cancel();
-      animation = undefined;
+      cancelPlayback();
     };
   });
 </script>
