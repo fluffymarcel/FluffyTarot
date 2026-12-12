@@ -11,7 +11,7 @@
     onPlaybackEnd?: (state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled') => void;
   } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
-  let { atlas, idle, walk, running, jump, waving } = $derived(definition);
+  let { atlas, idle, walk, running, jump, waving, waiting } = $derived(definition);
   let columns = $derived(atlas.columns);
   let rows = $derived(atlas.rows);
   let consumedReaction = $state<YumikoReaction>();
@@ -23,6 +23,7 @@
     if (reaction === 'jump') return jump ?? idle;
     if (reaction === 'waving') return waving;
     if (state === 'running') return running?.[direction] ?? idle;
+    if (state === 'waiting') return waiting;
     if (state === 'walk') return walk ?? idle;
     return idle;
   });
@@ -108,7 +109,8 @@
   style:aspect-ratio={`${atlas.cellWidth} / ${atlas.cellHeight}`}
   style:background-image={`url("${atlas.url}")`}
   style:background-size={`${atlas.columns * 100}% ${atlas.rows * 100}%`}
-  style:background-position={position(track.frames[0]?.column ?? 0, track.row)}
+  style:--sprite-position={position(track.frames[0]?.column ?? 0, track.row)}
+  style:--idle-position={position(idle.frames[0]?.column ?? 0, idle.row)}
   aria-hidden="true"
 ></span>
 
@@ -117,6 +119,11 @@
     display: block;
     width: clamp(64px, 11vw, 96px);
     max-width: 100%;
+    background-position: var(--sprite-position);
     background-repeat: no-repeat;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sprite { background-position: var(--idle-position) !important; }
   }
 </style>

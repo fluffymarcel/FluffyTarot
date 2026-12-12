@@ -14,6 +14,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
   let activeSection = $state<Section>('archive');
+  let historyLoading = $state(false);
   const localeKey = 'fluffytarrot.locale.v1';
   let locale = $state<Locale>('en');
   let restoreReadingId = $state<{ id: string; nonce: number; question: string; spreadName: string } | null>(null);
@@ -142,13 +143,13 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {#if activeSection === 'archive'}
       <section class="welcome" aria-labelledby="welcome-heading">
         {#if appearance.showMascot}
-          <YumikoCompanion style={appearance.yumikoStyle} label={t(locale, 'moveYumiko')} />
+          <YumikoCompanion style={appearance.yumikoStyle} label={t(locale, 'moveYumiko')} waiting={historyLoading} />
         {/if}
         <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
         <p class="intro">{t(locale, 'welcomeBody')}</p>
         <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>
       </section>
-      <ReadingHistory {locale} active={activeSection === 'archive'} compact onViewAll={() => (activeSection = 'journal')} onOpen={openReading} onNewReading={startNewReading} />
+      <ReadingHistory {locale} active={activeSection === 'archive'} compact onLoadingChange={(loading) => (historyLoading = loading)} onViewAll={() => (activeSection = 'journal')} onOpen={openReading} onNewReading={startNewReading} />
     {:else if activeSection === 'journal'}
       <ReadingHistory {locale} active={activeSection === 'journal'} onOpen={openReading} onNewReading={startNewReading} />
     {:else if activeSection === 'settings'}

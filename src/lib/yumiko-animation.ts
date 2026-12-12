@@ -16,7 +16,7 @@ export function spriteTrackDuration(track: SpriteTrack): number {
 }
 
 export type YumikoReaction = 'jump' | 'waving';
-export type YumikoAnimationState = 'idle' | 'walk' | 'running' | YumikoReaction;
+export type YumikoAnimationState = 'idle' | 'walk' | 'running' | 'waiting' | YumikoReaction;
 export type YumikoDirection = 'left' | 'right';
 
 export interface YumikoStyleDefinition {
@@ -26,6 +26,7 @@ export interface YumikoStyleDefinition {
   running?: Partial<Record<YumikoDirection, SpriteTrack>>;
   jump?: SpriteTrack;
   waving: SpriteTrack;
+  waiting: SpriteTrack;
 }
 
 // All four v1 archive READMEs specify the same geometry.
@@ -68,6 +69,12 @@ const jump: SpriteTrack = {
   frames: [140, 140, 140, 140, 280].map((durationMs, column) => ({ column, durationMs })),
 };
 
+// The original v1 waiting previews use row 6. Keep Misty's repeated closing pose.
+const waiting: SpriteTrack = {
+  row: 6,
+  frames: [150, 150, 150, 150, 150, 260].map((durationMs, column) => ({ column, durationMs })),
+};
+
 // The archive has no dedicated walking sequence.
 export const yumikoStyles = {
   main: {
@@ -76,6 +83,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    waiting,
   },
   capri: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/capri.webp', import.meta.url).href },
@@ -83,6 +91,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    waiting,
   },
   misty: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/misty.webp', import.meta.url).href },
@@ -90,6 +99,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    waiting,
   },
   unicorn: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/unicorn.webp', import.meta.url).href },
@@ -97,6 +107,7 @@ export const yumikoStyles = {
     running,
     jump,
     waving,
+    waiting,
   },
 } satisfies Record<string, YumikoStyleDefinition>;
 

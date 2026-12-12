@@ -3,7 +3,7 @@
   import { spriteTrackDuration, yumikoStyles, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { style, label }: { style: YumikoStyle; label: string } = $props();
+  let { style, label, waiting = false }: { style: YumikoStyle; label: string; waiting?: boolean } = $props();
   let lane = $state<HTMLDivElement>();
   let position = $state(0);
   let reducedMotion = $state(true);
@@ -118,7 +118,7 @@
   >
     <YumikoSprite
       {style}
-      state={greeting ? 'waving' : run ? 'running' : jumping ? 'jump' : 'idle'}
+      state={greeting ? 'waving' : run ? 'running' : jumping ? 'jump' : waiting ? 'waiting' : 'idle'}
       direction={run?.direction}
       runOnce
       onPlaybackEnd={handlePlaybackEnd}

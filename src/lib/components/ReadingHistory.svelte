@@ -1,8 +1,17 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { contextLabel, t } from '../i18n';
   import { invoke, ReadingApiError } from '../tauri';
   import type { ContextLens, Locale } from '../reading-types';
-  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {} }: { locale: Locale; active: boolean; onOpen: (readingId: string, context: { question: string; spreadName: string }) => void; onNewReading: () => void; compact?: boolean; onViewAll?: () => void } = $props();
+  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {}, onLoadingChange }: {
+    locale: Locale;
+    active: boolean;
+    onOpen: (readingId: string, context: { question: string; spreadName: string }) => void;
+    onNewReading: () => void;
+    compact?: boolean;
+    onViewAll?: () => void;
+    onLoadingChange?: (loading: boolean) => void;
+  } = $props();
   type Entry = { readingId:string; requestId:string; question:string; title:string; createdAtUtcUnixMs:number; spreadId:string; spreadName:string; spreadVersion:number; cardCount:number; context:string; locale:string; status:string };
   type UnknownReservation={requestId:string;question:string;context:string;spreadName:string;createdAtUtcUnixMs:number};
   let items = $state<Entry[]>([]);
@@ -12,6 +21,8 @@
   let loaded = $state(false);
   let loadedLocale = $state('');
   let refreshGeneration = 0;
+  $effect(() => { onLoadingChange?.(loading); });
+  onDestroy(() => onLoadingChange?.(false));
   $effect(() => { if (active && (!loaded || loadedLocale !== locale)) void refresh(); });
   async function refresh(): Promise<void> {
     const requestedLocale=locale;
