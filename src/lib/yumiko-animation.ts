@@ -11,6 +11,14 @@ export interface SpriteTrack {
   frames: readonly { column: number; durationMs: number }[];
 }
 
+export type YumikoAnimationState = 'idle' | 'walk';
+
+export interface YumikoStyleDefinition {
+  atlas: SpriteAtlas;
+  idle: SpriteTrack;
+  walk?: SpriteTrack;
+}
+
 // All four v1 archive READMEs specify the same geometry.
 const geometry = {
   columns: 8,
@@ -32,6 +40,7 @@ const idle: SpriteTrack = {
   ],
 };
 
+// The archive has directional running rows and no dedicated walking sequence.
 export const yumikoStyles = {
   main: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/spritesheet.webp', import.meta.url).href },
@@ -49,7 +58,7 @@ export const yumikoStyles = {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/unicorn.webp', import.meta.url).href },
     idle,
   },
-} satisfies Record<string, { atlas: SpriteAtlas; idle: SpriteTrack }>;
+} satisfies Record<string, YumikoStyleDefinition>;
 
 export type YumikoStyle = keyof typeof yumikoStyles;
 
