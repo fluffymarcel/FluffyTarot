@@ -15,7 +15,7 @@ export function spriteTrackDuration(track: SpriteTrack): number {
   return track.frames.reduce((total, frame) => total + frame.durationMs, 0);
 }
 
-export type YumikoReaction = 'jump' | 'waving' | 'failed';
+export type YumikoReaction = 'jump' | 'waving' | 'failed' | 'review';
 export type YumikoAnimationState = 'idle' | 'walk' | 'running' | 'waiting' | YumikoReaction;
 export type YumikoDirection = 'left' | 'right';
 
@@ -28,6 +28,7 @@ export interface YumikoStyleDefinition {
   waving: SpriteTrack;
   failed: SpriteTrack;
   waiting: SpriteTrack;
+  review: SpriteTrack;
 }
 
 // All four v1 archive READMEs specify the same geometry.
@@ -82,6 +83,12 @@ const waiting: SpriteTrack = {
   frames: [150, 150, 150, 150, 150, 260].map((durationMs, column) => ({ column, durationMs })),
 };
 
+// The original v1 review previews use row 8. Keep Misty's repeated closing pose.
+const review: SpriteTrack = {
+  row: 8,
+  frames: [150, 150, 150, 150, 150, 280].map((durationMs, column) => ({ column, durationMs })),
+};
+
 // The archive has no dedicated walking sequence.
 export const yumikoStyles = {
   main: {
@@ -92,6 +99,7 @@ export const yumikoStyles = {
     waving,
     failed,
     waiting,
+    review,
   },
   capri: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/capri.webp', import.meta.url).href },
@@ -101,6 +109,7 @@ export const yumikoStyles = {
     waving,
     failed,
     waiting,
+    review,
   },
   misty: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/misty.webp', import.meta.url).href },
@@ -110,6 +119,7 @@ export const yumikoStyles = {
     waving,
     failed,
     waiting,
+    review,
   },
   unicorn: {
     atlas: { ...geometry, url: new URL('../../assets/companion/yumiko/unicorn.webp', import.meta.url).href },
@@ -119,6 +129,7 @@ export const yumikoStyles = {
     waving,
     failed,
     waiting,
+    review,
   },
 } satisfies Record<string, YumikoStyleDefinition>;
 

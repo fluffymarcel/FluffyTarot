@@ -184,7 +184,18 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {/if}
 
     <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
-      <ReadingFlow active={activeSection === 'reading'} {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
+      <ReadingFlow
+        active={activeSection === 'reading'}
+        {locale}
+        {selectedVisualDeckId}
+        frameId={selectedCardFrameId}
+        {newReadingToken}
+        {restoreReadingId}
+        showArtworkAuthors={appearance.showArtworkAuthors}
+        showYumikoIdentity={appearance.showYumikoIdentity}
+        mascotStyle={appearance.showMascot ? appearance.yumikoStyle : undefined}
+        onReturnHistory={() => (activeSection = 'journal')}
+      />
     </section>
 
   </main>

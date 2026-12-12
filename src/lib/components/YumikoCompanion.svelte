@@ -6,11 +6,12 @@
   } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { style, label, waiting = false, failedRequest }: {
+  let { style, label, waiting = false, failedRequest, reviewReadingId }: {
     style: YumikoStyle;
     label: string;
     waiting?: boolean;
     failedRequest?: number;
+    reviewReadingId?: string;
   } = $props();
   let lane = $state<HTMLDivElement>();
   let position = $state(0);
@@ -27,19 +28,27 @@
   let greeting = $state(false);
   let jumping = $state(false);
   let handledFailure = $state<number>();
+  let handledReview = $state<string>();
   let failurePending = $derived(
     canAnimate && !reducedMotion && failedRequest !== undefined && failedRequest !== handledFailure,
+  );
+  let reviewPending = $derived(
+    canAnimate && !reducedMotion && reviewReadingId !== undefined && reviewReadingId !== handledReview,
   );
   let spriteState = $derived.by((): YumikoAnimationState => {
     if (greeting) return 'waving';
     if (run) return 'running';
     if (jumping) return 'jump';
+    if (reviewPending) return 'review';
     if (failurePending) return 'failed';
     return waiting ? 'waiting' : 'idle';
   });
 
   $effect(() => {
-    if (reducedMotion) handledFailure = failedRequest;
+    if (canAnimate && reducedMotion) {
+      handledFailure = failedRequest;
+      handledReview = reviewReadingId;
+    }
   });
 
   function stopSequence(): void {
@@ -63,6 +72,7 @@
       reducedMotion = motion.matches;
       if (reducedMotion) {
         handledFailure = failedRequest;
+        handledReview = reviewReadingId;
         stopSequence();
       }
     }
@@ -101,11 +111,13 @@
       greeting = false;
     } else if (state === 'failed') {
       handledFailure = failedRequest;
+    } else if (state === 'review') {
+      handledReview = reviewReadingId;
     }
   }
 
   function startRun({ currentTarget: button }: MouseEvent & { currentTarget: HTMLButtonElement }): void {
-    if (greeting || run || jumping || failurePending || reducedMotion || !lane || typeof button.animate !== 'function') return;
+    if (greeting || run || jumping || failurePending || reviewPending || reducedMotion || !lane || typeof button.animate !== 'function') return;
     if (lane.getBoundingClientRect().width - button.getBoundingClientRect().width < 1) return;
 
     const from = position;
@@ -143,7 +155,7 @@
     class="companion"
     type="button"
     aria-label={label}
-    aria-disabled={reducedMotion || greeting || failurePending}
+    aria-disabled={reducedMotion || greeting || failurePending || reviewPending}
     onclick={startRun}
     style:left={`${position * 100}%`}
     style:transform={`translateX(${-position * 100}%)`}

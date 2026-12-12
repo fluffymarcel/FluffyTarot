@@ -9,9 +9,23 @@
   import QuestionForm from './QuestionForm.svelte';
   import ReadingResult from './ReadingResult.svelte';
   import SpreadChooser from './SpreadChooser.svelte';
+  import YumikoCompanion from './YumikoCompanion.svelte';
   import type { CardFrameId } from '../visual-assets';
+  import type { YumikoStyle } from '../yumiko-animation';
 
-  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { active: boolean; locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
+  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', restoreReadingId = null, newReadingToken = 0,
+    showArtworkAuthors = false, showYumikoIdentity = true, mascotStyle, onReturnHistory }: {
+    active: boolean;
+    locale: Locale;
+    selectedVisualDeckId?: string;
+    frameId?: CardFrameId;
+    restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null;
+    newReadingToken?: number;
+    showArtworkAuthors?: boolean;
+    showYumikoIdentity?: boolean;
+    mascotStyle?: YumikoStyle;
+    onReturnHistory: () => void;
+  } = $props();
 
   type Stage = 'loading' | 'question' | 'analyzing' | 'clarification' | 'outside' | 'selection' | 'confirmation' | 'drawing' | 'interpreting' | 'reading' | 'failed-draw' | 'failed-save' | 'failed-restore' | 'failed-interpretation' | 'failed-reservation' | 'unavailable';
   let stage = $state<Stage>('loading');
@@ -40,6 +54,18 @@
   let storageUnavailable = $state(false);
   let storageFailure = $state<ReadingApiError | null>(null);
   let lastNewReadingToken = $state<number | null>(null);
+  let reviewCandidate = $state<string>();
+  let reviewReadingId = $state<string>();
+  const reviewedReadings = new Set<string>();
+
+  $effect(() => {
+    if (!active || !mascotStyle) clearReview();
+  });
+
+  function clearReview(): void {
+    reviewCandidate = undefined;
+    reviewReadingId = undefined;
+  }
 
   $effect(() => {
     if (!active) return;
@@ -82,6 +108,7 @@
   });
 
   async function openHistoricalReading(readingId: string): Promise<void> {
+    clearReview();
     isHistorical = true;
     busy = true; stage = 'loading'; errorMessage = ''; session = null; result = null; failedReadingId=readingId;
     let restored:ReadingSessionView;
@@ -196,6 +223,7 @@
     if (!requestId) {
       requestId = `reading-request-${crypto.randomUUID()}`;
     }
+    reviewCandidate = active && mascotStyle ? requestId : undefined;
     try {
       const created = await invoke<ReadingSessionView>('create_reading', {
         requestId,
@@ -242,6 +270,7 @@
   let requestId = $state('');
 
   async function callInterpreter(reading: ReadingSessionView): Promise<void> {
+    const canReview = reviewCandidate === reading.requestId;
     const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
       requestId: reading.requestId,
       snapshot: reading.snapshot,
@@ -251,6 +280,16 @@
     experimentalResult = null;
     experimentalError = '';
     stage = 'reading';
+
+    // Only the current, newly drawn snapshot can produce a presentation reaction.
+    if (canReview && active && mascotStyle && cardCatalog && !isHistorical && reviewCandidate === reading.requestId
+      && reading.persistenceStatus === 'saved' && session?.requestId === reading.requestId
+      && interpreted.outcome === 'complete' && interpreted.readingId === reading.snapshot.readingId
+      && interpreted.readingId === session.snapshot.readingId
+      && !reviewedReadings.has(interpreted.readingId)) {
+      reviewedReadings.add(interpreted.readingId);
+      reviewReadingId = interpreted.readingId;
+    }
   }
 
   async function tryExperimental(): Promise<void> {
@@ -287,6 +326,7 @@
     try {
       let reading = session;
       if (restoreFirst) {
+        reviewReadingId = undefined;
         stage = 'interpreting';
         reading = await invoke<ReadingSessionView>('restore_reading_state', { requestId: session.requestId });
         session = reading;
@@ -301,6 +341,7 @@
   }
 
   function newReading(): void {
+    clearReview();
     if (experimentalBusy) cancelExperimental();
     experimentalRun++;
     isHistorical = false;
@@ -320,9 +361,23 @@
   }
 
   const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
+  const companionWaiting = $derived(stage === 'drawing' || stage === 'interpreting');
+  const showCompanion = $derived(
+    active && !isHistorical && reviewCandidate !== undefined && reviewCandidate === requestId
+      && (companionWaiting
+        || (stage === 'reading' && session?.requestId === reviewCandidate && result?.outcome === 'complete' && selectedSpread && cardCatalog)),
+  );
 </script>
 
 <div class="reading-flow">
+  {#if mascotStyle && showCompanion}
+    <YumikoCompanion
+      style={mascotStyle}
+      label={t(locale, 'moveYumiko')}
+      waiting={companionWaiting}
+      {reviewReadingId}
+    />
+  {/if}
   {#if storageUnavailable}<p class="flow-error" role="status">{storageFailure ? storageFailure.localized(locale) : t(locale,'storageUnavailable')}</p>{/if}
   {#if stage === 'loading'}
     <div class="status-panel"><span class="loading-mark" aria-hidden="true">✦</span><p>{t(locale, 'analyzing')}</p></div>
