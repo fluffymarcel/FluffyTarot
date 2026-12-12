@@ -6,10 +6,11 @@
   } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { style, label, waiting = false, failedRequest, reviewReadingId }: {
+  let { style, label, waiting = false, working = false, failedRequest, reviewReadingId }: {
     style: YumikoStyle;
     label: string;
     waiting?: boolean;
+    working?: boolean;
     failedRequest?: number;
     reviewReadingId?: string;
   } = $props();
@@ -41,6 +42,7 @@
     if (jumping) return 'jump';
     if (reviewPending) return 'review';
     if (failurePending) return 'failed';
+    if (working) return 'working';
     return waiting ? 'waiting' : 'idle';
   });
 

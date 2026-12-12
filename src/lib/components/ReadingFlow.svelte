@@ -56,15 +56,17 @@
   let lastNewReadingToken = $state<number | null>(null);
   let reviewCandidate = $state<string>();
   let reviewReadingId = $state<string>();
+  let pendingInterpretation = $state<symbol>();
   const reviewedReadings = new Set<string>();
 
   $effect(() => {
-    if (!active || !mascotStyle) clearReview();
+    if (!active || !mascotStyle) clearReadingAnimation();
   });
 
-  function clearReview(): void {
+  function clearReadingAnimation(): void {
     reviewCandidate = undefined;
     reviewReadingId = undefined;
+    pendingInterpretation = undefined;
   }
 
   $effect(() => {
@@ -108,7 +110,7 @@
   });
 
   async function openHistoricalReading(readingId: string): Promise<void> {
-    clearReview();
+    clearReadingAnimation();
     isHistorical = true;
     busy = true; stage = 'loading'; errorMessage = ''; session = null; result = null; failedReadingId=readingId;
     let restored:ReadingSessionView;
@@ -134,7 +136,10 @@
     }
   });
 
-  onDestroy(() => { if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {}); });
+  onDestroy(() => {
+    clearReadingAnimation();
+    if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {});
+  });
 
   function localError(error: unknown): string {
     return error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'genericError');
@@ -270,25 +275,36 @@
   let requestId = $state('');
 
   async function callInterpreter(reading: ReadingSessionView): Promise<void> {
-    const canReview = reviewCandidate === reading.requestId;
-    const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
-      requestId: reading.requestId,
-      snapshot: reading.snapshot,
-      locale,
-    });
-    result = interpreted;
-    experimentalResult = null;
-    experimentalError = '';
-    stage = 'reading';
+    const readingId = reading.snapshot.readingId;
+    const isCurrentReading = () => session?.requestId === reading.requestId && session.snapshot.readingId === readingId;
+    const isNewReading = active && mascotStyle && !isHistorical && requestId === reading.requestId
+      && reviewCandidate === reading.requestId && isCurrentReading()
+      && reading.persistenceStatus === 'saved' && !reviewedReadings.has(readingId);
+    // Each interpretation attempt owns its animation, including retries of the same snapshot.
+    const operation = isNewReading ? Symbol() : undefined;
+    if (operation) pendingInterpretation = operation;
+    try {
+      const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
+        requestId: reading.requestId,
+        snapshot: reading.snapshot,
+        locale,
+      });
+      if (!isCurrentReading()) return;
+      result = interpreted;
+      experimentalResult = null;
+      experimentalError = '';
+      stage = 'reading';
 
-    // Only the current, newly drawn snapshot can produce a presentation reaction.
-    if (canReview && active && mascotStyle && cardCatalog && !isHistorical && reviewCandidate === reading.requestId
-      && reading.persistenceStatus === 'saved' && session?.requestId === reading.requestId
-      && interpreted.outcome === 'complete' && interpreted.readingId === reading.snapshot.readingId
-      && interpreted.readingId === session.snapshot.readingId
-      && !reviewedReadings.has(interpreted.readingId)) {
-      reviewedReadings.add(interpreted.readingId);
-      reviewReadingId = interpreted.readingId;
+      if (operation && pendingInterpretation === operation && active && mascotStyle && cardCatalog
+        && !isHistorical && reviewCandidate === reading.requestId && interpreted.outcome === 'complete'
+        && interpreted.readingId === readingId && !reviewedReadings.has(readingId)) {
+        reviewedReadings.add(readingId);
+        reviewReadingId = readingId;
+      }
+    } catch (error) {
+      if (isCurrentReading()) throw error;
+    } finally {
+      if (operation && pendingInterpretation === operation) pendingInterpretation = undefined;
     }
   }
 
@@ -341,7 +357,7 @@
   }
 
   function newReading(): void {
-    clearReview();
+    clearReadingAnimation();
     if (experimentalBusy) cancelExperimental();
     experimentalRun++;
     isHistorical = false;
@@ -361,11 +377,11 @@
   }
 
   const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
-  const companionWaiting = $derived(stage === 'drawing' || stage === 'interpreting');
   const showCompanion = $derived(
     active && !isHistorical && reviewCandidate !== undefined && reviewCandidate === requestId
-      && (companionWaiting
-        || (stage === 'reading' && session?.requestId === reviewCandidate && result?.outcome === 'complete' && selectedSpread && cardCatalog)),
+      && (pendingInterpretation !== undefined || stage === 'drawing' || stage === 'interpreting'
+        || (session?.requestId === reviewCandidate && (stage === 'failed-interpretation'
+          || (stage === 'reading' && result?.outcome === 'complete' && selectedSpread && cardCatalog)))),
   );
 </script>
 
@@ -374,7 +390,7 @@
     <YumikoCompanion
       style={mascotStyle}
       label={t(locale, 'moveYumiko')}
-      waiting={companionWaiting}
+      working={pendingInterpretation !== undefined}
       {reviewReadingId}
     />
   {/if}

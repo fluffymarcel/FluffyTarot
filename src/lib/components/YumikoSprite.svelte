@@ -11,7 +11,7 @@
     onPlaybackEnd?: (state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled') => void;
   } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
-  let { atlas, idle, walk, running, jump, waving, failed, waiting, review } = $derived(definition);
+  let { atlas, idle, walk, running, jump, waving, failed, waiting, working, review } = $derived(definition);
   let columns = $derived(atlas.columns);
   let rows = $derived(atlas.rows);
   let consumedReaction = $state<YumikoReaction>();
@@ -27,6 +27,7 @@
     if (reaction === 'review') return review;
     if (state === 'running') return running?.[direction] ?? idle;
     if (state === 'waiting') return waiting;
+    if (state === 'working') return working;
     if (state === 'walk') return walk ?? idle;
     return idle;
   });
