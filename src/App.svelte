@@ -6,6 +6,8 @@
   import ReadingFlow from './lib/components/ReadingFlow.svelte';
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
+  import YumikoSprite from './lib/components/YumikoSprite.svelte';
+  import { yumikoMainAtlas, yumikoMainIdle } from './lib/yumiko-animation';
   import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
   import { getWallpaper } from './lib/wallpapers';
@@ -140,6 +142,9 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
     {#if activeSection === 'archive'}
       <section class="welcome" aria-labelledby="welcome-heading">
+        {#if appearance.showMascot}
+          <YumikoSprite atlas={yumikoMainAtlas} track={yumikoMainIdle} />
+        {/if}
         <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
         <p class="intro">{t(locale, 'welcomeBody')}</p>
         <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>

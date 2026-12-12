@@ -101,6 +101,7 @@
 
     <label class="check-row"><input type="checkbox" checked={appearance.showArtworkAuthors} onchange={(event) => onAppearanceChange({ showArtworkAuthors: event.currentTarget.checked })} /><span>{t(locale, 'showArtworkAuthors')}</span></label>
     <label class="check-row"><input type="checkbox" checked={appearance.showYumikoIdentity} onchange={(event) => onAppearanceChange({ showYumikoIdentity: event.currentTarget.checked })} /><span>{t(locale, 'showYumikoIdentity')}</span></label>
+    <label class="check-row"><input type="checkbox" checked={appearance.showMascot} onchange={(event) => onAppearanceChange({ showMascot: event.currentTarget.checked })} /><span>{t(locale, 'mascot')}</span></label>
     <div class="preview" aria-label={t(locale, 'themePreview')}>
       <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} preview />
       <span>{t(locale, 'themePreview')}</span><strong>{t(locale, 'readingReady')}</strong><p>{t(locale, 'welcomeBody')}</p>
