@@ -17,6 +17,7 @@ pub fn run() {
             use tauri::Manager;
             let app_data = app.path().app_data_dir()?;
             let database = app_data.join("reading-history.sqlite3");
+            app.manage(application::yumiko_chat_storage::ChatStore(app_data.join("yumiko-chat.sqlite3")));
             let service = application::reading_flow::ReadingFlowService::load(database)
                 .map_err(std::io::Error::other)?;
             app.manage(std::sync::Arc::new(service));
@@ -62,6 +63,10 @@ pub fn run() {
             application::yumiko_chat::get_yumiko_chat_readiness,
             application::yumiko_chat::generate_yumiko_chat,
             application::yumiko_chat::cancel_yumiko_chat,
+            application::yumiko_chat_storage::load_yumiko_conversation,
+            application::yumiko_chat_storage::save_yumiko_user_message,
+            application::yumiko_chat_storage::save_yumiko_assistant_message,
+            application::yumiko_chat_storage::clear_yumiko_conversation,
             application::updates::get_application_version,
             application::updates::check_for_updates,
         ])

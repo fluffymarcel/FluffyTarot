@@ -117,7 +117,7 @@ The AI data directory now uses the platform's per-user local data path under the
 
 Yumiko AI requires an explicit opt-in. The versioned WebView preference defaults to off for new and upgraded profiles and is independent of the visual companion. Rust starts each session disabled and checks the current authorization for model start and inference. Disabling cancels active inference, stops the owned process, and invalidates work authorized before the change. Asset management remains available through explicit actions. Enabling grants permission to use the existing experimental service after a separate Start.
 
-Yumiko chat shares that service, with a dedicated prompt, bounded turns, and request-specific cancellation. Rust receives conversation text and roles only, with no access to saved readings through chat. The WebView holds one temporary conversation in memory. Closing the panel cancels its generation and keeps the service available. New chat clears the conversation.
+Yumiko chat shares that service, with a dedicated prompt, bounded turns, and request-specific cancellation. It keeps one conversation in the separate application-data database `yumiko-chat.sqlite3`. SQLite stores message IDs, roles, text, UTC timestamps, and reply links in insertion order. A revision changes in the same transaction that clears the conversation, so delayed writes from an old revision cannot restore it. Closing the panel cancels generation and keeps both the service and conversation available. New chat clears the database conversation and discards its in-memory view.
 
 ## ADR-016 — Private build-time Cyberpunk artwork
 
