@@ -126,6 +126,10 @@ The locally bundled runtime copies are byte-identical to the archive's WebP file
 
 The Cyberpunk 2077 Tarot choice accepts private, local imports named by canonical card ID. The project distributes no Cyberpunk artwork. The in-game collection comprises 22 base-game Major Arcana, four Phantom Liberty Kings and 12 further court cards added in update 2.5. The physical 78-card Tarot Deck & Guidebook uses separately commissioned artwork by Jakub Rebelka. The original neon frame is independent. [Inventory and import instructions](docs/CYBERPUNK_ART.md).
 
+## Yumiko companion artwork
+
+fluffymarcel created Yumiko's Main, Capri, Misty, and Unicorn styles and authorized their use in FluffyTarrot, publication of their artwork source files in the public repository, and redistribution in public application releases. [Per-style credits and rights record](docs/YUMIKO_ARTWORK_RIGHTS.md)
+
 ## Application icon and interface
 
 The owner confirmed redistribution permission for the supplied application icon and derived platform sizes. The icon visibly identifies Erin Haldane and The Heartspun Tarot. The card artwork has its own documented permission scope and attribution. [Artwork records](docs/ASSET_CATALOG.md) · [Icon permission record](docs/ROADMAP.md).
