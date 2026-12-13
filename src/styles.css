@@ -233,9 +233,13 @@ textarea::placeholder { color: var(--color-text-muted, var(--muted)); }
   --radius-large: 5px;
   --radius-dialog: 5px;
   accent-color: var(--color-accent-primary);
+  background-color: var(--color-background);
 }
-.app-shell[data-theme="cyberpunk-2077"] :is(button, textarea, select, dialog) {
+.app-shell[data-theme="cyberpunk-2077"] :is(button, textarea, select, .theme-choice) {
   border-radius: var(--radius-small);
+}
+.app-shell[data-theme="cyberpunk-2077"] :is(.welcome, .settings .setting-group, .settings .preview, dialog) {
+  border-radius: var(--radius-dialog);
 }
 .app-shell[data-theme="cyberpunk-2077"] :is(button, a, input, select, textarea, summary):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-accent-secondary);
