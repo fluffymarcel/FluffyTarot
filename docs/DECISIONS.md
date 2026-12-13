@@ -130,3 +130,11 @@ Desktop clients read the integrity manifest from GitHub’s latest stable releas
 ## ADR-018 — App-shell semantic color tokens
 
 `appearanceStyle` supplies palette-backed `--color-*` properties on `.app-shell`. Shared CSS derives surface, text, accent, border, interaction, status, control, and overlay roles there. Legacy names alias the same values at the shell, and document-root fallback colors remain in place. A role can share a color with another role until component styles migrate. The secondary accent uses the existing Neon override when present and the primary accent otherwise. The theme IDs, preference format, and Custom Palette formulas remain unchanged.
+
+## ADR-019 — Shared typography and layout primitives
+
+Document-root defaults in [the global stylesheet](../src/styles.css) cover font stacks, typography, spacing, control and content dimensions, shape, elevation, focus, and motion. The app shell and all appearance choices inherit these defaults, while palette and focus colors continue to resolve on the app shell. Preferences store the same appearance data as before.
+
+Keep the existing font order to preserve text metrics. Windows can use Segoe UI for body text and Georgia for headings where available. The system UI and generic sans-serif, serif, and monospace families let Windows and Linux use installed faces and per-glyph fallbacks for English, Russian, and Ukrainian. Inter and Cinzel Decorative remain optional local fonts. Actual font selection depends on the WebView and installed fonts. No font is fetched or required.
+
+Global styles and the shell use tokens where the values already match. Component-specific dimensions and effects retain their current values until a bounded migration can verify them. Reduced motion maps all duration tokens to the existing `.01ms` default and retains the global guard for older declarations that still use literal durations. Component-level reduced-motion handling still applies.
