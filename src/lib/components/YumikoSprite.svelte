@@ -3,7 +3,7 @@
     spriteTrackDuration, yumikoStyles, type YumikoAnimationState, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition,
   } from '../yumiko-animation';
 
-  let { style, state = 'idle', direction = 'right', runOnce = false, onPlaybackEnd }: {
+  let { style, state: animationState = 'idle', direction = 'right', runOnce = false, onPlaybackEnd }: {
     style: YumikoStyle;
     state?: YumikoAnimationState;
     direction?: YumikoDirection;
@@ -16,26 +16,28 @@
   let rows = $derived(atlas.rows);
   let consumedReaction = $state<YumikoReaction>();
   let reaction = $derived(
-    state !== consumedReaction && (state === 'waving' || state === 'failed' || state === 'review' || (state === 'jump' && jump !== undefined))
-      ? state : undefined,
+    animationState !== consumedReaction && (animationState === 'waving' || animationState === 'failed' || animationState === 'review' || (animationState === 'jump' && jump !== undefined))
+      ? animationState : undefined,
   );
-  let completingState = $derived(reaction ?? (state === 'running' && runOnce && running?.[direction] ? 'running' : undefined));
+  let completingState = $derived<'running' | YumikoReaction | undefined>(
+    reaction ?? (animationState === 'running' && runOnce && running?.[direction] ? 'running' : undefined),
+  );
   let track = $derived.by(() => {
     if (reaction === 'jump') return jump ?? idle;
     if (reaction === 'waving') return waving;
     if (reaction === 'failed') return failed;
     if (reaction === 'review') return review;
-    if (state === 'running') return running?.[direction] ?? idle;
-    if (state === 'waiting') return waiting;
-    if (state === 'working') return working;
-    if (state === 'walk') return walk ?? idle;
+    if (animationState === 'running') return running?.[direction] ?? idle;
+    if (animationState === 'waiting') return waiting;
+    if (animationState === 'working') return working;
+    if (animationState === 'walk') return walk ?? idle;
     return idle;
   });
   let sprite = $state<HTMLSpanElement>();
 
   // A completed reaction stays idle until the caller leaves that state.
   $effect(() => {
-    if (state !== consumedReaction) consumedReaction = undefined;
+    if (animationState !== consumedReaction) consumedReaction = undefined;
   });
 
   function position(column: number, row: number): string {
