@@ -739,13 +739,14 @@ impl LocalAiManager {
     fn request<T>(&self, authorization: u64, prompt: &str, schema: Option<&str>, limit: usize,
         chat_cancel: Option<Arc<AtomicBool>>, resolve: impl FnOnce(&str) -> Result<T, String>,
     ) -> Result<T, String> {
+        let chat = chat_cancel.is_some();
         self.with_generation(authorization, chat_cancel, |endpoint, cancel| {
-            self.complete_request(authorization, endpoint, prompt, schema, limit, cancel, resolve)
+            self.complete_request(authorization, endpoint, prompt, schema, limit, cancel, chat, resolve)
         })
     }
 
     fn complete_request<T>(&self, authorization: u64, endpoint: &ai_server::Endpoint, prompt: &str,
-        schema: Option<&str>, limit: usize, cancel: &AtomicBool, resolve: impl FnOnce(&str) -> Result<T, String>,
+        schema: Option<&str>, limit: usize, cancel: &AtomicBool, chat: bool, resolve: impl FnOnce(&str) -> Result<T, String>,
     ) -> Result<T, String> {
         {
             let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
@@ -753,7 +754,7 @@ impl LocalAiManager {
             if cancel.load(Ordering::Acquire) { return Err("Local generation was cancelled.".into()); }
             if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
         }
-        let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, cancel));
+        let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, cancel, chat));
         let (first, elapsed) = match &result {
             Ok((_, first, elapsed)) => (*first, Some(*elapsed)),
             Err(_) => (None, None),
@@ -788,7 +789,7 @@ impl LocalAiManager {
             }
             ai_diagnostics::run(cases, cancel, |prompt| {
                 let input = qwen_prompt(ai_diagnostics::SYSTEM, prompt);
-                self.complete_request(authorization, endpoint, &input, None, 112, cancel, |text| Ok(text.to_owned()))
+                self.complete_request(authorization, endpoint, &input, None, 112, cancel, false, |text| Ok(text.to_owned()))
             }, |index, result| {
                 if let Ok(service) = self.service.lock() {
                     if service.check_authorization(authorization).is_err() { return; }

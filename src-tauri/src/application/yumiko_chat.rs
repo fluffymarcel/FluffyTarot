@@ -132,7 +132,7 @@ fn chat_prompt(messages: &[ChatMessage]) -> Result<String, &'static str> {
         if context_bytes > MAX_CONTEXT_BYTES { return Err("invalidInput"); }
         prompt.push_str(&format!("<|im_start|>{role}\n{text}<|im_end|>\n"));
     }
-    prompt.push_str("<|im_start|>assistant\n<think>\n\n</think>\n");
+    prompt.push_str("<|im_start|>assistant\n<think>\n\n</think>\n\n");
     Ok(prompt)
 }
 
@@ -160,6 +160,9 @@ fn chat_reply(raw: &str) -> Result<String, String> {
     // Qwen can emit closing reasoning delimiters without a matching opening tag.
     let answer = answer.rsplit_once("</think>").map_or(answer, |(_, visible)| visible);
     let answer = answer.split("<think>").next().unwrap_or("").trim();
+    if ["<tool_call>", "</tool_call>", "[INST]", "[/INST]"].iter().any(|tag| answer.contains(tag)) {
+        return Err("The local model returned a control token instead of a chat reply.".into());
+    }
     let reply: String = answer.chars().take(MAX_REPLY_CHARS).collect();
     if !reply.contains('\0') && reply.chars().any(char::is_alphanumeric) {
         Ok(reply.trim_end().to_owned())
@@ -211,6 +214,7 @@ mod tests {
     fn reply_discards_reasoning_and_rejects_delimiter_only_output() {
         assert!(chat_reply("</think>\n</think>").is_err());
         assert!(chat_reply("<think>unfinished").is_err());
+        assert!(chat_reply("<tool_call>fake tool output</tool_call>").is_err());
         assert_eq!(
             chat_reply("private text</think>\nHello!<|im_end|>").unwrap(),
             "Hello!"

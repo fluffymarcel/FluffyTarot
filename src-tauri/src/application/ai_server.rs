@@ -183,9 +183,15 @@ impl Endpoint {
             .send().await.is_ok_and(|response| response.status().is_success())
     }
 
-    pub async fn complete(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool) -> Result<(String, Option<u64>, u64), String> {
+    pub async fn complete(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool, chat: bool) -> Result<(String, Option<u64>, u64), String> {
         let started = Instant::now();
         let mut body = json!({"prompt":prompt,"stream":true,"n_predict":limit,"temperature":0,"cache_prompt":false});
+        if chat {
+            body["temperature"] = json!(0.55);
+            body["top_p"] = json!(0.9);
+            body["repeat_penalty"] = json!(1.15);
+            body["stop"] = json!(["<|im_end|>", "<|im_start|>"]);
+        }
         if let Some(schema) = schema {
             body["json_schema"] = serde_json::from_str(schema).map_err(|_| "Invalid local response schema.")?;
         }
@@ -217,6 +223,9 @@ impl Endpoint {
                         output.push_str(content);
                     }
                     if event["stop"].as_bool() == Some(true) {
+                        if chat && event["stop_type"] == "limit" {
+                            return Err("The chat reply reached its token limit before completion.".into());
+                        }
                         return Ok((output, first, milliseconds(started)));
                     }
                 }
