@@ -13,6 +13,27 @@ Last verified source-register baseline on GitHub main was `61fc97dd0c92baa37baca
 | Performance | Partially complete. Cold/warm Archive startup measured 2.471/1.477 s, model readiness 3.524 s, optimized Rust build 9 min 39 s, and Svelte HMR 190 ms. The startup targets remain open. The historical 30-minute delay remains unreproduced. |
 | Release readiness | The owner authorized `0.1.0 Preview` on the public stable update channel after CI packaging and integrity verification. Full desktop runtime acceptance remains open. |
 
+## Temporary milestone — Release stabilization
+
+Pause feature work until the stabilization gates below have evidence. The feature roadmap follows this milestone. The [0.1.1 Preview](https://github.com/fluffymarcel/FluffyTarot/releases/tag/v0.1.1) is the current public release, with [0.1.0 Preview](https://github.com/fluffymarcel/FluffyTarot/releases/tag/v0.1.0) available as a rollback reference. The local Task017 candidates in `release-output/` are separate artifacts with their own manifests.
+
+| Gate | Verification required |
+| --- | --- |
+| Repository cleanup and checkpoint | Keep release evidence, local profiles, artwork sources and licenses, and model/runtime data. Remove only inspected disposable outputs. Keep the existing local Neon changes isolated and record the development checkpoint before branch integration. |
+| Svelte and Rust checks | Resolve the known Svelte diagnostics in `YumikoSprite.svelte`, then record the frontend check and locked Rust check results on the integrated branch. |
+| Yumiko correctness | Verify visual variants, sprite playback and cleanup, reduced motion, and companion transitions. Use real reading and history operations. |
+| Local AI lifecycle | Verify opt-in and opt-out, diagnostics, explicit model startup, cancellation, and stale-response handling through the shared local service. Confirm Classic remains independent. |
+| SQLite migration and persistence | Verify single-to-multiple chat migration with preserved metadata, restore and deletion, interrupted writes, and isolation from Tarot and Journal data. Use disposable copies of existing-profile fixtures. |
+| Windows runtime | Check the x64 Portable ZIP with WebView2, offline startup and Classic readings, folder relocation and EXE replacement, and appearance behavior in an upgraded profile. |
+| Linux runtime | Verify the release packages and WebKitGTK runtime, including startup, scaling and clipping, dialogs, OS color-scheme changes, and persisted preferences. Record distribution, WebView version, and package format. |
+| Release preparation | Confirm artwork rights and packaging inputs, align version metadata, verify archive contents and checksums, and obtain manual acceptance before considering a new release. |
+
+### Branch consolidation checkpoint
+
+At the start of this audit, `origin/main` was at `35cdbac` and development was at `9d0ee21`, with common ancestor `50eb499`. Eight commits were unique to main and 27 to development. Use a normal merge on a separate integration branch from the remote main tip in a clean worktree, then review a pull request into main. Preserve the dirty development checkout and both published histories.
+
+Reconcile the two `cyberpunk-neon` palettes and their shared stable ID with the owner before selecting the merged defaults. Review shell CSS, ornament and frame IDs, settings persistence, and the Stage 3.2 variant resolution together. Combine main’s fixed AI diagnostics with development’s opt-in checks, cancellation, and chat command registration. Review reading state and presentation, credits and artwork manifests, and the release workflow and version files together. Run the stabilization gates on the integration branch before proposing its merge into main.
+
 ## Current milestone
 
 The [asset inventory](CYBERPUNK_GAME_ART_INVENTORY.csv) records file-page metadata for all 38 cards. The published evidence verifies the collection-level publisher credit for the 22 Major Arcana and artist credit for the four Kings. The 12 Update 2.5 artist credits are pending. The final [permission request](CYBERPUNK_ART_PERMISSION_REQUEST.md) is ready for user approval and remains unsent. The inventory tracks personal builds, private testing, and public packages as separate permission scopes.
