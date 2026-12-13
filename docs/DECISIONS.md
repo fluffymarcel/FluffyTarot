@@ -138,3 +138,21 @@ Document-root defaults in [the global stylesheet](../src/styles.css) cover font 
 Keep the existing font order to preserve text metrics. Windows can use Segoe UI for body text and Georgia for headings where available. The system UI and generic sans-serif, serif, and monospace families let Windows and Linux use installed faces and per-glyph fallbacks for English, Russian, and Ukrainian. Inter and Cinzel Decorative remain optional local fonts. Actual font selection depends on the WebView and installed fonts. No font is fetched or required.
 
 Global styles and the shell use tokens where the values already match. Component-specific dimensions and effects retain their current values until a bounded migration can verify them. Reduced motion maps all duration tokens to the existing `.01ms` default and retains the global guard for older declarations that still use literal durations. Component-level reduced-motion handling still applies.
+
+## ADR-020 — Resolve appearance mode separately from the theme preference
+
+The existing `fluffytarrot.appearance.v1` record gains an optional-on-read `appearanceMode` field. New profiles and records with a missing or invalid mode use System. A mode change saves the preference through the existing settings path and keeps the selected theme ID and Custom Palette values. The effective scheme and palette are derived and stay out of storage.
+
+The desktop frontend reads the appearance record and the WebView's `prefers-color-scheme: dark` media query before rendering the app shell. A change listener updates the System choice and is removed on unmount. Missing system preference support resolves to Light. Explicit Light and Dark use their chosen scheme. The document advertises the resolved scheme to native controls, with the existing Cyberpunk Neon worktree retaining its scoped dark override.
+
+| Saved theme | Light | Dark |
+| --- | --- | --- |
+| Lavender Sky | Lavender Sky | Moonlit Ink |
+| Moonlit Ink | Lavender Sky | Moonlit Ink |
+| Rose Quartz | Rose Quartz | Rose Quartz |
+| Forest Oracle | Forest Oracle | Forest Oracle |
+| High Contrast | High Contrast | High Contrast |
+| Custom | Saved Custom Palette | Saved Custom Palette |
+| Cyberpunk Neon (worktree) | Cyberpunk Neon | Cyberpunk Neon |
+
+Lavender Sky and Moonlit Ink are the existing default pair. A stored choice from that pair can display the other palette when System resolves to the opposite scheme. The other palettes have one authored version and keep their existing colors. The token contract and Custom Palette derivation still use the same palette values. Native appearance change events and the pre-mount WebView surface still need platform verification.

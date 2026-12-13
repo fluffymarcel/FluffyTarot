@@ -1,8 +1,8 @@
 <script lang="ts">
   import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
-  import type { AppearancePreferences, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
-  import { DEFAULT_APPEARANCE } from '../appearance';
+  import type { AppearancePreferences, ColorScheme, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
+  import { DEFAULT_APPEARANCE, isAppearanceMode } from '../appearance';
   import { t, type MessageKey } from '../i18n';
   import { isYumikoStyle, type YumikoStyle } from '../yumiko-animation';
   import { wallpaperCatalog } from '../wallpapers';
@@ -16,11 +16,12 @@
   import CardFrame from './CardFrame.svelte';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { locale, selectedVisualDeckId, selectedCardFrameId, appearance, onDeckChange, onFrameChange, onAppearanceChange }: {
+  let { locale, selectedVisualDeckId, selectedCardFrameId, appearance, resolvedMode, onDeckChange, onFrameChange, onAppearanceChange }: {
     locale: Locale;
     selectedVisualDeckId: string;
     selectedCardFrameId: CardFrameId;
     appearance: AppearancePreferences;
+    resolvedMode: ColorScheme;
     onDeckChange: (deckId: string) => void;
     onFrameChange: (frameId: string) => void;
     onAppearanceChange: (patch: Partial<AppearancePreferences>) => void;
@@ -66,6 +67,21 @@
   <h1 id="settings-title">{t(locale, 'settings')}</h1>
   <section class="setting-group" aria-labelledby="appearance-title">
     <h2 id="appearance-title">{t(locale, 'appearance')}</h2>
+    <label class="check-row">
+      <span>{t(locale, 'appearanceMode')}</span>
+      <select value={appearance.appearanceMode} aria-describedby="appearance-mode-description" onchange={(event) => {
+        const mode = event.currentTarget.value;
+        if (isAppearanceMode(mode)) onAppearanceChange({ appearanceMode: mode });
+      }}>
+        <option value="system">{t(locale, 'appearanceModeSystem')}</option>
+        <option value="light">{t(locale, 'appearanceModeLight')}</option>
+        <option value="dark">{t(locale, 'appearanceModeDark')}</option>
+      </select>
+    </label>
+    <p id="appearance-mode-description">{t(locale, 'appearanceModeDescription')}</p>
+    {#if appearance.appearanceMode === 'system'}
+      <p role="status">{t(locale, resolvedMode === 'dark' ? 'appearanceModeResolvedDark' : 'appearanceModeResolvedLight')}</p>
+    {/if}
     <fieldset class="theme-grid">
       <legend>{t(locale, 'theme')}</legend>
       {#each themes as item}

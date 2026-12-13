@@ -2,8 +2,11 @@ import { isYumikoStyle, type YumikoStyle } from './yumiko-animation';
 
 export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'custom';
 export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal';
+export type ColorScheme = 'light' | 'dark';
+export type AppearanceMode = 'system' | ColorScheme;
 export interface CustomPalette { background: string; surface: string; accent: string }
 export interface AppearancePreferences {
+  appearanceMode: AppearanceMode;
   theme: ThemeId;
   custom: CustomPalette;
   ornamentStyle: OrnamentStyle;
@@ -22,6 +25,7 @@ export interface AppearancePreferences {
 
 export const APPEARANCE_STORAGE_KEY = 'fluffytarrot.appearance.v1';
 export const DEFAULT_APPEARANCE: AppearancePreferences = {
+  appearanceMode: 'system',
   theme: 'lavender-sky',
   custom: { background: '#eeebf8', surface: '#ffffff', accent: '#7489d8' },
   ornamentStyle: 'floral',
@@ -49,12 +53,28 @@ const themes: Record<Exclude<ThemeId, 'custom'>, { background: string; surface: 
 function validHex(value: unknown): value is string { return typeof value === 'string' && /^#[\da-f]{6}$/i.test(value); }
 function clamp(value: number): number { return Math.min(1, Math.max(0, value)); }
 
-export function loadAppearance(storage: Storage): AppearancePreferences {
+export function isAppearanceMode(value: unknown): value is AppearanceMode {
+  return value === 'system' || value === 'light' || value === 'dark';
+}
+
+export function resolveAppearanceMode(mode: AppearanceMode, systemScheme: ColorScheme): ColorScheme {
+  return mode === 'system' ? systemScheme : mode;
+}
+
+export function resolveTheme(theme: ThemeId, scheme: ColorScheme): ThemeId {
+  if (theme === 'lavender-sky' || theme === 'moonlit-ink') {
+    return scheme === 'dark' ? 'moonlit-ink' : 'lavender-sky';
+  }
+  return theme;
+}
+
+export function loadAppearance(storage?: Storage): AppearancePreferences {
   try {
-    const parsed: unknown = JSON.parse(storage.getItem(APPEARANCE_STORAGE_KEY) ?? 'null');
+    const parsed: unknown = JSON.parse((storage ?? window.localStorage).getItem(APPEARANCE_STORAGE_KEY) ?? 'null');
     if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_APPEARANCE);
     const value = parsed as Partial<AppearancePreferences>;
     return {
+      appearanceMode: isAppearanceMode(value.appearanceMode) ? value.appearanceMode : DEFAULT_APPEARANCE.appearanceMode,
       theme: value.theme && ['lavender-sky','moonlit-ink','rose-quartz','forest-oracle','high-contrast','custom'].includes(value.theme) ? value.theme : DEFAULT_APPEARANCE.theme,
       custom: value.custom && validHex(value.custom.background) && validHex(value.custom.surface) && validHex(value.custom.accent) ? value.custom : structuredClone(DEFAULT_APPEARANCE.custom),
       ornamentStyle: value.ornamentStyle && ['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
@@ -87,14 +107,14 @@ function contrast(a: string, b: string): number {
   return (levels[0] + .05) / (levels[1] + .05);
 }
 
-export function appearanceStyle(appearance: AppearancePreferences): string {
+export function appearanceStyle(theme: ThemeId, custom: CustomPalette): string {
   let palette: { background: string; surface: string; accent: string; ink: string; muted: string; line: string; danger: string };
-  if (appearance.theme === 'custom') {
-    const { background, surface, accent } = appearance.custom;
+  if (theme === 'custom') {
+    const { background, surface, accent } = custom;
     const ink = contrast(surface, '#211d2d') >= contrast(surface, '#ffffff') ? '#211d2d' : '#ffffff';
     const muted = ink;
     palette = { background, surface, accent, ink, muted, line: luminance(surface) > .38 ? '#b5aec5' : '#5b5668', danger: '#c23852' };
-  } else palette = themes[appearance.theme];
+  } else palette = themes[theme];
   const accentInk = contrast(palette.accent, '#171426') >= contrast(palette.accent, '#ffffff') ? '#171426' : '#ffffff';
   const accentText = contrast(palette.accent, palette.surface) >= 4.5 ? palette.accent : palette.ink;
   return [
