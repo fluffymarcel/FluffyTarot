@@ -22,6 +22,6 @@
 <style>
   a { text-underline-offset: .18em; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  .external-error { display: block; color: var(--danger); font-size: .875rem; }
+  a:focus-visible { outline: 2px solid var(--color-state-focus); outline-offset: 3px; border-radius: 2px; }
+  .external-error { display: block; color: var(--color-status-error); font-size: .875rem; }
 </style>

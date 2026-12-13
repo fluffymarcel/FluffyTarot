@@ -7,6 +7,14 @@
 - Do not claim builds or platform support without verifying them. Do not run tests or builds unless the user asks.
 - Use stable IDs, validated structured content, accessible UI, and preserve user data. Record significant architecture changes in `docs/DECISIONS.md`.
 
+## Mandatory GitHub Synchronization
+
+- Before implementation, verify the canonical GitHub remote is `https://github.com/fluffymarcel/FluffyTarot.git`, fetch, and inspect remote refs, upstream tracking, and branch divergence.
+- Commit each completed implementation task separately. Push it to its development branch and set upstream tracking if it is missing, after verifying the remote and destination. Keep development pushes off `main`.
+- Verify the pushed commit on GitHub and check relevant GitHub Actions. Report failed, pending, or absent runs and any blocker that leaves completed commits local.
+- Never force-push, rewrite published history, bypass branch protections, or overwrite user work.
+- Prepare and publish Beta releases only at completed, verified milestones with release authorization.
+
 ## Storage hygiene
 
 - Reuse the root `node_modules`, `pnpm-lock.yaml`, and `src-tauri/target`. Restore dependencies with `pnpm install --frozen-lockfile` only when needed. Keep package-manager caches at their existing external locations.

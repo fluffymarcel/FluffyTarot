@@ -2,6 +2,12 @@
 
 Notable changes to FluffyTarrot.
 
+## Unreleased — beta integration
+
+- Integrates persistent, opt-in local Yumiko chat and four animated companion styles. Model diagnostics remain available through the shared local inference service. Classic readings remain deterministic and work without AI.
+- Combines System, Light, and Dark modes, live palette previews, and semantic UI tokens with Cyberpunk Neon, five illustrated ornaments, and the two Cyberpunk card skins.
+- Retains the 38 authorized Cyberpunk illustrations, released package metadata, and EN/RU/UK documentation. Stabilization and desktop runtime verification are pending.
+
 ## 0.1.1 Preview
 
 - Includes all 38 original Cyberpunk 2077 in-game Tarot illustrations: 22 Major Arcana, four Phantom Liberty Kings, and twelve Update 2.5 court cards. The 40 remaining cards have no Cyberpunk illustration.

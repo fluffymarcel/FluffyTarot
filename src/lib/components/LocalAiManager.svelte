@@ -4,6 +4,7 @@
   import type { Locale } from '../reading-types';
   import { invoke } from '../tauri';
   import { assetAction } from '../ai-lifecycle';
+  import { setYumikoAiEnabled, yumikoAi } from '../yumiko-ai.svelte';
   import ExternalLink from './ExternalLink.svelte';
 
   const diagnosticTitles = { hermit: 'aiCheckHermit', combination: 'aiCheckCombination', boundary: 'aiCheckBoundary' } as const;
@@ -28,11 +29,13 @@
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
     runtimeError: string | null; runtimeSha256: string; runtimeVersion: string; runtimeUrl: string | null;
     localTestState: string; diagnostics: DiagnosticResult[];
-    qualificationState: string; inferenceState: string;
+    qualificationState: string; inferenceState: string; chatGenerating: boolean;
   };
 
   let { locale }: { locale: Locale } = $props();
   let status = $state<ManagerStatus | null>(null);
+  let statusGeneration = $state(-1);
+  const aiReady = $derived(yumikoAi.yumikoAiEnabled && !yumikoAi.changing && statusGeneration === yumikoAi.generation);
   const serviceState = $derived(status?.service?.state ?? 'stopped');
   const serviceActive = $derived(['starting','loading','ready','stopping'].includes(serviceState));
   const busyAssets = $derived(status && (active(status.modelState) || active(status.runtimeState)));
@@ -64,12 +67,16 @@
 
   async function refresh(): Promise<void> {
     const version = ++requestVersion;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => !disposed && version === requestVersion && consentGeneration === yumikoAi.generation;
     window.clearTimeout(pollTimer);
     try {
       const current = await invoke<ManagerStatus>('get_local_ai_status');
-      if (disposed || version !== requestVersion) return;
+      if (!isCurrent()) return;
       status = current;
+      statusGeneration = consentGeneration;
     } catch {
+      if (!isCurrent()) return;
       operationError = t(locale, 'aiManagerUnavailable');
     }
     if (!disposed && status && (pending || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','stopping'].includes(status.service?.state ?? ''))) {
@@ -77,22 +84,27 @@
     }
   }
 
-  onMount(() => {
-    void refresh();
-    return () => { disposed = true; if (pollTimer !== undefined) window.clearTimeout(pollTimer); };
+  $effect(() => {
+    if (!yumikoAi.changing) void refresh();
   });
+  onMount(() => () => { disposed = true; window.clearTimeout(pollTimer); });
 
   async function run(command: string, args?: Record<string, unknown>): Promise<void> {
-    if (pending) return;
+    const inferenceAction = command === 'start_local_model' || command === 'check_local_ai_model';
+    if (pending || (inferenceAction && !aiReady)) return;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => !disposed && (!inferenceAction || consentGeneration === yumikoAi.generation);
     pending = true;
     operationError = '';
     try {
       const job = commandInvoke<ManagerStatus | void>(command, args);
       void refresh();
       const result = await job;
+      if (!isCurrent()) return;
       if (result && typeof result === 'object' && 'modelState' in result) status = result;
       await refresh();
     } catch (error) {
+      if (!isCurrent()) return;
       operationError = typeof error === 'string' ? error : t(locale, 'aiOperationFailed');
       await refresh();
     } finally {
@@ -120,6 +132,23 @@
 
 <section class="manager" aria-labelledby="local-ai-title">
   <h2 id="local-ai-title">{t(locale, 'localAiManager')}</h2>
+  <label>
+    <input
+      type="checkbox"
+      checked={yumikoAi.yumikoAiEnabled}
+      disabled={yumikoAi.changing}
+      aria-describedby="yumiko-ai-description yumiko-ai-status"
+      onchange={(event) => {
+        const enabled = event.currentTarget.checked;
+        event.currentTarget.checked = yumikoAi.yumikoAiEnabled;
+        void setYumikoAiEnabled(enabled);
+      }}
+    />
+    {t(locale, 'yumikoAiEnable')}
+  </label>
+  <p id="yumiko-ai-description">{t(locale, 'yumikoAiDescription')}</p>
+  <p id="yumiko-ai-status" role="status">{t(locale, yumikoAi.yumikoAiEnabled ? 'yumikoAiEnabled' : 'yumikoAiDisabled')}</p>
+  {#if yumikoAi.error}<p class="error" role="alert">{t(locale, 'yumikoAiPreferenceError')}</p>{/if}
   <p class="notice">{t(locale, 'aiOptionalLocalOnly')}</p>
   <p>{t(locale, 'aiExperimentalNotice')}</p>
   <p>{t(locale, 'aiNoApprovedModel')}</p>
@@ -175,6 +204,7 @@
       </div>
     </section>
 
+    {#if aiReady}
     <section class="asset-manager" aria-labelledby="ai-running-title">
       <h3 id="ai-running-title">{t(locale, 'aiRunningModel')}</h3>
       <p class="state" role="status" data-service-state={serviceState}>{t(locale, serviceState === 'ready' && status.inferenceState === 'running' ? 'aiInferenceRunning' : serviceText[serviceState] ?? 'aiServiceFailed')}</p>
@@ -189,7 +219,7 @@
         {:else}
           <button type="button" disabled={pending || status.modelState !== 'installed' || status.runtimeState !== 'installed'} onclick={() => void run('start_local_model')}>{t(locale, 'aiStartModel')}</button>
         {/if}
-        {#if status.inferenceState === 'running' && status.localTestState !== 'running'}
+        {#if status.inferenceState === 'running' && status.localTestState !== 'running' && !status.chatGenerating}
           <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
         {/if}
       </div>
@@ -214,6 +244,7 @@
         {/each}
       {/if}
     </section>
+    {/if}
 
     <section class="asset-manager" aria-labelledby="ai-storage-title">
       <h3 id="ai-storage-title">{t(locale, 'aiManagedStorage')}</h3>
@@ -234,10 +265,10 @@
     <details>
       <summary>{t(locale, 'aiDiagnostics')}</summary>
       <p>{t(locale, 'aiServiceTimings')}</p>
-      {#if status.service?.requestError}<p>{status.service.requestError}</p>{/if}
+      {#if aiReady && status.service?.requestError}<p>{status.service.requestError}</p>{/if}
       <dl>
         {#each [['aiTimeProcess', status.service?.processMs], ['aiTimeReady', status.service?.readyMs], ['aiTimeFirstToken', status.service?.firstTokenMs], ['aiTimeResponse', status.service?.responseMs], ['aiTimeStop', status.service?.stopMs]] as [label, value]}
-          {#if value != null}<div><dt>{t(locale, label as Parameters<typeof t>[1])}</dt><dd>{value}</dd></div>{/if}
+          {#if aiReady && value != null}<div><dt>{t(locale, label as Parameters<typeof t>[1])}</dt><dd>{value}</dd></div>{/if}
         {/each}
         <div><dt>SHA-256</dt><dd><code>{status.modelSha256}</code></dd></div>
       </dl>
@@ -249,23 +280,23 @@
 
 <style>
   .manager > p { max-width: 76ch; line-height: 1.55; }
-  .notice,.classic-note { padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
-  .asset-manager { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+  .notice,.classic-note { padding: 10px 12px; border-left: 3px solid var(--color-accent-primary); background: color-mix(in srgb, var(--color-accent-primary) 9%, var(--color-surface-primary)); }
+  .asset-manager { margin-top: 14px; padding: 16px; border: 1px solid var(--color-border-subtle); border-radius: 14px; background: color-mix(in srgb, var(--color-surface-primary) 88%, transparent); }
   .asset-manager h3 { margin: 0 0 8px; }
   .asset-manager p { line-height: 1.5; overflow-wrap: anywhere; }
-  .state { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .state { padding: 8px 10px; border: 1px solid var(--color-border-subtle); border-radius: 8px; background: var(--color-surface-primary); }
   dl { margin: 10px 0; display: grid; gap: 6px; }
   dl > div { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 8px; }
-  dt { color: var(--muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  dt { color: var(--color-text-muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
   code,pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
   .links,.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-  .actions button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 9px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--ink); cursor: pointer; }
+  .actions button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--color-accent-primary); border-radius: 9px; background: color-mix(in srgb, var(--color-accent-primary) 15%, var(--color-surface-primary)); color: var(--color-text-primary); cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .55; }
-  .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: .9rem; }
+  .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--color-text-muted); font-size: .9rem; }
   .model-diagnostic { margin-top: 8px; }
   .model-diagnostic summary { cursor: pointer; }
-  .model-diagnostic[data-diagnostic-state="technicalError"] summary { color: var(--danger); }
-  progress { width: 100%; height: 12px; accent-color: var(--accent); }
-  .error { color: var(--danger); }
-  pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--background); color: var(--ink); }
+  .model-diagnostic[data-diagnostic-state="technicalError"] summary { color: var(--color-status-error); }
+  progress { width: 100%; height: 12px; accent-color: var(--color-accent-primary); }
+  .error { color: var(--color-status-error); }
+  pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--color-background); color: var(--color-text-primary); }
 </style>

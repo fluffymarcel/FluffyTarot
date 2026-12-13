@@ -1,7 +1,7 @@
 //! User-started, app-data-only local model and CPU runtime manager.
 //! The candidate is experimental and is never enabled for normal readings here.
 
-use super::{ai_diagnostics::{self, DiagnosticResult}, ai_server::{self, Service, ServiceStatus}, ai_storage};
+use super::{ai_diagnostics::{self, DiagnosticResult}, ai_server::{self, Service, ServiceStatus}, ai_storage, yumiko_chat::ChatJobs};
 use crate::domain::Locale;
 
 use futures_util::StreamExt;
@@ -27,6 +27,12 @@ const MODEL_MAX_BYTES: u64 = 400_000_000;
 const MODEL_MARKER: &str = "models/qwen3-0.6b-installed.sha256";
 const RUNTIME_DIRECTORY: &str = "runtime/llama-b13043";
 const RUNTIME_MARKER: &str = "fluffytarrot-runtime.sha256";
+pub(super) const INFERENCE_BUSY: &str = "A local AI operation is active.";
+
+struct ActiveInference {
+    cancel: Arc<AtomicBool>,
+    chat: bool,
+}
 
 #[derive(serde::Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -66,6 +72,7 @@ pub struct LocalAiStatus {
     pub diagnostics: Vec<DiagnosticResult>,
     pub qualification_state: String,
     pub inference_state: String,
+    pub chat_generating: bool,
     service: Option<ServiceStatus>,
     pub storage_path: String,
     pub default_storage_path: String,
@@ -84,7 +91,8 @@ pub struct LocalAiManager {
     status: Arc<OnceLock<Mutex<LocalAiStatus>>>,
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     runtime_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
-    inference_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
+    inference_cancel: Arc<Mutex<Option<ActiveInference>>>,
+    pub(super) chat_jobs: Arc<ChatJobs>,
 }
 
 impl LocalAiManager {
@@ -98,6 +106,7 @@ impl LocalAiManager {
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
             inference_cancel: Default::default(),
+            chat_jobs: Default::default(),
         }
     }
 
@@ -210,7 +219,7 @@ impl LocalAiManager {
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
             local_test_state: "not_run".into(), diagnostics: Vec::new(),
-            qualification_state: "rejected".into(), inference_state: "idle".into(), storage_error,
+            qualification_state: "rejected".into(), inference_state: "idle".into(), chat_generating: false, storage_error,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: runtime_installed.then(|| runtime_size(&runtime_dir)).flatten(), available_bytes: None,
         }
@@ -226,7 +235,7 @@ impl LocalAiManager {
             model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(), runtime_state: "failed".into(),
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
             runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), diagnostics: Vec::new(),
-            qualification_state: "rejected".into(), inference_state: "failed".into(),
+            qualification_state: "rejected".into(), inference_state: "failed".into(), chat_generating: false,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: None, available_bytes: None,
         });
@@ -234,6 +243,8 @@ impl LocalAiManager {
             service.poll();
             snapshot.service = Some(service.status.clone());
         }
+        snapshot.chat_generating = self.inference_cancel.lock()
+            .is_ok_and(|active| active.as_ref().is_some_and(|request| request.chat));
         let root = self.root();
         snapshot.storage_path = root.to_string_lossy().into_owned();
         snapshot.default_storage_path = self.default_root.to_string_lossy().into_owned();
@@ -604,13 +615,37 @@ impl LocalAiManager {
         Ok(())
     }
 
-    fn start_service(&self) -> Result<(), String> {
+    pub(crate) fn authorization(&self) -> Result<u64, String> {
+        self.service.lock().map_err(|_| "Model service unavailable.")?.authorization()
+    }
+
+    fn set_enabled(&self, enabled: bool) -> Result<(), String> {
+        let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+        if service.set_enabled(enabled) && !enabled {
+            self.stop_process(&mut service);
+            service.status.first_token_ms = None;
+            service.status.response_ms = None;
+            service.status.request_error = None;
+            if let Some(Ok(mut status)) = self.status.get().map(Mutex::lock) {
+                status.inference_state = "idle".into();
+                status.local_test_state = "not_run".into();
+                status.diagnostics.clear();
+            }
+        }
+        Ok(())
+    }
+
+    fn start_service(&self, authorization: u64) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
         let status = self.status();
         if status.model_state != "installed" || status.runtime_state != "installed" {
             return Err("Install the verified model and runtime first.".into());
         }
-        let generation = self.service.lock().map_err(|_| "Model service unavailable.")?.begin()?;
+        let generation = {
+            let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+            service.check_authorization(authorization)?;
+            service.begin()?
+        };
         let started = Instant::now();
         let result: Result<(), String> = (|| {
             let root = self.root();
@@ -662,73 +697,110 @@ impl LocalAiManager {
     }
 
     pub(crate) fn stop_service(&self) {
-        self.cancel_experimental_interpretation();
-        if let Ok(mut service) = self.service.lock() { service.stop(); }
+        if let Ok(mut service) = self.service.lock() { self.stop_process(&mut service); }
         if let Ok(mut status) = self.state().lock() {
             if status.inference_state != "running" { status.inference_state = "idle".into(); }
         }
     }
 
+    fn stop_process(&self, service: &mut Service) {
+        self.chat_jobs.cancel_active();
+        self.cancel_inference(true);
+        service.stop();
+    }
+
     pub(crate) fn shutdown(&self) {
         self.cancel_model_download();
         self.cancel_runtime_download();
-        if let Ok(mut service) = self.service.lock() { service.stop(); }
+        if let Ok(mut service) = self.service.lock() { self.stop_process(&mut service); }
     }
 
-    fn with_generation<T>(&self, generate: impl FnOnce(&AtomicBool) -> Result<T, String>) -> Result<T, String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
-        let cancel = Arc::new(AtomicBool::new(false));
-        *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? = Some(cancel.clone());
-        let result = generate(&cancel);
+    fn with_generation<T>(&self, authorization: u64, chat_cancel: Option<Arc<AtomicBool>>,
+        generate: impl FnOnce(&ai_server::Endpoint, &AtomicBool) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let _guard = self.execution.try_lock().map_err(|_| INFERENCE_BUSY)?;
+        let chat = chat_cancel.is_some();
+        let cancel = chat_cancel.unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
+        let endpoint = {
+            let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+            service.check_authorization(authorization)?;
+            let endpoint = service.endpoint()?;
+            *self.inference_cancel.lock().map_err(|_| "Local generation is unavailable.")? =
+                Some(ActiveInference { cancel: cancel.clone(), chat });
+            endpoint
+        };
+        let result = generate(&endpoint, &cancel);
+        let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
         if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
+        service.check_authorization(authorization)?;
         result
     }
 
-    fn request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
-        self.with_generation(|cancel| self.complete_request(prompt, schema, limit, cancel, resolve))
+    fn request<T>(&self, authorization: u64, prompt: &str, schema: Option<&str>, limit: usize,
+        chat_cancel: Option<Arc<AtomicBool>>, resolve: impl FnOnce(&str) -> Result<T, String>,
+    ) -> Result<T, String> {
+        self.with_generation(authorization, chat_cancel, |endpoint, cancel| {
+            self.complete_request(authorization, endpoint, prompt, schema, limit, cancel, resolve)
+        })
     }
 
-    fn complete_request<T>(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool, resolve: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
-        let endpoint = self.service.lock().map_err(|_| "Model service unavailable.")?.endpoint()?;
-        if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
+    fn complete_request<T>(&self, authorization: u64, endpoint: &ai_server::Endpoint, prompt: &str,
+        schema: Option<&str>, limit: usize, cancel: &AtomicBool, resolve: impl FnOnce(&str) -> Result<T, String>,
+    ) -> Result<T, String> {
+        {
+            let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+            service.check_authorization(authorization)?;
+            if cancel.load(Ordering::Acquire) { return Err("Local generation was cancelled.".into()); }
+            if let Ok(mut status) = self.state().lock() { status.inference_state = "running".into(); }
+        }
         let result = tauri::async_runtime::block_on(endpoint.complete(prompt, schema, limit, cancel));
         let (first, elapsed) = match &result {
             Ok((_, first, elapsed)) => (*first, Some(*elapsed)),
             Err(_) => (None, None),
         };
-        if let Ok(mut service) = self.service.lock() {
-            service.status.first_token_ms = first;
-            service.status.response_ms = elapsed;
-        }
         let result = result.and_then(|(answer, _, _)| {
             if cancel.load(Ordering::Acquire) { Err("Local generation was cancelled.".into()) }
             else { resolve(answer.trim()) }
         });
-        if let Ok(mut service) = self.service.lock() {
-            service.status.request_error = result.as_ref().err().cloned();
-        }
+        let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+        service.check_authorization(authorization)?;
+        let cancelled = cancel.load(Ordering::Acquire);
+        let result = if cancelled { Err("Local generation was cancelled.".into()) } else { result };
+        service.status.first_token_ms = first;
+        service.status.response_ms = elapsed;
+        service.status.request_error = result.as_ref().err().cloned();
         if let Ok(mut status) = self.state().lock() {
-            status.inference_state = if cancel.load(Ordering::Acquire) { "cancelled" }
+            status.inference_state = if cancelled { "cancelled" }
                 else if result.is_ok() { "completed" } else { "failed" }.into();
         }
         result
     }
 
-    pub fn run_diagnostics(&self, locale: Locale) -> Result<LocalAiStatus, String> {
-        self.with_generation(|cancel| {
+    fn run_diagnostics(&self, authorization: u64, locale: Locale) -> Result<LocalAiStatus, String> {
+        self.with_generation(authorization, None, |endpoint, cancel| {
             let cases = ai_diagnostics::cases(locale);
             {
+                let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+                service.check_authorization(authorization)?;
                 let mut status = self.state().lock().map_err(|_| "Manager state unavailable.")?;
                 status.local_test_state = "running".into();
                 status.diagnostics = cases.clone();
             }
             ai_diagnostics::run(cases, cancel, |prompt| {
                 let input = qwen_prompt(ai_diagnostics::SYSTEM, prompt);
-                self.complete_request(&input, None, 112, cancel, |text| Ok(text.to_owned()))
+                self.complete_request(authorization, endpoint, &input, None, 112, cancel, |text| Ok(text.to_owned()))
             }, |index, result| {
-                if let Ok(mut status) = self.state().lock() { status.diagnostics[index] = result; }
+                if let Ok(service) = self.service.lock() {
+                    if service.check_authorization(authorization).is_err() { return; }
+                    if let Ok(mut status) = self.state().lock() {
+                        if let Some(case) = status.diagnostics.get_mut(index) { *case = result; }
+                    }
+                }
             });
-            if let Ok(mut status) = self.state().lock() {
+            {
+                let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
+                service.check_authorization(authorization)?;
+                let mut status = self.state().lock().map_err(|_| "Manager state unavailable.")?;
                 status.local_test_state = if cancel.load(Ordering::Acquire) { "cancelled" } else { "completed" }.into();
             }
             Ok(self.status())
@@ -737,18 +809,38 @@ impl LocalAiManager {
 
     /// The default reading remains Classic. This uses the already-running service.
     pub fn generate_experimental_interpretation<T>(
-        &self, system_prompt: &str, user_json: &str, schema: &str,
+        &self, authorization: u64, system_prompt: &str, user_json: &str, schema: &str,
         resolve: impl FnOnce(&str) -> Result<T, String>,
     ) -> Result<T, String> {
         let concise = format!("{system_prompt}\nWrite one or two concise sentences. Never include card or position labels in the answer.");
         let prompt = qwen_prompt(&concise, &user_json.replace('<', "\\u003c"));
-        self.request(&prompt, Some(schema), 768, resolve)
+        self.request(authorization, &prompt, Some(schema), 768, None, resolve)
     }
 
     pub fn cancel_experimental_interpretation(&self) {
+        self.cancel_inference(false);
+    }
+
+    fn cancel_inference(&self, include_chat: bool) {
         if let Ok(active) = self.inference_cancel.lock() {
-            if let Some(cancel) = active.as_ref() { cancel.store(true, Ordering::Relaxed); }
+            if let Some(request) = active.as_ref().filter(|request| include_chat || !request.chat) {
+                request.cancel.store(true, Ordering::Release);
+            }
         }
+    }
+
+    pub(super) fn chat_authorization(&self) -> Result<u64, &'static str> {
+        let mut service = self.service.lock().map_err(|_| "unavailable")?;
+        let authorization = service.authorization().map_err(|_| "disabled")?;
+        service.endpoint().map_err(|_| "unavailable")?;
+        Ok(authorization)
+    }
+
+    pub(super) fn generate_chat(
+        &self, authorization: u64, prompt: &str, cancel: Arc<AtomicBool>, limit: usize,
+        resolve: impl FnOnce(&str) -> Result<String, String>,
+    ) -> Result<String, String> {
+        self.request(authorization, prompt, None, limit, Some(cancel), resolve)
     }
 }
 
@@ -759,9 +851,16 @@ pub async fn get_local_ai_status(state: tauri::State<'_, LocalAiManager>) -> Res
 }
 
 #[tauri::command]
-pub async fn start_local_model(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+pub async fn set_yumiko_ai_enabled(state: tauri::State<'_, LocalAiManager>, enabled: bool) -> Result<(), String> {
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.start_service()).await.map_err(|e| e.to_string())?
+    tauri::async_runtime::spawn_blocking(move || manager.set_enabled(enabled)).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn start_local_model(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> {
+    let authorization = state.authorization()?;
+    let manager = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || manager.start_service(authorization)).await.map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -783,8 +882,9 @@ pub fn cancel_local_ai_runtime_download(state: tauri::State<'_, LocalAiManager>)
 pub fn delete_local_ai_runtime(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> { state.delete_runtime() }
 #[tauri::command]
 pub async fn check_local_ai_model(state: tauri::State<'_, LocalAiManager>, locale: Locale) -> Result<LocalAiStatus, String> {
+    let authorization = state.authorization()?;
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.run_diagnostics(locale)).await.map_err(|error| error.to_string())?
+    tauri::async_runtime::spawn_blocking(move || manager.run_diagnostics(authorization, locale)).await.map_err(|error| error.to_string())?
 }
 
 #[tauri::command]
@@ -869,11 +969,13 @@ mod storage_tests {
         manager.change_location(destination.clone()).unwrap();
         assert!(model.is_file());
         assert_eq!(LocalAiManager::new(profile.clone(), profile.clone()).root(), destination);
-        manager.start_service().unwrap();
+        manager.set_enabled(true).unwrap();
+        let authorization = manager.authorization().unwrap();
+        manager.start_service(authorization).unwrap();
         assert!(manager.delete_model().is_err());
         assert!(manager.change_location(root.clone()).is_err());
         assert_eq!(manager.status().service.unwrap().state, "ready");
-        let tested = manager.run_diagnostics(Locale::En).unwrap();
+        let tested = manager.run_diagnostics(authorization, Locale::En).unwrap();
         assert_eq!(tested.local_test_state, "completed");
         assert_eq!(tested.diagnostics.len(), 3);
         assert!(tested.diagnostics.iter().any(|case| case.state == ai_diagnostics::DiagnosticState::Response));

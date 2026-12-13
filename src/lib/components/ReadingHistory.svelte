@@ -1,29 +1,49 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { contextLabel, t } from '../i18n';
   import { invoke, ReadingApiError } from '../tauri';
   import type { ContextLens, Locale } from '../reading-types';
-  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {} }: { locale: Locale; active: boolean; onOpen: (readingId: string, context: { question: string; spreadName: string }) => void; onNewReading: () => void; compact?: boolean; onViewAll?: () => void } = $props();
+  let { locale, active, onOpen, onNewReading, compact = false, onViewAll = () => {}, onLoadStateChange }: {
+    locale: Locale;
+    active: boolean;
+    onOpen: (readingId: string, context: { question: string; spreadName: string }) => void;
+    onNewReading: () => void;
+    compact?: boolean;
+    onViewAll?: () => void;
+    onLoadStateChange?: (loading: boolean, failedRequest?: number) => void;
+  } = $props();
   type Entry = { readingId:string; requestId:string; question:string; title:string; createdAtUtcUnixMs:number; spreadId:string; spreadName:string; spreadVersion:number; cardCount:number; context:string; locale:string; status:string };
   type UnknownReservation={requestId:string;question:string;context:string;spreadName:string;createdAtUtcUnixMs:number};
   let items = $state<Entry[]>([]);
   let unknownRequests=$state<UnknownReservation[]>([]);
   let loading = $state(false);
+  let failedRequest = $state<number>();
   let error = $state('');
   let loaded = $state(false);
   let loadedLocale = $state('');
   let refreshGeneration = 0;
+  $effect(() => { onLoadStateChange?.(loading, failedRequest); });
+  onDestroy(() => {
+    refreshGeneration += 1;
+    onLoadStateChange?.(false);
+  });
   $effect(() => { if (active && (!loaded || loadedLocale !== locale)) void refresh(); });
   async function refresh(): Promise<void> {
     const requestedLocale=locale;
     const generation=++refreshGeneration;
     const isCurrent=()=>generation===refreshGeneration&&requestedLocale===locale;
     loading = true; error = '';
+    failedRequest = undefined;
     try {
       const [response,unknown]=await Promise.all([invoke<Entry[]>('list_reading_history', { locale:requestedLocale }),invoke<UnknownReservation[]>('list_unknown_reading_reservations',{locale:requestedLocale})]);
       if(!isCurrent())return;
       items=response;unknownRequests=unknown;loaded=true; loadedLocale=requestedLocale;
     }
-    catch (cause) { if(isCurrent())error = cause instanceof ReadingApiError ? cause.localized(locale) : t(locale, 'genericError'); }
+    catch (cause) {
+      if (!isCurrent()) return;
+      error = cause instanceof ReadingApiError ? cause.localized(locale) : t(locale, 'genericError');
+      failedRequest = generation;
+    }
     finally { if(isCurrent())loading = false; }
   }
   async function remove(entry: Entry): Promise<void> {
@@ -65,19 +85,19 @@
 </section>
 
 <style>
-  .history { width:min(100%,900px); margin:auto; padding:24px 0 60px; color:var(--ink); }
+  .history { width:min(100%,900px); margin:auto; padding:24px 0 60px; color:var(--color-text-primary); }
   header,.entry { display:flex; justify-content:space-between; align-items:center; gap:20px; }
   h1 { font-size:clamp(40px,5vw,62px); margin:8px 0 32px; }
-  .entry { align-items:flex-start; border-top:1px solid var(--line); padding:22px 0; }
+  .entry { align-items:flex-start; border-top:1px solid var(--color-border-subtle); padding:22px 0; }
   h2 { font:24px Georgia,serif; margin:8px 0; }
-  .entry p { color:var(--muted); font-size:13px; line-height:1.6; margin:4px 0; }
-  .entry .date { color:var(--brass); font-size:11px; }
+  .entry p { color:var(--color-text-muted); font-size:13px; line-height:1.6; margin:4px 0; }
+  .entry .date { color:var(--color-accent-text); font-size:11px; }
   .question { max-width:600px; }
   .entry-actions { display:flex; flex-direction:column; gap:8px; align-items:stretch; }
   .primary-button,.quiet-button { min-height:40px; padding:0 14px; cursor:pointer; }
-  .primary-button { border:1px solid var(--brass); background:rgba(194,165,106,.12); color:var(--ink); }
-  .quiet-button { border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--muted); }
-  .empty { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); }
+  .primary-button { border:1px solid var(--color-accent-text); background:rgba(194,165,106,.12); color:var(--color-text-primary); }
+  .quiet-button { border:0; border-bottom:1px solid var(--color-border-subtle); background:transparent; color:var(--color-text-muted); }
+  .empty { border-top:1px solid var(--color-border-subtle); padding:28px 0; color:var(--color-text-muted); }
   .error { color:#e4a39a; }
   .history.compact { width:min(100%,980px); padding:20px 0 36px; }
   .history.compact h1 { margin-bottom:10px; font-size:clamp(1.4rem,2.7vw,2rem); }

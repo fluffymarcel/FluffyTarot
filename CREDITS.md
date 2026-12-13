@@ -126,6 +126,10 @@ The locally bundled runtime copies are byte-identical to the archive's WebP file
 
 The 38 original in-game cards comprise 22 base-game Major Arcana, four Phantom Liberty Kings and 12 court cards from Update 2.5. The separate physical 78-card Tarot Deck & Guidebook is outside this collection. CD PROJEKT S.A. is credited for the original Major Arcana art. Jakub Rebelka is credited for the four Phantom Liberty Kings, with CD PROJEKT RED credited as the publisher. The Update 2.5 references identify the publisher, and the individual artist credits remain unverified. The project owner confirmed agreed project use and free public app distribution. See the [per-card provenance and artwork credits](docs/CYBERPUNK_ART.md).
 
+## Yumiko companion artwork
+
+fluffymarcel created Yumiko's Main, Capri, Misty, and Unicorn styles and authorized their use in FluffyTarrot, publication of their artwork source files in the public repository, and redistribution in public application releases. [Per-style credits and rights record](docs/YUMIKO_ARTWORK_RIGHTS.md)
+
 ## Application icon and interface
 
 The owner confirmed redistribution permission for the supplied application icon and derived platform sizes. The icon visibly identifies Erin Haldane and The Heartspun Tarot. The card artwork has its own documented permission scope and attribution. [Artwork records](docs/ASSET_CATALOG.md) · [Icon permission record](docs/ROADMAP.md).
