@@ -157,6 +157,8 @@ fn chat_reply(raw: &str) -> Result<String, String> {
         answer = thinking.split_once("</think>").map_or("", |(_, tail)| tail.trim_start());
     }
     let answer = answer.split("<|").next().unwrap_or("");
+    // Qwen can emit closing reasoning delimiters without a matching opening tag.
+    let answer = answer.rsplit_once("</think>").map_or(answer, |(_, visible)| visible);
     let answer = answer.split("<think>").next().unwrap_or("").trim();
     let reply: String = answer.chars().take(MAX_REPLY_CHARS).collect();
     if !reply.contains('\0') && reply.chars().any(char::is_alphanumeric) {
@@ -199,4 +201,20 @@ pub async fn generate_yumiko_chat(
 #[tauri::command]
 pub fn cancel_yumiko_chat(state: tauri::State<'_, LocalAiManager>, request_id: String) {
     if valid_request_id(&request_id) { state.chat_jobs.cancel(&request_id); }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::chat_reply;
+
+    #[test]
+    fn reply_discards_reasoning_and_rejects_delimiter_only_output() {
+        assert!(chat_reply("</think>\n</think>").is_err());
+        assert!(chat_reply("<think>unfinished").is_err());
+        assert_eq!(
+            chat_reply("private text</think>\nHello!<|im_end|>").unwrap(),
+            "Hello!"
+        );
+        assert_eq!(chat_reply("Hello!").unwrap(), "Hello!");
+    }
 }
