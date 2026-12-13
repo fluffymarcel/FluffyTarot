@@ -2,6 +2,24 @@
 
 Source snapshot at `d33c49ffab97780ed3a8b8b63863db9f8c3066bc` on `codex/phase-c-release-blockers`, with the existing Cyberpunk Neon worktree edits included in the audit. This is a source-derived visual reference. Rendered screenshots, WebView font resolution, and desktop contrast behavior were outside this inspection.
 
+## Stage 3.2 palette variants
+
+This table describes the current authored roles. The historical snapshot below records the original single-palette treatment. Each cell lists background, primary surface, and primary accent. The app shell and the two Settings samples use the same palette resolver and semantic tokens. [Palette source](../src/lib/appearance.ts)
+
+| Theme | Light | Dark |
+| --- | --- | --- |
+| Lavender Sky | `#eeebf8` · `#ffffff` · `#596fc1` | `#201a32` · `#302746` · `#aabaff` |
+| Moonlit Ink | `#dde7f4` · `#f3f7fc` · `#345f9c` | `#171c2b` · `#222a3c` · `#a8c4f2` |
+| Rose Quartz | `#f5e9ed` · `#fffafc` · `#a84f75` | `#2d1c27` · `#432a3b` · `#f0a4c6` |
+| Forest Oracle | `#e9eee7` · `#f9fbf7` · `#3b795e` | `#14241d` · `#233a2e` · `#91d8b4` |
+| High Contrast | White surfaces, black text and borders, yellow controls | Black and near-black surfaces, white text and borders, yellow controls |
+| Custom | The saved background and surface are tinted toward white as needed | The saved background and surface are tinted toward deep neutral as needed |
+| Cyberpunk Neon | `#dbe5eb` · `#f1f7fa` · `#006c79`, with graphite text and magenta details | Original graphite, cyan, and magenta worktree palette |
+
+Custom keeps its saved accent as the control fill in both modes. The color picker edits the original inputs, and both samples update from them. Cyberpunk Neon’s original registration, swatch, and decorative CSS are still local worktree changes. Its new mode data is used when that registration is present.
+
+Source calculations covered the 14 local theme and mode combinations and eight extra Custom combinations. The minimum ratios were 4.50:1 for checked text and status roles across the solid surfaces and hover/active fills, 3.03:1 for focus and control outlines, and 4.62:1 for text on the primary fill. Wallpaper composition, component-specific effects, and native WebView rendering need separate visual verification.
+
 ## Shared activation and visual treatment
 
 Settings presents localized radio choices with a fixed swatch per choice. Selecting a radio passes its stable ID to `App.svelte` through `onAppearanceChange`. The app merges the preference, applies the new CSS custom properties inline to `.app-shell`, and saves JSON in WebView local storage under `fluffytarrot.appearance.v1`. It restores the preference during mount, defaults missing or invalid theme IDs to `lavender-sky`, and keeps the current session choice when storage writes fail. The preview inherits the active shell palette. The swatches describe their choices and can differ from the colors actually applied. [Settings](../src/lib/components/Settings.svelte) · [App shell](../src/App.svelte) · [Preferences](../src/lib/appearance.ts) · [EN/RU/UK labels](../src/lib/i18n.ts)

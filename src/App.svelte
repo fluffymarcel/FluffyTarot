@@ -9,7 +9,7 @@
   import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
   import YumikoChat from './lib/components/YumikoChat.svelte';
   import { initializeYumikoAi } from './lib/yumiko-ai.svelte';
-  import { appearanceStyle, loadAppearance, resolveAppearanceMode, resolveTheme, saveAppearance, type AppearancePreferences, type ColorScheme } from './lib/appearance';
+  import { appearanceStyle, loadAppearance, resolveAppearanceMode, saveAppearance, type AppearancePreferences, type ColorScheme } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
   import { getWallpaper } from './lib/wallpapers';
   import { loadCustomWallpaperUrl } from './lib/custom-wallpapers';
@@ -32,13 +32,12 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
   let systemScheme = $state(readSystemScheme());
   let appearance = $state<AppearancePreferences>(loadAppearance());
   let resolvedMode = $derived(resolveAppearanceMode(appearance.appearanceMode, systemScheme));
-  let resolvedTheme = $derived(resolveTheme(appearance.theme, resolvedMode));
   let customWallpaperUrl = $state<string | null>(null);
   let shellStyle = $derived.by(() => {
     const wallpaper = getWallpaper(appearance.wallpaperId);
     const wallpaperSrc = wallpaper?.src ?? (appearance.wallpaperId?.startsWith('custom:') ? customWallpaperUrl : null);
     const wallpaperImage = wallpaperSrc ? `url("${wallpaperSrc}")` : 'none';
-    return `${appearanceStyle(resolvedTheme, appearance.custom)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
+    return `${appearanceStyle(appearance.theme, resolvedMode, appearance.custom)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
   });
   const sections: Section[] = ['archive', 'reading', 'cabinet', 'journal', 'settings'];
 

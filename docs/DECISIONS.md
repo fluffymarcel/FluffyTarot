@@ -156,3 +156,11 @@ The desktop frontend reads the appearance record and the WebView's `prefers-colo
 | Cyberpunk Neon (worktree) | Cyberpunk Neon | Cyberpunk Neon |
 
 Lavender Sky and Moonlit Ink are the existing default pair. A stored choice from that pair can display the other palette when System resolves to the opposite scheme. The other palettes have one authored version and keep their existing colors. The token contract and Custom Palette derivation still use the same palette values. Native appearance change events and the pre-mount WebView surface still need platform verification.
+
+## ADR-021 — A light and a dark palette for each theme
+
+Stage 3.2 supersedes the palette mapping in ADR-020. The saved theme ID selects the theme and the resolved scheme selects its variant. The original named palette remains the base for its native scheme. Each alternate is authored with the same color identity, including black and white surfaces with yellow controls for High Contrast. Invalid stored IDs fall back to Lavender Sky. The renderer uses the original palette if its alternate is absent. The resolver shares the existing 33 semantic roles and legacy aliases across the shell and Settings previews.
+
+Custom stores the same three input colors. At render time the background and surface keep their hue as tints toward white or deep neutral when needed for the selected scheme. The accent remains the saved fill. The resolver selects readable label colors and adjusts accent text, focus, control borders, and status colors against the resulting solid surfaces. Borders for general separators can remain subtle. Settings shows both live variants. The underlying values, theme ID, and mode retain their existing storage format.
+
+The original Cyberpunk Neon implementation remains in its worktree changes. The mode resolver supplies the light variant, the scheme for native controls, and the matching magenta decoration accent when the existing theme is registered.

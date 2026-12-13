@@ -2,7 +2,7 @@
   import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, ColorScheme, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
-  import { DEFAULT_APPEARANCE, isAppearanceMode } from '../appearance';
+  import { appearanceStyle, DEFAULT_APPEARANCE, isAppearanceMode } from '../appearance';
   import { t, type MessageKey } from '../i18n';
   import { isYumikoStyle, type YumikoStyle } from '../yumiko-animation';
   import { wallpaperCatalog } from '../wallpapers';
@@ -33,6 +33,8 @@
     misty: 'yumikoStyleMisty',
     unicorn: 'yumikoStyleUnicorn',
   };
+
+  const previewSchemes = ['light', 'dark'] as const;
 
   const themes: Array<{ id: ThemeId; key: Parameters<typeof t>[1]; description: Parameters<typeof t>[1]; swatch: string }> = [
     { id: 'lavender-sky', key: 'themeLavender', description: 'themeLavenderDescription', swatch: '#b7addd' },
@@ -91,6 +93,15 @@
         </label>
       {/each}
     </fieldset>
+
+    <div class="palette-previews" role="group" aria-label={t(locale, 'themePreview')}>
+      {#each previewSchemes as scheme (scheme)}
+        <div class="palette-variant" aria-current={resolvedMode === scheme ? 'true' : undefined} style={appearanceStyle(appearance.theme, scheme, appearance.custom)}>
+          <strong>{t(locale, scheme === 'light' ? 'appearanceModeLight' : 'appearanceModeDark')}</strong>
+          <span class="palette-sample" aria-hidden="true"><span>Aa</span><span>Aa</span></span>
+        </div>
+      {/each}
+    </div>
 
     <fieldset class="ornament-grid">
       <legend>{t(locale, 'ornamentStyle')}</legend>
@@ -219,6 +230,12 @@
   fieldset { min-width: 0; }
   legend { padding: 0 .4rem; color: var(--color-text-muted); font-weight: 600; }
   .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .palette-previews { display: flex; flex-wrap: wrap; gap: var(--gap-inline); }
+  .palette-variant { padding: var(--padding-control); border: var(--border-width-default) solid var(--color-control-border); border-radius: var(--radius-small); background: var(--color-background); color: var(--color-text-primary); }
+  .palette-variant[aria-current="true"] { outline: var(--border-width-strong) solid var(--color-state-focus); }
+  .palette-sample { display: flex; gap: var(--space-1); }
+  .palette-sample span { padding: var(--padding-control); border-radius: var(--radius-small); background: var(--color-surface-primary); color: var(--color-text-primary); }
+  .palette-sample span + span { background: var(--color-accent-primary); color: var(--color-text-inverse); }
   .deck-grid, .frame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .deck-choice { display: grid; justify-items: start; align-content: start; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--color-control-border); border-radius: 12px; background: var(--color-control-background); color: var(--color-control-text); text-align: left; cursor: pointer; }
   .deck-choice.selected { border: 2px solid var(--color-accent-primary); box-shadow: 0 0 0 1px var(--accent); }

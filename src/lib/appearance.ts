@@ -42,12 +42,55 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   yumikoStyle: 'main',
 };
 
-const themes: Record<Exclude<ThemeId, 'custom'>, { background: string; surface: string; accent: string; ink: string; muted: string; line: string; danger: string }> = {
+interface Palette extends CustomPalette {
+  ink: string;
+  muted: string;
+  line: string;
+  danger: string;
+}
+
+const themes: Record<Exclude<ThemeId, 'custom'>, Palette> = {
   'lavender-sky': { background: '#eeebf8', surface: '#ffffff', accent: '#596fc1', ink: '#27243a', muted: '#5c5870', line: '#d6d1e4', danger: '#a12d46' },
   'moonlit-ink': { background: '#171c2b', surface: '#222a3c', accent: '#a8c4f2', ink: '#f0f3fa', muted: '#c0c9dc', line: '#48566e', danger: '#ff9ba8' },
   'rose-quartz': { background: '#f5e9ed', surface: '#fffafc', accent: '#a84f75', ink: '#382733', muted: '#685360', line: '#e4cbd6', danger: '#9e283b' },
   'forest-oracle': { background: '#e9eee7', surface: '#f9fbf7', accent: '#3b795e', ink: '#20352d', muted: '#526a5c', line: '#cbd8cd', danger: '#9c3033' },
   'high-contrast': { background: '#000000', surface: '#111111', accent: '#ffe600', ink: '#ffffff', muted: '#f1f1f1', line: '#ffffff', danger: '#ff8080' },
+};
+
+interface PaletteVariant {
+  secondaryAccent: Record<ColorScheme, string>;
+  decorativeAccent?: '--neon-secondary';
+  alternate: { scheme: ColorScheme; palette: Palette };
+}
+
+// Each registered preset keeps its original palette in one scheme. The other is authored here.
+// Neon mode data is used when the existing worktree preset is registered.
+const variants: Partial<Record<string, PaletteVariant>> = {
+  'lavender-sky': {
+    secondaryAccent: { light: '#704183', dark: '#dfadf2' },
+    alternate: { scheme: 'dark', palette: { background: '#201a32', surface: '#302746', accent: '#aabaff', ink: '#f7f2ff', muted: '#d4c8ea', line: '#65577f', danger: '#ff9fb9' } },
+  },
+  'moonlit-ink': {
+    secondaryAccent: { light: '#59558b', dark: '#c0b9f3' },
+    alternate: { scheme: 'light', palette: { background: '#dde7f4', surface: '#f3f7fc', accent: '#345f9c', ink: '#172339', muted: '#465971', line: '#9aaec8', danger: '#9e3045' } },
+  },
+  'rose-quartz': {
+    secondaryAccent: { light: '#823e57', dark: '#f0baa5' },
+    alternate: { scheme: 'dark', palette: { background: '#2d1c27', surface: '#432a3b', accent: '#f0a4c6', ink: '#fff1f7', muted: '#e2becf', line: '#82536d', danger: '#ff9a9b' } },
+  },
+  'forest-oracle': {
+    secondaryAccent: { light: '#715420', dark: '#e0c27f' },
+    alternate: { scheme: 'dark', palette: { background: '#14241d', surface: '#233a2e', accent: '#91d8b4', ink: '#f1f8ed', muted: '#b8d5c5', line: '#587d6a', danger: '#ffa6a1' } },
+  },
+  'high-contrast': {
+    secondaryAccent: { light: '#644800', dark: '#fff6a8' },
+    alternate: { scheme: 'light', palette: { background: '#ffffff', surface: '#ffffff', accent: '#ffe600', ink: '#000000', muted: '#212121', line: '#000000', danger: '#9b0019' } },
+  },
+  'cyberpunk-neon': {
+    secondaryAccent: { light: '#982676', dark: '#f383d7' },
+    decorativeAccent: '--neon-secondary',
+    alternate: { scheme: 'light', palette: { background: '#dbe5eb', surface: '#f1f7fa', accent: '#006c79', ink: '#1b2330', muted: '#435365', line: '#788695', danger: '#a02257' } },
+  },
 };
 
 function validHex(value: unknown): value is string { return typeof value === 'string' && /^#[\da-f]{6}$/i.test(value); }
@@ -59,13 +102,6 @@ export function isAppearanceMode(value: unknown): value is AppearanceMode {
 
 export function resolveAppearanceMode(mode: AppearanceMode, systemScheme: ColorScheme): ColorScheme {
   return mode === 'system' ? systemScheme : mode;
-}
-
-export function resolveTheme(theme: ThemeId, scheme: ColorScheme): ThemeId {
-  if (theme === 'lavender-sky' || theme === 'moonlit-ink') {
-    return scheme === 'dark' ? 'moonlit-ink' : 'lavender-sky';
-  }
-  return theme;
 }
 
 export function loadAppearance(storage?: Storage): AppearancePreferences {
@@ -107,25 +143,80 @@ function contrast(a: string, b: string): number {
   return (levels[0] + .05) / (levels[1] + .05);
 }
 
-export function appearanceStyle(theme: ThemeId, custom: CustomPalette): string {
-  let palette: { background: string; surface: string; accent: string; ink: string; muted: string; line: string; danger: string };
-  if (theme === 'custom') {
-    const { background, surface, accent } = custom;
-    const ink = contrast(surface, '#211d2d') >= contrast(surface, '#ffffff') ? '#211d2d' : '#ffffff';
-    const muted = ink;
-    palette = { background, surface, accent, ink, muted, line: luminance(surface) > .38 ? '#b5aec5' : '#5b5668', danger: '#c23852' };
-  } else palette = themes[theme];
-  const accentInk = contrast(palette.accent, '#171426') >= contrast(palette.accent, '#ffffff') ? '#171426' : '#ffffff';
-  const accentText = contrast(palette.accent, palette.surface) >= 4.5 ? palette.accent : palette.ink;
+function mix(hex: string, target: string, amount: number): string {
+  const channels = [1, 3, 5].map((offset) => {
+    const from = parseInt(hex.slice(offset, offset + 2), 16);
+    const to = parseInt(target.slice(offset, offset + 2), 16);
+    return Math.round(from + (to - from) * amount).toString(16).padStart(2, '0');
+  });
+  return `#${channels.join('')}`;
+}
+
+function tintUntil(color: string, target: string, accepts: (hex: string) => boolean): string {
+  for (let step = 0; step < 16; step++) {
+    const candidate = mix(color, target, step / 16);
+    if (accepts(candidate)) return candidate;
+  }
+  return target;
+}
+
+function customVariant(custom: CustomPalette, scheme: ColorScheme): Palette {
+  const dark = scheme === 'dark';
+  const modeSurface = (hex: string) => tintUntil(hex, dark ? '#14121b' : '#ffffff',
+    (candidate) => dark ? luminance(candidate) <= .055 : luminance(candidate) >= .72);
+  return {
+    background: modeSurface(custom.background),
+    surface: modeSurface(custom.surface),
+    accent: custom.accent,
+    ink: dark ? '#ffffff' : '#211d2d',
+    muted: dark ? '#d5cee2' : '#5c536b',
+    line: dark ? '#5b5668' : '#b5aec5',
+    danger: dark ? '#ffa5b7' : '#a12d46',
+  };
+}
+
+export function appearanceStyle(theme: ThemeId, scheme: ColorScheme, custom: CustomPalette): string {
+  const variant = Object.hasOwn(variants, theme) ? variants[theme] : undefined;
+  const dark = scheme === 'dark';
+  const palette = theme === 'custom' ? customVariant(custom, scheme)
+    : variant?.alternate.scheme === scheme ? variant.alternate.palette
+    : Object.hasOwn(themes, theme) ? themes[theme]
+    : dark ? variants['lavender-sky']!.alternate.palette : themes['lavender-sky'];
+  const highContrast = theme === 'high-contrast';
+  const { background, surface, accent, ink, muted, line, danger } = palette;
+  const secondary = mix(surface, background, .35);
+  const elevated = mix(surface, '#ffffff', dark && !highContrast ? .05 : 0);
+  const recessed = mix(secondary, dark ? '#000000' : '#777086', highContrast ? 0 : .065);
+  const hover = mix(surface, accent, .08);
+  const active = mix(surface, accent, .12);
+  const surfaces = [background, surface, secondary, elevated, recessed, hover, active];
+  const readable = (color: string, minimum: number) => tintUntil(color, dark ? '#ffffff' : '#000000',
+    (candidate) => surfaces.every((base) => contrast(base, candidate) >= minimum));
+  const focus = readable(accent, 3);
+  const accentInk = contrast(accent, '#000000') >= contrast(accent, '#ffffff') ? '#000000' : '#ffffff';
+  const secondaryAccent = variant?.secondaryAccent[scheme] ?? mix(accent, muted, .35);
   return [
-    `--color-background:${palette.background}`,
-    `--color-surface-primary:${palette.surface}`,
-    `--color-text-primary:${palette.ink}`,
-    `--color-text-secondary:${palette.muted}`,
+    `color-scheme:${scheme}`,
+    `--color-background:${background}`,
+    `--color-surface-primary:${surface}`,
+    `--color-surface-secondary:${secondary}`,
+    `--color-surface-elevated:${elevated}`,
+    `--color-surface-recessed:${recessed}`,
+    `--color-text-primary:${readable(ink, 4.5)}`,
+    `--color-text-secondary:${readable(muted, 4.5)}`,
     `--color-text-inverse:${accentInk}`,
-    `--color-accent-primary:${palette.accent}`,
-    `--color-accent-text:${accentText}`,
-    `--color-border-subtle:${palette.line}`,
-    `--color-status-error:${palette.danger}`,
+    `--color-accent-primary:${accent}`,
+    `--color-accent-secondary:${readable(secondaryAccent, 4.5)}`,
+    `--color-accent-text:${readable(accent, 4.5)}`,
+    `--color-border-subtle:${line}`,
+    `--color-control-border:${readable(line, 3)}`,
+    `--color-state-hover:${hover}`,
+    `--color-state-active:${active}`,
+    `--color-state-focus:${focus}`,
+    `--color-status-success:${readable(dark ? '#8cdbaf' : '#24674d', 4.5)}`,
+    `--color-status-warning:${readable(dark ? '#f1ca75' : '#76500f', 4.5)}`,
+    `--color-status-error:${readable(danger, 4.5)}`,
+    `--color-status-info:${readable(dark ? '#abd2ff' : '#2c5f94', 4.5)}`,
+    ...(variant?.decorativeAccent ? [`${variant.decorativeAccent}:${secondaryAccent}`] : []),
   ].join(';');
 }
