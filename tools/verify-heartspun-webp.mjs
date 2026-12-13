@@ -121,19 +121,29 @@ if (process.argv.includes('--check-dist')) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       const entryPath = path.join(directory, entry.name);
       if (entry.isDirectory()) await collectImages(entryPath);
-      else if (/\.(?:webp|jpe?g)$/i.test(entry.name)) bundledNames.push(entry.name);
+      else if (/\.(?:webp|jpe?g)$/i.test(entry.name)) bundledNames.push(path.relative(distRoot, entryPath));
     }
   }
   await collectImages(distRoot);
+  const sprites = new Set();
+  for (const style of ['spritesheet', 'capri', 'misty', 'unicorn']) {
+    const matches = bundledNames.filter((file) => path.basename(file).startsWith(`${style}-`) && file.endsWith('.webp'));
+    const original = path.join(root, 'assets', 'companion', 'yumiko', `${style}.webp`);
+    if (matches.length !== 1 || await sha256(path.join(distRoot, matches[0])) !== await sha256(original)) {
+      fail(`expected one unchanged Yumiko atlas for ${style}`);
+    }
+    sprites.add(matches[0]);
+  }
   // The Cyberpunk verifier validates its separately named exports independently.
-  const bundledWebp = bundledNames.filter((name) => name.endsWith('.webp') && !name.startsWith('cyberpunk-')).length;
+  const cardNames = bundledNames.filter((file) => !sprites.has(file)).map((file) => path.basename(file));
+  const bundledWebp = cardNames.filter((name) => name.endsWith('.webp') && !name.startsWith('cyberpunk-')).length;
   const bundledJpeg = bundledNames.filter((name) => /\.jpe?g$/i.test(name)).length;
   const rws = JSON.parse(await readFile(path.join(root, 'assets', 'tarot', 'rider-waite-smith', 'visual-deck-manifest-v1.json'), 'utf8'));
-  const missingDeckMappings = rws.cards.filter((entry) => bundledNames.filter((name) => name.startsWith(`${entry.cardId}-`) && name.endsWith('.webp')).length !== 2);
+  const missingDeckMappings = rws.cards.filter((entry) => cardNames.filter((name) => name.startsWith(`${entry.cardId}-`) && name.endsWith('.webp')).length !== 2);
   if (bundledWebp !== 156 || bundledJpeg !== 10 || missingDeckMappings.length) {
     fail(`frontend output contains ${bundledWebp} WebP and ${bundledJpeg} JPEG files; expected both 78-card decks and ten wallpaper JPEGs${missingDeckMappings.length ? `; incomplete visual mappings: ${missingDeckMappings.map((entry) => entry.cardId).slice(0, 8).join(', ')}` : ''}`);
   }
-  console.log('Verified Vite output contains 78 Heartspun and 78 RWS WebP card assets plus ten wallpaper JPEGs.');
+  console.log('Verified Vite output contains 78 Heartspun and 78 RWS WebP card assets plus four unchanged Yumiko atlases and ten wallpaper JPEGs.');
 }
 
 console.log(`Verified 78 canonical Heartspun mappings, source hashes, WebP hashes, attribution, dimensions and ${totalBytes} output bytes.`);
