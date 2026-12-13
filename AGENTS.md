@@ -9,7 +9,7 @@
 
 ## Mandatory GitHub Synchronization
 
-- Before implementation, verify the canonical GitHub remote is `https://github.com/fluffymarcel/FluffyTarrot.git`, fetch, and inspect remote refs, upstream tracking, and branch divergence.
+- Before implementation, verify the canonical GitHub remote is `https://github.com/fluffymarcel/FluffyTarot.git`, fetch, and inspect remote refs, upstream tracking, and branch divergence.
 - Commit each completed implementation task separately. Push it to its development branch and set upstream tracking if it is missing, after verifying the remote and destination. Keep development pushes off `main`.
 - Verify the pushed commit on GitHub and check relevant GitHub Actions. Report failed, pending, or absent runs and any blocker that leaves completed commits local.
 - Never force-push, rewrite published history, bypass branch protections, or overwrite user work.
