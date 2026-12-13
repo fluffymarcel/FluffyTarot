@@ -97,5 +97,15 @@ export function appearanceStyle(appearance: AppearancePreferences): string {
   } else palette = themes[appearance.theme];
   const accentInk = contrast(palette.accent, '#171426') >= contrast(palette.accent, '#ffffff') ? '#171426' : '#ffffff';
   const accentText = contrast(palette.accent, palette.surface) >= 4.5 ? palette.accent : palette.ink;
-  return `--background:${palette.background};--surface:${palette.surface};--accent:${palette.accent};--accent-ink:${accentInk};--accent-text:${accentText};--brass:${accentText};--ink:${palette.ink};--muted:${palette.muted};--dim:${palette.muted};--line:${palette.line};--danger:${palette.danger}`;
+  return [
+    `--color-background:${palette.background}`,
+    `--color-surface-primary:${palette.surface}`,
+    `--color-text-primary:${palette.ink}`,
+    `--color-text-secondary:${palette.muted}`,
+    `--color-text-inverse:${accentInk}`,
+    `--color-accent-primary:${palette.accent}`,
+    `--color-accent-text:${accentText}`,
+    `--color-border-subtle:${palette.line}`,
+    `--color-status-error:${palette.danger}`,
+  ].join(';');
 }

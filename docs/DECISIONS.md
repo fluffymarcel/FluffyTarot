@@ -126,3 +126,7 @@ An explicit local Vite build validates the complete canonical inventory and emit
 ## ADR-017 — Stable update discovery via the release manifest
 
 Desktop clients read the integrity manifest from GitHub’s latest stable release asset URL. Bounded HTTPS requests allow only GitHub release hosts and honor server retry instructions. Manifest schema 1 adds the release build time, official release URL and notes from the matching changelog entry. The 0.1.0 manifest remains readable without a build time or notes.
+
+## ADR-018 — App-shell semantic color tokens
+
+`appearanceStyle` supplies palette-backed `--color-*` properties on `.app-shell`. Shared CSS derives surface, text, accent, border, interaction, status, control, and overlay roles there. Legacy names alias the same values at the shell, and document-root fallback colors remain in place. A role can share a color with another role until component styles migrate. The secondary accent uses the existing Neon override when present and the primary accent otherwise. The theme IDs, preference format, and Custom Palette formulas remain unchanged.

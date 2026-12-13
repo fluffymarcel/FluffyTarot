@@ -19,6 +19,51 @@
   --background: #eeebf8;
 }
 
+/* Palette inputs come from appearanceStyle on the app shell. */
+.app-shell {
+  --color-surface-secondary: color-mix(in srgb, var(--color-surface-primary) 92%, transparent);
+  --color-surface-elevated: var(--color-surface-primary);
+  --color-surface-recessed: color-mix(in srgb, var(--color-surface-primary) 82%, transparent);
+  --color-text-muted: var(--color-text-secondary);
+  --color-accent-secondary: var(--neon-secondary, var(--color-accent-primary));
+  --color-border-strong: var(--color-text-primary);
+
+  --color-state-hover: color-mix(in srgb, var(--color-accent-primary) 8%, var(--color-surface-primary));
+  --color-state-active: color-mix(in srgb, var(--color-accent-primary) 12%, var(--color-surface-primary));
+  --color-state-focus: var(--color-accent-primary);
+  --color-state-disabled-background: var(--color-surface-primary);
+  --color-state-disabled-text: var(--color-text-muted);
+  --color-state-disabled-border: var(--color-border-subtle);
+
+  --color-status-success: var(--color-accent-primary);
+  --color-status-warning: var(--color-accent-secondary);
+  --color-status-info: var(--color-accent-text);
+
+  --color-control-background: var(--color-surface-primary);
+  --color-control-text: var(--color-text-primary);
+  --color-control-border: var(--color-border-subtle);
+  --color-input-background: var(--color-control-background);
+  --color-input-text: var(--color-control-text);
+  --color-input-border: var(--color-control-border);
+
+  --color-overlay: var(--color-background);
+  --color-modal-surface: var(--color-surface-elevated);
+  --color-modal-overlay: rgb(16 12 26 / .62);
+
+  /* Keep existing component references on the same effective palette. */
+  --background: var(--color-background);
+  --surface: var(--color-surface-primary);
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --dim: var(--color-text-muted);
+  --accent: var(--color-accent-primary);
+  --accent-ink: var(--color-text-inverse);
+  --accent-text: var(--color-accent-text);
+  --brass: var(--color-accent-text);
+  --line: var(--color-border-subtle);
+  --danger: var(--color-status-error);
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--background); color: var(--ink); font-size: 16px; }
 button, input, select, textarea { font: inherit; }
