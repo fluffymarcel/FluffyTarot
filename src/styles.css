@@ -68,62 +68,62 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--background); color: var(--ink); font-size: 16px; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-state-focus, var(--accent)); outline-offset: 3px; }
 button { color: inherit; }
 
-.app-shell { min-height: 100vh; display: grid; grid-template-columns: 218px minmax(0, 1fr); max-width: 1720px; margin: auto; position: relative; isolation: isolate; background: transparent; color: var(--ink); }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 218px minmax(0, 1fr); max-width: 1720px; margin: auto; position: relative; isolation: isolate; background: transparent; color: var(--color-text-primary); }
 .app-shell::before, .app-shell::after { content: ''; position: fixed; inset: 0; pointer-events: none; }
 .app-shell::before { z-index: -2; background-image: var(--wallpaper-image, none); background-repeat: no-repeat; background-position: var(--wallpaper-position, center); background-size: var(--wallpaper-fit, cover); opacity: var(--wallpaper-opacity, 0); filter: blur(var(--wallpaper-blur, 0px)); transform: scale(1.02); }
-.app-shell::after { z-index: -1; background: var(--background); opacity: var(--wallpaper-overlay, 1); }
-.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 32px; padding: 28px 16px; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px); isolation: isolate; }
+.app-shell::after { z-index: -1; background: var(--color-overlay); opacity: var(--wallpaper-overlay, 1); }
+.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 32px; padding: 28px 16px; border-right: 1px solid var(--color-border-subtle); background: var(--color-surface-recessed); backdrop-filter: blur(14px); isolation: isolate; }
 .rail > :not(.ornament-layer) { position: relative; z-index: 1; }
-.wordmark { display: block; padding: 10px 12px; color: var(--ink); font: 500 20px/1.2 "Cinzel Decorative", Georgia, serif; letter-spacing: -.02em; text-decoration: none; }
+.wordmark { display: block; padding: 10px 12px; color: var(--color-text-primary); font: 500 20px/1.2 "Cinzel Decorative", Georgia, serif; letter-spacing: -.02em; text-decoration: none; }
 .rail nav { display: grid; gap: 6px; }
-.nav-item { min-height: 44px; padding: 9px 12px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); text-align: left; cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease; }
-.nav-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--ink); }
-.nav-item.active { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--ink); }
-.main-panel { min-width: 0; min-height: 100vh; padding: 24px clamp(22px, 4vw, 64px) 36px; display: flex; flex-direction: column; position: relative; background: radial-gradient(ellipse at 55% 12%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 55%); }
+.nav-item { min-height: 44px; padding: 9px 12px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--color-text-secondary); text-align: left; cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.nav-item:hover { background: var(--color-state-hover); color: var(--color-text-primary); }
+.nav-item.active { border-color: color-mix(in srgb, var(--color-accent-primary) 35%, var(--color-border-subtle)); background: var(--color-state-active); color: var(--color-text-primary); }
+.main-panel { min-width: 0; min-height: 100vh; padding: 24px clamp(22px, 4vw, 64px) 36px; display: flex; flex-direction: column; position: relative; background: radial-gradient(ellipse at 55% 12%, color-mix(in srgb, var(--color-accent-primary) 9%, transparent), transparent 55%); }
 .topline { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 76px; isolation: isolate; }
 .topline > :not(.ornament-layer) { position: relative; z-index: 1; }
-.language-control { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.language-control { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); }
 .language-control span { font-size: .88rem; }
-.language-control select { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--surface); color: var(--ink); }
-.welcome { width: min(100%, 760px); margin: auto; padding: clamp(28px, 5vw, 56px); border: 1px solid var(--line); border-radius: 24px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 22px 65px rgb(39 36 58 / 8%); animation: arrive .25s ease both; }
-.eyebrow { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.language-control select { min-height: 36px; border: 1px solid var(--color-control-border); border-radius: 8px; padding: 4px 8px; background: var(--color-control-background); color: var(--color-control-text); }
+.welcome { width: min(100%, 760px); margin: auto; padding: clamp(28px, 5vw, 56px); border: 1px solid var(--color-border-subtle); border-radius: 24px; background: color-mix(in srgb, var(--color-surface-primary) 94%, transparent); box-shadow: 0 22px 65px rgb(39 36 58 / 8%); animation: arrive .25s ease both; }
+.eyebrow { color: var(--color-accent-primary, var(--accent)); font-size: .9rem; font-weight: 600; }
 h1 { margin: 16px 0; font: 500 clamp(2.4rem, 5vw, 4rem)/1.08 "Cinzel Decorative", Georgia, serif; letter-spacing: -.025em; }
-h1 em { color: var(--accent); font-weight: 400; }
-.intro { max-width: 65ch; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
-.start-reading, .primary-button { min-height: 48px; padding: 0 20px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent); color: var(--accent-ink); cursor: pointer; box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 20%, transparent); }
+h1 em { color: var(--color-accent-primary, var(--accent)); font-weight: 400; }
+.intro { max-width: 65ch; color: var(--color-text-secondary, var(--muted)); font-size: 1.08rem; line-height: 1.65; }
+.start-reading, .primary-button { min-height: 48px; padding: 0 20px; border: 1px solid var(--color-accent-primary, var(--accent)); border-radius: 12px; background: var(--color-accent-primary, var(--accent)); color: var(--color-text-inverse, var(--accent-ink)); cursor: pointer; box-shadow: 0 5px 14px color-mix(in srgb, var(--color-accent-primary, var(--accent)) 20%, transparent); }
 .start-reading:hover, .primary-button:hover:not(:disabled) { filter: brightness(1.06); }
 .start-reading span, .primary-button span { margin-left: 9px; }
 .reading-host { min-width: 0; flex: 1; }
 .reading-host.hidden { display: none; }
 .empty-room { width: min(100%, 800px); margin: auto; animation: arrive .25s ease both; }
 .empty-room h1 { font-size: clamp(2.25rem, 4vw, 3.4rem); }
-.back-link { margin-top: 18px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); color: var(--accent); background: transparent; cursor: pointer; }
+.back-link { margin-top: 18px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--color-border-subtle, var(--line)); color: var(--color-accent-primary, var(--accent)); background: transparent; cursor: pointer; }
 .page-footer { display: none; }
 
 /* Reading surfaces follow all six palettes. */
-.card-position, .notices, .observations, .relationship-section, .guidance, .state-panel, .reading-facts, .saved-draw, .layout-cell, .context-row, .spread-option, .spread-detail, .confirmation-step, .status-panel, .card-detail { border-color: var(--line) !important; background-color: color-mix(in srgb, var(--surface) 88%, transparent) !important; color: var(--ink); }
-.position-meaning p, .reflection-block p, .card-detail p, .card-detail li, .summary, .notices p, .observations li, .relationship-section li, .guidance li, .state-panel p, .spread-summary, .detail-copy { color: var(--ink) !important; font: 400 1rem/1.65 Inter, "Segoe UI", system-ui, sans-serif !important; }
-.reading-facts strong, .layout-cell strong, .spread-option, .question-link, .position-description { color: var(--ink) !important; }
-.position-number, .position-label, .why-here, .reflection-block h4, .card-detail h4, .reading-result h2, .reading-result h3, .reading-facts span, .relationship-section li strong, .recommended { color: var(--accent) !important; }
-.orientation, .orientation.reversed { border-color: var(--line) !important; color: var(--accent) !important; }
-textarea, select, input:not([type="radio"]):not([type="checkbox"]):not([type="color"]) { background-color: var(--surface); color: var(--ink); border-color: var(--line); }
-textarea::placeholder { color: var(--muted); }
+.card-position, .notices, .observations, .relationship-section, .guidance, .state-panel, .reading-facts, .saved-draw, .layout-cell, .context-row, .spread-option, .spread-detail, .confirmation-step, .status-panel, .card-detail { border-color: var(--color-border-subtle, var(--line)) !important; background-color: color-mix(in srgb, var(--color-surface-primary, var(--surface)) 88%, transparent) !important; color: var(--color-text-primary, var(--ink)); }
+.position-meaning p, .reflection-block p, .card-detail p, .card-detail li, .summary, .notices p, .observations li, .relationship-section li, .guidance li, .state-panel p, .spread-summary, .detail-copy { color: var(--color-text-primary, var(--ink)) !important; font: 400 1rem/1.65 Inter, "Segoe UI", system-ui, sans-serif !important; }
+.reading-facts strong, .layout-cell strong, .spread-option, .question-link, .position-description { color: var(--color-text-primary, var(--ink)) !important; }
+.position-number, .position-label, .why-here, .reflection-block h4, .card-detail h4, .reading-result h2, .reading-result h3, .reading-facts span, .relationship-section li strong, .recommended { color: var(--color-accent-primary, var(--accent)) !important; }
+.orientation, .orientation.reversed { border-color: var(--color-border-subtle, var(--line)) !important; color: var(--color-accent-primary, var(--accent)) !important; }
+textarea, select, input:not([type="radio"]):not([type="checkbox"]):not([type="color"]) { background-color: var(--color-input-background, var(--surface)); color: var(--color-input-text, var(--ink)); border-color: var(--color-input-border, var(--line)); }
+textarea::placeholder { color: var(--color-text-muted, var(--muted)); }
 .primary-button:disabled { opacity: .58; }
-.flow-error, .error-panel, .error-text { color: var(--danger); }
-.app-shell :is(textarea, select) { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; font: 400 1rem/1.55 Inter, "Segoe UI", system-ui, sans-serif !important; }
-.app-shell :is(.context-row, .spread-option, .spread-detail, .card-position, .notices, .observations, .relationship-section, .guidance, .state-panel, .reading-facts, .saved-draw, .layout-cell, .confirmation-step, .status-panel) { background-color: color-mix(in srgb, var(--surface) 92%, transparent) !important; }
-.app-shell :is(.card-position p, .card-position li, .notices p, .observations li, .relationship-section li, .guidance li, .state-panel p, .spread-summary, .detail-copy, .reading-facts strong, .entry p) { color: var(--ink) !important; font-family: Inter, "Segoe UI", system-ui, sans-serif !important; font-size: 1rem !important; line-height: 1.65 !important; }
-.app-shell :is(.position-label, .why-here, .card-position h4, .reading-result h2, .reading-result h3, .reading-facts span, .entry .date, .recommended) { color: var(--accent-text) !important; }
-.app-shell :is(.primary-button, .start-reading) { background: var(--accent) !important; color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+.flow-error, .error-panel, .error-text { color: var(--color-status-error, var(--danger)); }
+.app-shell :is(textarea, select) { background: var(--color-input-background) !important; color: var(--color-input-text) !important; border-color: var(--color-input-border) !important; font: 400 1rem/1.55 Inter, "Segoe UI", system-ui, sans-serif !important; }
+.app-shell :is(.context-row, .spread-option, .spread-detail, .card-position, .notices, .observations, .relationship-section, .guidance, .state-panel, .reading-facts, .saved-draw, .layout-cell, .confirmation-step, .status-panel) { background-color: var(--color-surface-secondary) !important; }
+.app-shell :is(.card-position p, .card-position li, .notices p, .observations li, .relationship-section li, .guidance li, .state-panel p, .spread-summary, .detail-copy, .reading-facts strong, .entry p) { color: var(--color-text-primary) !important; font-family: Inter, "Segoe UI", system-ui, sans-serif !important; font-size: 1rem !important; line-height: 1.65 !important; }
+.app-shell :is(.position-label, .why-here, .card-position h4, .reading-result h2, .reading-result h3, .reading-facts span, .entry .date, .recommended) { color: var(--color-accent-text) !important; }
+.app-shell :is(.primary-button, .start-reading) { background: var(--color-accent-primary) !important; color: var(--color-text-inverse) !important; border-color: var(--color-accent-primary) !important; }
 .app-shell :is(.eyebrow, .note-label, .position-label, .why-here, .reflection-block h4, .card-detail h4, .recommended, .reading-facts span) { font-size: .9rem !important; letter-spacing: normal !important; text-transform: none !important; }
-.app-shell :is(.settings .credits a, .details-panel a) { color: var(--accent-text) !important; }
-.app-shell :is(.question-step form > label, .selection-step label, .field-meta, .spread-meta, .reason-list, .context-row p, .position-list span, .position-list small, .no-connections) { font-size: .92rem !important; letter-spacing: normal !important; line-height: 1.55 !important; color: var(--muted) !important; }
+.app-shell :is(.settings .credits a, .details-panel a) { color: var(--color-accent-text) !important; }
+.app-shell :is(.question-step form > label, .selection-step label, .field-meta, .spread-meta, .reason-list, .context-row p, .position-list span, .position-list small, .no-connections) { font-size: .92rem !important; letter-spacing: normal !important; line-height: 1.55 !important; color: var(--color-text-secondary) !important; }
 .app-shell :is(h1, h2, h3, .wordmark) { font-family: "Cinzel Decorative", Georgia, serif !important; }
-.app-shell .history .entry p { font-size: 1rem !important; line-height: 1.65 !important; color: var(--ink) !important; }
-.app-shell :is(.spread-meta, .reason-list, .position-list span, .position-list small, .layout-cell span, .layout-cell small) { font-size: .88rem !important; line-height: 1.5 !important; color: var(--muted) !important; }
+.app-shell .history .entry p { font-size: 1rem !important; line-height: 1.65 !important; color: var(--color-text-primary) !important; }
+.app-shell :is(.spread-meta, .reason-list, .position-list span, .position-list small, .layout-cell span, .layout-cell small) { font-size: .88rem !important; line-height: 1.5 !important; color: var(--color-text-secondary) !important; }
 .app-shell .reading-result :is(.reading-facts span, .saved-draw small) { font-family: Inter, "Segoe UI", system-ui, sans-serif !important; font-size: .88rem !important; letter-spacing: normal !important; text-transform: none !important; }
 
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
