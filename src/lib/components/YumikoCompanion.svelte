@@ -73,11 +73,15 @@
       ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16],
     };
     const offset = Object.hasOwn(direction, event.key) ? direction[event.key] : undefined;
-    if (!offset || event.altKey || event.ctrlKey || event.metaKey || drag) return;
+    if (!offset || event.altKey || event.ctrlKey || event.metaKey || drag || !lane) return;
     event.preventDefault();
-    const box = event.currentTarget.getBoundingClientRect();
     stopSequence();
-    place(event.currentTarget, box.left + offset[0], box.top + offset[1]);
+    const area = lane.getBoundingClientRect();
+    const sprite = event.currentTarget.getBoundingClientRect();
+    const width = area.width - sprite.width;
+    const height = area.height - sprite.height;
+    if (width > 0) position = clamp(position + offset[0] / width);
+    if (height > 0) vertical = clamp(vertical + offset[1] / height);
     rememberPosition();
   }
 
