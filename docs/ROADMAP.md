@@ -21,10 +21,10 @@ Pause feature work until the stabilization gates below have evidence. The featur
 | Gate | Verification required |
 | --- | --- |
 | Repository cleanup and checkpoint | Keep release evidence, local profiles, artwork sources and licenses, and model/runtime data. Remove only inspected disposable outputs. Keep the existing local Neon changes isolated and record the development checkpoint before branch integration. |
-| Svelte and Rust checks | Resolve the known Svelte diagnostics in `YumikoSprite.svelte`, then record the frontend check and locked Rust check results on the integrated branch. |
+| Svelte and Rust checks | Frontend checks and build passed in 02.1. Locked Rust check and test suite passed in 02.2. The existing repository-wide Rust formatting gate remains open. [Results](RELEASE_READINESS.md) |
 | Yumiko correctness | Verify visual variants, sprite playback and cleanup, reduced motion, and companion transitions. Use real reading and history operations. |
-| Local AI lifecycle | Verify opt-in and opt-out, diagnostics, explicit model startup, cancellation, and stale-response handling through the shared local service. Confirm Classic remains independent. |
-| SQLite migration and persistence | Verify single-to-multiple chat migration with preserved metadata, restore and deletion, interrupted writes, and isolation from Tarot and Journal data. Use disposable copies of existing-profile fixtures. |
+| Local AI lifecycle | Windows loopback diagnostic inference, asset verification, explicit startup, and opt-out cancellation passed in 02.2. Classic tests passed independently. Native chat interaction checks remain open. [Results](RELEASE_READINESS.md) |
+| SQLite migration and persistence | Disposable SQLite fixtures passed for chat v1 to v2 migration, rollback, reopen, deletion and foreign keys, and for Tarot v1 migration with a legacy snapshot. Native desktop profile and interrupted-write acceptance remain open. [Results](RELEASE_READINESS.md) |
 | Windows runtime | Check the x64 Portable ZIP with WebView2, offline startup and Classic readings, folder relocation and EXE replacement, and appearance behavior in an upgraded profile. |
 | Linux runtime | Verify the release packages and WebKitGTK runtime, including startup, scaling and clipping, dialogs, OS color-scheme changes, and persisted preferences. Record distribution, WebView version, and package format. |
 | Release preparation | Confirm artwork rights and packaging inputs, align version metadata, verify archive contents and checksums, and obtain manual acceptance before considering a new release. |

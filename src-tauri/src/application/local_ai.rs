@@ -969,9 +969,14 @@ mod storage_tests {
         manager.change_location(destination.clone()).unwrap();
         assert!(model.is_file());
         assert_eq!(LocalAiManager::new(profile.clone(), profile.clone()).root(), destination);
+        assert!(manager.authorization().is_err());
+        assert_eq!(manager.chat_authorization(), Err("disabled"));
+        assert!(manager.start_service(0).is_err());
         manager.set_enabled(true).unwrap();
         let authorization = manager.authorization().unwrap();
+        assert_eq!(manager.chat_authorization(), Err("unavailable"));
         manager.start_service(authorization).unwrap();
+        assert_eq!(manager.chat_authorization(), Ok(authorization));
         assert!(manager.delete_model().is_err());
         assert!(manager.change_location(root.clone()).is_err());
         assert_eq!(manager.status().service.unwrap().state, "ready");
@@ -982,6 +987,14 @@ mod storage_tests {
         assert_eq!(tested.qualification_state, "rejected");
         assert!(tested.service.as_ref().unwrap().first_token_ms.is_some());
         let address = manager.service.lock().unwrap().endpoint().unwrap();
+        let stopped = manager.with_generation(authorization, None, |_, cancel| {
+            manager.set_enabled(false).unwrap();
+            assert!(cancel.load(Ordering::Acquire));
+            Ok(())
+        });
+        assert!(stopped.is_err());
+        assert_eq!(manager.chat_authorization(), Err("disabled"));
+        assert!(manager.status().diagnostics.is_empty());
         manager.stop_service();
         assert_eq!(manager.status().service.unwrap().state, "stopped");
         assert!(!tauri::async_runtime::block_on(address.ready()));

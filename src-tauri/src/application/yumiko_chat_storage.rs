@@ -388,3 +388,7 @@ pub async fn update_yumiko_conversation_title(
         Ok(title)
     }).await.map_err(|_| UNAVAILABLE)?
 }
+
+#[cfg(test)]
+#[path = "yumiko_chat_storage_tests.rs"]
+mod tests;
