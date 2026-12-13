@@ -187,9 +187,11 @@ impl Endpoint {
         let started = Instant::now();
         let mut body = json!({"prompt":prompt,"stream":true,"n_predict":limit,"temperature":0,"cache_prompt":false});
         if chat {
-            body["temperature"] = json!(0.55);
+            body["temperature"] = json!(0.65);
             body["top_p"] = json!(0.9);
-            body["repeat_penalty"] = json!(1.15);
+            body["repeat_penalty"] = json!(1.1);
+            // Keep the pinned model sampler reproducible across identical conversations.
+            body["seed"] = json!(123);
             body["stop"] = json!(["<|im_end|>", "<|im_start|>"]);
         }
         if let Some(schema) = schema {
