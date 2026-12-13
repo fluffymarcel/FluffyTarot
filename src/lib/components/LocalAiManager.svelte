@@ -263,22 +263,22 @@
 
 <style>
   .manager > p { max-width: 76ch; line-height: 1.55; }
-  .notice,.classic-note { padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
-  .asset-manager { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+  .notice,.classic-note { padding: 10px 12px; border-left: 3px solid var(--color-accent-primary); background: color-mix(in srgb, var(--color-accent-primary) 9%, var(--color-surface-primary)); }
+  .asset-manager { margin-top: 14px; padding: 16px; border: 1px solid var(--color-border-subtle); border-radius: 14px; background: color-mix(in srgb, var(--color-surface-primary) 88%, transparent); }
   .asset-manager h3 { margin: 0 0 8px; }
   .asset-manager p { line-height: 1.5; overflow-wrap: anywhere; }
-  .state { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .state { padding: 8px 10px; border: 1px solid var(--color-border-subtle); border-radius: 8px; background: var(--color-surface-primary); }
   dl { margin: 10px 0; display: grid; gap: 6px; }
   dl > div { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 8px; }
-  dt { color: var(--muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  dt { color: var(--color-text-muted); } dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
   code,pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
   .links,.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-  .actions button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 9px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--ink); cursor: pointer; }
+  .actions button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--color-accent-primary); border-radius: 9px; background: color-mix(in srgb, var(--color-accent-primary) 15%, var(--color-surface-primary)); color: var(--color-text-primary); cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .55; }
-  .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: .9rem; }
+  .progress-row { display: grid; gap: 6px; margin-top: 12px; color: var(--color-text-muted); font-size: .9rem; }
   .test-prompt { display: grid; gap: 6px; margin-top: 12px; }
   .test-prompt input { width: 100%; padding: 8px; }
-  progress { width: 100%; height: 12px; accent-color: var(--accent); }
-  .error { color: var(--danger); }
-  pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--background); color: var(--ink); }
+  progress { width: 100%; height: 12px; accent-color: var(--color-accent-primary); }
+  .error { color: var(--color-status-error); }
+  pre { max-height: 200px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--color-background); color: var(--color-text-primary); }
 </style>

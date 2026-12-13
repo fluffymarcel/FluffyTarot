@@ -370,29 +370,29 @@
     width: min(56rem, calc(100vw - 1.5rem));
     max-height: calc(100dvh - 1.5rem);
     padding: clamp(.85rem, 3vw, 1.5rem);
-    border: 1px solid var(--line);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 1rem;
-    background: var(--surface);
-    color: var(--ink);
+    background: var(--color-modal-surface);
+    color: var(--color-text-primary);
   }
-  dialog::backdrop { background: rgb(16 12 26 / .62); }
+  dialog::backdrop { background: var(--color-modal-overlay, rgb(16 12 26 / .62)); }
   .chat-heading, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .chat-heading { justify-content: space-between; }
   .chat-layout { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.3fr); gap: 1rem; margin-top: .65rem; }
   .history { min-width: 0; }
   .history h3 { margin: .25rem 0; font-size: .95rem; }
   .history ul { display: grid; gap: .4rem; list-style: none; padding: 0; margin: 0; max-height: min(52dvh, 26rem); overflow-y: auto; }
-  .history li { display: flex; align-items: center; min-width: 0; border: 1px solid var(--line); border-radius: .65rem; }
-  .history li.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-  .history-select { flex: 1; display: grid; gap: .15rem; min-width: 0; border: 0; padding: .5rem; background: transparent; color: var(--ink); text-align: start; overflow-wrap: anywhere; cursor: pointer; }
-  .history-select time, .history-select span { color: var(--muted); font-size: .8rem; }
+  .history li { display: flex; align-items: center; min-width: 0; border: 1px solid var(--color-border-subtle); border-radius: .65rem; }
+  .history li.selected { border-color: var(--color-accent-primary); background: var(--color-state-active); }
+  .history-select { flex: 1; display: grid; gap: .15rem; min-width: 0; border: 0; padding: .5rem; background: transparent; color: var(--color-control-text); text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+  .history-select time, .history-select span { color: var(--color-text-muted); font-size: .8rem; }
   .history-delete { margin-inline-end: .3rem; }
   @media (max-width: 42rem) {
     .chat-layout { grid-template-columns: 1fr; gap: .5rem; }
     .history ul { max-height: 24dvh; }
   }
   h2, .status { margin: .25rem 0; }
-  .status, .empty, .message span { color: var(--muted); }
+  .status, .empty, .message span { color: var(--color-text-muted); }
   .transcript {
     display: flex;
     flex-direction: column;
@@ -402,18 +402,18 @@
     overflow-y: auto;
     margin: .75rem 0;
     padding: .65rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--color-border-subtle);
     border-radius: .75rem;
   }
   .message {
     align-self: flex-start;
     max-width: 90%;
     padding: .55rem .75rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--color-border-subtle);
     border-radius: .75rem;
     overflow-wrap: anywhere;
   }
-  .message.user { align-self: flex-end; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+  .message.user { align-self: flex-end; background: color-mix(in srgb, var(--color-accent-primary) 12%, var(--color-surface-primary)); }
   .message span { font-size: .85rem; }
   .message p { margin: .25rem 0 0; white-space: pre-wrap; }
   form { display: grid; gap: .45rem; margin-top: .65rem; }
@@ -422,9 +422,9 @@
     width: 100%;
     resize: vertical;
     font: inherit;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--line);
+    color: var(--color-input-text);
+    background: var(--color-input-background);
+    border: 1px solid var(--color-input-border);
     border-radius: .45rem;
     padding: .55rem;
   }

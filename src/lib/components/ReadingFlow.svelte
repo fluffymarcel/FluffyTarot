@@ -501,25 +501,25 @@
 </div>
 
 <style>
-  .reading-flow { min-height: 100%; color: var(--ink); }
+  .reading-flow { min-height: 100%; color: var(--color-text-primary); }
   .status-panel { width: min(100%, 620px); margin: auto; padding: 70px 0; text-align: center; }
   .status-panel h1 { font-size: clamp(38px, 5vw, 58px); }
-  .status-panel p { color: var(--muted); line-height: 1.7; }
-  .loading-mark { display: inline-block; color: var(--brass); font-size: 28px; }
+  .status-panel p { color: var(--color-text-muted); line-height: 1.7; }
+  .loading-mark { display: inline-block; color: var(--color-accent-text); font-size: 28px; }
   .error-panel { color: #e4a39a; }
   .flow-error { margin: 12px auto; color: #e4a39a; font-size: 12px; }
   .confirmation-step { width: min(100%, 680px); margin: auto; padding: 48px 0; }
   .confirmation-step h1 { font-size: clamp(42px,5vw,62px); }
-  dl { margin: 28px 0; padding: 18px; border: 1px solid var(--line); background: rgba(14,18,14,.25); }
+  dl { margin: 28px 0; padding: 18px; border: 1px solid var(--color-border-subtle); background: rgba(14,18,14,.25); }
   dl div { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(194,165,106,.1); }
   dl div:last-child { border: 0; }
-  dt { color: var(--brass); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-  dd { margin: 0; color: var(--ink); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
+  dt { color: var(--color-accent-text); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+  dd { margin: 0; color: var(--color-text-primary); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
   .actions { display: flex; justify-content: space-between; gap: 12px; }
   .primary-button, .quiet-button { min-height: 44px; padding: 0 16px; cursor: pointer; }
-  .primary-button { border: 1px solid var(--brass); background: rgba(194,165,106,.12); color: var(--ink); }
+  .primary-button { border: 1px solid var(--color-accent-text); background: rgba(194,165,106,.12); color: var(--color-text-primary); }
   .primary-button:disabled { opacity: .5; cursor: wait; }
-  .primary-button span { margin-left: 10px; color: var(--brass); }
-  .quiet-button { border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); }
+  .primary-button span { margin-left: 10px; color: var(--color-accent-text); }
+  .quiet-button { border: 0; border-bottom: 1px solid var(--color-border-subtle); background: transparent; color: var(--color-text-muted); }
   @media (max-width: 540px) { dl div { grid-template-columns: 1fr; gap: 5px; } .actions { align-items: stretch; flex-direction: column; } }
 </style>

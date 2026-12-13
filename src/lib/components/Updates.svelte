@@ -60,7 +60,7 @@
   dl div { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
   dt { font-weight: 600; }
   dd { margin: 0; }
-  button { padding: .45rem .7rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); background: var(--surface); }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { padding: .45rem .7rem; border: 1px solid var(--color-control-border); border-radius: .45rem; color: var(--color-control-text); background: var(--color-control-background); }
+  button:focus-visible { outline: 2px solid var(--color-state-focus); outline-offset: 2px; }
   .notes { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
