@@ -407,6 +407,7 @@
     <YumikoCompanion
       style={mascotStyle}
       label={t(locale, 'moveYumiko')}
+      resetLabel={t(locale, 'resetYumikoPosition')}
       working={pendingInterpretation !== undefined}
       {reviewReadingId}
     />

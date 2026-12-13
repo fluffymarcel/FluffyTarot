@@ -6,16 +6,87 @@
   } from '../yumiko-animation';
   import YumikoSprite from './YumikoSprite.svelte';
 
-  let { style, label, waiting = false, working = false, failedRequest, reviewReadingId }: {
+  let { style, label, resetLabel, waiting = false, working = false, failedRequest, reviewReadingId }: {
     style: YumikoStyle;
     label: string;
+    resetLabel: string;
     waiting?: boolean;
     working?: boolean;
     failedRequest?: number;
     reviewReadingId?: string;
   } = $props();
   let lane = $state<HTMLDivElement>();
+  const positionKey = 'fluffytarrot.yumiko-position.v1';
   let position = $state(0);
+  let vertical = $state(0);
+  let drag: { id: number; x: number; y: number; offsetX: number; offsetY: number; moved: boolean } | undefined;
+  let suppressClick = false;
+
+  function clamp(value: number): number {
+    return Math.max(0, Math.min(1, value));
+  }
+
+  function rememberPosition(): void {
+    try { localStorage.setItem(positionKey, JSON.stringify([position, vertical])); }
+    catch { /* Moving still works for this session. */ }
+  }
+
+  function place(button: HTMLButtonElement, left: number, top: number): void {
+    if (!lane) return;
+    const area = lane.getBoundingClientRect();
+    const sprite = button.getBoundingClientRect();
+    const width = area.width - sprite.width;
+    const height = area.height - sprite.height;
+    position = width > 0 ? clamp((left - area.left) / width) : 0;
+    vertical = height > 0 ? clamp((top - area.top) / height) : 0;
+  }
+
+  function beginDrag(event: PointerEvent & { currentTarget: HTMLButtonElement }): void {
+    if (!event.isPrimary || event.button !== 0) return;
+    const button = event.currentTarget;
+    const box = button.getBoundingClientRect();
+    suppressClick = false;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      offsetX: event.clientX - box.left, offsetY: event.clientY - box.top, moved: false };
+    button.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event: PointerEvent & { currentTarget: HTMLButtonElement }): void {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!drag.moved) {
+      if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
+      stopSequence();
+      drag.moved = true;
+      suppressClick = true;
+    }
+    place(event.currentTarget, event.clientX - drag.offsetX, event.clientY - drag.offsetY);
+  }
+
+  function finishDrag(event: PointerEvent): void {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.moved) rememberPosition();
+    drag = undefined;
+  }
+
+  function moveByKey(event: KeyboardEvent & { currentTarget: HTMLButtonElement }): void {
+    const direction: Record<string, [number, number]> = {
+      ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16],
+    };
+    const offset = Object.hasOwn(direction, event.key) ? direction[event.key] : undefined;
+    if (!offset || event.altKey || event.ctrlKey || event.metaKey || drag) return;
+    event.preventDefault();
+    const box = event.currentTarget.getBoundingClientRect();
+    stopSequence();
+    place(event.currentTarget, box.left + offset[0], box.top + offset[1]);
+    rememberPosition();
+  }
+
+  function resetPosition(): void {
+    stopSequence();
+    position = 0;
+    vertical = 0;
+    rememberPosition();
+  }
   let reducedMotion = $state(true);
   let canAnimate = $state(false);
   let run = $state.raw<{
@@ -68,6 +139,13 @@
   }
 
   onMount(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(positionKey) ?? 'null');
+      if (Array.isArray(saved) && saved.length === 2 && saved.every(Number.isFinite)) {
+        position = clamp(saved[0]);
+        vertical = clamp(saved[1]);
+      }
+    } catch { /* A missing or invalid position uses the default. */ }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function updateMotion(): void {
@@ -118,7 +196,12 @@
     }
   }
 
-  function startRun({ currentTarget: button }: MouseEvent & { currentTarget: HTMLButtonElement }): void {
+  function startRun(event: MouseEvent & { currentTarget: HTMLButtonElement }): void {
+    if (suppressClick && event.detail !== 0) {
+      suppressClick = false;
+      return;
+    }
+    const button = event.currentTarget;
     if (greeting || run || jumping || failurePending || reviewPending || reducedMotion || !lane || typeof button.animate !== 'function') return;
     if (lane.getBoundingClientRect().width - button.getBoundingClientRect().width < 1) return;
 
@@ -133,8 +216,8 @@
     // Both remain responsive throughout the run even if the window is resized.
     const animation = button.animate(
       [
-        { left: `${from * 100}%`, transform: `translateX(${-from * 100}%)` },
-        { left: `${to * 100}%`, transform: `translateX(${-to * 100}%)` },
+        { left: `${from * 100}%`, transform: `translate(${-from * 100}%, ${-vertical * 100}%)` },
+        { left: `${to * 100}%`, transform: `translate(${-to * 100}%, ${-vertical * 100}%)` },
       ],
       { duration: spriteTrackDuration(track), fill: 'forwards', easing: 'linear' },
     );
@@ -157,10 +240,17 @@
     class="companion"
     type="button"
     aria-label={label}
-    aria-disabled={reducedMotion || greeting || failurePending || reviewPending}
+    aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
     onclick={startRun}
+    onkeydown={moveByKey}
+    onpointerdown={beginDrag}
+    onpointermove={moveDrag}
+    onpointerup={finishDrag}
+    onpointercancel={finishDrag}
+    onlostpointercapture={finishDrag}
     style:left={`${position * 100}%`}
-    style:transform={`translateX(${-position * 100}%)`}
+    style:top={`${vertical * 100}%`}
+    style:transform={`translate(${-position * 100}%, ${-vertical * 100}%)`}
   >
     <YumikoSprite
       {style}
@@ -171,11 +261,12 @@
     />
   </button>
 </div>
+<button class="reset-position" type="button" onclick={resetPosition}>{resetLabel}</button>
 
 <style>
-  .lane { overflow: hidden; }
+  .lane { position: relative; overflow: hidden; min-height: clamp(8rem, 21vh, 11rem); }
   .companion {
-    position: relative;
+    position: absolute;
     display: block;
     width: max-content;
     max-width: 100%;
@@ -183,8 +274,20 @@
     border: 0;
     border-radius: 8px;
     background: transparent;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
   }
   .companion:focus-visible { outline-offset: -3px; }
-  .companion[aria-disabled="true"] { cursor: default; }
+  .companion:active { cursor: grabbing; }
+  .reset-position {
+    display: block;
+    margin-block-end: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width-default) solid var(--color-control-border);
+    border-radius: var(--radius-small);
+    background: var(--color-control-background);
+    color: var(--color-control-text);
+    cursor: pointer;
+  }
 </style>

@@ -165,6 +165,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
           <YumikoCompanion
             style={appearance.yumikoStyle}
             label={t(locale, 'moveYumiko')}
+            resetLabel={t(locale, 'resetYumikoPosition')}
             waiting={historyLoad.loading}
             failedRequest={historyLoad.failedRequest}
           />
