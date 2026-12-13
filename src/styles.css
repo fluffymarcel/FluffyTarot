@@ -225,6 +225,41 @@ textarea::placeholder { color: var(--color-text-muted, var(--muted)); }
   box-shadow: none;
 }
 
+/* The Cyberpunk 2077 preset uses local platform fonts and its own visual tokens. */
+.app-shell[data-theme="cyberpunk-2077"] {
+  --font-family-display: "Bahnschrift", "DejaVu Sans Condensed", "Segoe UI", system-ui, sans-serif;
+  --radius-small: 2px;
+  --radius-medium: 3px;
+  --radius-large: 5px;
+  --radius-dialog: 5px;
+  accent-color: var(--color-accent-primary);
+}
+.app-shell[data-theme="cyberpunk-2077"] :is(button, textarea, select, dialog) {
+  border-radius: var(--radius-small);
+}
+.app-shell[data-theme="cyberpunk-2077"] :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent-secondary);
+  outline-offset: var(--focus-ring-offset);
+}
+.app-shell[data-theme="cyberpunk-2077"] :is(.nav-item.active, .theme-choice.selected, .deck-choice.selected, .frame-choice.selected) {
+  border-color: var(--color-accent-primary);
+  box-shadow: inset 2px 0 0 var(--color-accent-secondary);
+}
+.app-shell[data-theme="cyberpunk-2077"][data-color-scheme="dark"]::after {
+  background: linear-gradient(180deg, #170005 10%, #000 65%);
+}
+.app-shell[data-theme="cyberpunk-2077"][data-color-scheme="dark"] :is(.welcome, dialog) {
+  border-color: var(--color-border-subtle);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent-primary) 16%, transparent);
+}
+.app-shell[data-theme="cyberpunk-2077"][data-color-scheme="dark"] [data-service-state="ready"] {
+  border-color: #38ab6f;
+  color: var(--color-status-success);
+}
+.app-shell[data-theme="cyberpunk-2077"] :is([data-update-status="updateAvailable"], [data-service-state="loading"]) {
+  color: var(--color-status-warning);
+}
+
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   :root {

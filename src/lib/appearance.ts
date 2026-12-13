@@ -1,6 +1,6 @@
 import { isYumikoStyle, type YumikoStyle } from './yumiko-animation';
 
-export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'cyberpunk-neon' | 'custom';
+export type ThemeId = 'lavender-sky' | 'moonlit-ink' | 'rose-quartz' | 'forest-oracle' | 'high-contrast' | 'cyberpunk-neon' | 'cyberpunk-2077' | 'custom';
 export const illustratedOrnamentStyles = ['paw-trails', 'paws-and-hearts', 'kitten-garden', 'unicorn-dreams', 'pastel-magic'] as const;
 export type IllustratedOrnamentStyle = (typeof illustratedOrnamentStyles)[number];
 export type OrnamentStyle = 'floral' | 'celestial' | 'lightning' | 'neon' | 'minimal' | IllustratedOrnamentStyle;
@@ -64,6 +64,7 @@ const themes: Record<Exclude<ThemeId, 'custom'>, Palette> = {
   'rose-quartz': { background: '#f5e9ed', surface: '#fffafc', accent: '#a84f75', ink: '#382733', muted: '#685360', line: '#e4cbd6', danger: '#9e283b' },
   'forest-oracle': { background: '#e9eee7', surface: '#f9fbf7', accent: '#3b795e', ink: '#20352d', muted: '#526a5c', line: '#cbd8cd', danger: '#9c3033' },
   'cyberpunk-neon': { background: '#10080e', surface: '#20121d', accent: '#ff003c', ink: '#eeeaf0', muted: '#bfb2c0', line: '#9b6885', danger: '#ff829e' },
+  'cyberpunk-2077': { background: '#080206', surface: '#170d16', accent: '#ff003c', ink: '#d3d3d3', muted: '#c6aeb9', line: '#8d4a60', danger: '#ff6b8d' },
   'high-contrast': { background: '#000000', surface: '#111111', accent: '#ffe600', ink: '#ffffff', muted: '#f1f1f1', line: '#ffffff', danger: '#ff8080' },
 };
 
@@ -76,6 +77,10 @@ interface PaletteVariant {
 // Each registered preset keeps its original palette in one scheme. The other is authored here.
 // Neon mode data is used when the existing worktree preset is registered.
 const variants: Partial<Record<string, PaletteVariant>> = {
+  'cyberpunk-2077': {
+    secondaryAccent: { light: '#005d71', dark: '#72eaf8' },
+    alternate: { scheme: 'light', palette: { background: '#f2e3e9', surface: '#fcf5f8', accent: '#a90029', ink: '#261019', muted: '#613746', line: '#8e5063', danger: '#981032' } },
+  },
   'lavender-sky': {
     secondaryAccent: { light: '#704183', dark: '#dfadf2' },
     alternate: { scheme: 'dark', palette: { background: '#201a32', surface: '#302746', accent: '#aabaff', ink: '#f7f2ff', muted: '#d4c8ea', line: '#65577f', danger: '#ff9fb9' } },
@@ -194,6 +199,7 @@ export function appearanceStyle(theme: ThemeId, scheme: ColorScheme, custom: Cus
     : Object.hasOwn(themes, theme) ? themes[theme]
     : dark ? variants['lavender-sky']!.alternate.palette : themes['lavender-sky'];
   const darkNeon = theme === 'cyberpunk-neon' && dark;
+  const nightCity = theme === 'cyberpunk-2077' && dark;
   const highContrast = theme === 'high-contrast';
   const { background, surface, accent, ink, muted, line, danger } = palette;
   const secondary = mix(surface, background, .35);
@@ -220,16 +226,16 @@ export function appearanceStyle(theme: ThemeId, scheme: ColorScheme, custom: Cus
     `--color-text-inverse:${accentInk}`,
     `--color-accent-primary:${accent}`,
     `--color-accent-secondary:${readable(secondaryAccent, 4.5)}`,
-    `--color-accent-text:${readable(darkNeon ? '#72eaf8' : accent, 4.5)}`,
+    `--color-accent-text:${readable(darkNeon || nightCity ? '#72eaf8' : accent, 4.5)}`,
     `--color-border-subtle:${line}`,
     `--color-control-border:${readable(line, 3)}`,
     `--color-state-hover:${hover}`,
     `--color-state-active:${active}`,
     `--color-state-focus:${focus}`,
-    `--color-status-success:${readable(dark ? '#8cdbaf' : '#24674d', 4.5)}`,
-    `--color-status-warning:${readable(dark ? '#f1ca75' : '#76500f', 4.5)}`,
+    `--color-status-success:${readable(nightCity ? '#47d58b' : dark ? '#8cdbaf' : '#24674d', 4.5)}`,
+    `--color-status-warning:${readable(nightCity ? '#f3e600' : dark ? '#f1ca75' : '#76500f', 4.5)}`,
     `--color-status-error:${readable(danger, 4.5)}`,
-    `--color-status-info:${readable(dark ? '#abd2ff' : '#2c5f94', 4.5)}`,
+    `--color-status-info:${readable(nightCity ? '#72eaf8' : dark ? '#abd2ff' : '#2c5f94', 4.5)}`,
     ...(variant?.decorativeAccent ? [`${variant.decorativeAccent}:${secondaryAccent}`] : []),
   ].join(';');
 }
