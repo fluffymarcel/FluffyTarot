@@ -114,7 +114,7 @@
 </div>
 
 <style>
-  .ornament-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; contain:paint; pointer-events: none; opacity: var(--ornament-intensity, .48); color: color-mix(in srgb, var(--color-accent-primary) 65%, #a987bf); }
+  .ornament-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--ornament-intensity, .48); color: var(--color-accent-primary); color: color-mix(in srgb, var(--color-accent-primary) 65%, #a987bf); }
   .ornament-corner { position: absolute; width: clamp(190px, 19vw, 270px); height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .top-left { top: 4px; left: 4px; }
   .top-right { top: 4px; right: 4px; transform: scaleX(-1); }
@@ -147,7 +147,7 @@
   .ornament-layer.preview .bottom-left,.ornament-layer.preview .bottom-right { bottom: 3px; }
   .ornament-layer.sidebar { position: absolute; inset: 0; height: 100%; opacity: calc(var(--ornament-intensity, .48) * .58); }
   .ornament-layer.sidebar .ornament-corner { display:none; }
-  .sidebar-vine { position:absolute; top:1.5%; bottom:1.5%; width:48px; height:97%; overflow:visible; fill:none; stroke:color-mix(in srgb,currentColor 74%,#d6c298); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+  .sidebar-vine { position:absolute; top:1.5%; bottom:1.5%; width:48px; height:97%; overflow:visible; fill:none; stroke:currentColor; stroke:color-mix(in srgb,currentColor 74%,#d6c298); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
   .sidebar-vine.left { left:1px; }
   .sidebar-vine.right { right:1px; transform:scaleX(-1); }
   .side-stem { stroke-width:1.5; }

@@ -38,11 +38,10 @@
 </span>
 
 <style>
-  /* The frame shares the artwork's exact box. Paint containment keeps SVG strokes and glow
-     inside the image while captions and attribution remain outside this component. */
-  .card-frame { position:relative; isolation:isolate; display:block; width:100%; box-sizing:border-box; overflow:hidden; contain:paint; background:#e8ddc3; color:#967746; }
+  /* Clip artwork and the absolute SVG together with the frame's rounded overflow. */
+  .card-frame { position:relative; isolation:isolate; display:block; width:100%; box-sizing:border-box; overflow:hidden; background:#e8ddc3; color:#967746; }
   .card-frame-content { position:relative; z-index:0; display:block; width:100%; }
-  .frame-ornament { position:absolute; z-index:1; inset:0; width:100%; height:100%; overflow:hidden; clip-path:inset(0); contain:paint; fill:none; stroke:currentColor; stroke-width:.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+  .frame-ornament { position:absolute; z-index:1; inset:0; width:100%; height:100%; overflow:hidden; fill:none; stroke:currentColor; stroke-width:.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
   .rail { stroke-width:1.5; }
   .inner { stroke-width:.55; opacity:.85; }
   .detail { stroke-width:1.1; }

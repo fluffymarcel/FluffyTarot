@@ -269,7 +269,7 @@
   .settings { width: min(100%, 850px); margin: auto; padding: 24px 0 56px; color: var(--color-text-primary); }
   h1 { margin: 0 0 26px; font-size: clamp(2rem, 4vw, 3rem); }
   h2 { margin: 0 0 16px; font-size: 1.2rem; }
-  .setting-group, fieldset { margin: 20px 0; padding: 20px; border: 1px solid var(--color-border-subtle); border-radius: 18px; background: color-mix(in srgb, var(--color-surface-primary) 86%, transparent); box-shadow: 0 12px 32px rgb(30 24 48 / 6%); }
+  .setting-group, fieldset { margin: 20px 0; padding: 20px; border: 1px solid var(--color-border-subtle); border-radius: 18px; background: var(--color-surface-primary); background: color-mix(in srgb, var(--color-surface-primary) 86%, transparent); box-shadow: 0 12px 32px rgb(30 24 48 / 6%); }
   fieldset { min-width: 0; }
   legend { padding: 0 .4rem; color: var(--color-text-muted); font-weight: 600; }
   .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
