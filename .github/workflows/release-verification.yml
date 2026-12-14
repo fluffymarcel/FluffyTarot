@@ -1,0 +1,210 @@
+name: Release verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Verify, build an Arch test fixture, or request approval to replace the existing Preview
+        type: choice
+        default: verify
+        options: [verify, arch-fixture, replace-preview]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-frontend
+          path: dist/
+          if-no-files-found: error
+
+  windows-desktop:
+    if: github.event_name != 'workflow_dispatch' || inputs.task != 'arch-fixture'
+    needs: frontend
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-frontend
+          path: dist
+      - name: Build the Windows Portable executable
+        shell: pwsh
+        run: |
+          $env:TAURI_CONFIG = Get-Content -Raw src-tauri/tauri.windows-portable.conf.json
+          cargo build --release --locked --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+      - name: Assemble and verify Windows Portable ZIP
+        shell: pwsh
+        run: ./tools/package-verified-windows.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'windows-candidate')
+      - name: Run acceptance against the executable extracted from the candidate ZIP
+        shell: pwsh
+        run: |
+          $candidate = Join-Path $env:RUNNER_TEMP 'windows-candidate'
+          $extracted = Join-Path $env:RUNNER_TEMP 'windows-extracted'
+          Expand-Archive -LiteralPath (Join-Path $candidate 'FluffyTarrot-Windows-x64.zip') -DestinationPath $extracted
+          node tools/desktop-acceptance.mjs (Join-Path $extracted 'FluffyTarrot.exe') (Join-Path $env:RUNNER_TEMP 'desktop-screenshots')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-desktop-screenshots
+          path: ${{ runner.temp }}/desktop-screenshots/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-windows-portable
+          path: ${{ runner.temp }}/windows-candidate/*
+          if-no-files-found: error
+
+  arch-fixture:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'arch-fixture' && github.ref == 'refs/heads/main'
+    needs: frontend
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev fakeroot libarchive-tools zstd
+          pnpm install --frozen-lockfile
+          pnpm tauri build --bundles pacman
+      - name: Build and verify the installable Arch fixture
+        shell: bash
+        run: |
+          recipe="$RUNNER_TEMP/arch-fixture"
+          mkdir "$recipe"
+          cp src-tauri/target/release/bundle/pacman/{PKGBUILD,*.tar.gz} "$recipe/"
+          docker run --rm --network none -v "$recipe:/recipe" -w /recipe \
+            archlinux:base-devel@sha256:6fffcf3bdd36db50c688ec6dbb3cbf563eea7386f952bff0d697af98077ff2a3 \
+            bash -euc 'useradd -m -u "$1" builder; runuser -u builder -- makepkg --nodeps --noconfirm' _ "$(id -u)"
+          cd "$recipe"
+          package=( *.pkg.tar.zst )
+          test "${#package[@]}" -eq 1 && test -f "${package[0]}"
+          metadata=$(bsdtar -xOf "${package[0]}" .PKGINFO)
+          grep -Fx 'arch = x86_64' <<< "$metadata"
+          grep -Fx 'pkgver = 0.1.1-1' <<< "$metadata"
+          grep -Fx 'depend = webkit2gtk-4.1' <<< "$metadata"
+          grep -Fx 'depend = gtk3' <<< "$metadata"
+          bsdtar -tf "${package[0]}" > file-list.txt
+          grep -Ex '(\./)?usr/bin/furry-arcana' file-list.txt
+          printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+          sha256sum "${package[0]}" > SHA256SUMS
+      - name: Start the installed package in an Arch X11 session
+        shell: bash
+        run: |
+          recipe="$RUNNER_TEMP/arch-fixture"
+          mkdir "$recipe/runtime"
+          docker run --rm -v "$recipe:/fixture" \
+            -v "$PWD/tools/arch-desktop-smoke.sh:/smoke.sh:ro" \
+            archlinux:base-devel@sha256:6fffcf3bdd36db50c688ec6dbb3cbf563eea7386f952bff0d697af98077ff2a3 \
+            bash -euc '
+              pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth xdotool imagemagick dbus ttf-dejavu
+              pacman -U --noconfirm /fixture/*.pkg.tar.zst
+              useradd -m -u "$1" tester
+              runuser -u tester -- dbus-run-session -- xvfb-run -a -s "-screen 0 1280x850x24" bash /smoke.sh /fixture/runtime
+            ' _ "$(id -u)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-desktop-evidence
+          path: ${{ runner.temp }}/arch-fixture/runtime/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-manual-acceptance-fixture
+          path: |
+            ${{ runner.temp }}/arch-fixture/*.pkg.tar.zst
+            ${{ runner.temp }}/arch-fixture/SHA256SUMS
+            ${{ runner.temp }}/arch-fixture/source-commit.txt
+          if-no-files-found: error
+
+  preview-target:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'replace-preview' && github.ref == 'refs/heads/main'
+    needs: [frontend, windows-desktop]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require a protected review and the exact verified source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/environments/public-release" | jq -e \
+            'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))'
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          target=$(git ls-remote "$url" 'refs/tags/v0.1.1^{}' | cut -f1)
+          if [ -z "$target" ]; then target=$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1); fi
+          if [ "$target" != "$GITHUB_SHA" ]; then
+            echo "::error::Existing tag targets $target. The verified run targets $GITHUB_SHA. Align the tag under the repository policy before replacing assets."
+            exit 1
+          fi
+
+  publish-existing-preview:
+    concurrency:
+      group: public-preview-asset-replacement
+      cancel-in-progress: false
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'replace-preview' && github.ref == 'refs/heads/main'
+    needs: [frontend, windows-desktop, preview-target]
+    environment: public-release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-windows-portable
+          path: candidate
+      - name: Verify the approved candidate and replace only the existing Windows files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          target=$(git ls-remote "$url" 'refs/tags/v0.1.1^{}' | cut -f1)
+          if [ -z "$target" ]; then target=$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1); fi
+          test "$target" = "$GITHUB_SHA"
+          test "$(git ls-remote "$url" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.1.1" > current.json
+          jq -e '.id == 477117859 and .draft == false and .prerelease == false' current.json
+          cd candidate
+          manifest=FluffyTarrot-release-manifest.json
+          file=FluffyTarrot-Windows-x64.zip
+          test "$(jq -er '.sourceCommit' "$manifest")" = "$GITHUB_SHA"
+          test "$(jq -er '.packages[0].file' "$manifest")" = "$file"
+          test "$(jq -er '.packages[0].bytes' "$manifest")" = "$(stat -c%s "$file")"
+          printf '%s  %s\n' "$(jq -er '.packages[0].sha256' "$manifest")" "$file" | sha256sum --check
+          jq -er '.notes' "$manifest" > "$RUNNER_TEMP/preview-notes.md"
+          gh release upload v0.1.1 "$file" "$manifest" --clobber --repo "$GITHUB_REPOSITORY"
+          gh api "repos/$GITHUB_REPOSITORY/releases/477117859/assets" > "$RUNNER_TEMP/published-assets.json"
+          for asset in "$file" "$manifest"; do
+            digest="sha256:$(sha256sum "$asset" | cut -d' ' -f1)"
+            jq -e --arg asset "$asset" --arg digest "$digest" 'any(.[]; .name == $asset and .digest == $digest)' "$RUNNER_TEMP/published-assets.json"
+          done
+          gh release edit v0.1.1 --notes-file "$RUNNER_TEMP/preview-notes.md" --repo "$GITHUB_REPOSITORY"
