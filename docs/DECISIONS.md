@@ -115,10 +115,52 @@ Classic Tarot remains the default. An explicit Start loads verified optional ass
 
 The AI data directory now uses the platform's per-user local data path under the Tauri identifier. Windows Portable keeps readings and WebView preferences beside the executable. A versioned AI location record preserves custom roots. The manager verifies and copies an older Portable model and runtime on first access, only commits the new location after verification, and keeps the old assets. CPU remains the supported runtime.
 
+Yumiko AI requires an explicit opt-in. The versioned WebView preference defaults to off for new and upgraded profiles and is independent of the visual companion. Rust starts each session disabled and checks the current authorization for model start and inference. Disabling cancels active inference, stops the owned process, and invalidates work authorized before the change. Asset management remains available through explicit actions. Enabling grants permission to use the existing experimental service after a separate Start.
+
+Yumiko chat shares that service, with a dedicated prompt, bounded turns, and request-specific cancellation. Schema v2 of the separate `yumiko-chat.sqlite3` database assigns the original conversation and every message to the legacy revision ID in one transaction. It retains the message IDs, roles, text, UTC timestamps, reply links, and insertion order. New chat creates a separate conversation. SQLite scopes history and inference context to the conversation ID, and deletion cascades to its messages. The first user message supplies a local title. Switching or closing the panel cancels active generation while the service stays available.
+
 ## ADR-016 — Private build-time Cyberpunk artwork
 
-An explicit local Vite build validates the complete canonical inventory and emits the reviewed PNG bytes as static assets in a Git-ignored frontend directory. The private Portable configuration uses an isolated Cargo target. Public builds and CI omit the private set. Older profiles can still render their locally stored artwork in saved readings. The public deck selector counts only verified built-in art. See [the artwork record](CYBERPUNK_ART.md).
+An explicit local Vite build validates the complete canonical inventory and emits the reviewed PNG bytes as static assets in a Git-ignored frontend directory. The private Portable configuration uses an isolated Cargo target. Public builds and CI omit the private set. Older profiles can still render their locally stored artwork in saved readings. The public deck selector counts only verified built-in art. Starting in 0.1.1, public builds bundle the verified WebP exports from the authorized set. The private source PNGs stay outside Git. See [the artwork record](CYBERPUNK_ART.md).
 
 ## ADR-017 — Stable update discovery via the release manifest
 
 Desktop clients read the integrity manifest from GitHub’s latest stable release asset URL. Bounded HTTPS requests allow only GitHub release hosts and honor server retry instructions. Manifest schema 1 adds the release build time, official release URL and notes from the matching changelog entry. The 0.1.0 manifest remains readable without a build time or notes.
+
+## ADR-018 — App-shell semantic color tokens
+
+`appearanceStyle` supplies palette-backed `--color-*` properties on `.app-shell`. Shared CSS derives surface, text, accent, border, interaction, status, control, and overlay roles there. Legacy names alias the same values at the shell, and document-root fallback colors remain in place. A role can share a color with another role until component styles migrate. The secondary accent uses the existing Neon override when present and the primary accent otherwise. The theme IDs, preference format, and Custom Palette formulas remain unchanged.
+
+## ADR-019 — Shared typography and layout primitives
+
+Document-root defaults in [the global stylesheet](../src/styles.css) cover font stacks, typography, spacing, control and content dimensions, shape, elevation, focus, and motion. The app shell and all appearance choices inherit these defaults, while palette and focus colors continue to resolve on the app shell. Preferences store the same appearance data as before.
+
+Keep the existing font order to preserve text metrics. Windows can use Segoe UI for body text and Georgia for headings where available. The system UI and generic sans-serif, serif, and monospace families let Windows and Linux use installed faces and per-glyph fallbacks for English, Russian, and Ukrainian. Inter and Cinzel Decorative remain optional local fonts. Actual font selection depends on the WebView and installed fonts. No font is fetched or required.
+
+Global styles and the shell use tokens where the values already match. Component-specific dimensions and effects retain their current values until a bounded migration can verify them. Reduced motion maps all duration tokens to the existing `.01ms` default and retains the global guard for older declarations that still use literal durations. Component-level reduced-motion handling still applies.
+
+## ADR-020 — Resolve appearance mode separately from the theme preference
+
+The existing `fluffytarrot.appearance.v1` record gains an optional-on-read `appearanceMode` field. New profiles and records with a missing or invalid mode use System. A mode change saves the preference through the existing settings path and keeps the selected theme ID and Custom Palette values. The effective scheme and palette are derived and stay out of storage.
+
+The desktop frontend reads the appearance record and the WebView's `prefers-color-scheme: dark` media query before rendering the app shell. A change listener updates the System choice and is removed on unmount. Missing system preference support resolves to Light. Explicit Light and Dark use their chosen scheme. The document advertises the resolved scheme to native controls, with the existing Cyberpunk Neon worktree retaining its scoped dark override.
+
+| Saved theme | Light | Dark |
+| --- | --- | --- |
+| Lavender Sky | Lavender Sky | Moonlit Ink |
+| Moonlit Ink | Lavender Sky | Moonlit Ink |
+| Rose Quartz | Rose Quartz | Rose Quartz |
+| Forest Oracle | Forest Oracle | Forest Oracle |
+| High Contrast | High Contrast | High Contrast |
+| Custom | Saved Custom Palette | Saved Custom Palette |
+| Cyberpunk Neon (worktree) | Cyberpunk Neon | Cyberpunk Neon |
+
+Lavender Sky and Moonlit Ink are the existing default pair. A stored choice from that pair can display the other palette when System resolves to the opposite scheme. The other palettes have one authored version and keep their existing colors. The token contract and Custom Palette derivation still use the same palette values. Native appearance change events and the pre-mount WebView surface still need platform verification.
+
+## ADR-021 — A light and a dark palette for each theme
+
+Stage 3.2 supersedes the palette mapping in ADR-020. The saved theme ID selects the theme and the resolved scheme selects its variant. The original named palette remains the base for its native scheme. Each alternate is authored with the same color identity, including black and white surfaces with yellow controls for High Contrast. Invalid stored IDs fall back to Lavender Sky. The renderer uses the original palette if its alternate is absent. The resolver shares the existing 33 semantic roles and legacy aliases across the shell and Settings previews.
+
+Custom stores the same three input colors. At render time the background and surface keep their hue as tints toward white or deep neutral when needed for the selected scheme. The accent remains the saved fill. The resolver selects readable label colors and adjusts accent text, focus, control borders, and status colors against the resulting solid surfaces. Borders for general separators can remain subtle. Settings shows both live variants. The underlying values, theme ID, and mode retain their existing storage format.
+
+The integration preserves the registered Cyberpunk Neon preset from main, with its original red fill, cyan text accents, and dark gradients in Dark mode. Light uses the authored teal and magenta palette. The alternate local Neon worktree remains separate. The semantic token contract drives both schemes.

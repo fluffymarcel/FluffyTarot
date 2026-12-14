@@ -10,9 +10,25 @@
   import QuestionForm from './QuestionForm.svelte';
   import ReadingResult from './ReadingResult.svelte';
   import SpreadChooser from './SpreadChooser.svelte';
+  import YumikoCompanion from './YumikoCompanion.svelte';
   import type { CardFrameId } from '../visual-assets';
+  import type { YumikoStyle } from '../yumiko-animation';
+  import { yumikoAi } from '../yumiko-ai.svelte';
 
-  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', cyberpunkCardSkin = null, restoreReadingId = null, newReadingToken = 0, showArtworkAuthors = false, showYumikoIdentity = true, onReturnHistory }: { active: boolean; locale: Locale; selectedVisualDeckId?: string; frameId?: CardFrameId; cyberpunkCardSkin?: CyberpunkCardSkin | null; restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null; newReadingToken?: number; showArtworkAuthors?: boolean; showYumikoIdentity?: boolean; onReturnHistory: () => void } = $props();
+  let { active, locale, selectedVisualDeckId = 'heartspun_tarot', frameId = 'classic-antique', cyberpunkCardSkin = null, restoreReadingId = null, newReadingToken = 0,
+    showArtworkAuthors = false, showYumikoIdentity = true, mascotStyle, onReturnHistory }: {
+    active: boolean;
+    locale: Locale;
+    selectedVisualDeckId?: string;
+    frameId?: CardFrameId;
+    cyberpunkCardSkin?: CyberpunkCardSkin | null;
+    restoreReadingId?: { id: string; nonce: number; question?: string; spreadName?: string } | null;
+    newReadingToken?: number;
+    showArtworkAuthors?: boolean;
+    showYumikoIdentity?: boolean;
+    mascotStyle?: YumikoStyle;
+    onReturnHistory: () => void;
+  } = $props();
 
   type Stage = 'loading' | 'question' | 'analyzing' | 'clarification' | 'outside' | 'selection' | 'confirmation' | 'drawing' | 'interpreting' | 'reading' | 'failed-draw' | 'failed-save' | 'failed-restore' | 'failed-interpretation' | 'failed-reservation' | 'unavailable';
   let stage = $state<Stage>('loading');
@@ -41,9 +57,26 @@
   let storageUnavailable = $state(false);
   let storageFailure = $state<ReadingApiError | null>(null);
   let lastNewReadingToken = $state<number | null>(null);
+  let reviewCandidate = $state<string>();
+  let reviewReadingId = $state<string>();
+  let pendingInterpretation = $state<symbol>();
+  const reviewedReadings = new Set<string>();
 
   $effect(() => {
-    if (!active) return;
+    if (!active || !mascotStyle) clearReadingAnimation();
+  });
+
+  function clearReadingAnimation(): void {
+    reviewCandidate = undefined;
+    reviewReadingId = undefined;
+    pendingInterpretation = undefined;
+  }
+
+  $effect(() => {
+    if (!active || !yumikoAi.yumikoAiEnabled) {
+      experimentalAvailable = false;
+      return;
+    }
     let disposed = false;
     let timer: number | undefined;
     async function refreshAssets() {
@@ -56,6 +89,15 @@
     }
     void refreshAssets();
     return () => { disposed = true; window.clearTimeout(timer); };
+  });
+
+  $effect(() => {
+    if (!yumikoAi.yumikoAiEnabled) {
+      experimentalRun++;
+      experimentalResult = null;
+      experimentalError = '';
+      experimentalBusy = false;
+    }
   });
 
   let catalogsRequested = false;
@@ -83,6 +125,7 @@
   });
 
   async function openHistoricalReading(readingId: string): Promise<void> {
+    clearReadingAnimation();
     isHistorical = true;
     busy = true; stage = 'loading'; errorMessage = ''; session = null; result = null; failedReadingId=readingId;
     let restored:ReadingSessionView;
@@ -108,7 +151,10 @@
     }
   });
 
-  onDestroy(() => { if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {}); });
+  onDestroy(() => {
+    clearReadingAnimation();
+    if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {});
+  });
 
   function localError(error: unknown): string {
     return error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'genericError');
@@ -197,6 +243,7 @@
     if (!requestId) {
       requestId = `reading-request-${crypto.randomUUID()}`;
     }
+    reviewCandidate = active && mascotStyle ? requestId : undefined;
     try {
       const created = await invoke<ReadingSessionView>('create_reading', {
         requestId,
@@ -243,20 +290,44 @@
   let requestId = $state('');
 
   async function callInterpreter(reading: ReadingSessionView): Promise<void> {
-    const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
-      requestId: reading.requestId,
-      snapshot: reading.snapshot,
-      locale,
-    });
-    result = interpreted;
-    experimentalResult = null;
-    experimentalError = '';
-    stage = 'reading';
+    const readingId = reading.snapshot.readingId;
+    const isCurrentReading = () => session?.requestId === reading.requestId && session.snapshot.readingId === readingId;
+    const isNewReading = active && mascotStyle && !isHistorical && requestId === reading.requestId
+      && reviewCandidate === reading.requestId && isCurrentReading()
+      && reading.persistenceStatus === 'saved' && !reviewedReadings.has(readingId);
+    // Each interpretation attempt owns its animation, including retries of the same snapshot.
+    const operation = isNewReading ? Symbol() : undefined;
+    if (operation) pendingInterpretation = operation;
+    try {
+      const interpreted = await invoke<ReadingInterpretation>('interpret_snapshot', {
+        requestId: reading.requestId,
+        snapshot: reading.snapshot,
+        locale,
+      });
+      if (!isCurrentReading()) return;
+      result = interpreted;
+      experimentalResult = null;
+      experimentalError = '';
+      stage = 'reading';
+
+      if (operation && pendingInterpretation === operation && active && mascotStyle && cardCatalog
+        && !isHistorical && reviewCandidate === reading.requestId && interpreted.outcome === 'complete'
+        && interpreted.readingId === readingId && !reviewedReadings.has(readingId)) {
+        reviewedReadings.add(readingId);
+        reviewReadingId = readingId;
+      }
+    } catch (error) {
+      if (isCurrentReading()) throw error;
+    } finally {
+      if (operation && pendingInterpretation === operation) pendingInterpretation = undefined;
+    }
   }
 
   async function tryExperimental(): Promise<void> {
-    if (!session || !result || experimentalBusy || result.outcome !== 'complete') return;
+    if (!yumikoAi.yumikoAiEnabled || !experimentalAvailable || !session || !result || experimentalBusy || result.outcome !== 'complete') return;
     const run = ++experimentalRun;
+    const consentGeneration = yumikoAi.generation;
+    const isCurrent = () => run === experimentalRun && yumikoAi.yumikoAiEnabled && consentGeneration === yumikoAi.generation;
     experimentalBusy = true; experimentalCancelled = false; experimentalError = ''; experimentalResult = null;
     try {
       const generated = await invoke<ResolvedAiInterpretation>('run_experimental_reading_interpretation', {
@@ -264,11 +335,11 @@
         snapshot: session.snapshot,
         locale,
       });
-      if (run === experimentalRun) experimentalResult = generated;
+      if (isCurrent() && !experimentalCancelled) experimentalResult = generated;
     } catch (error: unknown) {
-      if (run === experimentalRun && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
+      if (isCurrent() && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
     } finally {
-      if (run === experimentalRun) {
+      if (isCurrent()) {
         experimentalBusy = false;
         if (experimentalCancelled) experimentalError = '';
       }
@@ -288,6 +359,7 @@
     try {
       let reading = session;
       if (restoreFirst) {
+        reviewReadingId = undefined;
         stage = 'interpreting';
         reading = await invoke<ReadingSessionView>('restore_reading_state', { requestId: session.requestId });
         session = reading;
@@ -302,6 +374,7 @@
   }
 
   function newReading(): void {
+    clearReadingAnimation();
     if (experimentalBusy) cancelExperimental();
     experimentalRun++;
     isHistorical = false;
@@ -321,9 +394,24 @@
   }
 
   const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
+  const showCompanion = $derived(
+    active && !isHistorical && reviewCandidate !== undefined && reviewCandidate === requestId
+      && (pendingInterpretation !== undefined || stage === 'drawing' || stage === 'interpreting'
+        || (session?.requestId === reviewCandidate && (stage === 'failed-interpretation'
+          || (stage === 'reading' && result?.outcome === 'complete' && selectedSpread && cardCatalog)))),
+  );
 </script>
 
 <div class="reading-flow">
+  {#if mascotStyle && showCompanion}
+    <YumikoCompanion
+      style={mascotStyle}
+      label={t(locale, 'moveYumiko')}
+      resetLabel={t(locale, 'resetYumikoPosition')}
+      working={pendingInterpretation !== undefined}
+      {reviewReadingId}
+    />
+  {/if}
   {#if storageUnavailable}<p class="flow-error" role="status">{storageFailure ? storageFailure.localized(locale) : t(locale,'storageUnavailable')}</p>{/if}
   {#if stage === 'loading'}
     <div class="status-panel"><span class="loading-mark" aria-hidden="true">✦</span><p>{t(locale, 'analyzing')}</p></div>
@@ -396,10 +484,10 @@
       spread={selectedSpread}
       {cardCatalog}
       {result}
-      {experimentalAvailable}
-      {experimentalBusy}
-      {experimentalError}
-      {experimentalResult}
+      experimentalAvailable={yumikoAi.yumikoAiEnabled && experimentalAvailable}
+      experimentalBusy={yumikoAi.yumikoAiEnabled && experimentalBusy}
+      experimentalError={yumikoAi.yumikoAiEnabled ? experimentalError : ''}
+      experimentalResult={yumikoAi.yumikoAiEnabled ? experimentalResult : null}
       {selectedVisualDeckId}
       selectedCardFrameId={frameId}
       {cyberpunkCardSkin}
@@ -417,25 +505,25 @@
 </div>
 
 <style>
-  .reading-flow { min-height: 100%; color: var(--ink); }
+  .reading-flow { min-height: 100%; color: var(--color-text-primary); }
   .status-panel { width: min(100%, 620px); margin: auto; padding: 70px 0; text-align: center; }
   .status-panel h1 { font-size: clamp(38px, 5vw, 58px); }
-  .status-panel p { color: var(--muted); line-height: 1.7; }
-  .loading-mark { display: inline-block; color: var(--brass); font-size: 28px; }
+  .status-panel p { color: var(--color-text-muted); line-height: 1.7; }
+  .loading-mark { display: inline-block; color: var(--color-accent-text); font-size: 28px; }
   .error-panel { color: #e4a39a; }
   .flow-error { margin: 12px auto; color: #e4a39a; font-size: 12px; }
   .confirmation-step { width: min(100%, 680px); margin: auto; padding: 48px 0; }
   .confirmation-step h1 { font-size: clamp(42px,5vw,62px); }
-  dl { margin: 28px 0; padding: 18px; border: 1px solid var(--line); background: rgba(14,18,14,.25); }
+  dl { margin: 28px 0; padding: 18px; border: 1px solid var(--color-border-subtle); background: rgba(14,18,14,.25); }
   dl div { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(194,165,106,.1); }
   dl div:last-child { border: 0; }
-  dt { color: var(--brass); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-  dd { margin: 0; color: var(--ink); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
+  dt { color: var(--color-accent-text); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+  dd { margin: 0; color: var(--color-text-primary); font: 14px/1.5 Georgia, 'Times New Roman', serif; }
   .actions { display: flex; justify-content: space-between; gap: 12px; }
   .primary-button, .quiet-button { min-height: 44px; padding: 0 16px; cursor: pointer; }
-  .primary-button { border: 1px solid var(--brass); background: rgba(194,165,106,.12); color: var(--ink); }
+  .primary-button { border: 1px solid var(--color-accent-text); background: rgba(194,165,106,.12); color: var(--color-text-primary); }
   .primary-button:disabled { opacity: .5; cursor: wait; }
-  .primary-button span { margin-left: 10px; color: var(--brass); }
-  .quiet-button { border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); }
+  .primary-button span { margin-left: 10px; color: var(--color-accent-text); }
+  .quiet-button { border: 0; border-bottom: 1px solid var(--color-border-subtle); background: transparent; color: var(--color-text-muted); }
   @media (max-width: 540px) { dl div { grid-template-columns: 1fr; gap: 5px; } .actions { align-items: stretch; flex-direction: column; } }
 </style>

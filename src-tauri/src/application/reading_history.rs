@@ -242,6 +242,57 @@ mod tests {
         let _=std::fs::remove_file(path);
     }
     #[test]
+    fn v1_reading_database_reopens_with_legacy_visual_deck() {
+        let path = temporary_database("legacy-v1");
+        let (analysis, spread) = request_fixture();
+        let repository = ReadingHistoryRepository::open(&path).unwrap();
+        let record = stored_fixture("legacy", analysis.clone(), spread.clone());
+        assert!(matches!(
+            repository.reserve("legacy", "owner", &analysis, &spread),
+            Ok(Reservation::Owner)
+        ));
+        repository.create(&record, "owner").unwrap();
+        drop(repository);
+
+        let db = Connection::open(&path).unwrap();
+        let mut legacy = serde_json::to_value(&record.snapshot).unwrap();
+        legacy.as_object_mut().unwrap().remove("visualDeck");
+        db.execute(
+            "UPDATE reading_snapshots SET snapshot_json = ?1 WHERE reading_id = ?2",
+            params![legacy.to_string(), record.snapshot.reading_id],
+        )
+        .unwrap();
+        // The request journal was the sole schema addition in v2.
+        db.execute_batch("DROP TABLE reading_requests; PRAGMA user_version = 1;")
+            .unwrap();
+        drop(db);
+
+        let migrated = ReadingHistoryRepository::open(&path).unwrap();
+        let restored = migrated.load("legacy").unwrap().unwrap();
+        let visual = restored.snapshot.visual_deck.as_ref().unwrap();
+        assert_eq!(visual.id, "heartspun_tarot");
+        assert_eq!(visual.version, 1);
+        let mut expected = record.snapshot;
+        expected.visual_deck = restored.snapshot.visual_deck.clone();
+        assert_eq!(restored.snapshot, expected);
+        assert_eq!(migrated.list("en").unwrap().len(), 1);
+        let db = migrated.connection().unwrap();
+        let version: i64 = db
+            .pragma_query_value(None, "user_version", |row| row.get(0))
+            .unwrap();
+        assert_eq!(version, 2);
+        let violations: i64 = db
+            .query_row("SELECT COUNT(*) FROM pragma_foreign_key_check", [], |row| {
+                row.get(0)
+            })
+            .unwrap();
+        assert_eq!(violations, 0);
+        drop(db);
+        drop(migrated);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
     fn future_schema_is_rejected_without_recovery() {
         let path=temporary_database("future-version");
         let connection=Connection::open(&path).expect("test database should open");

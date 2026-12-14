@@ -6,30 +6,48 @@
   import ReadingFlow from './lib/components/ReadingFlow.svelte';
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
-  import { appearanceStyle, DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type AppearancePreferences } from './lib/appearance';
+  import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
+  import YumikoChat from './lib/components/YumikoChat.svelte';
+  import { initializeYumikoAi } from './lib/yumiko-ai.svelte';
+  import { appearanceStyle, loadAppearance, resolveAppearanceMode, saveAppearance, type AppearancePreferences, type ColorScheme } from './lib/appearance';
 import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } from './lib/visual-assets';
   import { getWallpaper } from './lib/wallpapers';
   import { loadCustomWallpaperUrl } from './lib/custom-wallpapers';
 
   type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
   let activeSection = $state<Section>('archive');
+  let historyLoad = $state.raw<{ loading: boolean; failedRequest?: number }>({ loading: false });
   const localeKey = 'fluffytarrot.locale.v1';
   let locale = $state<Locale>('en');
   let restoreReadingId = $state<{ id: string; nonce: number; question: string; spreadName: string } | null>(null);
   let newReadingToken = $state(0);
   let selectedVisualDeckId = $state<VisualDeckId>('heartspun_tarot');
   let selectedCardFrameId = $state<CardFrameId>('classic-antique');
-  let appearance = $state<AppearancePreferences>(structuredClone(DEFAULT_APPEARANCE));
+  const systemColorScheme = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : undefined;
+  function readSystemScheme(): ColorScheme {
+    return systemColorScheme?.matches ? 'dark' : 'light';
+  }
+  let systemScheme = $state(readSystemScheme());
+  let appearance = $state<AppearancePreferences>(loadAppearance());
+  let resolvedMode = $derived(resolveAppearanceMode(appearance.appearanceMode, systemScheme));
   let customWallpaperUrl = $state<string | null>(null);
   let shellStyle = $derived.by(() => {
     const wallpaper = getWallpaper(appearance.wallpaperId);
     const wallpaperSrc = wallpaper?.src ?? (appearance.wallpaperId?.startsWith('custom:') ? customWallpaperUrl : null);
     const wallpaperImage = wallpaperSrc ? `url("${wallpaperSrc}")` : 'none';
-    return `${appearanceStyle(appearance)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
+    return `${appearanceStyle(appearance.theme, resolvedMode, appearance.custom)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
   });
   const sections: Section[] = ['archive', 'reading', 'cabinet', 'journal', 'settings'];
 
   onMount(() => {
+    initializeYumikoAi();
+    const syncSystemScheme = () => { systemScheme = readSystemScheme(); };
+    if (systemColorScheme?.addEventListener) systemColorScheme.addEventListener('change', syncSystemScheme);
+    else systemColorScheme?.addListener?.(syncSystemScheme);
+    syncSystemScheme();
+    if (appearance.wallpaperId?.startsWith('custom:')) void loadCustomWallpaperUrl(appearance.wallpaperId).then((url) => { customWallpaperUrl = url; }).catch(() => { customWallpaperUrl = null; });
     try {
       const language = window.localStorage.getItem(localeKey);
       if (language === 'en' || language === 'ru' || language === 'uk') locale = language;
@@ -56,15 +74,17 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
         : 'classic-antique';
       if (savedFrame === 'classic' || !savedFrame) window.localStorage.setItem('fluffytarrot.card-frame.v1', selectedCardFrameId);
       if (oldFrameDeck) window.localStorage.setItem('furry-arcana.visual-deck', JSON.stringify({ id: 'heartspun_tarot', version: 1 }));
-      appearance = loadAppearance(window.localStorage);
-      if (appearance.wallpaperId?.startsWith('custom:')) void loadCustomWallpaperUrl(appearance.wallpaperId).then((url) => { customWallpaperUrl = url; }).catch(() => { customWallpaperUrl = null; });
     } catch {
       selectedVisualDeckId = 'heartspun_tarot';
     }
     const updateTimer = window.setTimeout(() => {
       void import('./lib/updates.svelte').then(({ checkForUpdates }) => checkForUpdates(true)).catch(() => {});
     }, 3000);
-    return () => window.clearTimeout(updateTimer);
+    return () => {
+      if (systemColorScheme?.removeEventListener) systemColorScheme.removeEventListener('change', syncSystemScheme);
+      else systemColorScheme?.removeListener?.(syncSystemScheme);
+      window.clearTimeout(updateTimer);
+    };
   });
 
   function chooseVisualDeck(deckId: string): void {
@@ -100,10 +120,10 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
 <svelte:head>
   <title>FluffyTarrot · {t(locale, 'archive')}</title>
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content={resolvedMode} />
 </svelte:head>
 
-<div class="app-shell" data-theme={appearance.theme} style={shellStyle}>
+<div class="app-shell" data-theme={appearance.theme} data-color-scheme={resolvedMode} style={shellStyle}>
   <aside class="rail" aria-label={t(locale, 'archive')}>
     <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="sidebar" />
     <a class="wordmark" href="#archive" onclick={() => (activeSection = 'archive')} aria-label={`FluffyTarrot · ${t(locale, 'archive')}`}>
@@ -128,6 +148,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
   <main id="archive" class="main-panel">
     <header class="topline">
       <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="header" />
+      <YumikoChat {locale} />
       <label class="language-control"><span>{t(locale, 'language')}</span>
         <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => {
           locale = event.currentTarget.value as Locale;
@@ -140,18 +161,35 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
     {#if activeSection === 'archive'}
       <section class="welcome" aria-labelledby="welcome-heading">
+        {#if appearance.showMascot}
+          <YumikoCompanion
+            style={appearance.yumikoStyle}
+            label={t(locale, 'moveYumiko')}
+            resetLabel={t(locale, 'resetYumikoPosition')}
+            waiting={historyLoad.loading}
+            failedRequest={historyLoad.failedRequest}
+          />
+        {/if}
         <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
         <p class="intro">{t(locale, 'welcomeBody')}</p>
         <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>
       </section>
-      <ReadingHistory {locale} active={activeSection === 'archive'} compact onViewAll={() => (activeSection = 'journal')} onOpen={openReading} onNewReading={startNewReading} />
+      <ReadingHistory
+        {locale}
+        active={activeSection === 'archive'}
+        compact
+        onLoadStateChange={(loading, failedRequest) => { historyLoad = { loading, failedRequest }; }}
+        onViewAll={() => (activeSection = 'journal')}
+        onOpen={openReading}
+        onNewReading={startNewReading}
+      />
     {:else if activeSection === 'journal'}
       <ReadingHistory {locale} active={activeSection === 'journal'} onOpen={openReading} onNewReading={startNewReading} />
     {:else if activeSection === 'settings'}
       {#await import('./lib/components/Settings.svelte')}
         <p role="status">{t(locale, 'settings')}</p>
       {:then { default: Settings }}
-        <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
+        <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} {resolvedMode} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
       {:catch}
         <p role="alert">{t(locale, 'genericError')}</p>
       {/await}
@@ -166,7 +204,19 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     {/if}
 
     <section class:hidden={activeSection !== 'reading'} class="reading-host" aria-hidden={activeSection !== 'reading'}>
-      <ReadingFlow active={activeSection === 'reading'} {locale} {selectedVisualDeckId} frameId={selectedCardFrameId} cyberpunkCardSkin={appearance.cyberpunkCardSkin} {newReadingToken} restoreReadingId={restoreReadingId} showArtworkAuthors={appearance.showArtworkAuthors} showYumikoIdentity={appearance.showYumikoIdentity} onReturnHistory={() => (activeSection = 'journal')} />
+      <ReadingFlow
+        active={activeSection === 'reading'}
+        {locale}
+        {selectedVisualDeckId}
+        frameId={selectedCardFrameId}
+        cyberpunkCardSkin={appearance.cyberpunkCardSkin}
+        {newReadingToken}
+        {restoreReadingId}
+        showArtworkAuthors={appearance.showArtworkAuthors}
+        showYumikoIdentity={appearance.showYumikoIdentity}
+        mascotStyle={appearance.showMascot ? appearance.yumikoStyle : undefined}
+        onReturnHistory={() => (activeSection = 'journal')}
+      />
     </section>
 
   </main>

@@ -102,22 +102,22 @@
   .question-step { width: min(100%, 660px); margin: 0 auto; padding: 36px 0 45px; }
   .question-step h1 { font-size: clamp(42px, 5vw, 62px); line-height: 1; }
   form { display: grid; gap: 11px; margin-top: 28px; }
-  label { margin-top: 12px; color: var(--brass); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-  textarea, select { width: 100%; border: 1px solid var(--line); border-radius: 2px; padding: 14px; background: #171c17; color: var(--ink); font: 15px/1.65 Georgia, 'Times New Roman', serif; }
+  label { margin-top: 12px; color: var(--color-accent-text); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  textarea, select { width: 100%; border: 1px solid var(--color-input-border); border-radius: 2px; padding: 14px; background: var(--color-input-background, #171c17); color: var(--color-input-text); font: 15px/1.65 Georgia, 'Times New Roman', serif; }
   textarea { resize: vertical; min-height: 104px; }
   textarea::placeholder { color: #838778; }
-  textarea:focus-visible, select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-  .field-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 10px; line-height: 1.5; }
+  textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+  .field-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-muted); font-size: 10px; line-height: 1.5; }
   .field-meta span:last-child { text-align: right; }
-  .primary-button { margin-top: 12px; width: fit-content; min-height: 45px; padding: 0 18px; border: 1px solid var(--brass); background: rgba(194,165,106,.12); color: var(--ink); cursor: pointer; }
+  .primary-button { margin-top: 12px; width: fit-content; min-height: 45px; padding: 0 18px; border: 1px solid var(--color-accent-text); background: rgba(194,165,106,.12); color: var(--color-text-primary); cursor: pointer; }
   .primary-button:hover:not(:disabled) { background: rgba(194,165,106,.23); }
   .primary-button:disabled { opacity: .55; cursor: wait; }
-  .primary-button span { margin-left: 12px; color: var(--brass); }
-  .skip-button { width: fit-content; min-height: 38px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; text-align: left; }
-  .skip-button:hover:not(:disabled) { color: var(--ink); border-color: var(--brass); }
+  .primary-button span { margin-left: 12px; color: var(--color-accent-text); }
+  .skip-button { width: fit-content; min-height: 38px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--color-border-subtle); background: transparent; color: var(--color-text-muted); cursor: pointer; text-align: left; }
+  .skip-button:hover:not(:disabled) { color: var(--color-text-primary); border-color: var(--color-accent-text); }
   .skip-button:disabled { opacity: .55; cursor: wait; }
-  .notice { margin-top: 20px; padding: 16px 18px; border-left: 2px solid var(--brass); background: rgba(194,165,106,.07); color: var(--ink); }
-  .notice p { margin: 7px 0 0; color: var(--muted); line-height: 1.6; }
+  .notice { margin-top: 20px; padding: 16px 18px; border-left: 2px solid var(--color-status-info); background: rgba(194,165,106,.07); color: var(--color-text-primary); }
+  .notice p { margin: 7px 0 0; color: var(--color-text-muted); line-height: 1.6; }
   .error-text { color: #e4a39a; font-size: 13px; }
   @media (max-width: 660px) { .question-step { padding-top: 24px; } .field-meta { display: grid; } .field-meta span:last-child { text-align: left; } }
 </style>

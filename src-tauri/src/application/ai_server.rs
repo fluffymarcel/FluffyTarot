@@ -29,6 +29,8 @@ pub(super) struct ServiceStatus {
 pub(super) struct Service {
     pub status: ServiceStatus,
     pub generation: u64,
+    enabled: bool,
+    authorization_generation: u64,
     process: Option<Process>,
 }
 
@@ -60,6 +62,8 @@ impl Default for Service {
                 first_token_ms: None, response_ms: None, stop_ms: None, request_error: None,
             },
             generation: 0,
+            enabled: false,
+            authorization_generation: 0,
             process: None,
         }
     }
@@ -70,6 +74,21 @@ pub(super) fn milliseconds(started: Instant) -> u64 {
 }
 
 impl Service {
+    pub fn set_enabled(&mut self, enabled: bool) -> bool {
+        if self.enabled == enabled { return false; }
+        self.enabled = enabled;
+        self.authorization_generation += 1;
+        true
+    }
+
+    pub fn authorization(&self) -> Result<u64, String> {
+        if self.enabled { Ok(self.authorization_generation) } else { Err("Yumiko AI is disabled.".into()) }
+    }
+
+    pub fn check_authorization(&self, generation: u64) -> Result<(), String> {
+        if self.authorization()? == generation { Ok(()) } else { Err("Yumiko AI authorization changed.".into()) }
+    }
+
     pub fn begin(&mut self) -> Result<u64, String> {
         self.poll();
         if !matches!(self.status.state, "stopped" | "failed") {
@@ -164,9 +183,17 @@ impl Endpoint {
             .send().await.is_ok_and(|response| response.status().is_success())
     }
 
-    pub async fn complete(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool) -> Result<(String, Option<u64>, u64), String> {
+    pub async fn complete(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool, chat: bool) -> Result<(String, Option<u64>, u64), String> {
         let started = Instant::now();
         let mut body = json!({"prompt":prompt,"stream":true,"n_predict":limit,"temperature":0,"cache_prompt":false});
+        if chat {
+            body["temperature"] = json!(0.65);
+            body["top_p"] = json!(0.9);
+            body["repeat_penalty"] = json!(1.1);
+            // Keep the pinned model sampler reproducible across identical conversations.
+            body["seed"] = json!(123);
+            body["stop"] = json!(["<|im_end|>", "<|im_start|>"]);
+        }
         if let Some(schema) = schema {
             body["json_schema"] = serde_json::from_str(schema).map_err(|_| "Invalid local response schema.")?;
         }
@@ -198,6 +225,9 @@ impl Endpoint {
                         output.push_str(content);
                     }
                     if event["stop"].as_bool() == Some(true) {
+                        if chat && event["stop_type"] == "limit" {
+                            return Err("The chat reply reached its token limit before completion.".into());
+                        }
                         return Ok((output, first, milliseconds(started)));
                     }
                 }

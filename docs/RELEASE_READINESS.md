@@ -1,0 +1,111 @@
+# Release readiness
+
+## Finalization 03 — Windows acceptance and package verification
+
+December 13–14, 2026. Product source `ab6934bd3e07765a72926c852dcc7805d04efe56` on `integration/beta-0.1.2`. The user’s original worktree, profiles, models, and release files were kept separate.
+
+### Windows x64 runtime
+
+Windows 24H2 build 26100.10248 and WebView2 Evergreen 158.0.4370.61. Ran `pnpm check`, `pnpm build`, and `cargo build --locked --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --profile desktop-acceptance --config <temporary-profile>`. The profile inherits dev with debug symbols and incremental compilation disabled, using the project’s existing Cargo target. The Portable Tauri override used the disposable identifier `org.furryarcana.finalization03.verify678`. The six-file acceptance ZIP contained the executable, portable README, and four license or credit documents.
+
+| Check | Evidence |
+| --- | --- |
+| Offline startup and Classic Tarot | The embedded desktop WebView started with process-local HTTP, HTTPS, and WebView2 proxies set to the closed loopback port 9. Loopback IPC and inference remained available. The update command returned `offline`. A Single Card Reflection saved successfully. The Journal restored the exact snapshot and reopened the entry after a process restart. |
+| Appearance | The running WebView exposed all eight presets and rendered the new theme description and reset control in EN, RU, and UK. Cyberpunk 2077 Dark used a burgundy-to-black gradient, the supplied signal colors, and local font fallbacks. Visual inspection exposed a light backdrop showing through the gradient. Applying the theme background to the app shell removed the bleed. The final render showed the sharp panels. Its background was `#080206` while Cyberpunk Neon retained `#10080e`. Explicit Light and Dark and emulated System changes applied the corresponding scheme. Cyberpunk 2077, System mode, and Unicorn survived restart. The OS setting was left alone. |
+| Yumiko | All four atlas URLs rendered. A pointer drag moved both axes without starting a run. Normal activation still moved Yumiko and returned to idle. Arrow keys moved within the lane with reduced motion emulated, reset restored the origin, the sprite fit at 800 × 600 CSS pixels, and the saved normalized position restored after restart. Reduced motion used the first idle frame. |
+| Chat | The pre-existing, verified Qwen3-0.6B Q2_K and llama.cpp b13043 files were copied into the disposable profile. AI started off, opt-in kept the service stopped, explicit Start reached ready, and opting out stopped it. In a fresh conversation, “Hello!” produced a visible friendly reply. Its exact text persisted in SQLite, returned on switching conversations, and restored after restart. Stopping a separate generation saved no assistant turn. |
+| Shutdown | The Windows fixture accepted CloseMainWindow and exited normally after the Chat and Classic/Journal workflow. The final build also exited normally before the appearance and position restoration check. |
+
+The earlier greedy request returned HTTP 200 with only repeated `</think>` text in both streaming and non-streaming probes. Chat now uses bounded sampling and a concise prompt. Control markers and token-limit endings are rejected before saving. The pinned model still produces weak or inappropriate replies on some prompts and remains experimental. Classic readings stay independent.
+
+The final Windows fixture ZIP SHA-256 was `252bf0640aa53ae5a5601997aa560f3c93b0b16583f8cbc7d92db6a8fcc91346`. Its executable SHA-256 was `8fa1b30baa16e1c32d3d9171522ee6484a20204ea881759e83477d18cb35281a`. This is an isolated acceptance fixture.
+
+The frontend check reported zero errors and warnings. Vite issued its existing large-chunk advisory. The focused Rust reply-validator regression passed.
+
+### Linux and GitHub Actions
+
+Ubuntu 24.04.5 LTS x86_64 in WSL2 with WSLg and GTK 3.24.41. The published DEB declared `libwebkit2gtk-4.1-0` and `libgtk-3-0`. The initial loader failure was reproduced without system WebKitGTK. With Ubuntu WebKitGTK 4.1 version `2.52.6-0ubuntu0.24.04.2` and its dependencies extracted into a temporary directory, `ldd` resolved runtime libraries. A PRoot bind made the WebKit helper path available within the test process. The published DEB executable ran until the 18-second timeout with WSLg DRI3 warnings. The same isolated runtime started the integrated DEB from the exact-source workflow. The native X11 window opened at 1280 × 820 and accepted a resize to 900 × 650. It created a disposable Tarot database and ran until the 24-second timeout with DRI3 warnings. Its SHA-256 was `2f379e909f0120362b710800fbb02225df960704b9cc81fc983c41431f45a5ca`. System installation needs sudo authorization on this host. On the integrated DEB, actual WSLg interaction opened Archive and Settings and selected Cyberpunk 2077. Its System Light Settings rendered in two columns at 900 × 650. The same theme restored from WebKit local storage and rendered after a fresh process start. Native dialogs, OS scheme switching, and other screen sizes remain open. The integrated AppImage extracted and opened a native window, then aborted with missing `libGLESv2.so.2` on the stock WSLg fixture. Exposing only Ubuntu’s existing `libgles2` file from the disposable runtime let the AppImage open, resize to 900 × 650, create a test database, and run to the 20-second timeout. The DRI3 warning remained. Neither the system nor AppImage was modified. RPM and Pacman were checked in CI; their desktops were not run.
+
+[First integration dispatch](https://github.com/fluffymarcel/FluffyTarot/actions/runs/49146786864) failed before packaging. The output had 160 non-Cyberpunk WebPs because the Tarot verifier counted four Yumiko atlases along with the 156 cards. The verifier now checks the four original hashes separately. `node tools/verify-heartspun-webp.mjs --check-dist` and `node tools/cyberpunk-artwork.mjs --verify-dist` passed on a fresh production build. The [final product dispatch](https://github.com/fluffymarcel/FluffyTarrot/actions/runs/49148362209) passed artwork reproducibility, frontend and Rust verification, all five package jobs, and the combined release-set check. Its publish job was skipped because it ran on the integration branch.
+
+The five packages downloaded from the combined CI artifact matched the manifest byte counts and SHA-256 values. The Windows ZIP contained six expected files and a PE x64 executable. These are unpublished integration artifacts. The generated manifest still uses the original Preview release notes for version 0.1.1.
+
+| Candidate package | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows Portable ZIP | 48,711,042 | `648f90a2d44169d6f42941295f6fc3de7a73d09e7004be2d1067894249182df3` |
+| AppImage | 128,301,560 | `f330517201bac28456f23f4dfe4423bcc46f22a27f9a3860f7715785ef54a2d6` |
+| DEB | 50,675,002 | `2f379e909f0120362b710800fbb02225df960704b9cc81fc983c41431f45a5ca` |
+| RPM | 50,679,597 | `c087cedcbd6c3f319972ca8ca0a64b8de0e0472dffde3d647b543f259ac9c44c` |
+| Pacman | 49,865,578 | `31e1cad2b7332a820b3dd3fd40f8f3c6e49304099939f84696d85db71cde4138` |
+
+### Publication
+
+The published [0.1.1 Preview](https://github.com/fluffymarcel/FluffyTarot/releases/tag/v0.1.1) uses `v0.1.1`, which peels to `b780d92ec6a3532db784a1ef551c7c7bfef2694a`. Replacing its assets with the integration changes would mismatch the tag and build source. The tag, release notes, and existing assets were left in place.
+
+| Published asset | SHA-256 |
+| --- | --- |
+| `FluffyTarrot-Windows-x64.zip` | `d848da4506e29ce6e1d7a15d5123f80ed401d6b17ee49565472adc44a1ff8cbd` |
+| `FluffyTarrot_0.1.1_amd64.AppImage` | `f2162438437f0ddd0746d06abed15a5b18d09d3640b170b48c36ce6b244e3f6c` |
+| `FluffyTarrot_0.1.1_amd64.deb` | `7f42a1a3979bb95203c5911ecccf4a75b5e7dc318b741329333d48e7be233966` |
+| `FluffyTarrot-0.1.1-1.x86_64.rpm` | `66edf1550c144f4ef3c8b00d4585c8654c1864b891bca0b12d75c38b2c0dfc47` |
+| `fluffy-tarrot-bin-0.1.1-1-x86_64.pkg.tar.zst` | `52c4e241b7200f39bc5fac48062a38a84d2a1ede88a0c0c62e639ab84a4edf07` |
+| `FluffyTarrot-release-manifest.json` | `1c8cb1544c47a0f9f69f6ca126bcff06a795d13f4e0dc233cdc4a9e5d7400c60` |
+
+## Stabilization 02.2 — Rust and SQLite
+
+Verification ran on Windows on `integration/beta-0.1.2` after `f27a430f086abe7887d40a242be7503f197c3c84`. Cargo reused the existing project target directory. SQLite tests used disposable files. The optional inference fixture used a pre-existing, hash-verified model and runtime as read-only inputs for disposable profiles.
+
+| Check | Result |
+| --- | --- |
+| `cargo fmt --all -- --check` | Failed on the existing formatting baseline. Both runs reported 491 hunks across 22 files. No repository-wide reformat was applied. |
+| `cargo check --locked --manifest-path src-tauri/Cargo.toml` | Passed. Existing `DrawService` warnings cover two private bounds and an unused non-test constructor. |
+| `cargo test --locked --manifest-path src-tauri/Cargo.toml` | Passed with 116 tests passed, zero failed, and one intentionally ignored test that requires the public GitHub release asset. |
+
+### Data integrity
+
+- Yumiko v1 fixtures cover migration of the original conversation ID, message IDs, roles, text, timestamps, reply links, and insertion order. Tests exercise create, list, save, loading a different conversation, reopen, deletion and cascade, and checks for cross-conversation references and late replies. An orphaned v1 reply fixture checks rollback of migration DDL and preservation of the original row and schema version.
+- The Tarot fixture restores a saved reading from a v1 database and snapshot JSON without `visualDeck`, using the legacy Heartspun fallback. The saved draw and snapshot metadata are checked after v2 opens. Existing tests cover history reservations, duplicate prevention, and invalid or future-schema data.
+- The two stores use separate database files. Native dialog and real-profile upgrade checks remain part of desktop acceptance.
+
+### AI lifecycle
+
+- Source review checked the default-off preference and Rust authorization, explicit startup and model/runtime verification, ready-service checks for chat, and invalidation of authorization on disable.
+- Chat scopes the request and completed reply by conversation and request IDs. Switching or closing cancels active generation and discards stale UI responses. Closing the dialog leaves persisted history and the shared service available. The assistant save path accepts only a completed reply, so failed or cancelled generation cannot write partial model output.
+- The real Windows smoke test used the pinned Qwen3-0.6B Q2_K model and llama.cpp b13043 runtime. It verified startup from installed assets after explicit opt-in, three English diagnostic cases with at least one substantive response, ready-service authorization, cancellation and service shutdown on disable, storage relocation, and rejection of a corrupted disposable model copy. The model remains unqualified for normal readings. Classic deterministic and multilingual corpus tests passed independently. The desktop chat interactions above were reviewed in source.
+
+Desktop playback and UI behavior, Linux runtime, and release-package acceptance remain open.
+
+## Stabilization 02.3 — Desktop acceptance
+
+Tested on December 13, 2026, starting from integration SHA `f6037fee80bbab08249b7ccfb626a2afba742060`. The beta is still awaiting Linux desktop acceptance and a usable reply from the pinned model in Yumiko Chat.
+
+### Windows x64
+
+Windows 24H2 build 26100.10248 with WebView2 Evergreen 158.0.4370.61. The standard Portable executable was built from the integration checkout and the previously verified integrated `dist/`. The Cargo profile `desktop-acceptance` inherited `dev` with debug symbols and incremental compilation disabled. The profile used the existing project target. The binary was assembled with the same six files as the packaging workflow, then extracted and run from a new folder.
+
+```powershell
+$env:TAURI_CONFIG = Get-Content -Raw src-tauri/tauri.windows-portable.conf.json
+cargo build --locked --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --profile desktop-acceptance --config $profile
+Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+Expand-Archive -LiteralPath $zip -DestinationPath $extract
+```
+
+- `FluffyTarrot-Windows-x64-acceptance.zip` SHA-256 `c12f68ef4b320df9cb6e0abf889693aeee0ddca8336d90f1c6daee5d0f9707a7`. Extracted executable SHA-256 `7d65e944d15b14ce54cdcba6aa7247344d0fc227fb7a7cfad30b2120c42e8531`. This is a local acceptance build.
+- Settings and AI used a second build with the same Portable override and temporary identifier `org.furryarcana.stabilization023.verifyfd65`. This separated its managed AI directory from the real profile. Its pre-fix executable SHA-256 was `9c1379da5dc7fb86fc1fc048640504df267bd546021fb2d15c4b0f94d8b78dcd`. The rebuilt executable with the reply-validation fix had SHA-256 `5f7c31c76d1ca978479bacdfc8c7a31aa07e4afd812da29bb3483818d1d1d772`.
+- Launched the executables with process-local HTTP/HTTPS and WebView2 proxies pointed to `127.0.0.1:9`, with localhost bypassed for application IPC and local inference. WebView2 exposed local automation ports 49371 and 49372. The app update command returned `offline` while the Archive and Classic reading flow operated. The host network and system appearance settings were left alone. Both intermediate restarts completed. During final cleanup the instrumented processes stayed alive after a close request and were stopped by their recorded PIDs. A clean Archive launch without the DevTools listener closed normally. Exit behavior after the complete workflow remains unverified without instrumentation.
+
+| Runtime check | Result |
+| --- | --- |
+| Portable, Archive, and Classic | Passed. Open Archive, begin a reading, enter “What should I reflect on about my relationships today?”, continue with limited context, select Single Card Reflection, review and draw. Journal opened the saved reading. After a graceful process restart, the same reading ID and reversed Nine of Wands restored from the portable database. |
+| Settings and modes | Passed in the isolated WebView. With System selected, WebView media emulation changed the applied Light and Dark scheme. Explicit modes ignored emulated changes. Light mode, Unicorn style, and mascot visibility survived process restart. The physical Windows appearance setting was not toggled. |
+| Yumiko styles and playback | Passed. Settings rendered Main, Capri, Misty, and Unicorn atlas URLs. The Archive companion greeted, idled, ran to the opposite side after activation, jumped, and returned to idle. Hiding and navigation removed the companion. Emulated reduced motion held the initial idle frame and blocked movement. |
+| AI availability and controls | Passed. Fresh Settings showed AI off with a verified copied Qwen3-0.6B Q2_K model and llama.cpp b13043 runtime installed. Opt-in alone left the service stopped. Start model reached ready, and opt-out returned it to stopped. The original local model and runtime were used only as copy sources. |
+| Chat lifecycle | Passed for opening, sending the user turn, switching conversations, stopping with no partial assistant save, closing without stopping the ready service, reopening, and restoring the selected history after a full restart. A successful normal assistant reply remains blocked by the model behavior below. |
+
+**Reproduced chat failure.** In a fresh conversation with the pinned model ready, send “Hello Yumiko Please say hello in one short sentence”. Before the fix, the desktop app displayed and saved two `</think>` delimiters as an assistant turn. The validator handled opening reasoning tags, but accepted the letters in an unmatched closing delimiter as reply text. The fix strips closing reasoning delimiters and rejects output without usable text. After rebuilding, the same prompt and “Write one word: Hello.” both produced the existing friendly error, with only their user turns in SQLite. The targeted `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib reply_discards_reasoning_and_rejects_delimiter_only_output` passed. The pinned model remains experimental and unqualified for normal Tarot readings.
+
+### Linux x86_64
+
+Ubuntu 24.04.5 LTS (Noble) on WSL2, x86_64, with WSLg display sockets and GTK 3.24.41. WebKitGTK 4.1 was absent. There was no integrated Linux package available. The official [0.1.1 Preview](https://github.com/fluffymarcel/FluffyTarot/releases/tag/v0.1.1) `FluffyTarrot_0.1.1_amd64.deb` was used for a package preflight only. SHA-256 `7f42a1a3979bb95203c5911ecccf4a75b5e7dc318b741329333d48e7be233966` matched GitHub. The release also lists AppImage, RPM, and Pacman packages. Those formats were not executed.
+
+In Ubuntu, `dpkg-deb --field` reported `amd64` and dependencies on `libwebkit2gtk-4.1-0` and `libgtk-3-0`. Ran `dpkg-deb -x <verified.deb> <scratch>` and `timeout 8s <scratch>/usr/bin/furry-arcana` with disposable Home and XDG directories. The loader exited 127 with `libwebkit2gtk-4.1.so.0: cannot open shared object file`. System installation, graphical startup, scaling and clipping, navigation, dialogs, scheme changes, and restart persistence remain unverified. The attempted start used the public preview, so the loader result is an environment prerequisite check and does not establish a beta regression.

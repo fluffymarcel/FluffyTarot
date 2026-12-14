@@ -15,9 +15,9 @@ Choose your package and find its SHA-256 checksum on the [latest release page](h
 
 - Classic readings use the complete 78-card Rider–Waite–Smith interpretation catalog and give deterministic results offline. Save a reading, revisit it in the Journal, or browse meanings and illustrations in the Card Cabinet.
 - Rider–Waite–Smith and Heartspun are separate 78-card illustrated decks. Cyberpunk 2077 has 38 authorized in-game illustrations. Cards outside those 38 still work and show an illustration placeholder when you use that deck.
-- The interface is available in English, Russian, and Ukrainian. The Preview has themes, frames, wallpapers, and appearance settings. Since the Preview, `main` has gained two Cyberpunk card skins, a Cyberpunk Neon theme, and five hand-drawn ornament styles.
+- The interface is available in English, Russian, and Ukrainian. The Preview has themes, frames, wallpapers, and appearance settings. The integration branch adds two Cyberpunk card skins, five hand-drawn ornament styles, and Light and Dark variants for each theme, including Cyberpunk Neon. System mode follows the device.
 
-The optional Local AI Manager is experimental. The model isn’t approved for normal readings, and Classic remains the default. Ongoing chats with Yumiko and beginner lessons are still on the list.
+The optional Local AI Manager is experimental. The model isn’t approved for normal readings, and Classic remains the default. The integration branch includes animated Yumiko in four styles and opt-in local chat with persistent conversations stored separately from readings. Its fixed model diagnostics and integrated desktop behavior still need stabilization. Beginner lessons are planned.
 
 ## Behind the scenes
 

@@ -114,7 +114,7 @@
 </div>
 
 <style>
-  .ornament-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; contain:paint; pointer-events: none; opacity: var(--ornament-intensity, .48); color: color-mix(in srgb, var(--accent) 65%, #a987bf); }
+  .ornament-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; contain:paint; pointer-events: none; opacity: var(--ornament-intensity, .48); color: color-mix(in srgb, var(--color-accent-primary) 65%, #a987bf); }
   .ornament-corner { position: absolute; width: clamp(190px, 19vw, 270px); height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .top-left { top: 4px; left: 4px; }
   .top-right { top: 4px; right: 4px; transform: scaleX(-1); }
@@ -122,26 +122,26 @@
   .bottom-right { bottom: 4px; right: 4px; transform: scale(-1); }
   .floral .vine,.celestial .orbit,.minimal .minimal-vine { stroke: color-mix(in srgb, currentColor 78%, #d3a4bd); stroke-width: 3.2; }
   .floral .horn { stroke: color-mix(in srgb, currentColor 70%, #eadfc5); stroke-width: 4; }
-  .floral .leaf { fill: color-mix(in srgb, var(--surface) 25%, #b4c5a6); stroke: color-mix(in srgb, currentColor 75%, #9cb790); }
-  .blossom { fill: color-mix(in srgb, var(--surface) 60%, #d99dbb); stroke: color-mix(in srgb, currentColor 65%, #bd759b); stroke-width: 1.7; }
+  .floral .leaf { fill: color-mix(in srgb, var(--color-surface-primary) 25%, #b4c5a6); stroke: color-mix(in srgb, currentColor 75%, #9cb790); }
+  .blossom { fill: color-mix(in srgb, var(--color-surface-primary) 60%, #d99dbb); stroke: color-mix(in srgb, currentColor 65%, #bd759b); stroke-width: 1.7; }
   .blossom .center { fill: #f1d9a4; stroke: #b78a59; stroke-width: 1.4; }
-  .blossom.second { fill: color-mix(in srgb, var(--surface) 60%, #eee1b9); }
-  .heart,.heart-star,.minimal-heart { fill: color-mix(in srgb, var(--surface) 30%, #de9eb4); stroke: color-mix(in srgb, currentColor 80%, #c778a0); stroke-width: 2; }
-  .paw { fill: color-mix(in srgb, var(--surface) 45%, #c3addc); stroke: color-mix(in srgb, currentColor 60%, #a28cbd); stroke-width: 1.5; }
+  .blossom.second { fill: color-mix(in srgb, var(--color-surface-primary) 60%, #eee1b9); }
+  .heart,.heart-star,.minimal-heart { fill: color-mix(in srgb, var(--color-surface-primary) 30%, #de9eb4); stroke: color-mix(in srgb, currentColor 80%, #c778a0); stroke-width: 2; }
+  .paw { fill: color-mix(in srgb, var(--color-surface-primary) 45%, #c3addc); stroke: color-mix(in srgb, currentColor 60%, #a28cbd); stroke-width: 1.5; }
   .sparkle { stroke: color-mix(in srgb, currentColor 55%, #f0d998); stroke-width: 2.5; }
   .celestial .orbit { stroke-width: 2; stroke-dasharray: 7 8; opacity: .8; }
-  .celestial .moon { fill: color-mix(in srgb, var(--surface) 30%, #e6d7a4); stroke: color-mix(in srgb, currentColor 70%, #d9c98f); stroke-width: 2.6; }
+  .celestial .moon { fill: color-mix(in srgb, var(--color-surface-primary) 30%, #e6d7a4); stroke: color-mix(in srgb, currentColor 70%, #d9c98f); stroke-width: 2.6; }
   .constellation { stroke-width: 1.8; stroke-dasharray: 4 5; }
   .star { fill: #f0d998; stroke: #c4a86d; stroke-width: 1; }
   .lightning .cloud,.lightning .curl { stroke: color-mix(in srgb, currentColor 72%, #c6b5d8); stroke-width: 3; }
-  .lightning .bolt { fill: color-mix(in srgb, var(--surface) 15%, #e8bd72); stroke: color-mix(in srgb, currentColor 70%, #dfad62); stroke-width: 3; }
+  .lightning .bolt { fill: color-mix(in srgb, var(--color-surface-primary) 15%, #e8bd72); stroke: color-mix(in srgb, currentColor 70%, #dfad62); stroke-width: 3; }
   .neon .tube,.neon .spiral { stroke: #5af4ee; stroke-width: 5; filter: drop-shadow(0 0 4px #5af4ee) drop-shadow(0 0 9px #df51cf80); }
   .neon .inner { stroke: #f4a7e7; stroke-width: 1.8; filter: none; }
   .neon .node { fill: #fff3ff; stroke: #59f3ed; stroke-width: 3; filter: drop-shadow(0 0 5px #5af4ee); }
   .minimal .minimal-vine { stroke-width: 2.5; }
   .minimal .minimal-horn { stroke: color-mix(in srgb, currentColor 70%, #e8d9bd); stroke-width: 3; }
   .minimal .minimal-ridge { stroke-width: 1.3; }
-  .minimal-flower { fill: color-mix(in srgb, var(--surface) 35%, #d9a6bb); stroke: currentColor; stroke-width: 1.6; }
+  .minimal-flower { fill: color-mix(in srgb, var(--color-surface-primary) 35%, #d9a6bb); stroke: currentColor; stroke-width: 1.6; }
   .ornament-layer.preview .ornament-corner { width: clamp(72px, 18%, 112px); }
   .ornament-layer.preview .top-left,.ornament-layer.preview .top-right { top: 3px; }
   .ornament-layer.preview .bottom-left,.ornament-layer.preview .bottom-right { bottom: 3px; }
@@ -151,8 +151,8 @@
   .sidebar-vine.left { left:1px; }
   .sidebar-vine.right { right:1px; transform:scaleX(-1); }
   .side-stem { stroke-width:1.5; }
-  .side-motif { fill:color-mix(in srgb,var(--surface) 30%,#ddb1c0); stroke:color-mix(in srgb,currentColor 72%,#bb829b); stroke-width:1; }
-  .side-bolt { fill:color-mix(in srgb,var(--surface) 15%,#e8bd72); }
+  .side-motif { fill:color-mix(in srgb,var(--color-surface-primary) 30%,#ddb1c0); stroke:color-mix(in srgb,currentColor 72%,#bb829b); stroke-width:1; }
+  .side-bolt { fill:color-mix(in srgb,var(--color-surface-primary) 15%,#e8bd72); }
   .side-neon { fill:none; stroke:#5af4ee; stroke-width:1.8; filter:drop-shadow(0 0 3px #5af4ee) drop-shadow(0 0 6px #df51cf80); }
   .ornament-layer.header { position: absolute; inset: 0 auto auto 0; width: min(260px, 42%); height: 76px; }
   .ornament-layer.header .ornament-corner { width: 112px; }

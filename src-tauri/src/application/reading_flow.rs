@@ -408,6 +408,7 @@ pub async fn run_experimental_reading_interpretation(
     locale: String,
 ) -> Result<ResolvedAiInterpretation, IpcError> {
     let locale = parse_locale(&locale)?;
+    let authorization = local_ai.authorization().map_err(|_| experimental_ai_error(locale))?;
     let service = Arc::clone(&state);
     let local_ai = local_ai.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
@@ -443,6 +444,7 @@ pub async fn run_experimental_reading_interpretation(
         });
         schema["properties"]["references"]["maxItems"] = prompt.positions.len().min(3).into();
         local_ai.generate_experimental_interpretation(
+            authorization,
             AI_SYSTEM_PROMPT_V2,
             &user_json,
             &schema.to_string(),

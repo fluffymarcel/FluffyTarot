@@ -167,33 +167,33 @@
 <style>
   .wallpapers { display: grid; gap: 10px; }
   h2 { margin: 0 0 2px; }
-  .description { margin: 0; color: var(--muted); font-size: .92rem; }
+  .description { margin: 0; color: var(--color-text-muted); font-size: .92rem; }
   .wallpaper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .wallpaper-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
-  .wallpaper-card.applied { border: 2px solid var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .thumbnail { display: grid; width: 100%; min-height: 150px; position: relative; padding: 0; border: 0; background: var(--background); color: var(--ink); cursor: pointer; text-align: left; }
+  .wallpaper-card { min-width: 0; overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: 13px; background: var(--color-surface-secondary); }
+  .wallpaper-card.applied { border: 2px solid var(--color-accent-primary); box-shadow: 0 0 0 1px var(--accent); }
+  .thumbnail { display: grid; width: 100%; min-height: 150px; position: relative; padding: 0; border: 0; background: var(--color-background); color: var(--color-text-primary); cursor: pointer; text-align: left; }
   .thumbnail img { width: 100%; height: 132px; object-fit: cover; }
   .thumbnail-title { padding: 9px 10px; font-weight: 600; font-size: .9rem; }
-  .applied-badge { position: absolute; top: 8px; right: 8px; padding: 4px 8px; border-radius: 20px; background: var(--surface); color: var(--ink); font-size: .72rem; box-shadow: 0 2px 8px #0003; }
-  .thumbnail:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .preview-panel { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
-  .preview-image-wrap { position: relative; width: 100%; height: clamp(180px, 28vh, 280px); overflow: hidden; border-radius: 10px; background: var(--background); }
+  .applied-badge { position: absolute; top: 8px; right: 8px; padding: 4px 8px; border-radius: 20px; background: var(--color-surface-primary); color: var(--color-text-primary); font-size: .72rem; box-shadow: 0 2px 8px #0003; }
+  .thumbnail:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--color-state-focus); outline-offset: 2px; }
+  .preview-panel { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--color-border-subtle); border-radius: 14px; background: var(--color-surface-secondary); }
+  .preview-image-wrap { position: relative; width: 100%; height: clamp(180px, 28vh, 280px); overflow: hidden; border-radius: 10px; background: var(--color-background); }
   .preview-image-wrap img { width: 100%; height: 100%; }
-  .preview-overlay { position: absolute; inset: 0; pointer-events: none; background: var(--background); }
-  .preview-image-wrap strong { position: absolute; inset: auto 14px 12px; color: var(--ink); text-shadow: 0 1px 4px var(--surface); }
-  .apply-button, .restore-button { width: fit-content; min-height: 40px; padding: 8px 13px; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
-  .restore-button { background: transparent; color: var(--ink); }
+  .preview-overlay { position: absolute; inset: 0; pointer-events: none; background: var(--color-overlay); }
+  .preview-image-wrap strong { position: absolute; inset: auto 14px 12px; color: var(--color-text-primary); text-shadow: 0 1px 4px var(--surface); }
+  .apply-button, .restore-button { width: fit-content; min-height: 40px; padding: 8px 13px; border: 1px solid var(--color-accent-primary); border-radius: 9px; background: var(--color-accent-primary); color: var(--color-text-inverse); font-weight: 600; cursor: pointer; }
+  .restore-button { background: transparent; color: var(--color-text-primary); }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; }
-  .controls label { display: grid; gap: 5px; color: var(--ink); font-size: .86rem; }
-  .controls select { min-height: 38px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
-  .controls input[type='range'] { width: 100%; accent-color: var(--accent); }
-  .import-panel { display: grid; gap: 10px; margin: 8px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .controls label { display: grid; gap: 5px; color: var(--color-text-primary); font-size: .86rem; }
+  .controls select { min-height: 38px; padding: 5px 8px; border: 1px solid var(--color-input-border); border-radius: 8px; background: var(--color-input-background); color: var(--color-input-text); }
+  .controls input[type='range'] { width: 100%; accent-color: var(--color-accent-primary); }
+  .import-panel { display: grid; gap: 10px; margin: 8px 0 0; padding: 14px; border: 1px solid var(--color-border-subtle); border-radius: 12px; }
   .import-panel label { display: grid; gap: 5px; }
-  .import-panel input:not([type='file']) { min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
-  .custom-attribution { padding: 8px; border-top: 1px solid var(--line); }
+  .import-panel input:not([type='file']) { min-height: 36px; padding: 6px 8px; border: 1px solid var(--color-input-border); border-radius: 8px; background: var(--color-input-background); color: var(--color-input-text); }
+  .custom-attribution { padding: 8px; border-top: 1px solid var(--color-border-subtle); }
   .custom-attribution summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; }
   .custom-attribution p { margin: 6px 0; font-size: .88rem; }
-  .remove-button { margin: 0 8px 8px; min-height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
-  .error { color: var(--danger); }
-  output { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .remove-button { margin: 0 8px 8px; min-height: 34px; border: 1px solid var(--color-control-border); border-radius: 8px; background: var(--color-control-background); color: var(--color-control-text); }
+  .error { color: var(--color-status-error); }
+  output { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 </style>

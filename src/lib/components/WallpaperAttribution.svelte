@@ -24,14 +24,14 @@
 </details>
 
 <style>
-  .wallpaper-attribution { border-top: 1px solid var(--line); color: var(--ink); }
+  .wallpaper-attribution { border-top: 1px solid var(--color-border-subtle); color: var(--color-text-primary); }
   summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 42px; padding: 7px 4px; cursor: pointer; list-style: none; font-weight: 600; }
   summary::-webkit-details-marker { display: none; }
   .chevron { transition: transform .16s ease; }
   details[open] .chevron { transform: rotate(180deg); }
   .credit-details { display: grid; gap: 5px; padding: 2px 4px 12px; }
   p { margin: 0; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
-  .courtesy { color: var(--muted); font-style: italic; }
-  :global(.wallpaper-attribution a) { color: var(--accent-text); text-underline-offset: .16em; }
-  :global(.wallpaper-attribution a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .courtesy { color: var(--color-text-muted); font-style: italic; }
+  :global(.wallpaper-attribution a) { color: var(--color-accent-text, var(--accent-text)); text-underline-offset: .16em; }
+  :global(.wallpaper-attribution a:focus-visible) { outline: 3px solid var(--color-state-focus, var(--accent)); outline-offset: 2px; }
 </style>
