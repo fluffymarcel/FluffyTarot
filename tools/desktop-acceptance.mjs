@@ -176,6 +176,9 @@ async function assertPosition(position) {
   let latest;
   try {
     await wait('saved Yumiko position rendered', async () => {
+      // A migrated profile can place recovery information above the reading.
+      // Bring the actual companion area into view before comparing its position.
+      await evaluate('document.querySelector(' + JSON.stringify(companion) + ')?.scrollIntoView({block:"center"})');
       latest = await evaluate(spriteProbe);
       if (!latest?.visible) return false;
       const dx = latest.left - (latest.areaLeft + latest.travelX * position[0]);

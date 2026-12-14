@@ -1,5 +1,15 @@
 # Release readiness
 
+## Major Fix 08 — Preview stabilization
+
+December 14, 2026. Builds on persistent Yumiko opt-in and scaling (04), verified Tarot recovery and the canonical updater (05), the two-model evaluation (06), and Windows Appearance acceptance (07). The Qwen3 Q2_K model stays experimental.
+
+New Yumiko replies are kept as plain text. Rust rejects generated URLs and link-like markup before a reply is made available to the conversation store. Regression cases cover the reported Kenya URL, Markdown, HTML, encoded and obfuscated links, ordinary multilingual replies, and a user-provided URL. Chat rejects a token limit, interrupted stream, or unknown stop reason. Existing stored messages and user text are retained.
+
+The read-only package matrix verifies the complete set, embedded source/build metadata, dependency declarations, and SHA-256 checks. Windows desktop acceptance uses the executable from the matrix ZIP. An Arch x86_64 X11 job installs the exact verified Pacman candidate and records its GUI checks separately from package integrity. Its scope is the Arch userland under Xvfb. Native owner-machine graphics, fonts, and desktop integration require separate acceptance.
+
+The public release is still v0.1.1, annotated tag object `fe2a08940d6760779f50e8e73561a8897a13ed16` pointing to `14e40e0a393ff4c5c6d8852d7c826c0e49c79fa2`. The rollback copy of its Windows ZIP and manifest matched the public SHA-256 values `2b809f0fd55ede8b65a51ffbdfccab40fb0043ce3985816313e49acc28d2ddf0` and `80e993e9a33ef6a01a7b745f26f5730f2f3709a0d32ab5cbbe3faa91188f00ed`. The existing protected replacement workflow still pins a previous tag object. Prepare a new reviewed replacement target and obtain approval through `public-release` before any publication.
+
 ## Major Fix 07 — Appearance and ornament controls
 
 December 14, 2026. The Windows baseline reproduced Cyrillic labels extending past their cards and decorative artwork crossing the preview text and rail labels. Appearance now has wider, wrapping ornament choices and grouped mode, theme, ornament, and Yumiko controls. Ornament size persists from 50% to 200% at a 100% default. Intensity controls opacity, and a separate visibility toggle hides the header and sidebar art while leaving the live sample visible. Reset restores the floral style, 48% intensity, and 100% size. The ornament art fits within dedicated, bounded regions.

@@ -1,5 +1,7 @@
 # Project roadmap
 
+- **Major Fix 08.** Guarded newly generated Yumiko replies against links, prepared same-source package and desktop verification, and retained verified Windows rollback inputs. The existing Preview requires the protected publication gate. [Stabilization](RELEASE_READINESS.md#major-fix-08--preview-stabilization)
+
 - **Major Fix 07.** Added independent ornament size, intensity, and visibility controls, responsive ornament cards, and bounded decoration. Verified live rendering and restart persistence in Windows at 100% and 125%. [Appearance acceptance](RELEASE_READINESS.md#major-fix-07--appearance-and-ornament-controls)
 
 - **Major Fix 06.** Evaluated two pinned Q4_K_M models against the installed baseline. Neither passed the multilingual chat gate. Yumiko's pinned Q2_K remains experimental. [Model evaluation](LOCAL_MODEL_EVALUATION.md)
@@ -33,9 +35,9 @@ Pause feature work until the stabilization gates below have evidence. The featur
 | Yumiko correctness | Windows verified all four atlas styles, drag, keyboard, reset, narrow viewport containment, reduced motion, and restart persistence. Linux desktop checks remain open. [Results](RELEASE_READINESS.md) |
 | Local AI lifecycle | Windows loopback diagnostic inference, asset verification, explicit startup, and opt-out cancellation passed in 02.2. Classic tests passed independently. Windows chat controls and history passed in 02.3. Finalization 03 reproduced delimiter-only greedy output and verified a usable local reply after the chat fix, including cancellation, switching and restart. Quality remains experimental. [Results](RELEASE_READINESS.md) |
 | SQLite migration and persistence | Disposable SQLite fixtures passed for chat v1 to v2 migration, rollback, reopen, deletion and foreign keys, and for Tarot v1 migration with a legacy snapshot. Native desktop profile and interrupted-write acceptance remain open. [Results](RELEASE_READINESS.md) |
-| Windows runtime | Local x64 Portable extraction, WebView2 startup, offline Classic and Journal restore, and persisted Settings passed in 02.3. Finalization 03 also verified offline startup, chat and Journal restore, and graceful exit after the full workflow. Folder relocation and upgraded-profile checks remain open. [Results](RELEASE_READINESS.md) |
+| Windows runtime | Local x64 Portable extraction, WebView2 startup, offline Classic and Journal restore, and persisted Settings passed in 02.3. Finalization 03 also verified offline startup, chat and Journal restore, and graceful exit after the full workflow. Portable profile relocation and the legacy Tarot recovery passed in Major Fix 05A. [Results](RELEASE_READINESS.md) |
 | Linux runtime | The integrated DEB declares WebKitGTK 4.1 and GTK 3. Startup, resize, basic navigation, theme switching, and theme restart persistence passed in isolated Ubuntu 24.04.5 WSL2 with WebKitGTK 2.52.6. The AppImage also started after supplying the host GLES library. Native installation and broader Linux desktop acceptance remain open. [Results](RELEASE_READINESS.md) |
-| Release preparation | The Finalization 03 workflow built all five packages and verified the release set. Local downloads matched the manifest. Public replacement is blocked because the 0.1.1 tag points to older source. Complete Linux desktop acceptance before another release decision. |
+| Release preparation | The Finalization 03 workflow built all five packages and verified the release set. Local downloads matched the manifest. Use the exact verified main candidate set and historical Windows rollback inputs for any approved replacement. Keep Linux package integrity and desktop acceptance separate. |
 
 ### Repository workflow
 

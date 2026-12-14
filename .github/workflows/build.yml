@@ -165,6 +165,24 @@ jobs:
             if ($pe.ReadUInt32() -ne 0x4550 -or $pe.ReadUInt16() -ne 0x8664) { throw 'Executable is not Windows x64 PE' }
           } finally { $pe.Dispose() }
           if ((Get-FileHash -LiteralPath $exe.FullName).Hash -ne (Get-FileHash -LiteralPath $binary.FullName).Hash) { throw 'ZIP executable does not match the build' }
+      - name: Run acceptance against the executable extracted from the candidate ZIP
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $extracted = Join-Path $env:RUNNER_TEMP 'portable-extracted'
+          # WebView2 150+ drops environment-provided debug options for elevated apps.
+          $archive = Join-Path $env:RUNNER_TEMP 'gsudo-2.6.1.zip'
+          $tool = Join-Path $env:RUNNER_TEMP 'gsudo-2.6.1'
+          Invoke-WebRequest 'https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip' -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive).Hash -ine '21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44') {
+            throw 'Unexpected gsudo archive digest'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $tool
+          $runner = Join-Path $env:RUNNER_TEMP 'desktop-acceptance.mjs'
+          Copy-Item -LiteralPath tools/desktop-acceptance.mjs -Destination $runner
+          $node = (Get-Command node -ErrorAction Stop).Source
+          & (Join-Path $tool 'x64/gsudo.exe') --integrity Medium $node $runner (Join-Path $extracted 'FluffyTarrot.exe') (Join-Path $env:RUNNER_TEMP 'desktop-screenshots')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build Linux package format
         if: runner.os == 'Linux'
         run: pnpm tauri build --bundles ${{ matrix.bundle }}
@@ -237,7 +255,7 @@ jobs:
           grep -F 'libwebkit2gtk-4.1.so.0' <<< "$dependencies"
           grep -F 'libgtk-3.so.0' <<< "$dependencies"
           if grep -F 'not found' <<< "$dependencies"; then exit 1; fi
-          test -z "$(find "$payload" \( -iname app-data -o -iname '*.gguf' -o -iname '*.sqlite*' -o -iname '*.db' \) -print -quit)"
+          test -z "$(find "$payload" \( -iname app-data -o -iname '*.gguf' -o -iname '*.sqlite*' -o -iname '*.db' -o -iname '*.log' -o -iname '*.partial' -o -iname 'profiles-v1' -o -iname 'node_modules' \) -print -quit)"
           mkdir "$RUNNER_TEMP/release-output"
           cp "$package" "$RUNNER_TEMP/release-output/"
       - uses: actions/setup-python@v5
@@ -277,8 +295,42 @@ jobs:
             cp "$file" "$dest"
           done
           python3 tools/release_artifacts.py "$merged" --collect "$RUNNER_TEMP/release-assets"
+          jq -e --arg sha "$GITHUB_SHA" '.sourceCommit == $sha' "$RUNNER_TEMP/release-assets/FluffyTarrot-release-manifest.json"
       - uses: actions/upload-artifact@v4
         with:
           name: verified-release-set
           path: ${{ runner.temp }}/release-assets/*
           if-no-files-found: error
+
+  arch-desktop-acceptance:
+    needs: verify-release-set
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release-set
+          path: ${{ runner.temp }}/arch-release
+      - name: Install and exercise the exact Pacman candidate in Arch X11
+        shell: bash
+        run: |
+          release="$RUNNER_TEMP/arch-release"
+          mkdir "$RUNNER_TEMP/arch-evidence"
+          (cd "$release"; jq -r '.packages[] | select(.format == "pacman") | "\(.sha256)  \(.file)"' FluffyTarrot-release-manifest.json | sha256sum --check)
+          docker run --rm -v "$release:/packages:ro" \
+            -v "$RUNNER_TEMP/arch-evidence:/evidence" \
+            -v "$PWD/tools/arch-release-acceptance.sh:/acceptance.sh:ro" \
+            archlinux:base-devel@sha256:6fffcf3bdd36db50c688ec6dbb3cbf563eea7386f952bff0d697af98077ff2a3 bash -euc '
+              pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth xdotool imagemagick openbox dbus noto-fonts tesseract tesseract-data-eng tesseract-data-rus
+              pacman -U --noconfirm -- /packages/*.pkg.tar.zst
+              useradd --create-home tester
+              chown tester:tester /evidence
+              runuser -u tester -- dbus-run-session -- xvfb-run -a -s "-screen 0 1440x1000x24" bash /acceptance.sh /evidence
+            '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-release-desktop-evidence
+          path: ${{ runner.temp }}/arch-evidence/*
+          if-no-files-found: warn
