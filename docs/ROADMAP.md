@@ -1,5 +1,7 @@
 # Project roadmap
 
+- **Major Fix 07.** Added independent ornament size, intensity, and visibility controls, responsive ornament cards, and bounded decoration. Verified live rendering and restart persistence in Windows at 100% and 125%. [Appearance acceptance](RELEASE_READINESS.md#major-fix-07--appearance-and-ornament-controls)
+
 - **Major Fix 06.** Evaluated two pinned Q4_K_M models against the installed baseline. Neither passed the multilingual chat gate. Yumiko's pinned Q2_K remains experimental. [Model evaluation](LOCAL_MODEL_EVALUATION.md)
 
 - **Major Fix 05B.** Repaired the canonical GitHub update check and verified it from Windows Settings. New release builds share an embedded identity with their manifests. Same-version refresh and matching-build behavior are covered by focused tests. [Verification details](RELEASE_READINESS.md#major-fix-05b--github-update-checks)

@@ -129,7 +129,9 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
 <div class="app-shell" data-theme={appearance.theme} data-color-scheme={resolvedMode} style={shellStyle}>
   <aside class="rail" aria-label={t(locale, 'archive')}>
-    <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="sidebar" />
+    {#if appearance.showOrnaments}
+      <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} scale={appearance.ornamentScale} placement="sidebar" />
+    {/if}
     <a class="wordmark" href="#archive" onclick={() => (activeSection = 'archive')} aria-label={`FluffyTarrot · ${t(locale, 'archive')}`}>
       <span class="wordmark-text">FluffyTarrot</span>
     </a>
@@ -151,16 +153,20 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   <main id="archive" class="main-panel">
     <header class="topline">
-      <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} placement="header" />
-      <YumikoChat {locale} mascotStyle={appearance.showMascot ? appearance.yumikoStyle : undefined} />
-      <label class="language-control"><span>{t(locale, 'language')}</span>
-        <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => {
-          locale = event.currentTarget.value as Locale;
-          try { window.localStorage.setItem(localeKey, locale); } catch { /* Session preference remains available. */ }
-        }}>
-          <option value="en">EN</option><option value="ru">RU</option><option value="uk">UK</option>
-        </select>
-      </label>
+      {#if appearance.showOrnaments}
+        <AppOrnament ornamentStyle={appearance.ornamentStyle} intensity={appearance.ornamentIntensity} scale={appearance.ornamentScale} placement="header" />
+      {/if}
+      <div class="topline-controls">
+        <YumikoChat {locale} mascotStyle={appearance.showMascot ? appearance.yumikoStyle : undefined} />
+        <label class="language-control"><span>{t(locale, 'language')}</span>
+          <select aria-label={t(locale, 'language')} value={locale} onchange={(event) => {
+            locale = event.currentTarget.value as Locale;
+            try { window.localStorage.setItem(localeKey, locale); } catch { /* Session preference remains available. */ }
+          }}>
+            <option value="en">EN</option><option value="ru">RU</option><option value="uk">UK</option>
+          </select>
+        </label>
+      </div>
     </header>
 
     <ProfileRecovery {locale} settings={activeSection === 'settings'} />

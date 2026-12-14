@@ -19,6 +19,8 @@ export interface AppearancePreferences {
   ornamentStyle: OrnamentStyle;
   cyberpunkCardSkin: CyberpunkCardSkin | null;
   ornamentIntensity: number;
+  ornamentScale: number;
+  showOrnaments: boolean;
   showArtworkAuthors: boolean;
   showYumikoIdentity: boolean;
   wallpaperId: string | null;
@@ -32,6 +34,7 @@ export interface AppearancePreferences {
 }
 
 export const APPEARANCE_STORAGE_KEY = 'fluffytarrot.appearance.v1';
+export const ORNAMENT_SCALE_RANGE = { min: 50, max: 200 } as const;
 export const DEFAULT_APPEARANCE: AppearancePreferences = {
   appearanceMode: 'system',
   theme: 'lavender-sky',
@@ -39,6 +42,8 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   ornamentStyle: 'floral',
   cyberpunkCardSkin: null,
   ornamentIntensity: 0.48,
+  ornamentScale: 100,
+  showOrnaments: true,
   showArtworkAuthors: false,
   showYumikoIdentity: true,
   wallpaperId: null,
@@ -138,6 +143,10 @@ export function loadAppearance(storage?: Storage): AppearancePreferences {
       ornamentStyle: value.ornamentStyle && (['floral', 'celestial', 'lightning', 'neon', 'minimal'].includes(value.ornamentStyle) || isIllustratedOrnament(value.ornamentStyle)) ? value.ornamentStyle : DEFAULT_APPEARANCE.ornamentStyle,
       cyberpunkCardSkin: value.cyberpunkCardSkin === 'original' || value.cyberpunkCardSkin === 'night-city-neon' ? value.cyberpunkCardSkin : null,
       ornamentIntensity: typeof value.ornamentIntensity === 'number' && Number.isFinite(value.ornamentIntensity) ? clamp(value.ornamentIntensity) : DEFAULT_APPEARANCE.ornamentIntensity,
+      ornamentScale: typeof value.ornamentScale === 'number' && Number.isFinite(value.ornamentScale)
+        ? Math.round(Math.min(ORNAMENT_SCALE_RANGE.max, Math.max(ORNAMENT_SCALE_RANGE.min, value.ornamentScale)))
+        : DEFAULT_APPEARANCE.ornamentScale,
+      showOrnaments: value.showOrnaments !== false,
       showArtworkAuthors: value.showArtworkAuthors === true,
       showYumikoIdentity: value.showYumikoIdentity !== false,
       wallpaperId: typeof value.wallpaperId === 'string' ? value.wallpaperId : null,

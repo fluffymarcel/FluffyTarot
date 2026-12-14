@@ -1,5 +1,13 @@
 # Release readiness
 
+## Major Fix 07 — Appearance and ornament controls
+
+December 14, 2026. The Windows baseline reproduced Cyrillic labels extending past their cards and decorative artwork crossing the preview text and rail labels. Appearance now has wider, wrapping ornament choices and grouped mode, theme, ornament, and Yumiko controls. Ornament size persists from 50% to 200% at a 100% default. Intensity controls opacity, and a separate visibility toggle hides the header and sidebar art while leaving the live sample visible. Reset restores the floral style, 48% intensity, and 100% size. The ornament art fits within dedicated, bounded regions.
+
+On Windows WebView2, isolated before and after builds were captured at 100% and 125% device scale. The [focused appearance check](../tools/appearance-acceptance.mjs) exercised all ten ornaments, all eight theme IDs, Light, Dark, and System, keyboard selection, independent sliders, legacy preferences, and repeated restarts. Russian and Ukrainian labels fit at both scales and at emulated 600 and 480 CSS-pixel widths. The Cyberpunk Neon and Cyberpunk 2077 renders and the header at 200% were inspected. The captures and SHA-256 manifest were retained locally. Both frontend checks and the Windows executable build passed.
+
+Ubuntu 24.04 WSLg was available. WebKitGTK 4.1 and the Linux build tools were absent, so the current Linux runtime and Arch rendering remain unverified.
+
 ## Major Fix 06 — Yumiko model comparison
 
 December 14, 2026. Both pinned Q4_K_M candidates loaded on the Windows llama.cpp b13043 runtime, completed repeated requests, and served a complete reply after cancellation. Neither qualified for Yumiko Chat because both produced garbled or mixed-language Ukrainian in ordinary dialogue. Qwen2.5 also lost Russian context and fabricated a Tarot draw. The Q2_K baseline stays experimental and the installed model selection remains unchanged. [Exact pins, measurements and validation](LOCAL_MODEL_EVALUATION.md)
