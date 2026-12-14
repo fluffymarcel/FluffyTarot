@@ -10,10 +10,10 @@
 ## Mandatory GitHub Synchronization
 
 - Before implementation, verify the canonical GitHub remote is `https://github.com/fluffymarcel/FluffyTarot.git`, fetch, and inspect remote refs, upstream tracking, and branch divergence.
-- Commit each completed implementation task separately. Push it to its development branch and set upstream tracking if it is missing, after verifying the remote and destination. Keep development pushes off `main`.
+- Commit each completed implementation task separately. Push it directly to `origin/main` and verify both HEADs match. Keep `main` as the only permanent branch. Routine changes do not use a pull request.
 - Verify the pushed commit on GitHub and check relevant GitHub Actions. Report failed, pending, or absent runs and any blocker that leaves completed commits local.
 - Never force-push, rewrite published history, bypass branch protections, or overwrite user work.
-- Prepare and publish Beta releases only at completed, verified milestones with release authorization.
+- Publish or replace public release assets only after the required release verification and explicit approval in the protected GitHub environment.
 
 ## Storage hygiene
 

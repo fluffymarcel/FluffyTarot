@@ -20,7 +20,7 @@ Pause feature work until the stabilization gates below have evidence. The featur
 
 | Gate | Verification required |
 | --- | --- |
-| Repository cleanup and checkpoint | Keep release evidence, local profiles, artwork sources and licenses, and model/runtime data. Remove only inspected disposable outputs. Keep the existing local Neon changes isolated and record the development checkpoint before branch integration. |
+| Repository cleanup and checkpoint | Keep release evidence, local profiles, artwork sources and licenses, and model/runtime data. Remove only inspected disposable outputs. Keep the existing local Neon changes and the original checkout isolated from `main`. |
 | Svelte and Rust checks | Frontend checks and build passed in 02.1. Locked Rust check and test suite passed in 02.2. The existing repository-wide Rust formatting gate remains open. [Results](RELEASE_READINESS.md) |
 | Yumiko correctness | Windows verified all four atlas styles, drag, keyboard, reset, narrow viewport containment, reduced motion, and restart persistence. Linux desktop checks remain open. [Results](RELEASE_READINESS.md) |
 | Local AI lifecycle | Windows loopback diagnostic inference, asset verification, explicit startup, and opt-out cancellation passed in 02.2. Classic tests passed independently. Windows chat controls and history passed in 02.3. Finalization 03 reproduced delimiter-only greedy output and verified a usable local reply after the chat fix, including cancellation, switching and restart. Quality remains experimental. [Results](RELEASE_READINESS.md) |
@@ -29,11 +29,9 @@ Pause feature work until the stabilization gates below have evidence. The featur
 | Linux runtime | The integrated DEB declares WebKitGTK 4.1 and GTK 3. Startup, resize, basic navigation, theme switching, and theme restart persistence passed in isolated Ubuntu 24.04.5 WSL2 with WebKitGTK 2.52.6. The AppImage also started after supplying the host GLES library. Native installation and broader Linux desktop acceptance remain open. [Results](RELEASE_READINESS.md) |
 | Release preparation | The Finalization 03 workflow built all five packages and verified the release set. Local downloads matched the manifest. Public replacement is blocked because the 0.1.1 tag points to older source. Complete Linux desktop acceptance before another release decision. |
 
-### Branch consolidation checkpoint
+### Repository workflow
 
-At the start of this audit, `origin/main` was at `35cdbac` and development was at `9d0ee21`, with common ancestor `50eb499`. Eight commits were unique to main and 27 to development. Use a normal merge on a separate integration branch from the remote main tip in a clean worktree, then review a pull request into main. Preserve the dirty development checkout and both published histories.
-
-The integration branch combines main’s released artwork and packaging history with development’s companion and appearance work. The published Neon ID uses main’s red-and-cyan Dark palette and the authored Light variant. The separate local Neon work remains in the development checkout. Fixed diagnostics use the opt-in inference service and share its cancellation and authorization checks. Run the stabilization gates on the integration branch before proposing its merge into main.
+`main` contains both published histories and is the sole permanent development branch. Commit and push each focused change directly to `origin/main`. The prior dirty checkout is retained locally to preserve its uncommitted appearance work and local release inputs. The release verification workflow runs on every push, and public asset replacement requires owner approval in the `public-release` environment.
 
 ## Current milestone
 
@@ -41,7 +39,7 @@ The [asset inventory](CYBERPUNK_GAME_ART_INVENTORY.csv) records canonical mappin
 
 ## Next milestone
 
-Open work includes verification of the integrated branch, Linux desktop runtime acceptance, and beginner lessons. Persistent Yumiko conversations are implemented in separate local storage. Model quality remains open. A visible Yumiko chat depends on explicit AI opt-in and a manually started local model.
+Open work includes completing Linux desktop acceptance and beginner lessons. Windows verified Yumiko on Archive and A Reading, including drag, resize, and restart persistence. Persistent Yumiko conversations are implemented in separate local storage. Model quality remains open. A visible Yumiko chat depends on explicit AI opt-in and a manually started local model.
 
 ## Theme and visual compatibility roadmap
 

@@ -1,5 +1,17 @@
 # Release readiness
 
+## Finalization 03.1 — Main and release acceptance
+
+December 14, 2026. Merge `a000db9694abfaf98b7c74d394e07bf57c8d0c15` integrated Finalization 03 into `main` with both histories intact. The merged remote branches and unused clean worktree were retired. The original dirty checkout stays local with its five modified files and untracked `tmp/` and `release-output/`.
+
+- Windows WebView2. The baseline showed Yumiko on Archive and reproduced her absence on the Reading question screen. The corrected Portable ZIP passed both screens, shared position, all four styles, drag, visibility after resizing to 800 × 600 at 125%, and a full restart. Before and after captures were inspected. `pnpm check` reported zero errors and warnings. `pnpm build` passed with the existing large-chunk advisory.
+- Cyberpunk 2077 Dark uses an opaque burgundy-to-black base with adjustable wallpaper composited above it, opaque content panels, and a plain surface fallback for engines without `color-mix()`. Frame and ornament clipping uses overflow on the containing element. The original Cyberpunk Neon palette and both theme IDs stay intact.
+- [Windows release verification](https://github.com/fluffymarcel/FluffyTarrot/actions/runs/49231983125) and the [Arch fixture](https://github.com/fluffymarcel/FluffyTarrot/actions/runs/49232056856) run on GitHub. The Arch fixture builds a real installable package and attempts an X11 smoke test inside Arch. The local machine had Ubuntu WSL2 and an inactive Docker daemon. This does not establish compatibility on a native Arch desktop.
+
+To reproduce the Arch report, download `arch-manual-acceptance-fixture` from the workflow. In a disposable Arch x86_64 desktop or VM, run `sha256sum -c SHA256SUMS` and `sudo pacman -U -- ./*.pkg.tar.zst`, then launch `furry-arcana` as a regular user. Record `pacman -Q webkit2gtk-4.1 gtk3`, the session type, and display scale. Turn on Show furry mascot and compare Archive, Reading, and Card Cabinet at 100% and 125%. Switch between Cyberpunk Neon and Cyberpunk 2077 Dark and capture any clipped controls, missing borders, or unreadable text. The fixture is intended for manual acceptance.
+
+The public [0.1.1 Preview](https://github.com/fluffymarcel/FluffyTarrot/releases/tag/v0.1.1) remains at annotated tag object `fd2ab42f71f31ecacc57bc5d428d4e25ca25bd5d`, targeting `b780d92ec6a3532db784a1ef551c7c7bfef2694a`. The six public asset hashes are recorded below. The replacement job requires the successful Windows verification, a tag matching the verified commit, and the owner's approval in GitHub's `public-release` environment. The repository owner is the required reviewer and only `main` may deploy. Updating the existing tag target would require an explicit exception to the no-force-update policy.
+
 ## Finalization 03 — Windows acceptance and package verification
 
 December 13–14, 2026. Product source `ab6934bd3e07765a72926c852dcc7805d04efe56` on `integration/beta-0.1.2`. The user’s original worktree, profiles, models, and release files were kept separate.
