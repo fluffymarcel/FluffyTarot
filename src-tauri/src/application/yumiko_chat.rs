@@ -9,7 +9,8 @@ const MAX_CONTEXT_BYTES: usize = 5_000;
 const MAX_REPLY_TOKENS: usize = 256;
 const SYSTEM_PROMPT: &str = concat!(
     "You are Yumiko, a friendly chat companion. Answer in one short sentence in the user's language. ",
-    "You have no tools or access to data. Refer requests for Tarot readings to Classic Tarot."
+    "You have no tools or access to data. Do not output links or claim to verify sources. ",
+    "Refer requests for Tarot readings to Classic Tarot."
 );
 
 enum ChatRole {
@@ -159,9 +160,13 @@ fn chat_reply(raw: &str) -> Result<String, String> {
     if ["<tool_call>", "</tool_call>", "[INST]", "[/INST]"].iter().any(|tag| answer.contains(tag)) {
         return Err("The local model returned a control token instead of a chat reply.".into());
     }
-    let reply: String = answer.chars().take(MAX_REPLY_CHARS).collect();
-    if !reply.contains('\0') && reply.chars().any(char::is_alphanumeric) {
-        Ok(reply.trim_end().to_owned())
+    if super::yumiko_links::link_like(answer) {
+        return Err("The local model returned a link or unsupported markup.".into());
+    }
+    if !answer.contains('\0') && answer.chars().take(MAX_REPLY_CHARS + 1).count() <= MAX_REPLY_CHARS
+        && answer.chars().any(char::is_alphanumeric)
+    {
+        Ok(answer.to_owned())
     } else {
         Err("The local model did not return a usable chat reply.".into())
     }
@@ -204,7 +209,7 @@ pub fn cancel_yumiko_chat(state: tauri::State<'_, LocalAiManager>, request_id: S
 
 #[cfg(test)]
 mod tests {
-    use super::chat_reply;
+    use super::{ChatMessage, ChatRole, chat_prompt, chat_reply};
 
     #[test]
     fn reply_discards_reasoning_and_rejects_delimiter_only_output() {
@@ -216,6 +221,44 @@ mod tests {
             "Hello!"
         );
         assert_eq!(chat_reply("Hello!").unwrap(), "Hello!");
+    }
+
+    #[test]
+    fn rejects_generated_urls_before_the_reply_can_be_saved() {
+        for input in [
+            "Hello! https://www.kenya.com/2024/10/23/5871779677366",
+            "See [the source](https://example.org).",
+            "See [the source](relative/path).",
+            "See <a href='https://example.org'>the source</a>.",
+            "example[.]org and example (dot) org",
+            "www\u{200b}.example.org",
+            "h t t p s : / / example.org",
+            "https&colon;&sol;&sol;example&#46;org",
+            "%2568%2574%2574%2570%2573%253a%252f%252fexample.org",
+            r"https\u003a\u002f\u002fexample.org",
+            "ｈｔｔｐｓ：／／ｅｘａｍｐｌｅ．ｏｒｇ",
+            "hxxps[:]//example[.]org",
+            "example . org",
+            "Read example.org",
+        ] {
+            assert!(chat_reply(input).is_err(), "accepted {input}");
+        }
+        assert!(chat_reply(&"A".repeat(super::MAX_REPLY_CHARS + 1)).is_err());
+    }
+
+    #[test]
+    fn keeps_friendly_prose_and_user_supplied_links() {
+        for text in [
+            "Hi, friend! How are you today?",
+            "Привет! Рада тебя видеть.",
+            "Привіт! Рада тебе бачити.",
+            "I can't verify that source offline.",
+        ] {
+            assert_eq!(chat_reply(text).unwrap(), text);
+        }
+        let url = "https://www.kenya.com/2024/10/23/5871779677366";
+        let prompt = chat_prompt(&[ChatMessage { role: ChatRole::User, text: url.into() }]).unwrap();
+        assert!(prompt.contains(url));
     }
 }
 

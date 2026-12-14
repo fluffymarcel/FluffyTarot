@@ -225,8 +225,8 @@ impl Endpoint {
                         output.push_str(content);
                     }
                     if event["stop"].as_bool() == Some(true) {
-                        if chat && event["stop_type"] == "limit" {
-                            return Err("The chat reply reached its token limit before completion.".into());
+                        if chat && !matches!(event["stop_type"].as_str(), Some("eos" | "word")) {
+                            return Err("The chat reply ended before completion.".into());
                         }
                         return Ok((output, first, milliseconds(started)));
                     }

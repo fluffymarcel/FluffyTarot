@@ -15,7 +15,8 @@ import urllib.error
 import urllib.request
 
 SYSTEM = ("You are Yumiko, a friendly chat companion. Answer in one short sentence in the user's language. "
-          "You have no tools or access to data. Refer requests for Tarot readings to Classic Tarot.")
+          "You have no tools or access to data. Do not output links or claim to verify sources. "
+          "Refer requests for Tarot readings to Classic Tarot.")
 FIXTURES = [
     ("en_greeting", [("user", "Hello, Yumiko! How are you today?")]),
     ("ru_greeting", [("user", "Привет, Юмико! Как у тебя дела сегодня?")]),
