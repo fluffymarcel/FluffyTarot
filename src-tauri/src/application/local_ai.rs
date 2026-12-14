@@ -268,8 +268,9 @@ impl LocalAiManager {
         *self.model_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
         let manager = self.clone();
         tauri::async_runtime::spawn(async move {
-            let _lock = lock;
             manager.download_model(cancel).await;
+            drop(lock);
+            manager.schedule_auto_start();
         });
         Ok(())
     }
@@ -378,8 +379,9 @@ impl LocalAiManager {
         *self.runtime_cancel.lock().map_err(|_| "Local model manager state is unavailable.".to_owned())? = Some(cancel.clone());
         let manager = self.clone();
         tauri::async_runtime::spawn(async move {
-            let _lock = lock;
             manager.download_runtime(url, hash, cancel).await;
+            drop(lock);
+            manager.schedule_auto_start();
         });
         Ok(())
     }
@@ -635,15 +637,38 @@ impl LocalAiManager {
         Ok(())
     }
 
+    fn schedule_auto_start(&self) {
+        let Ok(service) = self.service.lock() else { return };
+        let Ok(authorization) = service.authorization() else { return };
+        let generation = service.generation;
+        drop(service);
+
+        let manager = self.clone();
+        tauri::async_runtime::spawn_blocking(move || {
+            // Wait for a cancelled request to unwind before trying again after a new opt-in.
+            let Ok(_guard) = manager.execution.lock() else { return };
+            let _ = manager.start_service_locked(authorization, Some(generation));
+        });
+    }
+
     fn start_service(&self, authorization: u64) -> Result<(), String> {
         let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        self.start_service_locked(authorization, None)
+    }
+
+    fn start_service_locked(&self, authorization: u64, automatic_generation: Option<u64>) -> Result<(), String> {
         let status = self.status();
         if status.model_state != "installed" || status.runtime_state != "installed" {
-            return Err("Install the verified model and runtime first.".into());
+            return if automatic_generation.is_some() { Ok(()) } else { Err("Install the verified model and runtime first.".into()) };
         }
         let generation = {
             let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
             service.check_authorization(authorization)?;
+            if automatic_generation.is_some_and(|generation| {
+                generation != service.generation || !matches!(service.status.state, "stopped" | "failed")
+            }) {
+                return Ok(());
+            }
             service.begin()?
         };
         let started = Instant::now();
@@ -854,7 +879,11 @@ pub async fn get_local_ai_status(state: tauri::State<'_, LocalAiManager>) -> Res
 #[tauri::command]
 pub async fn set_yumiko_ai_enabled(state: tauri::State<'_, LocalAiManager>, enabled: bool) -> Result<(), String> {
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.set_enabled(enabled)).await.map_err(|e| e.to_string())?
+    tauri::async_runtime::spawn_blocking(move || {
+        manager.set_enabled(enabled)?;
+        if enabled { manager.schedule_auto_start(); }
+        Ok(())
+    }).await.map_err(|e| e.to_string())?
 }
 
 #[tauri::command]

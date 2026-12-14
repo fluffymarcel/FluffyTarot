@@ -33,15 +33,13 @@ async function applyPreference(enabled: boolean, persist: boolean): Promise<void
   yumikoAi.changing = true;
   yumikoAi.error = false;
   yumikoAi.generation += 1;
-  if (!enabled) {
-    yumikoAi.yumikoAiEnabled = false;
-    if (persist) savePreference(false);
-  }
+  if (persist) savePreference(enabled);
+  if (!enabled) yumikoAi.yumikoAiEnabled = false;
   try {
     await invoke<void>('set_yumiko_ai_enabled', { enabled });
     yumikoAi.yumikoAiEnabled = enabled;
-    if (enabled && persist) savePreference(true);
   } catch {
+    if (enabled && persist) savePreference(false);
     yumikoAi.error = true;
   } finally {
     yumikoAi.changing = false;

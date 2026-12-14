@@ -79,7 +79,7 @@
       if (!isCurrent()) return;
       operationError = t(locale, 'aiManagerUnavailable');
     }
-    if (!disposed && status && (pending || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','stopping'].includes(status.service?.state ?? ''))) {
+    if (!disposed && status && (pending || (yumikoAi.yumikoAiEnabled && status.modelState === 'installed' && status.runtimeState === 'installed') || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','stopping'].includes(status.service?.state ?? ''))) {
       pollTimer = window.setTimeout(() => void refresh(), 650);
     }
   }

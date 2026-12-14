@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { cp, copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -196,6 +197,10 @@ async function select(selector, value) {
 
 const appearanceKey = 'fluffytarrot.appearance.v1';
 const scaleKey = 'fluffytarrot.yumiko-scale.v1';
+const aiToggle = '.manager input[aria-describedby*="yumiko-ai-description"]';
+const aiStatus = () => evaluate("window.__TAURI__.core.invoke('get_local_ai_status')");
+const aiFixture = process.env.FLUFFYTARROT_DESKTOP_AI_FIXTURE;
+
 async function settings() {
   await click('nav button:last-child');
   await wait('Appearance settings', () => evaluate('Boolean(document.querySelector(".theme-grid"))'));
@@ -301,10 +306,78 @@ async function checkReadingResult() {
   await screenshot('reading-result');
 }
 
+async function checkMissingAssets() {
+  await settings();
+  const checked = 'document.querySelector(' + JSON.stringify(aiToggle) + ').checked';
+  await click(aiToggle);
+  await wait('explicit opt-in with missing assets', () => evaluate(checked));
+  const status = await aiStatus();
+  assert.equal(status.modelState, 'not_installed');
+  assert.equal(status.runtimeState, 'not_installed');
+  assert.equal(status.service.state, 'stopped');
+  await click(aiToggle);
+  await wait('AI off', () => evaluate('!' + checked));
+}
+
+const chatMessages = () => evaluate("(async () => {const conversationId = localStorage.getItem('fluffytarrot.yumiko-chat.selected.v1'); return (await window.__TAURI__.core.invoke('load_yumiko_conversation', { conversationId })).messages})()");
+
+async function checkInstalledAi() {
+  const id = await evaluate("window.__TAURI__.app.getIdentifier()");
+  assert(/^org\.furryarcana\.majorfix04\.acceptance[0-9]*$/.test(id), 'Use only the build configured for the disposable Major Fix 04 profile');
+  const { defaultStoragePath } = await aiStatus();
+  assert(defaultStoragePath.split(/[\\/]/).includes(id), 'The AI path belongs to a different profile');
+  await closeApp();
+  for (const modelFile of ['Qwen3-0.6B-Q2_K.gguf', 'qwen3-0.6b-installed.sha256']) {
+    await copyFile(join(resolve(aiFixture), 'models', modelFile), join(defaultStoragePath, 'models', modelFile), constants.COPYFILE_EXCL);
+  }
+  const runtime = join('runtime', 'llama-b13043');
+  await cp(join(resolve(aiFixture), runtime), join(defaultStoragePath, runtime), {
+    recursive: true, errorOnExist: true, force: false
+  });
+  await launch();
+  await settings();
+  const ready = () => wait('verified model automatically ready', async () => (await aiStatus()).service.state === 'ready', 75000);
+  await wait('verified assets are installed', async () => {
+    const status = await aiStatus();
+    return status.modelState === 'installed' && status.runtimeState === 'installed';
+  });
+  assert.equal((await aiStatus()).service.state, 'stopped');
+  await click(aiToggle);
+  await ready();
+  console.log('Opt-in automatically started the existing verified model.');
+  await closeApp();
+  await launch();
+  await ready();
+  console.log('Persisted opt-in automatically restored the verified model after restart.');
+  await settings();
+  await click('.chat-launcher > button');
+  await wait('Chat composer enabled after verified readiness', () => evaluate('Boolean(document.querySelector("dialog[open] #yumiko-chat-message:not(:disabled)"))'));
+  async function send(input) {
+    await evaluate("(() => { const q = document.querySelector('#yumiko-chat-message'); q.value = " + JSON.stringify(input) +
+      "; q.dispatchEvent(new Event('input', { bubbles: true })); })()");
+    await click('dialog button[type=submit]');
+  }
+  await send('Hello!');
+  const reply = await wait('completed local assistant reply', () => evaluate('document.querySelector("dialog .message:not(.user) p")?.innerText'), 65000);
+  assert(/\b(hello|hi|welcome|friend)\b/i.test(reply) && !reply.includes('</think>'), 'Expected a useful visible greeting');
+  await wait('completed reply persisted', async () => (await chatMessages()).at(-1)?.text === reply);
+  await screenshot('chat-completed');
+  await send('Tell a long fictional story about a peaceful garden and several friendly animals.');
+  await wait('real response generation', () => evaluate("document.querySelector('dialog[open]')?.innerText.includes('Yumiko is replying')"));
+  await evaluate('document.querySelector(' + JSON.stringify(aiToggle) + ').click()');
+  await wait('disabling stops service and clears inference', async () => {
+    const status = await aiStatus();
+    return status.service.state === 'stopped' && !status.chatGenerating;
+  });
+  assert.equal((await chatMessages()).filter(message => message.role === 'assistant').length, 1, 'Cancelled generation wrote another assistant reply');
+  console.log('Real pinned AI passed opt-in and restart auto-start, saved greeting, and cancellation on opt-out.');
+}
+
 try {
   await copyFile(resolve(binary), exe);
   await launch();
   await checkMigration();
+  if (aiFixture) await checkMissingAssets();
   await settings();
   await screenshot('settings');
   await click('nav button:first-child');
@@ -350,6 +423,8 @@ try {
   await screenshot('reading-restored');
   assert.equal(await stored(scaleKey), scale);
   await checkReadingResult();
+  if (aiFixture) await checkInstalledAi();
+  else console.log('Installed-model smoke requires the separate disposable model fixture.');
   await closeApp();
   console.log('Windows desktop acceptance passed: Archive and Reading, versioned default, all four styles, run, drag, wheel scaling, resize and restart.');
 } finally {

@@ -2,6 +2,8 @@
   import { onDestroy, tick } from 'svelte';
   import { t, type MessageKey } from '../i18n';
   import type { Locale } from '../reading-types';
+  import YumikoSprite from './YumikoSprite.svelte';
+  import type { YumikoStyle } from '../yumiko-animation';
   import { yumikoAi } from '../yumiko-ai.svelte';
 
   type ChatMessage = { role: 'user' | 'assistant'; text: string };
@@ -17,12 +19,22 @@
     busy: 'yumikoChatBusy', invalidInput: 'yumikoChatInputError',
   };
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, mascotStyle }: { locale: Locale; mascotStyle?: YumikoStyle } = $props();
   let dialog = $state<HTMLDialogElement>();
   let launcher = $state<HTMLButtonElement>();
   let log = $state<HTMLDivElement>();
   let open = $state(false);
-  let ready = $state<boolean | undefined>();
+  let service = $state<{ state: string; error: string | null } | null>();
+  let assetStatus = $state<{ modelState: string; runtimeState: string }>();
+  let ready = $derived(service?.state === 'ready');
+  const readinessText = $derived.by((): MessageKey => {
+    if (service?.state === 'starting') return 'aiServiceStarting';
+    if (service?.state === 'loading') return 'aiServiceLoading';
+    if (service?.state === 'failed') return 'aiServiceFailed';
+    if (assetStatus?.modelState !== undefined && assetStatus.modelState !== 'installed') return 'aiModelUnavailable';
+    if (assetStatus?.runtimeState !== undefined && assetStatus.runtimeState !== 'installed') return 'aiRuntimeMissing';
+    return service === undefined ? 'yumikoChatChecking' : 'yumikoChatUnavailable';
+  });
   let selectedId = $state<string>();
   let conversations = $state<ConversationSummary[]>([]);
   let listVersion = 0;
@@ -44,16 +56,20 @@
 
   $effect(() => {
     if (!open || !yumikoAi.yumikoAiEnabled) {
-      ready = undefined;
+      service = undefined;
+      assetStatus = undefined;
       return;
     }
     const generation = yumikoAi.generation;
     let disposed = false;
     let timer: number | undefined;
     async function refresh(): Promise<void> {
-      const available = await command<void>('get_yumiko_chat_readiness').then(() => true, () => false);
+      const status = await command<{
+        modelState: string; runtimeState: string; service: { state: string; error: string | null } | null;
+      }>('get_local_ai_status').catch(() => null);
       if (disposed || generation !== yumikoAi.generation) return;
-      ready = available;
+      service = status?.service ?? null;
+      assetStatus = status ?? undefined;
       timer = window.setTimeout(refresh, 1_000);
     }
     void refresh();
@@ -244,7 +260,7 @@
         answer = await command<string>('generate_yumiko_chat', { conversationId, requestId });
       } catch (cause) {
         if (!isCurrent()) return;
-        if (cause === 'unavailable') ready = false;
+        if (cause === 'unavailable') service = null;
         if (cause === 'conversationChanged' || cause === 'storageUnavailable') showStorageError(cause, 'yumikoChatHistoryLoadError');
         else if (cause !== 'cancelled') error = typeof cause === 'string' ? errorLabels[cause] ?? 'yumikoChatError' : 'yumikoChatError';
         return;
@@ -258,10 +274,10 @@
       showMessage(reply);
       try {
         const saved = await command<StoredMessage>('save_yumiko_assistant_message', { conversationId, requestId });
-        if (selectedId === conversationId) showMessage(saved);
+        if (isCurrent()) showMessage(saved);
         void refreshConversations().catch(() => {});
       } catch (cause) {
-        if (selectedId === conversationId) {
+        if (isCurrent()) {
           showMessage({ ...reply, unsaved: true });
           showStorageError(cause, 'yumikoChatReplySaveError');
         }
@@ -285,7 +301,14 @@
 <dialog bind:this={dialog} aria-labelledby="yumiko-chat-title" oncancel={(event) => { event.preventDefault(); closeChat(); }}>
   {#if open}
     <div class="chat-heading">
-      <h2 id="yumiko-chat-title">{t(locale, 'yumikoChatTitle')}</h2>
+      <div class="chat-identity">
+        {#if mascotStyle}
+          <div class="chat-sprite">
+            <YumikoSprite style={mascotStyle} fitted state={currentRequest?.phase === 'generating' && !currentRequest.cancelled ? 'working' : 'idle'} />
+          </div>
+        {/if}
+        <h2 id="yumiko-chat-title">{t(locale, 'yumikoChatTitle')}</h2>
+      </div>
       <div class="actions">
         <button type="button" class="quiet-button" disabled={!!historyAction} onclick={newChat}>{t(locale, 'yumikoChatNew')}</button>
         <button type="button" class="quiet-button" onclick={closeChat}>{t(locale, 'yumikoChatClose')}</button>
@@ -318,7 +341,7 @@
     {#if !yumikoAi.yumikoAiEnabled}
       <p class="status" role="status">{t(locale, 'yumikoChatDisabled')}</p>
     {:else if ready !== true}
-      <p class="status" role="status">{t(locale, ready === undefined ? 'yumikoChatChecking' : 'yumikoChatUnavailable')}</p>
+      <p class="status" role="status">{t(locale, readinessText)}{#if service?.error} {service.error}{/if}</p>
     {/if}
 
     <div class="transcript" role="log" aria-label={t(locale, 'yumikoChatConversation')} bind:this={log}>
@@ -368,7 +391,9 @@
   dialog {
     box-sizing: border-box;
     width: min(56rem, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
     max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
     padding: clamp(.85rem, 3vw, 1.5rem);
     border: 1px solid var(--color-border-subtle);
     border-radius: 1rem;
@@ -378,6 +403,10 @@
   dialog::backdrop { background: var(--color-modal-overlay, rgb(16 12 26 / .62)); }
   .chat-heading, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .chat-heading { justify-content: space-between; }
+  .chat-identity { display: flex; align-items: center; min-width: 0; gap: .65rem; }
+  .chat-sprite { width: 2.65rem; flex: 0 0 2.65rem; }
+  .chat-content, form { min-width: 0; }
+  .chat-heading h2, .status { overflow-wrap: anywhere; }
   .chat-layout { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.3fr); gap: 1rem; margin-top: .65rem; }
   .history { min-width: 0; }
   .history h3 { margin: .25rem 0; font-size: .95rem; }
