@@ -41,6 +41,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.release-version.outputs.version }}
+      release-build: ${{ steps.release-version.outputs.release-build }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify Heartspun WebP assets and source provenance
@@ -80,6 +81,8 @@ jobs:
         run: |
           version=$(node -p "require('./package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          echo "release-build=FluffyTarrotBuildV1|$GITHUB_SHA|github-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT|$time|" >> "$GITHUB_OUTPUT"
 
 
   package:
@@ -107,6 +110,7 @@ jobs:
     runs-on: ${{ matrix.platform }}
     env:
       REQUESTED_VERSION: ${{ inputs.version || (github.ref_type == 'tag' && github.ref_name) || needs.verify.outputs.version }}
+      FLUFFYTARROT_RELEASE_BUILD: ${{ needs.verify.outputs.release-build }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -227,6 +231,7 @@ jobs:
               payload="$inspect"
               ;;
           esac
+          printf 'FLUFFYTARROT_PACKAGE_BINARY=%s\n' "$payload/usr/bin/furry-arcana" >> "$GITHUB_ENV"
           readelf -h "$payload/usr/bin/furry-arcana" | grep 'Machine:.*X86-64'
           dependencies=$(ldd "$payload/usr/bin/furry-arcana")
           grep -F 'libwebkit2gtk-4.1.so.0' <<< "$dependencies"
@@ -239,7 +244,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Write and verify package integrity metadata
-        run: python tools/release_artifacts.py "${{ runner.temp }}/release-output" --write ${{ matrix.bundle || 'windows-zip' }}
+        shell: pwsh
+        run: |
+          if ($env:RUNNER_OS -eq 'Windows') {
+            $env:FLUFFYTARROT_PACKAGE_BINARY = Join-Path $env:RUNNER_TEMP 'portable-extracted/FluffyTarrot.exe'
+          }
+          python tools/release_artifacts.py "${{ runner.temp }}/release-output" --write ${{ matrix.bundle || 'windows-zip' }} --build-binary "$env:FLUFFYTARROT_PACKAGE_BINARY"
       - name: Upload portable artifact
         uses: actions/upload-artifact@v4
         with:

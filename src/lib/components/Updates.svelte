@@ -2,21 +2,23 @@
   import { onMount } from 'svelte';
   import { t, type MessageKey } from '../i18n';
   import type { Locale } from '../reading-types';
-  import { checkForUpdates, initializeUpdates, setAutomaticChecks, updates } from '../updates.svelte';
+  import { checkForUpdates, initializeUpdates, sameApplicationBuild, setAutomaticChecks, updates } from '../updates.svelte';
   import ExternalLink from './ExternalLink.svelte';
 
   let { locale }: { locale: Locale } = $props();
   onMount(initializeUpdates);
   const successful = $derived(updates.preferences.lastSuccess);
-  const result = $derived(successful?.check.currentVersion === updates.currentVersion ? successful?.check.result : null);
+  const result = $derived(successful && sameApplicationBuild(successful.check.current, updates.current) ? successful.check.result : null);
   const errors = {
     offline: 'updateOffline', timeout: 'updateTimeout', rateLimited: 'updateRateLimited',
-    http: 'updateServiceError', manifestMissing: 'updateManifestMissing', invalidMetadata: 'updateInvalidMetadata',
+    http: 'updateServiceError', manifestMissing: 'updateManifestMissing', invalidMetadata: 'updateInvalidMetadata', unsafeRedirect: 'updateUnsafeRedirect',
   } satisfies Record<string, MessageKey>;
   const status = $derived(
     updates.checking ? 'updateChecking'
       : updates.error ? errors[updates.error]
-        : result?.status === 'available' ? 'updateAvailable'
+        : result?.status === 'available'
+          ? (result.release.versionLabel === updates.current?.version ? 'updateBuildAvailable' : 'updateAvailable')
+          : result?.status === 'unverifiedBuild' ? 'updateUnverifiedBuild'
           : result?.status === 'current' ? 'updateCurrent'
             : result?.status === 'noReleases' ? 'updateNoReleases' : 'updateNotChecked',
   );
@@ -30,7 +32,10 @@
   {t(locale, 'updateAutomatic')}
 </label>
 <dl>
-  <div><dt>{t(locale, 'updateCurrentVersion')}</dt><dd>{updates.currentVersion ?? '—'}</dd></div>
+  <div><dt>{t(locale, 'updateCurrentVersion')}</dt><dd>{updates.current?.version ?? '—'}</dd></div>
+  {#if updates.current?.identity}
+    <div><dt>{t(locale, 'updateBuildId')}</dt><dd>{updates.current.identity.buildId}</dd></div>
+  {/if}
   <div><dt>{t(locale, 'updateLastCheck')}</dt><dd>{successful ? formatter.format(successful.checkedAt) : '—'}</dd></div>
 </dl>
 <button type="button" disabled={updates.checking} onclick={() => void checkForUpdates()}>
@@ -43,6 +48,9 @@
 {#if result?.status === 'available'}
   <dl>
     <div><dt>{t(locale, 'updateAvailableVersion')}</dt><dd>{result.release.versionLabel}</dd></div>
+    {#if result.release.build}
+      <div><dt>{t(locale, 'updateBuildId')}</dt><dd>{result.release.build.buildId}</dd></div>
+    {/if}
     {#if result.release.publishedAt !== null}
       <div><dt>{t(locale, 'updatePublished')}</dt><dd>{formatter.format(result.release.publishedAt)}</dd></div>
     {/if}

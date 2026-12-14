@@ -18,6 +18,17 @@ try {
   if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664) { throw 'Expected Windows PE x64' }
 } finally { $reader.Dispose() }
 
+$marker = $env:FLUFFYTARROT_RELEASE_BUILD
+if ($marker -cnotmatch '^FluffyTarrotBuildV1\|([0-9a-f]{40})\|([A-Za-z0-9][A-Za-z0-9._-]{0,79})\|([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\|$') {
+  throw 'Missing or invalid release build identity'
+}
+$build = @{ sourceCommit = $Matches[1]; buildId = $Matches[2]; builtAt = $Matches[3] }
+if ($build.sourceCommit -cne $commit) { throw 'Build identity source differs from HEAD' }
+[void][DateTimeOffset]::ParseExact($build.builtAt, "yyyy-MM-dd'T'HH:mm:ss'Z'", [Globalization.CultureInfo]::InvariantCulture)
+if (-not [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($exe.FullName)).Contains($marker, [StringComparison]::Ordinal)) {
+  throw 'Executable is missing its release build identity'
+}
+
 New-Item -ItemType Directory -Path $OutputDirectory | Out-Null
 $stage = New-Item -ItemType Directory -Path (Join-Path $OutputDirectory 'stage')
 $file = 'FluffyTarrot-Windows-x64.zip'
@@ -41,16 +52,18 @@ Remove-Item -LiteralPath $stage.FullName
 $manifest = [ordered]@{
   schemaVersion = 1
   version = $version
-  builtAt = (Get-Date).ToUniversalTime().ToString('o')
-  sourceCommit = $commit
+  builtAt = $build.builtAt
+  sourceCommit = $build.sourceCommit
+  buildId = $build.buildId
   notes = "Windows x64 Portable refresh for FluffyTarrot 0.1.1 Preview. Yumiko is visible on Archive and A Reading, retains her drag position, and supports all four styles. Cyberpunk 2077 has an opaque dark backdrop and distinct panels. Classic readings work offline, and local Yumiko Chat remains experimental. Linux files attached to the existing Preview are older builds from b780d92ec6a3532db784a1ef551c7c7bfef2694a and were not accepted for this refresh."
-  releaseUrl = 'https://github.com/fluffymarcel/FluffyTarrot/releases/tag/v0.1.1'
+  releaseUrl = "https://github.com/fluffymarcel/FluffyTarot/releases/tag/v$version"
   packages = @(@{
     file = $file
     format = 'windows-zip'
     version = $version
     bytes = (Get-Item -LiteralPath $zip).Length
     platform = 'windows-x64'
+    downloadUrl = "https://github.com/fluffymarcel/FluffyTarot/releases/download/v$version/$file"
     sha256 = (Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()
   })
 }

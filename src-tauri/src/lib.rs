@@ -85,7 +85,7 @@ pub fn run() {
             application::yumiko_chat_storage::save_yumiko_assistant_message,
             application::yumiko_chat_storage::delete_yumiko_conversation,
             application::yumiko_chat_storage::update_yumiko_conversation_title,
-            application::updates::get_application_version,
+            application::updates::get_application_build,
             application::updates::check_for_updates,
         ])
         .build(tauri::generate_context!())

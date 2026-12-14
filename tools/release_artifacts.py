@@ -3,14 +3,17 @@ import argparse
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from shutil import copy2
 
 FORMATS = {"windows-zip": ".zip", "appimage": ".AppImage", "deb": ".deb", "rpm": ".rpm", "pacman": ".pkg.tar.zst"}
 RELEASE_MANIFEST = "FluffyTarrot-release-manifest.json"
 SIZE_LIMIT = 200_000_000
-RELEASE_TAG_URL = "https://github.com/fluffymarcel/FluffyTarrot/releases/tag/"
+REPOSITORY = "https://github.com/fluffymarcel/FluffyTarot"
+RELEASE_TAG_URL = f"{REPOSITORY}/releases/tag/"
+BUILD_MARKER = re.compile(rb"FluffyTarrotBuildV1\|([0-9a-f]{40})\|([A-Za-z0-9][A-Za-z0-9._-]{0,79})\|([0-9T:+.Z-]{20,35})\|")
+BUILD_FIELDS = ("sourceCommit", "buildId", "builtAt")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -23,14 +26,32 @@ def paths(package):
     return package.with_name(package.name + ".sha256"), package.with_name(package.name + ".manifest.json")
 
 
-def record(package, kind, version):
+def validate_build(build):
+    commit, build_id, built_at = (build[key] for key in BUILD_FIELDS)
+    if not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", build_id):
+        raise ValueError("Invalid release build identity")
+    stamp = datetime.fromisoformat(built_at)
+    if stamp.tzinfo is None or stamp.timestamp() <= 0:
+        raise ValueError("Invalid release build timestamp")
+    return build
+
+
+def embedded_build(executable):
+    matches = set(BUILD_MARKER.findall(executable.read_bytes()))
+    if len(matches) != 1:
+        raise ValueError("Expected one release build identity embedded in the executable")
+    return validate_build(dict(zip(BUILD_FIELDS, (part.decode("ascii") for part in matches.pop()), strict=True)))
+
+
+def record(package, kind, version, build):
     if not package.name.endswith(FORMATS[kind]):
         raise ValueError(f"Unexpected {kind} package name: {package.name}")
     size = package.stat().st_size
     if size <= 0 or (kind in ("windows-zip", "appimage") and size >= SIZE_LIMIT):
         raise ValueError(f"Invalid package size: {package.name} ({size} bytes)")
     return {"file": package.name, "format": kind, "version": version, "bytes": size,
-            "platform": "windows-x64" if kind == "windows-zip" else "linux-x86_64", "sha256": digest(package)}
+            "platform": "windows-x64" if kind == "windows-zip" else "linux-x86_64", "sha256": digest(package),
+            "build": validate_build(build)}
 
 
 def verify(directory, expected, version):
@@ -42,7 +63,7 @@ def verify(directory, expected, version):
             raise ValueError(f"Unexpected or duplicate artifact: {manifest.name}")
         package = directory / name
         checksum, canonical = paths(package)
-        if manifest != canonical or data != record(package, kind, version):
+        if manifest != canonical or data != record(package, kind, version, data['build']):
             raise ValueError(f"Manifest mismatch: {manifest.name}")
         if checksum.read_text(encoding="utf-8").splitlines() != [f"{data['sha256']}  {name}"]:
             raise ValueError(f"Checksum mismatch: {name}")
@@ -65,13 +86,21 @@ def release_notes(version):
 
 
 def collect(directory, output, records, version):
+    build = records[0]["build"]
+    if any(package["build"] != build for package in records):
+        raise ValueError("Release packages carry different embedded build identities")
+    packages = []
+    for data in records:
+        package = {key: value for key, value in data.items() if key != "build"}
+        package["downloadUrl"] = f"{REPOSITORY}/releases/download/v{version}/{package['file']}"
+        packages.append(package)
     manifest = json.dumps({
         "schemaVersion": 1,
         "version": version,
-        "builtAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        **build,
         "notes": release_notes(version),
         "releaseUrl": f"{RELEASE_TAG_URL}v{version}",
-        "packages": records,
+        "packages": packages,
     }, ensure_ascii=False, indent=2) + "\n"
     if len(manifest.encode("utf-8")) > 256 * 1024:
         raise ValueError("Release manifest exceeds the desktop download limit")
@@ -85,9 +114,12 @@ def collect(directory, output, records, version):
 def verify_upload(directory, assets_path, version):
     manifest = directory / RELEASE_MANIFEST
     data = json.loads(manifest.read_text(encoding="utf-8"))
+    validate_build({key: data[key] for key in BUILD_FIELDS})
     packages = data["packages"]
-    if data["version"] != version or len(packages) != len(FORMATS) or {p["format"] for p in packages} != set(FORMATS):
+    if data["schemaVersion"] != 1 or data["releaseUrl"] != f"{RELEASE_TAG_URL}v{version}" or data["version"] != version or len(packages) != len(FORMATS) or {p["format"] for p in packages} != set(FORMATS):
         raise ValueError("Invalid published release manifest")
+    if any(p["downloadUrl"] != f"{REPOSITORY}/releases/download/v{version}/{p['file']}" for p in packages):
+        raise ValueError("Invalid published download URL")
     expected = {p["file"]: (p["bytes"], f"sha256:{p['sha256']}") for p in packages}
     if len(expected) != len(FORMATS):
         raise ValueError("Duplicate package filename in the release manifest")
@@ -105,6 +137,7 @@ if __name__ == "__main__":
     mode.add_argument("--write", choices=FORMATS)
     mode.add_argument("--collect", type=Path)
     mode.add_argument("--check-upload", type=Path)
+    parser.add_argument("--build-binary", type=Path, help="Executable from the verified package payload")
     args = parser.parse_args()
     version = json.loads((PROJECT_ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     if args.check_upload:
@@ -114,7 +147,9 @@ if __name__ == "__main__":
         if len(packages) != 1 or not packages[0].is_file():
             parser.error("expected exactly one package before creating metadata")
         package = packages[0]
-        data = record(package, args.write, version)
+        if not args.build_binary:
+            parser.error("--write requires --build-binary")
+        data = record(package, args.write, version, embedded_build(args.build_binary))
         checksum, manifest = paths(package)
         checksum.write_text(f"{data['sha256']}  {package.name}\n", encoding="utf-8")
         manifest.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

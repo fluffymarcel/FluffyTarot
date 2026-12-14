@@ -51,6 +51,11 @@ jobs:
         with:
           name: checked-frontend
           path: dist
+      - name: Set the Windows candidate build identity
+        shell: pwsh
+        run: |
+          $time = [DateTime]::UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
+          "FLUFFYTARROT_RELEASE_BUILD=FluffyTarrotBuildV1|$env:GITHUB_SHA|github-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT|$time|" >> $env:GITHUB_ENV
       - name: Build the Windows Portable executable
         shell: pwsh
         run: |
