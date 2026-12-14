@@ -152,19 +152,33 @@ jobs:
     needs: [frontend, windows-desktop]
     runs-on: ubuntu-24.04
     steps:
-      - name: Require a protected review and the exact verified source
+      - name: Require protected review and back up the original Preview assets
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
           gh api "repos/$GITHUB_REPOSITORY/environments/public-release" | jq -e \
             'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))'
           url="https://github.com/$GITHUB_REPOSITORY.git"
-          target=$(git ls-remote "$url" 'refs/tags/v0.1.1^{}' | cut -f1)
-          if [ -z "$target" ]; then target=$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1); fi
-          if [ "$target" != "$GITHUB_SHA" ]; then
-            echo "::error::Existing tag targets $target. The verified run targets $GITHUB_SHA. Align the tag under the repository policy before replacing assets."
-            exit 1
-          fi
+          test "$(git ls-remote "$url" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1)" = fd2ab42f71f31ecacc57bc5d428d4e25ca25bd5d
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.1.1" > current.json
+          jq -e '.id == 477117859 and .draft == false and .prerelease == false and .immutable != true' current.json
+          backup="$RUNNER_TEMP/preview-backup"
+          mkdir "$backup"
+          cp current.json "$backup/release-before.json"
+          gh release download v0.1.1 --repo "$GITHUB_REPOSITORY" --dir "$backup" \
+            --pattern FluffyTarrot-Windows-x64.zip --pattern FluffyTarrot-release-manifest.json
+          cd "$backup"
+          for asset in FluffyTarrot-Windows-x64.zip FluffyTarrot-release-manifest.json; do
+            digest=$(jq -er --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest' release-before.json)
+            printf '%s  %s\n' "${digest#sha256:}" "$asset" | sha256sum --check
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previous-preview-windows-assets
+          path: ${{ runner.temp }}/preview-backup/*
+          if-no-files-found: error
 
   publish-existing-preview:
     concurrency:
@@ -177,34 +191,16 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: verified-windows-portable
           path: candidate
-      - name: Verify the approved candidate and replace only the existing Windows files
+      - uses: actions/download-artifact@v4
+        with:
+          name: previous-preview-windows-assets
+          path: previous-preview
+      - name: Update the existing Preview after explicit approval
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          url="https://github.com/$GITHUB_REPOSITORY.git"
-          target=$(git ls-remote "$url" 'refs/tags/v0.1.1^{}' | cut -f1)
-          if [ -z "$target" ]; then target=$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1); fi
-          test "$target" = "$GITHUB_SHA"
-          test "$(git ls-remote "$url" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.1.1" > current.json
-          jq -e '.id == 477117859 and .draft == false and .prerelease == false' current.json
-          cd candidate
-          manifest=FluffyTarrot-release-manifest.json
-          file=FluffyTarrot-Windows-x64.zip
-          test "$(jq -er '.sourceCommit' "$manifest")" = "$GITHUB_SHA"
-          test "$(jq -er '.packages[0].file' "$manifest")" = "$file"
-          test "$(jq -er '.packages[0].bytes' "$manifest")" = "$(stat -c%s "$file")"
-          printf '%s  %s\n' "$(jq -er '.packages[0].sha256' "$manifest")" "$file" | sha256sum --check
-          jq -er '.notes' "$manifest" > "$RUNNER_TEMP/preview-notes.md"
-          gh release upload v0.1.1 "$file" "$manifest" --clobber --repo "$GITHUB_REPOSITORY"
-          gh api "repos/$GITHUB_REPOSITORY/releases/477117859/assets" > "$RUNNER_TEMP/published-assets.json"
-          for asset in "$file" "$manifest"; do
-            digest="sha256:$(sha256sum "$asset" | cut -d' ' -f1)"
-            jq -e --arg asset "$asset" --arg digest "$digest" 'any(.[]; .name == $asset and .digest == $digest)' "$RUNNER_TEMP/published-assets.json"
-          done
-          gh release edit v0.1.1 --notes-file "$RUNNER_TEMP/preview-notes.md" --repo "$GITHUB_REPOSITORY"
+        run: bash tools/publish-preview-refresh.sh candidate previous-preview
