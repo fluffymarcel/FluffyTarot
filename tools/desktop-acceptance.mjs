@@ -96,7 +96,7 @@ async function launch() {
 async function closeApp() {
   socket?.close();
   socket = undefined;
-  if (!app || app.exitCode !== null) return;
+  assert(app && app.exitCode === null && app.signalCode === null, 'Desktop app exited before the normal shutdown check');
   execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
     `$p = Get-Process -Id ${app.pid} -ErrorAction Stop; if (!$p.CloseMainWindow()) { exit 1 }`],
   { timeout: 10000 });
@@ -133,10 +133,18 @@ const spriteProbe = `(() => {
 })()`;
 
 async function sprite() {
-  return wait('visible, unclipped and unobstructed Yumiko', async () => {
-    const geometry = await evaluate(spriteProbe);
-    return geometry?.visible && geometry;
+  const geometry = await wait('visible, unclipped and unobstructed Yumiko', async () => {
+    const candidate = await evaluate(spriteProbe);
+    return candidate?.visible && candidate;
   });
+  const atlasUrl = JSON.parse(geometry.image.slice(4, -1));
+  assert(await evaluate(`(async () => {
+    const atlas = new Image();
+    atlas.src = ${JSON.stringify(atlasUrl)};
+    await atlas.decode();
+    return atlas.naturalWidth > 0;
+  })()`), 'The Yumiko atlas did not load');
+  return geometry;
 }
 
 function savedPosition() {
