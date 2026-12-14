@@ -16,6 +16,9 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
   let activeSection = $state<Section>('archive');
+  $effect(() => {
+    if (activeSection === 'archive' || activeSection === 'reading') window.scrollTo(0, 0);
+  });
   let historyLoad = $state.raw<{ loading: boolean; failedRequest?: number }>({ loading: false });
   const localeKey = 'fluffytarrot.locale.v1';
   let locale = $state<Locale>('en');

@@ -17,8 +17,9 @@
   } = $props();
   let lane = $state<HTMLDivElement>();
   const positionKey = 'fluffytarrot.yumiko-position.v1';
-  let position = $state(0);
-  let vertical = $state(0);
+  const [savedHorizontal, savedVertical] = loadPosition();
+  let position = $state(savedHorizontal);
+  let vertical = $state(savedVertical);
   let drag: { id: number; x: number; y: number; offsetX: number; offsetY: number; moved: boolean } | undefined;
   let suppressClick = false;
 
@@ -142,14 +143,17 @@
     current.animation.cancel();
   }
 
-  onMount(() => {
+  function loadPosition(): [number, number] {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(positionKey) ?? 'null');
       if (Array.isArray(saved) && saved.length === 2 && saved.every(Number.isFinite)) {
-        position = clamp(saved[0]);
-        vertical = clamp(saved[1]);
+        return [clamp(saved[0]), clamp(saved[1])];
       }
     } catch { /* A missing or invalid position uses the default. */ }
+    return [0, 0];
+  }
+
+  onMount(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function updateMotion(): void {

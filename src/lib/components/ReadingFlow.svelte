@@ -394,16 +394,10 @@
   }
 
   const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
-  const showCompanion = $derived(
-    active && !isHistorical && reviewCandidate !== undefined && reviewCandidate === requestId
-      && (pendingInterpretation !== undefined || stage === 'drawing' || stage === 'interpreting'
-        || (session?.requestId === reviewCandidate && (stage === 'failed-interpretation'
-          || (stage === 'reading' && result?.outcome === 'complete' && selectedSpread && cardCatalog)))),
-  );
 </script>
 
 <div class="reading-flow">
-  {#if mascotStyle && showCompanion}
+  {#if mascotStyle && active}
     <YumikoCompanion
       style={mascotStyle}
       label={t(locale, 'moveYumiko')}
