@@ -1,5 +1,7 @@
 # Project roadmap
 
+- **Major Fix 06.** Evaluated two pinned Q4_K_M models against the installed baseline. Neither passed the multilingual chat gate. Yumiko's pinned Q2_K remains experimental. [Model evaluation](LOCAL_MODEL_EVALUATION.md)
+
 - **Major Fix 05B.** Repaired the canonical GitHub update check and verified it from Windows Settings. New release builds share an embedded identity with their manifests. Same-version refresh and matching-build behavior are covered by focused tests. [Verification details](RELEASE_READINESS.md#major-fix-05b--github-update-checks)
 
 - **Major Fix 05A.** Recovered and reopened the legacy Tarot reading in the Windows Preview and preserved all three Portable Yumiko Chat messages. Stable per-user storage and explicit legacy profile selection are covered in [Release readiness](RELEASE_READINESS.md).

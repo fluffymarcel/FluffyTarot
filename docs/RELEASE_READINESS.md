@@ -1,5 +1,9 @@
 # Release readiness
 
+## Major Fix 06 — Yumiko model comparison
+
+December 14, 2026. Both pinned Q4_K_M candidates loaded on the Windows llama.cpp b13043 runtime, completed repeated requests, and served a complete reply after cancellation. Neither qualified for Yumiko Chat because both produced garbled or mixed-language Ukrainian in ordinary dialogue. Qwen2.5 also lost Russian context and fabricated a Tarot draw. The Q2_K baseline stays experimental and the installed model selection remains unchanged. [Exact pins, measurements and validation](LOCAL_MODEL_EVALUATION.md)
+
 ## Major Fix 05B — GitHub update checks
 
 December 14, 2026. The previous checker started on the retired repository spelling and required every GitHub redirect to already contain a release tag. GitHub's first HTTP 301 changed only the repository spelling, so the checker returned its generic service error before fetching any manifest. The canonical latest-manifest URL returns HTTP 302 to the tagged asset, then HTTP 302 to GitHub's signed release CDN, then HTTP 200. The published manifest is readable and its downloaded bytes match the GitHub asset digest. Its old release-page URL is accepted and normalized to the canonical repository. [Public manifest](https://github.com/fluffymarcel/FluffyTarot/releases/latest/download/FluffyTarrot-release-manifest.json)

@@ -218,3 +218,7 @@ mod tests {
         assert_eq!(chat_reply("Hello!").unwrap(), "Hello!");
     }
 }
+
+#[cfg(test)]
+#[path = "yumiko_chat_evaluation.rs"]
+mod evaluation;
