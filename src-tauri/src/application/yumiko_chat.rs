@@ -240,6 +240,9 @@ mod tests {
             "hxxps[:]//example[.]org",
             "example . org",
             "Read example.org",
+            "I verified the link for you.",
+            "Эта ссылка проверена.",
+            "Це посилання перевірено.",
         ] {
             assert!(chat_reply(input).is_err(), "accepted {input}");
         }

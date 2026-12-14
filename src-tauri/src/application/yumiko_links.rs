@@ -23,7 +23,7 @@ fn decode(text: &str) -> String {
                 "commat" => Some('@'),
                 "lt" => Some('<'),
                 "gt" => Some('>'),
-                "Tab" | "NewLine" => Some(' '),
+                "tab" | "newline" => Some(' '),
                 _ => entity.strip_prefix('#').and_then(|digits| {
                     digits
                         .strip_prefix(['x', 'X'])
@@ -95,6 +95,27 @@ pub(super) fn link_like(text: &str) -> bool {
         "[крапка]",
     ] {
         normalized = normalized.replace(separator, ".");
+    }
+
+    // The local service cannot verify any external link. Decline direct
+    // verification claims in the supported languages even without a URL.
+    if [
+        "link is verified",
+        "link was verified",
+        "verified this link",
+        "verified the link",
+        "ссылка проверена",
+        "ссылку проверил",
+        "проверил ссылку",
+        "проверила ссылку",
+        "посилання перевірено",
+        "перевірив посилання",
+        "перевірила посилання",
+    ]
+    .iter()
+    .any(|claim| normalized.contains(claim))
+    {
+        return true;
     }
 
     let compact: String = normalized
