@@ -16,11 +16,14 @@
     reviewReadingId?: string;
   } = $props();
   let lane = $state<HTMLDivElement>();
+  const scaleKey = 'fluffytarrot.yumiko-scale.v1';
+  let scale = $state(loadScale());
+  const atlas = $derived(yumikoStyles[style].atlas);
   const positionKey = 'fluffytarrot.yumiko-position.v1';
   const [savedHorizontal, savedVertical] = loadPosition();
   let position = $state(savedHorizontal);
   let vertical = $state(savedVertical);
-  let drag: { id: number; x: number; y: number; offsetX: number; offsetY: number; moved: boolean } | undefined;
+  let drag: { id: number; x: number; y: number; offsetX: number; offsetY: number; mode: 'press' | 'drag' | 'resize'; mouse: boolean } | undefined;
   let suppressClick = false;
 
   function clamp(value: number): number {
@@ -48,16 +51,16 @@
     const box = button.getBoundingClientRect();
     suppressClick = false;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
-      offsetX: event.clientX - box.left, offsetY: event.clientY - box.top, moved: false };
+      offsetX: event.clientX - box.left, offsetY: event.clientY - box.top, mode: 'press', mouse: event.pointerType === 'mouse' };
     button.setPointerCapture(event.pointerId);
   }
 
   function moveDrag(event: PointerEvent & { currentTarget: HTMLButtonElement }): void {
-    if (!drag || drag.id !== event.pointerId) return;
-    if (!drag.moved) {
+    if (!drag || drag.id !== event.pointerId || drag.mode === 'resize') return;
+    if (drag.mode === 'press') {
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
       stopSequence();
-      drag.moved = true;
+      drag.mode = 'drag';
       suppressClick = true;
     }
     place(event.currentTarget, event.clientX - drag.offsetX, event.clientY - drag.offsetY);
@@ -65,8 +68,26 @@
 
   function finishDrag(event: PointerEvent): void {
     if (drag?.id !== event.pointerId) return;
-    if (drag.moved) rememberPosition();
+    if (drag.mode === 'drag') rememberPosition();
     drag = undefined;
+  }
+
+  function loadScale(): number {
+    try {
+      const saved = localStorage.getItem(scaleKey);
+      const value = saved === null ? 1 : Number(saved);
+      return Number.isFinite(value) ? Math.max(.65, Math.min(2.25, value)) : 1;
+    } catch { return 1; }
+  }
+
+  function resizeWithWheel(event: WheelEvent): void {
+    if (!drag?.mouse || drag.mode === 'drag' || !(event.buttons & 1) || !event.deltaY || event.ctrlKey) return;
+    event.preventDefault();
+    if (drag.mode === 'press') stopSequence();
+    drag.mode = 'resize';
+    suppressClick = true;
+    scale = Math.max(.65, Math.min(2.25, Math.round((scale - Math.sign(event.deltaY) * .1) * 100) / 100));
+    try { localStorage.setItem(scaleKey, String(scale)); } catch { /* Apply in memory. */ }
   }
 
   function moveByKey(event: KeyboardEvent & { currentTarget: HTMLButtonElement }): void {
@@ -97,10 +118,7 @@
   let run = $state.raw<{
     animation: Animation;
     from: number;
-    to: number;
     direction: YumikoDirection;
-    movementFinished: boolean;
-    spriteFinished: boolean;
   }>();
   let greeting = $state(false);
   let jumping = $state(false);
@@ -121,6 +139,7 @@
     if (working) return 'working';
     return waiting ? 'waiting' : 'idle';
   });
+  const reactionKey = $derived(spriteState === 'review' ? reviewReadingId : spriteState === 'failed' ? failedRequest : undefined);
 
   $effect(() => {
     if (canAnimate && reducedMotion) {
@@ -136,10 +155,9 @@
     jumping = false;
     if (!current) return;
 
-    if (!current.movementFinished) {
-      const progress = current.animation.effect?.getComputedTiming().progress ?? 0;
-      position = current.from + (current.to - current.from) * progress;
-    }
+    const progress = current.animation.effect?.getComputedTiming().progress ?? 0;
+    const destination = current.direction === 'right' ? 1 : 0;
+    position = current.from + (destination - current.from) * progress;
     current.animation.cancel();
   }
 
@@ -170,38 +188,22 @@
     canAnimate = typeof Element.prototype.animate === 'function';
     updateMotion();
     greeting = !reducedMotion && canAnimate;
+    const element = lane;
+    element?.addEventListener('wheel', resizeWithWheel, { passive: false });
     motion.addEventListener('change', updateMotion);
     return () => {
+      element?.removeEventListener('wheel', resizeWithWheel);
       motion.removeEventListener('change', updateMotion);
       stopSequence();
     };
   });
 
-  function advanceAfterRun(): void {
-    if (!run?.movementFinished || !run.spriteFinished) return;
-
-    const definition: YumikoStyleDefinition = yumikoStyles[style];
-    run = undefined;
-    jumping = !reducedMotion && (definition.jump?.frames.length ?? 0) > 1;
-  }
-
-  function handlePlaybackEnd(state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled'): void {
-    if (state === 'running' && run) {
-      if (outcome === 'cancelled') {
-        stopSequence();
-        return;
-      }
-      run.spriteFinished = true;
-      advanceAfterRun();
-    } else if (state === 'jump') {
-      jumping = false;
-    } else if (state === 'waving') {
-      greeting = false;
-    } else if (state === 'failed') {
-      handledFailure = failedRequest;
-    } else if (state === 'review') {
-      handledReview = reviewReadingId;
-    }
+  function handlePlaybackEnd(state: 'running' | YumikoReaction, key?: string | number): void {
+    if (state !== spriteState || key !== reactionKey) return;
+    if (state === 'jump') jumping = false;
+    else if (state === 'waving') greeting = false;
+    else if (state === 'failed') handledFailure = failedRequest;
+    else if (state === 'review') handledReview = reviewReadingId;
   }
 
   function startRun(event: MouseEvent & { currentTarget: HTMLButtonElement }): void {
@@ -229,21 +231,21 @@
       ],
       { duration: spriteTrackDuration(track), fill: 'forwards', easing: 'linear' },
     );
-    run = { animation, from, to, direction, movementFinished: false, spriteFinished: false };
-    animation.onfinish = () => {
+    run = { animation, from, direction };
+    void animation.finished.then(() => {
       if (run?.animation !== animation) return;
+      run = undefined;
       position = to;
-      run.movementFinished = true;
       animation.cancel();
-      advanceAfterRun();
-    };
-    animation.oncancel = () => {
-      if (run?.animation === animation && !run.movementFinished) stopSequence();
-    };
+      jumping = !reducedMotion && (yumikoStyles[style].jump?.frames.length ?? 0) > 1;
+    }, () => {
+      if (run?.animation === animation) stopSequence();
+    });
   }
 </script>
 
-<div class="lane" bind:this={lane}>
+<div class="lane" bind:this={lane}
+  style:--yumiko-scale={scale} style:--yumiko-ratio={atlas.cellHeight / atlas.cellWidth}>
   <button
     class="companion"
     type="button"
@@ -262,9 +264,11 @@
   >
     <YumikoSprite
       {style}
+      fitted
       state={spriteState}
       direction={run?.direction}
       runOnce
+      playbackKey={reactionKey}
       onPlaybackEnd={handlePlaybackEnd}
     />
   </button>
@@ -272,11 +276,16 @@
 <button class="reset-position" type="button" onclick={resetPosition}>{resetLabel}</button>
 
 <style>
-  .lane { position: relative; overflow: hidden; min-height: clamp(8rem, 21vh, 11rem); }
+  .lane {
+    --yumiko-width: calc(clamp(64px, 11vw, 96px) * var(--yumiko-scale));
+    position: relative;
+    overflow: hidden;
+    min-height: max(7.25rem, calc(var(--yumiko-width) * var(--yumiko-ratio) + 1.5rem));
+  }
   .companion {
     position: absolute;
     display: block;
-    width: max-content;
+    width: var(--yumiko-width);
     max-width: 100%;
     padding: 0;
     border: 0;

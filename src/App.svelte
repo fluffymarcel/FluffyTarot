@@ -163,19 +163,23 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     </header>
 
     {#if activeSection === 'archive'}
-      <section class="welcome" aria-labelledby="welcome-heading">
+      <section class="welcome" class:with-companion={appearance.showMascot} aria-labelledby="welcome-heading">
+        <div class="welcome-copy">
+          <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
+          <p class="intro">{t(locale, 'welcomeBody')}</p>
+          <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>
+        </div>
         {#if appearance.showMascot}
-          <YumikoCompanion
-            style={appearance.yumikoStyle}
-            label={t(locale, 'moveYumiko')}
-            resetLabel={t(locale, 'resetYumikoPosition')}
-            waiting={historyLoad.loading}
-            failedRequest={historyLoad.failedRequest}
-          />
+          <div class="welcome-companion">
+            <YumikoCompanion
+              style={appearance.yumikoStyle}
+              label={t(locale, 'moveYumiko')}
+              resetLabel={t(locale, 'resetYumikoPosition')}
+              waiting={historyLoad.loading}
+              failedRequest={historyLoad.failedRequest}
+            />
+          </div>
         {/if}
-        <h1 id="welcome-heading">{t(locale, 'welcomeTitle')}</h1>
-        <p class="intro">{t(locale, 'welcomeBody')}</p>
-        <button class="start-reading" onclick={() => (activeSection = 'reading')}>{t(locale, 'startReading')} <span aria-hidden="true">↗</span></button>
       </section>
       <ReadingHistory
         {locale}

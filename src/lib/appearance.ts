@@ -47,7 +47,7 @@ export const DEFAULT_APPEARANCE: AppearancePreferences = {
   wallpaperBlur: 0,
   wallpaperFit: 'cover',
   wallpaperPosition: 'center',
-  showMascot: false,
+  showMascot: true,
   yumikoStyle: 'main',
 };
 
@@ -121,9 +121,16 @@ export function resolveAppearanceMode(mode: AppearanceMode, systemScheme: ColorS
 
 export function loadAppearance(storage?: Storage): AppearancePreferences {
   try {
-    const parsed: unknown = JSON.parse((storage ?? window.localStorage).getItem(APPEARANCE_STORAGE_KEY) ?? 'null');
-    if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_APPEARANCE);
-    const value = parsed as Partial<AppearancePreferences>;
+    const preferences = storage ?? window.localStorage;
+    const parsed: unknown = JSON.parse(preferences.getItem(APPEARANCE_STORAGE_KEY) ?? 'null');
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return structuredClone(DEFAULT_APPEARANCE);
+    const value = parsed as Partial<AppearancePreferences> & { schemaVersion?: number };
+    // The old format never distinguished its default false from an explicit opt-out.
+    if (value.schemaVersion === undefined || value.schemaVersion === 1) {
+      value.showMascot = true;
+      value.schemaVersion = 2;
+      try { preferences.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(value)); } catch { /* Apply in memory. */ }
+    }
     return {
       appearanceMode: isAppearanceMode(value.appearanceMode) ? value.appearanceMode : DEFAULT_APPEARANCE.appearanceMode,
       theme: value.theme && (value.theme === 'custom' || Object.hasOwn(themes, value.theme)) ? value.theme : DEFAULT_APPEARANCE.theme,
@@ -139,14 +146,14 @@ export function loadAppearance(storage?: Storage): AppearancePreferences {
       wallpaperBlur: typeof value.wallpaperBlur === 'number' ? Math.min(12, Math.max(0, value.wallpaperBlur)) : DEFAULT_APPEARANCE.wallpaperBlur,
       wallpaperFit: value.wallpaperFit === 'contain' ? 'contain' : 'cover',
       wallpaperPosition: value.wallpaperPosition && ['center', 'top', 'bottom', 'left', 'right'].includes(value.wallpaperPosition) ? value.wallpaperPosition : DEFAULT_APPEARANCE.wallpaperPosition,
-      showMascot: value.showMascot === true,
+      showMascot: value.showMascot !== false,
       yumikoStyle: isYumikoStyle(value.yumikoStyle) ? value.yumikoStyle : DEFAULT_APPEARANCE.yumikoStyle,
     };
   } catch { return structuredClone(DEFAULT_APPEARANCE); }
 }
 
 export function saveAppearance(storage: Storage, appearance: AppearancePreferences): void {
-  storage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(appearance));
+  storage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify({ ...appearance, schemaVersion: 2 }));
 }
 
 function luminance(hex: string): number {

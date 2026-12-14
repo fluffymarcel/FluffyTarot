@@ -3,20 +3,22 @@
     spriteTrackDuration, yumikoStyles, type YumikoAnimationState, type YumikoDirection, type YumikoReaction, type YumikoStyle, type YumikoStyleDefinition,
   } from '../yumiko-animation';
 
-  let { style, state: animationState = 'idle', direction = 'right', runOnce = false, onPlaybackEnd }: {
+  let { style, state: animationState = 'idle', direction = 'right', runOnce = false, fitted = false, playbackKey, onPlaybackEnd }: {
     style: YumikoStyle;
     state?: YumikoAnimationState;
     direction?: YumikoDirection;
     runOnce?: boolean;
-    onPlaybackEnd?: (state: 'running' | YumikoReaction, outcome: 'finished' | 'cancelled') => void;
+    fitted?: boolean;
+    playbackKey?: string | number;
+    onPlaybackEnd?: (state: 'running' | YumikoReaction, key?: string | number) => void;
   } = $props();
   let definition: YumikoStyleDefinition = $derived(yumikoStyles[style]);
   let { atlas, idle, walk, running, jump, waving, failed, waiting, working, review } = $derived(definition);
   let columns = $derived(atlas.columns);
   let rows = $derived(atlas.rows);
-  let consumedReaction = $state<YumikoReaction>();
+  let consumedReaction = $state.raw<{ state: YumikoReaction; key?: string | number }>();
   let reaction = $derived(
-    animationState !== consumedReaction && (animationState === 'waving' || animationState === 'failed' || animationState === 'review' || (animationState === 'jump' && jump !== undefined))
+    (animationState !== consumedReaction?.state || playbackKey !== consumedReaction?.key) && (animationState === 'waving' || animationState === 'failed' || animationState === 'review' || (animationState === 'jump' && jump !== undefined))
       ? animationState : undefined,
   );
   let completingState = $derived<'running' | YumikoReaction | undefined>(
@@ -37,7 +39,7 @@
 
   // A completed reaction stays idle until the caller leaves that state.
   $effect(() => {
-    if (animationState !== consumedReaction) consumedReaction = undefined;
+    if (animationState !== consumedReaction?.state || playbackKey !== consumedReaction?.key) consumedReaction = undefined;
   });
 
   function position(column: number, row: number): string {
@@ -49,7 +51,8 @@
     const element = sprite;
     const frames = track.frames;
     const completing = completingState;
-    if (!element || frames.length < 2 || typeof element.animate !== 'function') return;
+    const key = playbackKey;
+    if (!element) return;
 
     const duration = spriteTrackDuration(track);
     let elapsed = 0;
@@ -72,31 +75,31 @@
       playback?.cancel();
     }
 
+    function complete(): void {
+      if (!completing) return;
+      if (completing !== 'running') consumedReaction = { state: completing, key };
+      onPlaybackEnd?.(completing, key);
+    }
+
     function updateMotion(): void {
       cancelPlayback();
-      if (motion.matches) {
-        if (completing && completing !== 'running') consumedReaction = completing;
+      if (motion.matches || frames.length < 2 || typeof element?.animate !== 'function') {
+        complete();
         return;
       }
-
-      const playback = element?.animate(keyframes, {
-        duration,
-        iterations: completing ? 1 : Infinity,
-        fill: completing ? 'forwards' : 'none',
-      });
-      animation = playback;
-      if (completing && playback) {
-        playback.onfinish = () => {
-          if (animation !== playback) return;
-          if (completing !== 'running') consumedReaction = completing;
-          onPlaybackEnd?.(completing, 'finished');
-        };
-        playback.oncancel = () => {
-          if (animation !== playback) return;
-          animation = undefined;
-          if (completing !== 'running') consumedReaction = completing;
-          onPlaybackEnd?.(completing, 'cancelled');
-        };
+      try {
+        const playback = element.animate(keyframes, {
+          duration,
+          iterations: completing ? 1 : Infinity,
+          fill: completing ? 'forwards' : 'none',
+        });
+        animation = playback;
+        void playback.finished.then(ended, ended);
+        function ended(): void {
+          if (animation === playback) complete();
+        }
+      } catch {
+        complete();
       }
     }
 
@@ -111,6 +114,7 @@
 
 <span
   class="sprite"
+  class:fitted
   bind:this={sprite}
   style:aspect-ratio={`${atlas.cellWidth} / ${atlas.cellHeight}`}
   style:background-image={`url("${atlas.url}")`}
@@ -128,6 +132,8 @@
     background-position: var(--sprite-position);
     background-repeat: no-repeat;
   }
+
+  .fitted { width: 100%; }
 
   @media (prefers-reduced-motion: reduce) {
     .sprite { background-position: var(--idle-position) !important; }

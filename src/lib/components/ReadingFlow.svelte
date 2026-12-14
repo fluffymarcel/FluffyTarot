@@ -396,16 +396,20 @@
   const selectedSpread = $derived(session?.spread ?? catalog?.spreads.find((spread) => spread.id === selectedSpreadId) ?? null);
 </script>
 
-<div class="reading-flow">
+<div class="reading-flow" class:with-companion={mascotStyle && active}
+  class:question-layout={stage === 'question' || stage === 'analyzing' || stage === 'clarification'}>
   {#if mascotStyle && active}
-    <YumikoCompanion
+    <div class="reading-companion">
+      <YumikoCompanion
       style={mascotStyle}
       label={t(locale, 'moveYumiko')}
       resetLabel={t(locale, 'resetYumikoPosition')}
       working={pendingInterpretation !== undefined}
       {reviewReadingId}
-    />
+      />
+    </div>
   {/if}
+  <div class="reading-content">
   {#if storageUnavailable}<p class="flow-error" role="status">{storageFailure ? storageFailure.localized(locale) : t(locale,'storageUnavailable')}</p>{/if}
   {#if stage === 'loading'}
     <div class="status-panel"><span class="loading-mark" aria-hidden="true">✦</span><p>{t(locale, 'analyzing')}</p></div>
@@ -496,10 +500,24 @@
   {:else if stage === 'failed-reservation'}
     <section class="status-panel error-panel" role="alert"><h1>{t(locale,'reservationUnknownTitle')}</h1><p>{errorMessage || t(locale,'reservationUnknownDetail')}</p><p>{t(locale,'failedReadingId')}: {requestId}</p><div class="actions"><button class="quiet-button" onclick={onReturnHistory}>{t(locale,'returnHistory')}</button><button class="primary-button" onclick={newReading}>{t(locale,'newReading')}</button></div></section>
   {/if}
+  </div>
 </div>
 
 <style>
-  .reading-flow { min-height: 100%; color: var(--color-text-primary); }
+  .reading-flow { min-width: 0; min-height: 100%; color: var(--color-text-primary); }
+  .reading-content, .reading-companion { min-width: 0; }
+  .reading-companion { margin: 0 auto; width: min(100%, 660px); }
+  .with-companion .reading-content { --question-top: .35rem; }
+  @media (min-width: 1000px) {
+    .question-layout.with-companion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 26%);
+      align-items: start;
+      gap: var(--space-4);
+    }
+    .question-layout.with-companion .reading-content { grid-area: 1 / 1; }
+    .question-layout.with-companion .reading-companion { grid-area: 1 / 2; }
+  }
   .status-panel { width: min(100%, 620px); margin: auto; padding: 70px 0; text-align: center; }
   .status-panel h1 { font-size: clamp(38px, 5vw, 58px); }
   .status-panel p { color: var(--color-text-muted); line-height: 1.7; }

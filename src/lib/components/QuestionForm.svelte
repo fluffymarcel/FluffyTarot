@@ -99,7 +99,7 @@
 </section>
 
 <style>
-  .question-step { width: min(100%, 660px); margin: 0 auto; padding: 36px 0 45px; }
+  .question-step { width: min(100%, 660px); margin: 0 auto; padding: var(--question-top, 36px) 0 45px; }
   .question-step h1 { font-size: clamp(42px, 5vw, 62px); line-height: 1; }
   form { display: grid; gap: 11px; margin-top: 28px; }
   label { margin-top: 12px; color: var(--color-accent-text); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
@@ -119,5 +119,5 @@
   .notice { margin-top: 20px; padding: 16px 18px; border-left: 2px solid var(--color-status-info); background: rgba(194,165,106,.07); color: var(--color-text-primary); }
   .notice p { margin: 7px 0 0; color: var(--color-text-muted); line-height: 1.6; }
   .error-text { color: #e4a39a; font-size: 13px; }
-  @media (max-width: 660px) { .question-step { padding-top: 24px; } .field-meta { display: grid; } .field-meta span:last-child { text-align: left; } }
+  @media (max-width: 660px) { .question-step { padding-top: var(--question-top, 24px); } .field-meta { display: grid; } .field-meta span:last-child { text-align: left; } }
 </style>

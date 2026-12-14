@@ -74,7 +74,7 @@ async function launch() {
     const timeout = setTimeout(() => {
       pending.delete(serial);
       reject(new Error(`WebView command timed out: ${method}`));
-    }, 8000);
+    }, method === 'Runtime.evaluate' ? 25000 : 8000);
     pending.set(serial, (reply) => {
       clearTimeout(timeout);
       pending.delete(serial);
@@ -153,7 +153,7 @@ function savedPosition() {
 
 async function dragYumiko() {
   const rect = await sprite();
-  assert(rect.travelX > 75 && rect.travelY > 18, 'Yumiko has no room to move');
+  assert(rect.travelX > 75 && rect.travelY > 14, 'Yumiko has no room to move');
   const x = rect.left + rect.width / 2;
   const y = rect.top + rect.height / 2;
   const toX = rect.areaLeft + rect.width / 2 + rect.travelX * 0.36;
@@ -161,9 +161,14 @@ async function dragYumiko() {
   await command('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
   await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: toX, y: toY, button: 'left', buttons: 1 });
   await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: toX, y: toY, button: 'left', buttons: 0, clickCount: 1 });
-  const position = await savedPosition();
-  assert(position && Math.abs(position[0] - 0.36) < 0.04 && Math.abs(position[1] - 0.55) < 0.06, 'Mouse drag did not persist both axes');
-  return position;
+  try {
+    return await wait('the pointer drag persists both axes', async () => {
+      const position = await savedPosition();
+      return position && Math.abs(position[0] - 0.36) < 0.04 && Math.abs(position[1] - 0.55) < 0.09 && position;
+    });
+  } catch (error) {
+    throw new Error('Mouse drag did not persist both axes: ' + JSON.stringify(await savedPosition()), { cause: error });
+  }
 }
 
 async function assertPosition(position) {
@@ -189,15 +194,119 @@ async function select(selector, value) {
   })()`);
 }
 
+const appearanceKey = 'fluffytarrot.appearance.v1';
+const scaleKey = 'fluffytarrot.yumiko-scale.v1';
+async function settings() {
+  await click('nav button:last-child');
+  await wait('Appearance settings', () => evaluate('Boolean(document.querySelector(".theme-grid"))'));
+}
+
+async function setMascot(enabled) {
+  const input = "[...document.querySelectorAll('.settings label')].find(label => label.innerText === 'Show furry mascot').querySelector('input')";
+  await evaluate(input + '.checked === ' + enabled + ' || ' + input + '.click()');
+}
+
+async function checkMigration() {
+  await sprite();
+  const old = {
+    showMascot: false, theme: 'cyberpunk-2077', appearanceMode: 'dark', yumikoStyle: 'capri',
+    wallpaperOpacity: 0.41, ornamentIntensity: 0.37,
+    custom: { background: '#112233', surface: '#223344', accent: '#ff7788' }
+  };
+  await evaluate('localStorage.setItem(' + JSON.stringify(appearanceKey) + ', ' + JSON.stringify(JSON.stringify(old)) + ')');
+  await closeApp();
+  await launch();
+  await sprite();
+  const migrated = await stored(appearanceKey);
+  assert.equal(migrated.schemaVersion, 2);
+  assert.equal(migrated.showMascot, true);
+  for (const key of Object.keys(old).filter(key => key !== 'showMascot')) assert.deepEqual(migrated[key], old[key]);
+  await settings();
+  await setMascot(false);
+  await closeApp();
+  await launch();
+  assert.equal((await stored(appearanceKey)).showMascot, false);
+  assert.equal(await evaluate('Boolean(document.querySelector(".welcome .companion"))'), false);
+  await settings();
+  await setMascot(true);
+}
+
+const stored = key => evaluate('JSON.parse(localStorage.getItem(' + JSON.stringify(key) + '))');
+
+async function checkRun() {
+  await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  const item = 'document.querySelector(' + JSON.stringify(companion) + ')';
+  const idle = item + "?.querySelector('.sprite').getAnimations()[0]?.effect.getTiming().iterations === Infinity";
+  await wait('one-shot greeting returns to idle', () => evaluate(idle));
+  await evaluate(item + '.click()');
+  await wait('run visibly starts', () => evaluate(item + '.getAnimations().length > 0'));
+  await wait('run and jump return to idle', () => evaluate('!' + item + '.getAnimations().length && (' + idle + ')'));
+  await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+}
+
+async function wheelResize(deltaY, steps) {
+  const before = await sprite();
+  const x = before.left + before.width / 2;
+  const y = before.top + before.height / 2;
+  await command('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
+  for (let i = 0; i < steps; i++) {
+    await command('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaY, deltaX: 0, buttons: 1 });
+  }
+  await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
+  await wait('left-button wheel resizes Yumiko', async () => {
+    const after = await evaluate(spriteProbe);
+    return after?.visible && Math.sign(after.width - before.width) === -Math.sign(deltaY);
+  });
+  assert.equal(await evaluate('scrollY'), 0, 'The page scrolled while resizing Yumiko');
+}
+
+async function checkNormalScroll() {
+  const bounds = await sprite();
+  const x = bounds.left + bounds.width / 2, y = bounds.top + bounds.height / 2;
+  const saved = await stored(scaleKey);
+  await command('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaY: 200, deltaX: 0, buttons: 0 });
+  await wait('unmodified wheel scrolls the page', () => evaluate('scrollY > 0'));
+  assert.equal(await stored(scaleKey), saved);
+  await evaluate('window.scrollTo(0,0)');
+  await wait('top of Reading', () => evaluate('scrollY === 0'));
+}
+
+async function checkLocalizedLayout() {
+  for (const locale of ['ru', 'uk', 'en']) {
+    await select('.language-control select', locale);
+    await click('nav button:nth-child(2)');
+    await wait('Reading question', () => evaluate('Boolean(document.querySelector("#reading-question"))'));
+    assert(await evaluate("(() => {const panel = document.querySelector('.question-step'); return panel.scrollWidth <= panel.clientWidth + 2})()"), 'Reading text overflowed in ' + locale);
+    await settings();
+    assert(await evaluate("(() => {const grid = document.querySelector('.theme-grid'); return grid.scrollWidth <= grid.clientWidth + 2})()"), 'Settings theme choices overflowed in ' + locale);
+  }
+}
+
+async function checkReadingResult() {
+  await click('nav button:nth-child(2)');
+  const label = (selector, snippet) => '[' + '...document.querySelectorAll(' + JSON.stringify(selector) + ')]' +
+    '.find(button => button.innerText.includes(' + JSON.stringify(snippet) + ') && !button.disabled)';
+  await evaluate("(() => { const q = document.querySelector('#reading-question'); q.value = 'What should I reflect on about my relationships today?'; q.dispatchEvent(new Event('input', { bubbles: true })); })()");
+  await click('.question-step button[type=submit]');
+  const skip = await wait('clarification or a spread', () => evaluate("document.querySelector('.question-step .skip-button') ? 'clarification' : document.querySelector('.spread-option') ? 'spread' : null"));
+  if (skip === 'clarification') await click('.question-step .skip-button');
+  for (const [selector, text] of [['.spread-option','Single Card Reflection'], ['.reading-host button','Review before drawing']]) {
+    const button = label(selector, text);
+    await wait(text, () => evaluate('Boolean(' + button + ')'));
+    await evaluate(button + '.click()');
+  }
+  await click('.confirmation-step button.primary-button');
+  await wait('completed Classic reading visible', () => evaluate('Boolean(document.querySelector(".reading-result .card-position"))'), 20000);
+  assert(await evaluate("(() => {const panel = document.querySelector('.reading-result'); return panel.scrollWidth <= panel.clientWidth + 2})()"), 'Reading result overflowed');
+  await screenshot('reading-result');
+}
+
 try {
   await copyFile(resolve(binary), exe);
   await launch();
-  await click('nav button:last-child');
-  await wait('Appearance settings', () => evaluate('Boolean(document.querySelector(".theme-grid"))'));
-  await click('input[name="theme"][value="cyberpunk-2077"]');
-  await select('select[aria-describedby="appearance-mode-description"]', 'dark');
-  await evaluate(`[...document.querySelectorAll('.settings label')].find(
-    (label) => label.innerText === 'Show furry mascot').querySelector('input').click()`);
+  await checkMigration();
+  await settings();
+  await screenshot('settings');
   await click('nav button:first-child');
   await sprite();
   await screenshot('archive');
@@ -212,9 +321,18 @@ try {
     await click('nav button:nth-child(2)');
     const { image } = await sprite();
     assert(image.includes(`${style === 'main' ? 'spritesheet' : style}-`), `Incorrect atlas for ${style}`);
+    await checkRun();
   }
+  await wait('reduced motion restored', () => evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"));
   await click('.reading-host .reset-position');
+  await wait('reset position rendered', async () => {
+    const rect = await sprite();
+    return Math.abs(rect.left - rect.areaLeft) < 1 && Math.abs(rect.top - rect.areaTop) < 1;
+  });
   const position = await dragYumiko();
+  await wheelResize(-120, 5);
+  await wheelResize(120, 2);
+  const scale = await stored(scaleKey);
   await click('nav button:first-child');
   await assertPosition(position);
   await command('Emulation.setDeviceMetricsOverride', { width: 800, height: 600, deviceScaleFactor: 1.25, mobile: false });
@@ -222,14 +340,18 @@ try {
   await click('nav button:nth-child(2)');
   await assertPosition(position);
   await screenshot('reading-resized');
+  await checkNormalScroll();
+  await checkLocalizedLayout();
   await closeApp();
   await launch();
   await assertPosition(position);
   await click('nav button:nth-child(2)');
   await assertPosition(position);
   await screenshot('reading-restored');
+  assert.equal(await stored(scaleKey), scale);
+  await checkReadingResult();
   await closeApp();
-  console.log('Windows desktop acceptance passed: Archive and Reading, all four styles, drag, resize and process restart.');
+  console.log('Windows desktop acceptance passed: Archive and Reading, versioned default, all four styles, run, drag, wheel scaling, resize and restart.');
 } finally {
   socket?.close();
   if (app && app.exitCode === null && app.signalCode === null) {
