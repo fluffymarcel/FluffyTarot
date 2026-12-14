@@ -65,7 +65,19 @@ jobs:
           $candidate = Join-Path $env:RUNNER_TEMP 'windows-candidate'
           $extracted = Join-Path $env:RUNNER_TEMP 'windows-extracted'
           Expand-Archive -LiteralPath (Join-Path $candidate 'FluffyTarrot-Windows-x64.zip') -DestinationPath $extracted
-          node tools/desktop-acceptance.mjs (Join-Path $extracted 'FluffyTarrot.exe') (Join-Path $env:RUNNER_TEMP 'desktop-screenshots')
+          # WebView2 150+ drops environment-provided debug options for elevated apps.
+          $archive = Join-Path $env:RUNNER_TEMP 'gsudo-2.6.1.zip'
+          $tool = Join-Path $env:RUNNER_TEMP 'gsudo-2.6.1'
+          Invoke-WebRequest 'https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip' -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive).Hash -ine '21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44') {
+            throw 'Unexpected gsudo archive digest'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $tool
+          $runner = Join-Path $env:RUNNER_TEMP 'desktop-acceptance.mjs'
+          Copy-Item -LiteralPath tools/desktop-acceptance.mjs -Destination $runner
+          $node = (Get-Command node -ErrorAction Stop).Source
+          & (Join-Path $tool 'x64/gsudo.exe') --integrity Medium $node $runner (Join-Path $extracted 'FluffyTarrot.exe') (Join-Path $env:RUNNER_TEMP 'desktop-screenshots')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

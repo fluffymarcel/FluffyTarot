@@ -14,7 +14,7 @@ window=$(timeout 35s xdotool search --sync --onlyvisible --limit 1 --pid "$app" 
 sleep 4
 kill -0 "$app"
 import -window "$window" "$output/archive.png"
-xdotool mousemove --window "$window" 68 177 click 1
+xdotool windowfocus "$window" mousemove --window "$window" 80 220 click 1
 sleep 2
 kill -0 "$app"
 import -window "$window" "$output/reading.png"
@@ -22,3 +22,7 @@ timeout 8s xdotool windowsize --sync "$window" 900 650
 sleep 1
 kill -0 "$app"
 import -window "$window" "$output/reading-900x650.png"
+xdotool mousemove --window "$window" 359 93 click 1
+sleep 2
+kill -0 "$app"
+import -window "$window" "$output/cabinet-900x650.png"
