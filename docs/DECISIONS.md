@@ -1,5 +1,9 @@
 # Architecture decisions
 
+## Store profiles independently of the executable
+
+Use the platform's Tauri app-data directory for a versioned profile registry. Each selected profile has its own Tarot history, Yumiko Chat database, and WebView data directory. Keep executable-relative `app-data` as a legacy recovery source and apply each repository's existing SQLite migrations to the recovered copy. Profile recovery changes the active selection only after verified backups and checksums. Local AI retains its existing storage and configuration mechanisms.
+
 ## ADR-001: Tauri 2 and a Rust core
 
 **Status:** Accepted for Phase 0.  

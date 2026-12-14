@@ -4,7 +4,7 @@ use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::{path::Path, sync::{Arc, Mutex}, time::Duration};
 
-const SCHEMA_VERSION: i64 = 2;
+pub(super) const SCHEMA_VERSION: i64 = 2;
 
 #[derive(Clone)]
 pub struct ReadingHistoryRepository(Arc<Mutex<Connection>>);

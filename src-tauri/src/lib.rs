@@ -15,7 +15,13 @@ pub fn run() {
         .setup(move |app| {
             startup_checkpoint("tauri-setup-entry", started);
             use tauri::Manager;
-            let app_data = app.path().app_data_dir()?;
+            let legacy_data = app.path().app_data_dir()?;
+            let legacy_web = app.path().app_local_data_dir()?;
+            let recovery = application::profile_recovery::ProfileRecovery::new(app.handle(), legacy_data.clone(), legacy_web)?;
+            let app_data = recovery.directory();
+            let ai_source = recovery.legacy_ai_directory(legacy_data);
+            let web_data = app_data.join("webview");
+            app.manage(recovery);
             let database = app_data.join("reading-history.sqlite3");
             app.manage(application::yumiko_chat_storage::ChatStore(app_data.join("yumiko-chat.sqlite3")));
             let service = application::reading_flow::ReadingFlowService::load(database)
@@ -25,12 +31,21 @@ pub fn run() {
             let local_ai_data = app.path().local_data_dir()
                 .map(|root| root.join(&app.config().identifier).join("FluffyTarrot"))
                 .unwrap_or_default();
-            let local_ai = application::local_ai::LocalAiManager::new(app_data, local_ai_data);
+            let local_ai = application::local_ai::LocalAiManager::new(ai_source, local_ai_data);
             app.manage(local_ai);
             startup_checkpoint("ai-state-registered", started);
+            for window in &app.config().app.windows {
+                tauri::WebviewWindowBuilder::from_config(app, window)?
+                    .data_directory(web_data.clone())
+                    .build()?;
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            application::profile_recovery::list_profile_recovery,
+            application::profile_recovery::choose_profile_recovery,
+            application::profile_recovery::restore_profile_copy,
+            application::profile_recovery::restart_after_recovery,
             application::reading_flow::analyze_question,
             application::reading_flow::get_card_catalog,
             application::reading_flow::get_spread_catalog,

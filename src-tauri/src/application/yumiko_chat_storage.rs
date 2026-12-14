@@ -11,7 +11,7 @@ use super::{
 
 const UNAVAILABLE: &str = "storageUnavailable";
 const CHANGED: &str = "conversationChanged";
-const SCHEMA_VERSION: i64 = 2;
+pub(super) const SCHEMA_VERSION: i64 = 2;
 const TITLE_LIMIT: usize = 60;
 const MAX_TIMESTAMP_MS: i64 = 8_640_000_000_000_000;
 

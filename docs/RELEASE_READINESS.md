@@ -1,5 +1,14 @@
 # Release readiness
 
+## Major Fix 05A — Legacy Tarot recovery
+
+December 14, 2026. One saved reading was recovered from the older Roaming profile into the existing Windows Portable Journal. The import preserved the original reading and request IDs, question and context, timestamp and title, complete spread and card snapshot, draw order and orientations, saved interpretation metadata, and the completed request row. Portable Yumiko Chat retained its original conversation and all three messages. The original Roaming database and WAL remained unchanged.
+
+- Verified the existing SQLite backups, checksums, integrity, and foreign keys. On disposable copies, the transactional import preserved exact rows, added zero rows on replay, and rolled back on a conflicting row. The published Windows Preview reopened the recovered reading in the actual Journal after a restart using a disposable copy.
+- The corrected app keeps native databases and WebView preferences under the Tauri per-user app-data directory in `profiles-v1`. The executable can move independently. Recognized legacy sources include the former per-user storage and `app-data` beside an older executable. Settings also offers a folder picker. When multiple sources exist, the user selects which one to back up and open as a separate profile. Source databases are opened read-only and the selected copy becomes active after verification and restart.
+- `pnpm check` reported zero errors and warnings. The frontend build passed with the existing chunk-size advisory. `cargo check --locked` passed with existing drawing-module warnings.
+- `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib profile_recovery::tests` passed both focused tests. The Windows custom-protocol build passed. In a disposable profile, the corrected app reopened the reading and all three Chat messages after launching from a second directory with no adjacent `app-data`. The repaired Portable profile is now selected in the real per-user store. Its SQLite rows and backup checksums were verified against the source data. The published Preview executable and release assets were left in place. Linux runtime was outside this verification.
+
 ## Finalization 03.1 — Main and release acceptance
 
 December 14, 2026. Merge `a000db9694abfaf98b7c74d394e07bf57c8d0c15` integrated Finalization 03 into `main` with both histories intact. The merged remote branches and unused clean worktree were retired. The original dirty checkout stays local with its five modified files and untracked `tmp/` and `release-output/`.

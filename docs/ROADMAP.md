@@ -1,5 +1,7 @@
 # Project roadmap
 
+- **Major Fix 05A.** Recovered and reopened the legacy Tarot reading in the Windows Preview and preserved all three Portable Yumiko Chat messages. Stable per-user storage and explicit legacy profile selection are covered in [Release readiness](RELEASE_READINESS.md).
+
 The 38-card Cyberpunk integration passed [main CI](https://github.com/fluffymarcel/FluffyTarrot/actions/runs/48598481678) and [Windows and Linux package verification](https://github.com/fluffymarcel/FluffyTarrot/actions/runs/48598592902).
 
 | Phase | Status |

@@ -5,6 +5,7 @@
   import type { Locale } from './lib/reading-types';
   import ReadingFlow from './lib/components/ReadingFlow.svelte';
   import ReadingHistory from './lib/components/ReadingHistory.svelte';
+  import ProfileRecovery from './lib/components/ProfileRecovery.svelte';
   import AppOrnament from './lib/components/AppOrnament.svelte';
   import YumikoCompanion from './lib/components/YumikoCompanion.svelte';
   import YumikoChat from './lib/components/YumikoChat.svelte';
@@ -162,6 +163,7 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
       </label>
     </header>
 
+    <ProfileRecovery {locale} settings={activeSection === 'settings'} />
     {#if activeSection === 'archive'}
       <section class="welcome" class:with-companion={appearance.showMascot} aria-labelledby="welcome-heading">
         <div class="welcome-copy">
