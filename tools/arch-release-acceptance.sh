@@ -45,8 +45,8 @@ click_word() {
   capture control
   point=$(tesseract "$output/control.png" stdout --psm 11 -l eng tsv 2>/dev/null |
     awk -F '\t' -v word="$word" -v area="$area" '
-      !found && tolower($12) == tolower(word) && ((area == "rail" && $7 < 215) ||
-      (area == "main" && $7 >= 215) || (area == "header" && $7 >= 215 && $8 < 125)) {
+      !found && tolower($12) == tolower(word) && ((area == "rail" && ($7 < 215 || ($8 >= 65 && $8 <= 110))) ||
+      (area == "main" && $7 >= 215) || (area == "header" && $7 >= 215 && $8 < 245)) {
         print int($7+$9/2), int($8+$10/2); found=1
       }')
   if [[ -z "$point" ]]; then
@@ -76,7 +76,7 @@ expect_text arch-100-archive 'FluffyTarrot|Twilight Archive' eng
 click_word Reading rail
 expect_text arch-100-reading 'question|Choose a spread|What would you' eng
 click_word Cabinet rail
-expect_text arch-100-cabinet 'search|Major Arcana|Filter' eng
+expect_text arch-100-cabinet '78 */ *78|The Fool' eng
 click_word Journal rail
 expect_text arch-100-journal 'saved readings|newest|history' eng
 click_word Settings rail
@@ -90,7 +90,7 @@ capture arch-100-settings-scroll
 
 xdotool key ctrl+Home
 sleep 0.5
-if click_word folder main; then
+if click_word Find main; then
   sleep 1
   import -window root "$output/arch-native-dialog.png"
   if xdotool search --onlyvisible --name 'Select|Open|Choose' >/dev/null; then
@@ -108,7 +108,7 @@ click_word Yumiko header
 expect_text arch-125-chat 'New chat|Close|Enable Yumiko' eng
 xdotool key Escape
 click_word Cabinet rail
-expect_text arch-125-cabinet 'search|Major Arcana|Filter' eng
+expect_text arch-125-cabinet '78 */ *78|The Fool' eng
 timeout 10s xdotool windowsize --sync "$window" 900 650
 sleep 1
 capture arch-125-cabinet-resized
