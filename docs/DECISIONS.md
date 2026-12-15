@@ -168,3 +168,7 @@ Stage 3.2 supersedes the palette mapping in ADR-020. The saved theme ID selects 
 Custom stores the same three input colors. At render time the background and surface keep their hue as tints toward white or deep neutral when needed for the selected scheme. The accent remains the saved fill. The resolver selects readable label colors and adjusts accent text, focus, control borders, and status colors against the resulting solid surfaces. Borders for general separators can remain subtle. Settings shows both live variants. The underlying values, theme ID, and mode retain their existing storage format.
 
 The integration preserves the registered Cyberpunk Neon preset from main, with its original red fill, cyan text accents, and dark gradients in Dark mode. Light uses the authored teal and magenta palette. The alternate local Neon worktree remains separate. The semantic token contract drives both schemes.
+
+## Deterministic context for optional AI readings
+
+The optional AI adapter builds bounded evidence from the immutable saved draw, its exact spread and the validated local knowledge catalog. It includes only drawn cards, their selected orientation and position evidence, and curated relationships whose endpoints are both drawn. The saved question and explicitly selected focus remain separate from card knowledge. Classic interpretation remains authoritative and independent. Oversized or mismatched evidence is rejected before inference.

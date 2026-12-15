@@ -9,5 +9,6 @@ mod yumiko_links;
 pub mod yumiko_chat;
 pub mod yumiko_chat_storage;
 mod ai_server;
+mod tarot_context;
 mod ai_storage;
 

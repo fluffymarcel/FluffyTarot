@@ -11,7 +11,7 @@ use crate::domain::{
 use serde::Serialize;
 use serde_json::Value;
 use super::reading_history::{HistoryEntry, HistoryError, ReadingHistoryRepository, Reservation, StoredReading, UnknownReservation};
-use super::{ai_contract::{validate_and_resolve_response, AiInterpretationPrompt, AiInterpretationResponseV2, KnownUserFact, ResolvedAiInterpretation, UnknownUserFact, AI_RESPONSE_SCHEMA_V2, AI_SYSTEM_PROMPT_V2}, local_ai::LocalAiManager};
+use super::{ai_contract::{validate_and_resolve_response, AiInterpretationResponseV2, ResolvedAiInterpretation, AI_RESPONSE_SCHEMA_V2, AI_SYSTEM_PROMPT_V2}, local_ai::LocalAiManager};
 use std::{
     collections::{BTreeMap, HashSet, VecDeque},
     path::PathBuf,
@@ -429,9 +429,7 @@ pub async fn run_experimental_reading_interpretation(
         if classic.outcome != crate::domain::InterpretationOutcome::Complete {
             return Err(experimental_ai_error(locale));
         }
-        let known = analysis.supplied_context.as_ref().map(|value| vec![KnownUserFact { topic: "user-provided clarification".into(), value: value.clone() }]).unwrap_or_default();
-        let unknown = analysis.unknown_user_facts.iter().cloned().map(|topic| UnknownUserFact { topic }).collect();
-        let prompt = AiInterpretationPrompt::from_reading(&analysis, &saved.snapshot, &classic, known, unknown)
+        let prompt = super::tarot_context::build(&analysis, &saved.snapshot, &saved.spread, &service.knowledge)
             .map_err(|_| experimental_ai_error(locale))?;
         let user_json = prompt.user_message_json().map_err(|_| experimental_ai_error(locale))?;
         let mut schema: Value = serde_json::from_str(AI_RESPONSE_SCHEMA_V2).map_err(|_| experimental_ai_error(locale))?;

@@ -45,11 +45,20 @@ pub struct AiQuestionData {
 pub struct AiCardEvidence {
     pub card_id: CardId,
     pub position_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub position_index: Option<usize>,
     pub position_role: String,
     pub orientation: CardOrientation,
     pub meaning: String,
     pub contextual_meaning: String,
-    pub question_link: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub question_link: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub core_meaning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub position_meaning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub position_guidance: Option<String>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -80,6 +89,12 @@ pub struct AiClassicSynthesis {
 pub struct AiInterpretationPrompt {
     pub schema_version: u32,
     pub reading_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spread_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spread_version: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub knowledge_catalog_version: Option<u32>,
     pub locale: Locale,
     /// Analysis hints only. The original question remains the open-ended subject authority.
     pub intent_hints: Vec<crate::domain::QuestionIntent>,
@@ -90,7 +105,8 @@ pub struct AiInterpretationPrompt {
     pub positions: Vec<AiCardEvidence>,
     pub relationships: Vec<AiRelationshipEvidence>,
     pub observations: Vec<AiObservationEvidence>,
-    pub classic_synthesis: AiClassicSynthesis,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub classic_synthesis: Option<AiClassicSynthesis>,
 }
 
 impl AiInterpretationPrompt {
@@ -142,17 +158,21 @@ impl AiInterpretationPrompt {
             positions.push(AiCardEvidence {
                 card_id: drawn.card_id.clone(),
                 position_id: drawn.position_id.clone(),
+                position_index: Some(drawn.position_index),
                 position_role: bounded_evidence(&position.position_guidance)?,
                 orientation: drawn.orientation,
                 meaning: bounded_evidence(&position.meaning)?,
                 contextual_meaning: bounded_evidence(&position.contextual_meaning)?,
-                question_link: bounded_evidence(&position.question_link)?,
+                question_link: Some(bounded_evidence(&position.question_link)?),
+                core_meaning: None, position_meaning: None, position_guidance: None,
             });
         }
 
         Ok(Self {
             schema_version: AI_PROMPT_SCHEMA_VERSION,
             reading_id: snapshot.reading_id.clone(),
+            spread_id: Some(snapshot.spread_id.clone()), spread_version: Some(snapshot.spread_version),
+            knowledge_catalog_version: Some(classic.knowledge_catalog_version),
             locale: question.locale,
             intent_hints: vec![question.intent],
             context_hints: if question.context_source == ContextSource::UserSelected
@@ -176,12 +196,12 @@ impl AiInterpretationPrompt {
             observations: classic.observations.iter().map(|item| Ok(AiObservationEvidence {
                 kind: item.kind.clone(), text: bounded_evidence(&item.text)?,
             })).collect::<Result<Vec<_>, AiContractError>>()?,
-            classic_synthesis: AiClassicSynthesis {
+            classic_synthesis: Some(AiClassicSynthesis {
                 direct_answer: bounded_evidence(&classic.summary)?,
                 spread_synthesis: bounded_evidence(&classic.spread_synthesis)?,
                 practical_guidance: classic.practical_guidance.iter().map(|item| bounded_evidence(item)).collect::<Result<Vec<_>, _>>()?,
                 reflection: classic.follow_up_questions.iter().map(|item| bounded_evidence(item)).collect::<Result<Vec<_>, _>>()?,
-            },
+            }),
         })
     }
 
@@ -191,6 +211,7 @@ impl AiInterpretationPrompt {
     pub fn user_message_json(&self) -> Result<String, AiContractError> {
         let mut evidence = serde_json::to_value(self).map_err(|_| AiContractError::InvalidEvidence)?;
         let mut json = evidence.to_string();
+        if json.chars().count() > 12_000 && self.classic_synthesis.is_none() { return Err(AiContractError::InvalidEvidence); }
         if json.chars().count() > 12_000 {
             // Keep the verbatim question, facts and every drawn position. The Classic
             // synthesis and per-position question links repeat that same evidence.
@@ -216,7 +237,7 @@ fn bounded_evidence(value: &str) -> Result<String, AiContractError> {
     Ok(value.to_owned())
 }
 
-fn validate_fact_partition(
+pub(super) fn validate_fact_partition(
     known: &[KnownUserFact],
     unknown: &[UnknownUserFact],
 ) -> Result<(), AiContractError> {
@@ -601,7 +622,7 @@ mod tests {
         input.positions = (0..10).map(|index| {
             let mut p = input.positions[0].clone();
             p.position_id = format!("position-{index}");
-            p.question_link = "Repeated question context. ".repeat(100);
+            p.question_link = Some("Repeated question context. ".repeat(100));
             p
         }).collect();
         let compact: serde_json::Value = serde_json::from_str(&input.user_message_json().unwrap()).unwrap();
