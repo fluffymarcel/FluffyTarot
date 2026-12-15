@@ -9,13 +9,14 @@ on:
         description: Verify, build an Arch test fixture, or request approval to replace the existing Preview
         type: choice
         default: verify
-        options: [verify, arch-fixture, replace-preview]
+        options: [verify, arch-fixture, preflight-preview, replace-preview]
 
 permissions:
   contents: read
 
 jobs:
   frontend:
+    if: github.event_name != 'workflow_dispatch' || (inputs.task != 'preflight-preview' && inputs.task != 'replace-preview')
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -165,59 +166,63 @@ jobs:
           if-no-files-found: error
 
   preview-target:
-    if: github.event_name == 'workflow_dispatch' && inputs.task == 'replace-preview' && github.ref == 'refs/heads/main'
-    needs: [frontend, windows-desktop]
+    if: github.event_name == 'workflow_dispatch' && (inputs.task == 'preflight-preview' || inputs.task == 'replace-preview') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
     steps:
-      - name: Require protected review and back up the original Preview assets
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16783956255'
+          run-id: '49335066378'
+          github-token: ${{ github.token }}
+          path: candidate
+          merge-multiple: true
+      - name: Verify source, artifacts, release and rollback
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/environments/public-release" | jq -e \
-            'any(.protection_rules[]; .type == "required_reviewers" and (.reviewers | length > 0))'
-          url="https://github.com/$GITHUB_REPOSITORY.git"
-          test "$(git ls-remote "$url" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          test "$(git ls-remote "$url" refs/tags/v0.1.1 | cut -f1)" = fd2ab42f71f31ecacc57bc5d428d4e25ca25bd5d
-          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.1.1" > current.json
-          jq -e '.id == 477117859 and .draft == false and .prerelease == false and .immutable != true' current.json
-          backup="$RUNNER_TEMP/preview-backup"
-          mkdir "$backup"
-          cp current.json "$backup/release-before.json"
-          gh release download v0.1.1 --repo "$GITHUB_REPOSITORY" --dir "$backup" \
-            --pattern FluffyTarrot-Windows-x64.zip --pattern FluffyTarrot-release-manifest.json
-          cd "$backup"
-          for asset in FluffyTarrot-Windows-x64.zip FluffyTarrot-release-manifest.json; do
-            digest=$(jq -er --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest' release-before.json)
-            printf '%s  %s\n' "${digest#sha256:}" "$asset" | sha256sum --check
-          done
+        run: python3 tools/preview-publication.py preflight candidate rollback
       - uses: actions/upload-artifact@v4
         with:
-          name: previous-preview-windows-assets
-          path: ${{ runner.temp }}/preview-backup/*
+          name: preview-rollback
+          path: rollback/*
           if-no-files-found: error
+          retention-days: 90
 
   publish-existing-preview:
+    name: publish-existing-preview
     concurrency:
       group: public-preview-asset-replacement
       cancel-in-progress: false
     if: github.event_name == 'workflow_dispatch' && inputs.task == 'replace-preview' && github.ref == 'refs/heads/main'
-    needs: [frontend, windows-desktop, preview-target]
+    needs: preview-target
     environment: public-release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
+      deployments: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: verified-windows-portable
+          artifact-ids: '16783956255'
+          run-id: '49335066378'
+          github-token: ${{ github.token }}
           path: candidate
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          name: previous-preview-windows-assets
-          path: previous-preview
-      - name: Update the existing Preview after explicit approval
+          name: preview-rollback
+          path: rollback
+      - name: Publish assets after protected owner approval
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/publish-preview-refresh.sh candidate previous-preview
+        run: python3 tools/preview-publication.py publish candidate rollback

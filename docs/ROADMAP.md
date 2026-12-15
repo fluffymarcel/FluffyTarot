@@ -94,3 +94,7 @@ Stages are planned unless progress is recorded.
 - Reading components retain the fixed legacy error tints, incomplete-reading border, prompt placeholder, and gold or dark fills. The current roles have no exact equivalents for those status, placeholder, and surface treatments.
 - Cabinet keeps its original viewer scrim and artwork-well colors, and credits retain their artwork-label colors and scrims. The existing modal overlay role matches Yumiko Chat's backdrop. Native confirmation prompts use the WebView's own styling.
 - Card artwork and frame treatments, Yumiko sprites, theme swatches, ornament colors, and all shadow declarations preserve their original styling. Cyberpunk Neon’s scoped effects still use the compatibility aliases.
+
+### Major Fix 09 — Preview publication guard
+
+The in-place Preview workflow now checks the exact verified package artifact, current release and rollback digests before requesting protected owner approval. Asset replacement preserves the existing tag. A tag alignment remains a separate owner decision. Publication and post-publication verification remain pending.
