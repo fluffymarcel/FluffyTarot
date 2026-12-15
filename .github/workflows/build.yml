@@ -304,33 +304,9 @@ jobs:
 
   arch-desktop-acceptance:
     needs: verify-release-set
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: verified-release-set
-          path: ${{ runner.temp }}/arch-release
-      - name: Install and exercise the exact Pacman candidate in Arch X11
-        shell: bash
-        run: |
-          release="$RUNNER_TEMP/arch-release"
-          mkdir "$RUNNER_TEMP/arch-evidence"
-          (cd "$release"; jq -r '.packages[] | select(.format == "pacman") | "\(.sha256)  \(.file)"' FluffyTarrot-release-manifest.json | sha256sum --check)
-          docker run --rm -v "$release:/packages:ro" \
-            -v "$RUNNER_TEMP/arch-evidence:/evidence" \
-            -v "$PWD/tools/arch-release-acceptance.sh:/acceptance.sh:ro" \
-            archlinux:base-devel@sha256:6fffcf3bdd36db50c688ec6dbb3cbf563eea7386f952bff0d697af98077ff2a3 bash -euc '
-              pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth xdotool imagemagick openbox dbus noto-fonts tesseract tesseract-data-eng tesseract-data-rus
-              pacman -U --noconfirm -- /packages/*.pkg.tar.zst
-              useradd --create-home tester
-              chown tester:tester /evidence
-              runuser -u tester -- dbus-run-session -- xvfb-run -a -s "-screen 0 1440x1000x24" bash /acceptance.sh /evidence
-            '
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: arch-release-desktop-evidence
-          path: ${{ runner.temp }}/arch-evidence/*
-          if-no-files-found: warn
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/arch-candidate.yml
+    with:
+      candidate-run: ${{ github.run_id }}

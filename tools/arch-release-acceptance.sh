@@ -45,9 +45,9 @@ click_word() {
   capture control
   point=$(tesseract "$output/control.png" stdout --psm 11 -l eng tsv 2>/dev/null |
     awk -F '\t' -v word="$word" -v area="$area" '
-      tolower($12) == tolower(word) && ((area == "rail" && $7 < 215) ||
+      !found && tolower($12) == tolower(word) && ((area == "rail" && $7 < 215) ||
       (area == "main" && $7 >= 215) || (area == "header" && $7 >= 215 && $8 < 125)) {
-        print int($7+$9/2), int($8+$10/2); exit
+        print int($7+$9/2), int($8+$10/2); found=1
       }')
   if [[ -z "$point" ]]; then
     printf 'Could not locate %s in %s\n' "$word" "$area" | tee -a "$output/results.txt"
