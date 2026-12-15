@@ -1,6 +1,6 @@
 # Project roadmap
 
-- **Major Fix 08.** Guarded newly generated Yumiko replies against links, prepared same-source package and desktop verification, and retained verified Windows rollback inputs. The existing Preview requires the protected publication gate. [Stabilization](RELEASE_READINESS.md#major-fix-08--preview-stabilization)
+- **Major Fix 08.** Guarded newly generated Yumiko replies against links, verified the five same-source packages and an Arch X11 GUI run of the exact Pacman candidate, and retained verified Windows rollback inputs. Native Arch graphics and the file dialog remain unverified. Existing Preview publication is blocked by the stale tag guard. [Stabilization](RELEASE_READINESS.md#major-fix-08--preview-stabilization)
 
 - **Major Fix 07.** Added independent ornament size, intensity, and visibility controls, responsive ornament cards, and bounded decoration. Verified live rendering and restart persistence in Windows at 100% and 125%. [Appearance acceptance](RELEASE_READINESS.md#major-fix-07--appearance-and-ornament-controls)
 
