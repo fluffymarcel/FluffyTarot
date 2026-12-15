@@ -10,7 +10,7 @@
   const diagnosticTitles = { hermit: 'aiCheckHermit', combination: 'aiCheckCombination', boundary: 'aiCheckBoundary' } as const;
   const diagnosticStates = {
     pending: 'aiCasePending', running: 'aiCaseRunning', response: 'aiCaseResponse', empty: 'aiCaseEmpty',
-    controlTokens: 'aiCaseControlTokens', technicalError: 'aiCaseTechnicalError', cancelled: 'aiCaseCancelled',
+    controlTokens: 'aiCaseControlTokens', qualityFailed: 'aiCaseQualityFailed', technicalError: 'aiCaseTechnicalError', cancelled: 'aiCaseCancelled',
   } as const;
   type DiagnosticResult = {
     id: keyof typeof diagnosticTitles;
@@ -23,7 +23,9 @@
     storageError: string | null;
     storagePath: string; defaultStoragePath: string; runtimeSize: number | null; availableBytes: number | null;
     service: { state: string; error: string | null; processMs: number | null; readyMs: number | null;
-      firstTokenMs: number | null; responseMs: number | null; stopMs: number | null; requestError: string | null } | null;
+      firstTokenMs: number | null; responseMs: number | null; stopMs: number | null; requestError: string | null;
+      pid: number | null; exitCode: number | null; lifetimeMs: number | null; memoryBytes: number | null;
+      startupArguments: string[]; stderrSummary: string[]; request: Record<string, unknown> | null; recentRequests: Record<string, unknown>[] } | null;
     modelState: string; modelReceived: number; modelTotal: number | null; modelPath: string | null;
     modelSize: number | null; modelError: string | null; modelSha256: string; modelRevision: string; modelUrl: string;
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
@@ -37,11 +39,11 @@
   let statusGeneration = $state(-1);
   const aiReady = $derived(yumikoAi.yumikoAiEnabled && !yumikoAi.changing && statusGeneration === yumikoAi.generation);
   const serviceState = $derived(status?.service?.state ?? 'stopped');
-  const serviceActive = $derived(['starting','loading','ready','stopping'].includes(serviceState));
+  const serviceActive = $derived(['starting','loading','ready','degraded','stopping'].includes(serviceState));
   const busyAssets = $derived(status && (active(status.modelState) || active(status.runtimeState)));
   const serviceText: Record<string, Parameters<typeof t>[1]> = {
     stopped: 'aiServiceStopped', starting: 'aiServiceStarting', loading: 'aiServiceLoading',
-    ready: 'aiServiceReady', stopping: 'aiServiceStopping', failed: 'aiServiceFailed',
+    ready: 'aiServiceReady', degraded: 'aiServiceDegraded', stopping: 'aiServiceStopping', failed: 'aiServiceFailed',
   };
   let operationError = $state('');
   let pending = $state(false);
@@ -79,7 +81,7 @@
       if (!isCurrent()) return;
       operationError = t(locale, 'aiManagerUnavailable');
     }
-    if (!disposed && status && (pending || (yumikoAi.yumikoAiEnabled && status.modelState === 'installed' && status.runtimeState === 'installed') || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','stopping'].includes(status.service?.state ?? ''))) {
+    if (!disposed && status && (pending || (yumikoAi.yumikoAiEnabled && status.modelState === 'installed' && status.runtimeState === 'installed') || active(status.modelState) || active(status.runtimeState) || status.localTestState === 'running' || status.inferenceState === 'running' || ['starting','loading','ready','degraded','stopping'].includes(status.service?.state ?? ''))) {
       pollTimer = window.setTimeout(() => void refresh(), 650);
     }
   }
@@ -210,7 +212,7 @@
       <p class="state" role="status" data-service-state={serviceState}>{t(locale, serviceState === 'ready' && status.inferenceState === 'running' ? 'aiInferenceRunning' : serviceText[serviceState] ?? 'aiServiceFailed')}</p>
       <p>{t(locale, 'aiServiceWorkflow')}</p>
       {#if status.service?.error}<p class="error" role="alert">{status.service.error}</p>{/if}
-      {#if serviceState === 'ready' && status.inferenceState !== 'idle'}
+      {#if (serviceState === 'ready' || serviceState === 'degraded') && status.inferenceState !== 'idle'}
         <p>{t(locale, 'aiInferenceStatus')} · {inferenceText(status.inferenceState)}</p>
       {/if}
       <div class="actions">
@@ -224,7 +226,7 @@
         {/if}
       </div>
       <div class="actions">
-        <button type="button" disabled={pending || serviceState !== 'ready' || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={() => void run('check_local_ai_model', { locale })}>{t(locale, 'aiCheckModel')}</button>
+        <button type="button" disabled={pending || !['ready','degraded'].includes(serviceState) || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={() => void run('check_local_ai_model', { locale })}>{t(locale, 'aiCheckModel')}</button>
         {#if status.localTestState === 'running'}
           <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
         {/if}
@@ -232,7 +234,9 @@
       {#if status.diagnostics.length}
         <p role="status">
           {t(locale, status.localTestState === 'running' ? 'aiCheckRunning' : status.localTestState === 'cancelled' ? 'aiCheckCancelled' : 'aiCheckFinished')}
-          · {status.diagnostics.filter(({ state }) => state !== 'pending' && state !== 'running').length}/{status.diagnostics.length}
+          · {t(locale, 'aiCheckExecuted')}: {status.diagnostics.filter(({ state }) => state !== 'pending' && state !== 'running').length}
+            · {t(locale, 'aiCheckPassed')}: {status.diagnostics.filter(({ state }) => state === 'response').length}
+            · {t(locale, 'aiCheckFailed')}: {status.diagnostics.filter(({ state }) => state !== 'pending' && state !== 'running' && state !== 'response').length}
         </p>
         {#each status.diagnostics as item (item.id)}
           <details class="model-diagnostic" data-diagnostic={item.id} data-diagnostic-state={item.state}>
@@ -272,6 +276,15 @@
         {/each}
         <div><dt>SHA-256</dt><dd><code>{status.modelSha256}</code></dd></div>
       </dl>
+      {#if aiReady && status.service}
+        <p>{t(locale, 'aiRuntimeEvidence')}</p>
+        <pre>{JSON.stringify({
+          pid: status.service.pid, exitCode: status.service.exitCode,
+          lifetimeMs: status.service.lifetimeMs, memoryBytes: status.service.memoryBytes,
+          arguments: status.service.startupArguments, stderr: status.service.stderrSummary,
+          request: status.service.request, recentRequests: status.service.recentRequests
+        }, null, 2)}</pre>
+      {/if}
     </details>
   {:else}
     <p role="status">{t(locale, 'aiManagerLoading')}</p>

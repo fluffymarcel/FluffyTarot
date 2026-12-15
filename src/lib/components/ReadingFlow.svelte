@@ -83,7 +83,7 @@
       try {
         const status = await invoke<{ service: { state: string } | null }>('get_local_ai_status');
         if (disposed) return;
-        experimentalAvailable = status.service?.state === 'ready';
+        experimentalAvailable = ['ready', 'degraded'].includes(status.service?.state ?? '');
         timer = window.setTimeout(refreshAssets, 1500);
       } catch { if (!disposed) experimentalAvailable = false; }
     }

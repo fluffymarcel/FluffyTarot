@@ -26,7 +26,7 @@
   let open = $state(false);
   let service = $state<{ state: string; error: string | null } | null>();
   let assetStatus = $state<{ modelState: string; runtimeState: string }>();
-  let ready = $derived(service?.state === 'ready');
+  let ready = $derived(['ready', 'degraded'].includes(service?.state ?? ''));
   const readinessText = $derived.by((): MessageKey => {
     if (service?.state === 'starting') return 'aiServiceStarting';
     if (service?.state === 'loading') return 'aiServiceLoading';

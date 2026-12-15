@@ -65,3 +65,16 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml --lib evaluation_cancel
 ~~~
 
 The harness records synthetic prompts, raw replies, per-request measurements, and runtime logs locally. The Rust replay writes visible replies after applying production text validation. Its outputs are evaluation evidence and must stay outside production assets.
+
+## Major Fix 10A — Runtime isolation
+
+The installed Qwen3-0.6B Q2_K model matched SHA-256
+`c8cda5114c0efab54a3b68b12ff8b2ce1d22582c00653a306ccf5f89c71ddf28`.
+The manager verified the pinned llama.cpp b13043 runtime files before launch.
+No models were downloaded or replaced.
+
+The direct HTTP run and the production Rust chat prompt, generation adapter and reply validator produced matching results with the original sampler. English ended at 75 tokens, Russian at 52, the single-card sample at 61 and the multi-card sample at 157. The Ukrainian greeting reached the 256-token limit and was rejected as incomplete. These are structural results, and the Tarot samples used the chat adapter with fixed synthetic prompts. They do not qualify the model for Tarot readings or establish semantic accuracy.
+
+The server remained alive throughout sequential requests and cancellation. The Rust run retained one PID, reported approximately 1.41–1.51 GB working set and observed zero busy slots after cancellation. Health returned HTTP 200. The owned Windows process exited with code 1 when explicitly terminated. No unexpected process exit was observed.
+
+A shorter experimental instruction and a lower-temperature sampler were evaluated and reverted after Russian or multi-card responses reached the limit. The original prompt and sampler remain in use. Model language consistency and grounding still require owner review. Conservative language and card-name screening can reject valid paraphrases and cannot establish correctness.

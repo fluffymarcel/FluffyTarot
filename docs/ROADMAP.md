@@ -98,3 +98,7 @@ Stages are planned unless progress is recorded.
 ### Major Fix 09 — Preview publication guard
 
 The in-place Preview workflow now checks the exact verified package artifact, current release and rollback digests before requesting protected owner approval. Asset replacement preserves the existing tag. A tag alignment remains a separate owner decision. Publication and post-publication verification remain pending.
+
+### Major Fix 10A — Local AI runtime
+
+Process supervision, sanitized request evidence and diagnostic screening have been verified on Windows with the pinned runtime. The Ukrainian sample still exceeded its output budget. Local AI remains experimental and normal readings remain Classic until language and grounding quality are approved.

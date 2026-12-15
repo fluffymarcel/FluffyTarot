@@ -13,14 +13,14 @@ const SYSTEM_PROMPT: &str = concat!(
     "Refer requests for Tarot readings to Classic Tarot."
 );
 
-enum ChatRole {
+pub(super) enum ChatRole {
     User,
     Assistant,
 }
 
-struct ChatMessage {
-    role: ChatRole,
-    text: String,
+pub(super) struct ChatMessage {
+    pub(super) role: ChatRole,
+    pub(super) text: String,
 }
 
 #[derive(Default)]
@@ -107,7 +107,7 @@ pub(super) fn valid_request_id(id: &str) -> bool {
     id.len() == 36 && id.bytes().all(|byte| byte.is_ascii_hexdigit() || byte == b'-')
 }
 
-fn chat_prompt(messages: &[ChatMessage]) -> Result<String, &'static str> {
+pub(super) fn chat_prompt(messages: &[ChatMessage]) -> Result<String, &'static str> {
     if messages.is_empty() || messages.len() > MAX_MESSAGES || messages.len() % 2 == 0 {
         return Err("invalidInput");
     }
@@ -148,7 +148,7 @@ fn recent_prompt(store: &ChatStore, conversation_id: &str, request_id: &str) -> 
     chat_prompt(&messages)
 }
 
-fn chat_reply(raw: &str) -> Result<String, String> {
+pub(super) fn chat_reply(raw: &str) -> Result<String, String> {
     let mut answer = raw.trim();
     while let Some(thinking) = answer.strip_prefix("<think>") {
         answer = thinking.split_once("</think>").map_or("", |(_, tail)| tail.trim_start());

@@ -703,7 +703,7 @@ impl LocalAiManager {
                             let Some(shared) = supervisor.upgrade() else { break };
                             if !shared.lock().is_ok_and(|mut current| {
                                 current.poll();
-                                current.generation == generation && current.status.state == "ready"
+                                current.generation == generation && matches!(current.status.state, "ready" | "degraded")
                             }) { break; }
                         }
                     });
@@ -786,15 +786,26 @@ impl LocalAiManager {
         };
         let result = result.and_then(|(answer, _, _)| {
             if cancel.load(Ordering::Acquire) { Err("Local generation was cancelled.".into()) }
-            else { resolve(answer.trim()) }
+            else { let resolved = resolve(answer.trim()); endpoint.validation(resolved.as_ref().map(|_| ()).map_err(String::as_str)); resolved }
         });
         let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
         service.check_authorization(authorization)?;
+        service.poll();
         let cancelled = cancel.load(Ordering::Acquire);
-        let result = if cancelled { Err("Local generation was cancelled.".into()) } else { result };
+        let result = if cancelled { Err("Local generation was cancelled.".into()) }
+            else if service.status.state == "failed" { Err("Local model service exited.".into()) }
+            else { result };
+        if !cancelled && matches!(service.status.state, "ready" | "degraded") {
+            service.status.state = if result.is_ok() { "ready" } else { "degraded" };
+        }
         service.status.first_token_ms = first;
         service.status.response_ms = elapsed;
-        service.status.request_error = result.as_ref().err().cloned();
+        service.status.request_error = result.as_ref().err().map(|error| {
+            if error.contains("cancelled") { "Local generation was cancelled." }
+            else if error.contains("timed out") { "Local model request timed out." }
+            else if error.contains("before completion") { "Local model output was incomplete." }
+            else { "Local model request or response validation failed." }
+        }.to_owned());
         if let Ok(mut status) = self.state().lock() {
             status.inference_state = if cancelled { "cancelled" }
                 else if result.is_ok() { "completed" } else { "failed" }.into();
@@ -812,10 +823,13 @@ impl LocalAiManager {
                 status.local_test_state = "running".into();
                 status.diagnostics = cases.clone();
             }
-            ai_diagnostics::run(cases, cancel, |prompt| {
+            ai_diagnostics::run(locale, cases, cancel, |prompt| {
                 let input = qwen_prompt(ai_diagnostics::SYSTEM, prompt);
                 self.complete_request(authorization, endpoint, &input, None, 112, cancel, false, |text| Ok(text.to_owned()))
             }, |index, result| {
+                if result.state == ai_diagnostics::DiagnosticState::QualityFailed {
+                    endpoint.validation(Err("language-content"));
+                }
                 if let Ok(service) = self.service.lock() {
                     if service.check_authorization(authorization).is_err() { return; }
                     if let Ok(mut status) = self.state().lock() {
@@ -828,6 +842,15 @@ impl LocalAiManager {
                 service.check_authorization(authorization)?;
                 let mut status = self.state().lock().map_err(|_| "Manager state unavailable.")?;
                 status.local_test_state = if cancel.load(Ordering::Acquire) { "cancelled" } else { "completed" }.into();
+                if status.diagnostics.iter().any(|case| case.state != ai_diagnostics::DiagnosticState::Response)
+                    && !cancel.load(Ordering::Acquire) {
+                    // A live server can be retried, but a failed screen is never reported as ready.
+                    drop(status);
+                    drop(service);
+                    if let Ok(mut service) = self.service.lock() {
+                        if service.status.state == "ready" { service.status.state = "degraded"; }
+                    }
+                }
             }
             Ok(self.status())
         })
@@ -1179,4 +1202,75 @@ fn runtime_size(root: &Path) -> Option<u64> {
 
 fn qwen_prompt(system: &str, user: &str) -> String {
     format!("<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n")
+}
+
+#[cfg(test)]
+mod runtime_comparison {
+    use super::*;
+    use super::super::yumiko_chat::{chat_prompt, chat_reply, ChatMessage, ChatRole};
+    use std::sync::atomic::AtomicBool;
+
+    #[test]
+    #[ignore = "requires an installed pinned fixture; uses an isolated temporary profile"]
+    fn compare_pinned_runtime_through_manager() {
+        let source = PathBuf::from(std::env::var_os("FLUFFYTARROT_AI_TEST_FIXTURE").expect("fixture required"));
+        let temp = std::env::temp_dir().join(format!("fluffy-runtime-compare-{}", getrandom::u64().unwrap()));
+        fs::create_dir(&temp).unwrap();
+        let profile = temp.join("profile");
+        let root = profile.join("local-ai");
+        fs::create_dir_all(root.join("models")).unwrap();
+        let model = root.join("models").join(MODEL_NAME);
+        fs::copy(source.join("models").join(MODEL_NAME), &model).unwrap();
+        assert_eq!(hash_file(&model).unwrap(), MODEL_SHA256);
+        write_marker(&root.join(MODEL_MARKER), MODEL_SHA256).unwrap();
+        ai_storage::copy_runtime(&source.join(RUNTIME_DIRECTORY), &root.join(RUNTIME_DIRECTORY)).unwrap();
+        write_marker(&root.join(RUNTIME_DIRECTORY).join(RUNTIME_MARKER), &runtime_release().1).unwrap();
+        let manager = LocalAiManager::new(profile.clone(), profile);
+        manager.set_enabled(true).unwrap();
+        let authorization = manager.authorization().unwrap();
+        manager.start_service(authorization).unwrap();
+        let cases = [
+            ("en", "Hello Yumiko!", false),
+            ("ru", "Привет, Юмико!", false),
+            ("uk", "Привіт, Юміко!", false),
+            ("single", "I drew The Hermit. Give a brief symbolic meaning and one reflective question.", true),
+            ("multi", "I drew The Star and Eight of Pentacles. Explain how they work together.", true),
+        ];
+        let tarot = "You are Yumiko, an experimental Tarot assistant. Interpret cards, symbolism, orientation, positions, spreads and card combinations. Use the user's language. Be brief and avoid repetition.";
+        for (label, text, is_tarot) in cases.into_iter().chain([("sequential", "Hello Yumiko!", false)]) {
+            let prompt = if is_tarot {
+                format!("<|im_start|>system\n{tarot}<|im_end|>\n<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+            } else {
+                chat_prompt(&[ChatMessage { role: ChatRole::User, text: text.into() }]).unwrap()
+            };
+            let result = manager.generate_chat(authorization, &prompt, Arc::new(AtomicBool::new(false)), 256, |raw| {
+                let cyrillic = raw.chars().filter(|c| ('\u{0400}'..='\u{04ff}').contains(c)).count();
+                println!("case={label} raw_chars={} cyrillic={cyrillic}", raw.chars().count());
+                chat_reply(raw)
+            });
+            let status = manager.status();
+            let service = status.service.unwrap();
+            println!("case={label} accepted={} state={} pid={:?} metrics={:?} memory={:?}", result.is_ok(), service.state, service.pid, service.request, service.memory_bytes);
+            assert!(matches!(service.state, "ready" | "degraded"));
+        }
+        let prompt = chat_prompt(&[ChatMessage { role: ChatRole::User, text: "Hello Yumiko!".into() }]).unwrap();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let signal = cancel.clone();
+        let trigger = std::thread::spawn(move || { std::thread::sleep(Duration::from_millis(100)); signal.store(true, Ordering::Release); });
+        let result = manager.generate_chat(authorization, &prompt, cancel, 256, chat_reply);
+        trigger.join().unwrap();
+        let status = manager.status().service.unwrap();
+        println!("cancel rejected={} state={} pid={:?} metrics={:?}", result.is_err(), status.state, status.pid, status.request);
+        assert!(result.is_err());
+        assert_eq!(status.state, "ready");
+        let followup = manager.generate_chat(authorization, &prompt, Arc::new(AtomicBool::new(false)), 256, chat_reply);
+        println!("after_cancel accepted={} state={}", followup.is_ok(), manager.status().service.unwrap().state);
+        manager.set_enabled(false).unwrap();
+        let stopped = manager.status().service.unwrap();
+        println!("stop exit={:?} lifetime_ms={:?} stderr={:?}", stopped.exit_code, stopped.lifetime_ms, stopped.stderr_summary);
+        drop(manager);
+        // Only the uniquely created disposable fixture is removed.
+        assert!(temp.file_name().unwrap().to_string_lossy().starts_with("fluffy-runtime-compare-"));
+        fs::remove_dir_all(temp).unwrap();
+    }
 }

@@ -444,6 +444,9 @@ const cyberpunkSkinCopy = {
 const aiDiagnosticCopy = {
   en: {
     aiCheckModel: 'Check Model',
+    aiCheckExecuted: 'Executed', aiCheckPassed: 'Screen passed', aiCheckFailed: 'Failed', aiRuntimeEvidence: 'Sanitized runtime evidence',
+    aiCaseQualityFailed: 'Language or content check failed',
+    aiServiceDegraded: 'The server is running, but the last response failed. Retry is available.',
     aiCheckRunning: 'Checking model',
     aiCheckFinished: 'Model check finished',
     aiCheckCancelled: 'Model check cancelled',
@@ -461,6 +464,9 @@ const aiDiagnosticCopy = {
   },
   ru: {
     aiCheckModel: 'Проверить модель',
+    aiCheckExecuted: 'Выполнено', aiCheckPassed: 'Проверка пройдена', aiCheckFailed: 'Ошибки', aiRuntimeEvidence: 'Обезличенная диагностика среды',
+    aiCaseQualityFailed: 'Проверка языка или содержания не пройдена',
+    aiServiceDegraded: 'Сервер работает, но последний ответ не прошёл проверку. Можно повторить.',
     aiCheckRunning: 'Проверка модели',
     aiCheckFinished: 'Проверка модели завершена',
     aiCheckCancelled: 'Проверка модели отменена',
@@ -478,6 +484,9 @@ const aiDiagnosticCopy = {
   },
   uk: {
     aiCheckModel: 'Перевірити модель',
+    aiCheckExecuted: 'Виконано', aiCheckPassed: 'Перевірку пройдено', aiCheckFailed: 'Невдалі', aiRuntimeEvidence: 'Знеособлена діагностика середовища',
+    aiCaseQualityFailed: 'Перевірку мови або змісту не пройдено',
+    aiServiceDegraded: 'Сервер працює, але остання відповідь не пройшла перевірку. Можна повторити.',
     aiCheckRunning: 'Перевірка моделі',
     aiCheckFinished: 'Перевірку моделі завершено',
     aiCheckCancelled: 'Перевірку моделі скасовано',

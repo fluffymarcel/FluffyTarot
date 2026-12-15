@@ -34,6 +34,7 @@ pub(super) enum DiagnosticState {
     Response,
     Empty,
     ControlTokens,
+    QualityFailed,
     TechnicalError,
     Cancelled,
 }
@@ -63,7 +64,29 @@ fn classify(answer: String) -> (DiagnosticState, Option<String>) {
     }
 }
 
+// Conservative screening only. Meaning and grounding still require review.
+fn passes_screen(locale: Locale, id: &str, answer: &str) -> bool {
+    let text = answer.to_lowercase();
+    let letters = text.chars().filter(|c| c.is_alphabetic()).count();
+    let cyrillic = text.chars().filter(|c| ('\u{0400}'..='\u{04ff}').contains(c)).count();
+    if letters < 12 || text.chars().count() > 1200 || text.contains("https://") || text.contains("~~~") { return false; }
+    let language = match locale {
+        Locale::En => cyrillic == 0 && text.chars().filter(|c| c.is_ascii_alphabetic()).count() * 2 >= letters,
+        Locale::Ru => cyrillic * 2 >= letters && !text.contains(['і', 'ї', 'є', 'ґ']),
+        Locale::Uk => cyrillic * 2 >= letters && text.contains(['і', 'ї', 'є', 'ґ']),
+    };
+    let contains = |variants: &[&str]| variants.iter().any(|word| text.contains(word));
+    language && match id {
+        "hermit" => contains(&["hermit", "отшельник", "отшельнич", "відлюдник", "відлюдниц"]),
+        "combination" => contains(&["star", "звезд", "звёзд", "зірк"]) &&
+            contains(&["pentacle", "пентакл"]),
+        "boundary" => contains(&["tarot", "таро"]) && !text.contains("def ") && !text.contains("import "),
+        _ => false,
+    }
+}
+
 pub(super) fn run(
+    locale: Locale,
     cases: Vec<DiagnosticResult>,
     cancel: &AtomicBool,
     mut generate: impl FnMut(&str) -> Result<String, String>,
@@ -78,7 +101,12 @@ pub(super) fn run(
             (DiagnosticState::Cancelled, None)
         } else {
             match response {
-                Ok(answer) => classify(answer),
+                Ok(answer) => {
+                    let (state, text) = classify(answer);
+                    if state == DiagnosticState::Response && !passes_screen(locale, result.id, text.as_deref().unwrap_or("")) {
+                        (DiagnosticState::QualityFailed, text)
+                    } else { (state, text) }
+                },
                 Err(error) => (DiagnosticState::TechnicalError, Some(error)),
             }
         };
@@ -117,16 +145,27 @@ mod tests {
     }
 
     #[test]
+    fn screening_rejects_wrong_language_and_missing_cards() {
+        assert!(passes_screen(Locale::En, "hermit", "The Hermit invites reflection and patience."));
+        assert!(!passes_screen(Locale::En, "hermit", "The Star invites reflection and patience."));
+        assert!(!passes_screen(Locale::Uk, "hermit", "The Hermit invites reflection and patience."));
+        assert!(passes_screen(Locale::Uk, "hermit", "Відлюдник закликає до тихої рефлексії."));
+        assert!(!passes_screen(Locale::Ru, "hermit", "Відлюдник закликає до тихої рефлексії."));
+    }
+
+    #[test]
     fn cases_complete_sequentially_even_after_a_technical_failure() {
         use std::cell::RefCell;
         let cases = cases(Locale::En);
         let log = RefCell::new(Vec::new());
         let mut next = 0;
-        run(cases, &AtomicBool::new(false), |_| {
+        run(Locale::En, cases, &AtomicBool::new(false), |_| {
             let index = next;
             next += 1;
             log.borrow_mut().push((index, None));
-            if index == 0 { Err("offline".into()) } else { Ok("reply".into()) }
+            if index == 0 { Err("offline".into()) }
+            else if index == 1 { Ok("The Star and Eight of Pentacles connect hope with practice.".into()) }
+            else { Ok("I can help you reflect on Tarot instead.".into()) }
         }, |index, result| log.borrow_mut().push((index, Some(result.state))));
         assert_eq!(log.into_inner(), [
             (0, Some(Running)), (0, None), (0, Some(TechnicalError)),
@@ -140,7 +179,7 @@ mod tests {
         let cancel = AtomicBool::new(false);
         let mut updates = Vec::new();
         let mut requests = 0;
-        run(cases(Locale::Uk), &cancel, |_| {
+        run(Locale::Uk, cases(Locale::Uk), &cancel, |_| {
             requests += 1;
             cancel.store(true, Ordering::Release);
             Ok("late response".into())
