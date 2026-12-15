@@ -2,7 +2,7 @@
   import { CYBERPUNK_DECK, CYBERPUNK_SOURCE, cyberpunkImageCount } from '../cyberpunk-art.svelte';
   import type { Locale } from '../reading-types';
   import type { AppearancePreferences, ColorScheme, CyberpunkCardSkin, CustomPalette, OrnamentStyle, ThemeId } from '../appearance';
-  import { appearanceStyle, DEFAULT_APPEARANCE, ORNAMENT_SCALE_RANGE, isAppearanceMode, isIllustratedOrnament } from '../appearance';
+  import { appearanceStyle, appearanceThemePatch, DEFAULT_APPEARANCE, ORNAMENT_SCALE_RANGE, isAppearanceMode, isIllustratedOrnament } from '../appearance';
   import { t, type MessageKey } from '../i18n';
   import { isYumikoStyle, type YumikoStyle } from '../yumiko-animation';
   import { wallpaperCatalog } from '../wallpapers';
@@ -84,17 +84,19 @@
   <h1 id="settings-title">{t(locale, 'settings')}</h1>
   <section class="setting-group appearance-group" aria-labelledby="appearance-title">
     <h2 id="appearance-title">{t(locale, 'appearance')}</h2>
-    <label class="appearance-select">
-      <span>{t(locale, 'appearanceMode')}</span>
-      <select value={appearance.appearanceMode} aria-describedby="appearance-mode-description" onchange={(event) => {
-        const mode = event.currentTarget.value;
-        if (isAppearanceMode(mode)) onAppearanceChange({ appearanceMode: mode });
-      }}>
-        <option value="system">{t(locale, 'appearanceModeSystem')}</option>
-        <option value="light">{t(locale, 'appearanceModeLight')}</option>
-        <option value="dark">{t(locale, 'appearanceModeDark')}</option>
-      </select>
-    </label>
+    <fieldset class="mode-options" aria-describedby="appearance-mode-description">
+      <legend>{t(locale, 'appearanceMode')}</legend>
+      {#each [{ mode: 'system', label: 'appearanceModeSystem' }, { mode: 'light', label: 'appearanceModeLight' }, { mode: 'dark', label: 'appearanceModeDark' }] as option}
+        <label class:selected={appearance.appearanceMode === option.mode}>
+          <input type="radio" name="appearance-mode" value={option.mode} checked={appearance.appearanceMode === option.mode}
+            onchange={(event) => {
+              const mode = event.currentTarget.value;
+              if (isAppearanceMode(mode)) onAppearanceChange({ appearanceMode: mode });
+            }} />
+          {t(locale, option.label as Parameters<typeof t>[1])}
+        </label>
+      {/each}
+    </fieldset>
     <p id="appearance-mode-description">{t(locale, 'appearanceModeDescription')}</p>
     {#if appearance.appearanceMode === 'system'}
       <p role="status">{t(locale, resolvedMode === 'dark' ? 'appearanceModeResolvedDark' : 'appearanceModeResolvedLight')}</p>
@@ -103,7 +105,7 @@
       <legend>{t(locale, 'theme')}</legend>
       {#each themes as item}
         <label class="theme-choice" class:selected={appearance.theme === item.id}>
-          <input type="radio" name="theme" value={item.id} checked={appearance.theme === item.id} onchange={() => onAppearanceChange({ theme: item.id })} />
+          <input type="radio" name="theme" value={item.id} checked={appearance.theme === item.id} onchange={() => onAppearanceChange(appearanceThemePatch(item.id))} />
           <span class="swatch" style={`--swatch:${item.swatch}`}></span><span><strong>{t(locale, item.key)}</strong><small>{t(locale, item.description)}</small></span>
         </label>
       {/each}
@@ -338,6 +340,9 @@
   .appearance-group { min-width: 0; }
   .appearance-subgroup { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); }
   .appearance-subgroup h3 { margin: 0 0 var(--space-3); font-size: 1.05rem; line-height: 1.35; }
+  .mode-options { display: flex; flex-wrap: wrap; gap: var(--gap-inline); margin: var(--space-2) 0; padding: var(--space-2); }
+  .mode-options label { display: flex; align-items: center; gap: var(--space-1); min-height: var(--control-height-standard); padding: var(--padding-control); border: 1px solid var(--color-control-border); border-radius: var(--radius-small); cursor: pointer; }
+  .mode-options label.selected { border-color: var(--color-accent-primary); background: var(--color-state-active); }
   .appearance-select { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-inline); padding-block: var(--space-2); }
   .appearance-select select {
     min-width: 0;

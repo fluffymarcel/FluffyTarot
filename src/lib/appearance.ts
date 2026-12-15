@@ -120,6 +120,11 @@ export function isAppearanceMode(value: unknown): value is AppearanceMode {
   return value === 'system' || value === 'light' || value === 'dark';
 }
 
+// The 2077 preset opens in its dark palette; the mode remains independently editable.
+export function appearanceThemePatch(theme: ThemeId): Partial<AppearancePreferences> {
+  return theme === 'cyberpunk-2077' ? { theme, appearanceMode: 'dark' } : { theme };
+}
+
 export function resolveAppearanceMode(mode: AppearanceMode, systemScheme: ColorScheme): ColorScheme {
   return mode === 'system' ? systemScheme : mode;
 }

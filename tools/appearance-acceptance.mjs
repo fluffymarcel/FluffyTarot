@@ -185,7 +185,7 @@ try {
     if (!(await ev(element(mascot) + '.checked'))) await click(mascot);
     await input('.companion-options select', 'main', 'change');
     await choose('theme', 'lavender-sky');
-    await input(scope + ' .appearance-select select', 'light', 'change');
+    await choose('appearance-mode', 'light');
     await choose('ornament-style', 'unicorn-dreams');
     await click(options + ' button');
     assert.equal(await getValue(scaleInput), '100');
@@ -232,13 +232,13 @@ try {
       assert.equal(await ev("document.querySelector('.app-shell').dataset.theme"), theme);
       await expectLayout();
     }
-    await input(scope + ' .appearance-select select', 'system', 'change');
+    await choose('appearance-mode', 'system');
     for (const scheme of ['dark', 'light']) {
       await call('Emulation.setEmulatedMedia', {features: [{name: 'prefers-color-scheme', value: scheme}]});
       await wait("document.querySelector('.app-shell').dataset.colorScheme === " + JSON.stringify(scheme));
     }
     assert.equal((await current()).appearanceMode, 'system');
-    await input(scope + ' .appearance-select select', 'dark', 'change');
+    await choose('appearance-mode', 'dark');
     await choose('theme', 'cyberpunk-neon');
     await screenshot('neon-' + locale + '-' + scale, '.ornament-grid');
     await choose('theme', 'cyberpunk-2077');

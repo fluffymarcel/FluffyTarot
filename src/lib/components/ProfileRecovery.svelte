@@ -3,7 +3,7 @@
   import type { Locale } from '../reading-types';
   import { invoke } from '../tauri';
 
-  let { locale, settings }: { locale: Locale; settings: boolean } = $props();
+  let { locale }: { locale: Locale } = $props();
   type Candidate = {
     id: string;
     path: string;
@@ -52,7 +52,6 @@
   let pending = $state(false);
   let selected = $state(false);
   let error = $state<'newerSchema' | 'busy' | 'unavailable'>();
-  const visible = $derived(settings ? candidates : candidates.some(candidate => candidate.active) ? [] : candidates.filter(candidate => candidate.status !== 'recovered'));
   function showError(cause: unknown) {
     error = cause === 'newerSchema' || cause === 'busy' ? cause : 'unavailable';
   }
@@ -84,11 +83,10 @@
   }
 </script>
 
-{#if settings || visible.length || selected || error}
-  <section class="recovery" aria-label={copy.title}>
+<section class="recovery" aria-label={copy.title}>
     <h2>{copy.title}</h2>
-    {#if visible.length}<p>{copy.found}</p>{/if}
-    {#each visible as candidate (candidate.id)}
+    {#if candidates.length}<p>{copy.found}</p>{/if}
+    {#each candidates as candidate (candidate.id)}
       <article>
         <strong>{candidate.path}</strong>
         {#if candidate.status === 'available' || candidate.status === 'recovered'}
@@ -106,8 +104,7 @@
       <button type="button" onclick={() => void invoke('restart_after_recovery').catch(showError)}>{copy.restart}</button>
     {/if}
     {#if error}<p role="alert">{copy[error]}</p>{/if}
-  </section>
-{/if}
+</section>
 
 <style>
   .recovery { margin-block: 1rem; padding: 1rem; border: 1px solid var(--color-border-subtle); background: var(--color-surface-primary); overflow-wrap: anywhere; }

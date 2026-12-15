@@ -17,6 +17,8 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
 
   type Section = 'archive' | 'reading' | 'cabinet' | 'journal' | 'settings';
   let activeSection = $state<Section>('archive');
+  let recoveryOpen = $state(false);
+  $effect(() => { if (activeSection !== 'settings') recoveryOpen = false; });
   $effect(() => {
     if (activeSection === 'archive' || activeSection === 'reading') window.scrollTo(0, 0);
   });
@@ -169,7 +171,6 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
       </div>
     </header>
 
-    <ProfileRecovery {locale} settings={activeSection === 'settings'} />
     {#if activeSection === 'archive'}
       <section class="welcome" class:with-companion={appearance.showMascot} aria-labelledby="welcome-heading">
         <div class="welcome-copy">
@@ -205,6 +206,10 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
         <p role="status">{t(locale, 'settings')}</p>
       {:then { default: Settings }}
         <Settings {locale} {selectedVisualDeckId} {selectedCardFrameId} {appearance} {resolvedMode} onDeckChange={chooseVisualDeck} onFrameChange={chooseCardFrame} onAppearanceChange={updateAppearance} />
+        <details class="data-recovery" bind:open={recoveryOpen}>
+          <summary>{t(locale, 'dataRecovery')}</summary>
+          {#if recoveryOpen}<ProfileRecovery {locale} />{/if}
+        </details>
       {:catch}
         <p role="alert">{t(locale, 'genericError')}</p>
       {/await}
