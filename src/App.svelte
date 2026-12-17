@@ -43,7 +43,8 @@ import { availableVisualDeck, cardFrames, type CardFrameId, type VisualDeckId } 
     const wallpaper = getWallpaper(appearance.wallpaperId);
     const wallpaperSrc = wallpaper?.src ?? (appearance.wallpaperId?.startsWith('custom:') ? customWallpaperUrl : null);
     const wallpaperImage = wallpaperSrc ? `url("${wallpaperSrc}")` : 'none';
-    return `${appearanceStyle(appearance.theme, resolvedMode, appearance.custom)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${appearance.wallpaperOverlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
+    const overlay = appearance.theme === 'cyberpunk-neon' && resolvedMode === 'dark' && !wallpaperSrc ? 1 : appearance.wallpaperOverlay;
+    return `${appearanceStyle(appearance.theme, resolvedMode, appearance.custom)};--wallpaper-image:${wallpaperImage};--wallpaper-opacity:${appearance.wallpaperOpacity};--wallpaper-overlay:${overlay};--wallpaper-blur:${appearance.wallpaperBlur}px;--wallpaper-fit:${appearance.wallpaperFit};--wallpaper-position:${appearance.wallpaperPosition}`;
   });
   const sections: Section[] = ['archive', 'reading', 'cabinet', 'journal', 'settings'];
 

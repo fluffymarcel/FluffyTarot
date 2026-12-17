@@ -180,6 +180,22 @@ impl ReadingHistoryRepository {
             Ok(result)
         }).transpose()
     }
+    /// Read the most recent saved result for this locale, regardless of version.
+    /// A result in another locale is returned only to distinguish it from no result.
+    pub fn saved_interpretation(&self, id: &str, locale: &str) -> Result<Option<ReadingInterpretation>, HistoryError> {
+        let conn = self.connection()?;
+        let row: Option<(String, String, i64, String)> = conn.query_row(
+            "SELECT locale,engine_version,knowledge_version,result_json FROM interpretations WHERE reading_id=?1 ORDER BY (locale=?2) DESC, created_at_utc_unix_ms DESC, engine_version DESC, knowledge_version DESC LIMIT 1",
+            params![id, locale], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))
+        ).optional()?;
+        row.map(|(locale, engine, knowledge, json)| {
+            let result: ReadingInterpretation = serde_json::from_str(&json).map_err(|e| HistoryError::Data(e.to_string()))?;
+            if result.locale.code() != locale || result.engine_version != engine || i64::from(result.knowledge_catalog_version) != knowledge {
+                return Err(HistoryError::Data("interpretation metadata does not match its database row".into()));
+            }
+            Ok(result)
+        }).transpose()
+    }
     pub fn rename(&self,id:&str,title:&str)->Result<(),HistoryError>{let changed=self.connection()?.execute("UPDATE readings SET title=?2 WHERE reading_id=?1",params![id,title])?;if changed==0{return Err(HistoryError::Data("reading not found".into()))}Ok(())}
     pub fn delete(&self,id:&str)->Result<(),HistoryError>{
         let mut connection=self.connection()?;

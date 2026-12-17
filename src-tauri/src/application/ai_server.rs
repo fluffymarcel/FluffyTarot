@@ -82,6 +82,7 @@ pub(super) struct Endpoint {
     client: Client,
     metrics: Arc<Mutex<Option<RequestMetrics>>>,
     history: Arc<Mutex<Vec<RequestMetrics>>>,
+    unsettled: Arc<AtomicBool>,
 }
 
 // Keep only fixed categories. Runtime output can contain prompts and paths.
@@ -177,7 +178,7 @@ impl Service {
             client: Client::builder().no_proxy().redirect(Policy::none())
                 .connect_timeout(Duration::from_secs(2)).timeout(Duration::from_secs(90))
                 .build().map_err(|e| e.to_string())?,
-            metrics: Arc::new(Mutex::new(None)), history: Arc::new(Mutex::new(Vec::new())),
+            metrics: Arc::new(Mutex::new(None)), history: Arc::new(Mutex::new(Vec::new())), unsettled: Arc::new(AtomicBool::new(false)),
         };
         let threads = std::thread::available_parallelism().map_or(2, |n| n.get().min(6));
         let flags = ["--offline", "--no-webui", "--no-agent", "--slots", "--no-cache-prompt",
@@ -280,7 +281,9 @@ impl Endpoint {
         let response = self.client.get(format!("{}/slots", self.address)).bearer_auth(&self.key)
             .timeout(Duration::from_secs(2)).send().await.ok()?.error_for_status().ok()?;
         let slots: Vec<Value> = serde_json::from_slice(&response.bytes().await.ok()?).ok()?;
-        Some(slots.iter().filter(|slot| slot["is_processing"].as_bool() == Some(true)).count() as u64)
+        if slots.is_empty() { return None; }
+        let states: Option<Vec<bool>> = slots.iter().map(|slot| slot["is_processing"].as_bool()).collect();
+        Some(states?.iter().filter(|&&busy| busy).count() as u64)
     }
 
     pub fn validation(&self, result: Result<(), &str>) {
@@ -299,6 +302,12 @@ impl Endpoint {
     }
 
     pub async fn complete(&self, prompt: &str, schema: Option<&str>, limit: usize, cancel: &AtomicBool, chat: bool) -> Result<(String, Option<u64>, u64), String> {
+        if self.unsettled.load(Ordering::Acquire) {
+            if self.busy_slots().await != Some(0) {
+                return Err("The previous local generation has not released its slot.".into());
+            }
+            self.unsettled.store(false, Ordering::Release);
+        }
         let started = Instant::now();
         let mut metric = RequestMetrics { outcome: "running", ..Default::default() };
         if let Ok(mut current) = self.metrics.lock() {
@@ -368,6 +377,8 @@ impl Endpoint {
         let cancellation = async {
             while !cancel.load(Ordering::Acquire) { tokio::time::sleep(Duration::from_millis(40)).await; }
         };
+        // A panic or dropped future after dispatch must not make the slot reusable.
+        self.unsettled.store(true, Ordering::Release);
         let result = tokio::select! {
             biased;
             _ = cancellation => Err("Local generation was cancelled.".into()),
@@ -383,12 +394,19 @@ impl Endpoint {
             Err(error) if error.contains("Invalid response") => "malformed",
             Err(_) => "request-error",
         };
-        if metric.outcome == "cancelled" {
+        if result.is_ok() {
+            self.unsettled.store(false, Ordering::Release);
+        } else {
+            self.unsettled.store(true, Ordering::Release);
             // Dropping the HTTP stream signals cancellation. Observe the slot
             // until the server releases it, with a bounded wait.
             for _ in 0..20 {
                 metric.busy_slots_after_cancel = self.busy_slots().await;
-                if metric.busy_slots_after_cancel != Some(1) { break; }
+                if metric.busy_slots_after_cancel == Some(0) {
+                    self.unsettled.store(false, Ordering::Release);
+                    break;
+                }
+                if metric.busy_slots_after_cancel.is_none() { break; }
                 tokio::time::sleep(Duration::from_millis(50)).await;
             }
         }

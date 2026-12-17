@@ -30,76 +30,115 @@ pub(super) struct ChatJobs {
 
 #[derive(Default)]
 struct ChatJobState {
+    next: u64,
     active: Option<ChatJob>,
     completed: Option<CompletedReply>,
-    cancelled_before_start: Option<String>,
 }
 
 struct ChatJob {
+    operation: u64,
     id: String,
     conversation_id: String,
+    started: bool,
     cancel: Arc<AtomicBool>,
 }
 
 struct CompletedReply {
+    operation: u64,
     id: String,
     conversation_id: String,
     text: String,
 }
 
-impl ChatJobs {
-    fn begin(&self, id: &str, conversation_id: &str) -> Result<Arc<AtomicBool>, &'static str> {
-        let mut state = self.state.lock().map_err(|_| "failed")?;
-        if state.cancelled_before_start.as_deref() == Some(id) {
-            state.cancelled_before_start = None;
-            return Err("cancelled");
+// Owns exactly one claimed operation, including setup and worker unwinding.
+struct ChatOwnership {
+    jobs: Arc<ChatJobs>,
+    operation: u64,
+    cancel: Arc<AtomicBool>,
+}
+
+impl Drop for ChatOwnership {
+    fn drop(&mut self) {
+        let mut state = self.jobs.state.lock().unwrap_or_else(|e| e.into_inner());
+        if state.active.as_ref().is_some_and(|job| job.operation == self.operation) {
+            state.active = None;
         }
-        if state.active.is_some() { return Err("busy"); }
-        let cancel = Arc::new(AtomicBool::new(false));
-        state.active = Some(ChatJob { id: id.into(), conversation_id: conversation_id.into(), cancel: cancel.clone() });
-        Ok(cancel)
+    }
+}
+
+impl ChatOwnership {
+    fn run_if_active<T>(&self, work: impl FnOnce() -> Result<T, &'static str>) -> Result<T, &'static str> {
+        if self.cancel.load(Ordering::Acquire) { return Err("cancelled"); }
+        work()
     }
 
-    fn finish(&self, id: &str, reply: Option<&str>) -> Result<(), &'static str> {
-        let mut state = self.state.lock().map_err(|_| "failed")?;
-        let job = state.active.take_if(|job| job.id == id).ok_or("cancelled")?;
-        if job.cancel.load(Ordering::Acquire) { return Err("cancelled"); }
+    fn finish(&self, reply: Option<&str>) -> Result<(), &'static str> {
+        let mut state = self.jobs.state.lock().unwrap_or_else(|e| e.into_inner());
+        let job = state.active.as_ref().filter(|job| job.operation == self.operation).ok_or("cancelled")?;
+        if self.cancel.load(Ordering::Acquire) { return Err("cancelled"); }
         if let Some(text) = reply {
-            state.completed = Some(CompletedReply { id: job.id, conversation_id: job.conversation_id, text: text.into() });
+            let completed = CompletedReply { operation: job.operation, id: job.id.clone(), conversation_id: job.conversation_id.clone(), text: text.into() };
+            state.completed = Some(completed);
         }
         Ok(())
     }
+}
+
+impl ChatJobs {
+    fn reserve(&self, id: &str, conversation_id: &str) -> Result<String, &'static str> {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        // An unclaimed offer owns no worker or native resource. A fresh offer
+        // supersedes it atomically; delayed claim/cancel must still match its ID.
+        if state.active.as_ref().is_some_and(|job| job.started) { return Err("busy"); }
+        state.active = None;
+        state.next = state.next.checked_add(1).ok_or("failed")?;
+        let operation = state.next;
+        state.active = Some(ChatJob { operation, id: id.into(), conversation_id: conversation_id.into(),
+            started: false, cancel: Arc::new(AtomicBool::new(false)) });
+        Ok(operation.to_string())
+    }
+
+    fn claim(self: &Arc<Self>, operation: &str, id: &str, conversation_id: &str) -> Result<ChatOwnership, &'static str> {
+        let operation = operation.parse::<u64>().map_err(|_| "cancelled")?;
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        let job = state.active.as_mut().filter(|job| job.operation == operation && job.id == id
+            && job.conversation_id == conversation_id && !job.started).ok_or("cancelled")?;
+        if job.cancel.load(Ordering::Acquire) { return Err("cancelled"); }
+        job.started = true;
+        Ok(ChatOwnership { jobs: self.clone(), operation, cancel: job.cancel.clone() })
+    }
 
     pub(super) fn completed_reply(&self, conversation_id: &str, id: &str) -> Option<String> {
-        self.state.lock().ok()?.completed.as_ref()
+        self.state.lock().unwrap_or_else(|e| e.into_inner()).completed.as_ref()
             .filter(|reply| reply.id == id && reply.conversation_id == conversation_id).map(|reply| reply.text.clone())
     }
 
     pub(super) fn invalidate(&self, conversation_id: &str) {
-        if let Ok(mut state) = self.state.lock() {
-            if let Some(job) = state.active.as_ref().filter(|job| job.conversation_id == conversation_id) {
-                job.cancel.store(true, Ordering::Release);
-            }
-            state.completed.take_if(|reply| reply.conversation_id == conversation_id);
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(job) = state.active.as_ref().filter(|job| job.conversation_id == conversation_id) {
+            job.cancel.store(true, Ordering::Release);
+            if !job.started { state.active = None; }
         }
+        state.completed.take_if(|reply| reply.conversation_id == conversation_id);
     }
 
-    fn cancel(&self, id: &str) {
-        if let Ok(mut state) = self.state.lock() {
-            match &state.active {
-                Some(job) if job.id == id => job.cancel.store(true, Ordering::Release),
-                // The single chat composer waits for settlement before sending again.
-                _ => state.cancelled_before_start = Some(id.to_owned()),
-            }
-            state.completed.take_if(|reply| reply.id == id);
+    fn cancel(&self, operation: &str) {
+        let Ok(operation) = operation.parse::<u64>() else { return };
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(job) = state.active.as_ref().filter(|job| job.operation == operation) {
+            job.cancel.store(true, Ordering::Release);
+            if !job.started { state.active = None; }
         }
+        state.completed.take_if(|reply| reply.operation == operation);
     }
 
     pub(super) fn cancel_active(&self) {
-        if let Ok(mut state) = self.state.lock() {
-            if let Some(job) = &state.active { job.cancel.store(true, Ordering::Release); }
-            state.completed = None;
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(job) = &state.active {
+            job.cancel.store(true, Ordering::Release);
+            if !job.started { state.active = None; }
         }
+        state.completed = None;
     }
 }
 
@@ -178,33 +217,46 @@ pub fn get_yumiko_chat_readiness(state: tauri::State<'_, LocalAiManager>) -> Res
 }
 
 #[tauri::command]
+pub fn reserve_yumiko_chat(
+    state: tauri::State<'_, LocalAiManager>, conversation_id: String, request_id: String,
+) -> Result<String, &'static str> {
+    if !valid_request_id(&request_id) { return Err("invalidInput"); }
+    state.chat_authorization()?;
+    state.chat_jobs.reserve(&request_id, &conversation_id)
+}
+
+#[tauri::command]
 pub async fn generate_yumiko_chat(
     state: tauri::State<'_, LocalAiManager>, store: tauri::State<'_, ChatStore>,
-    conversation_id: String, request_id: String,
+    conversation_id: String, request_id: String, operation_id: String,
 ) -> Result<String, &'static str> {
     if !valid_request_id(&request_id) { return Err("invalidInput"); }
     let manager = state.inner().clone();
     let store = store.inner().clone();
-    let cancel = manager.chat_jobs.begin(&request_id, &conversation_id)?;
-    let authorization = manager.chat_authorization().inspect_err(|_| { let _ = manager.chat_jobs.finish(&request_id, None); })?;
+    let ownership = manager.chat_jobs.claim(&operation_id, &request_id, &conversation_id)?;
+    let authorization = manager.chat_authorization()?;
     tauri::async_runtime::spawn_blocking(move || {
         let result = recent_prompt(&store, &conversation_id, &request_id).and_then(|prompt| {
-            if cancel.load(Ordering::Acquire) { return Err("cancelled"); }
-            manager.generate_chat(authorization, &prompt, cancel.clone(), MAX_REPLY_TOKENS, chat_reply)
-                .map_err(|error| {
-                    if cancel.load(Ordering::Acquire) { "cancelled" }
-                    else if error == INFERENCE_BUSY { "busy" }
-                    else { manager.chat_authorization().err().unwrap_or("failed") }
-                })
+            ownership.run_if_active(|| {
+                manager.generate_chat(authorization, &prompt, ownership.cancel.clone(), MAX_REPLY_TOKENS, chat_reply)
+                    .map_err(|error| {
+                        if ownership.cancel.load(Ordering::Acquire) { "cancelled" }
+                        else if error == INFERENCE_BUSY { "busy" }
+                        else { manager.chat_authorization().err().unwrap_or("failed") }
+                    })
+            })
         });
-        manager.chat_jobs.finish(&request_id, result.as_ref().ok().map(String::as_str))?;
+        ownership.finish(result.as_ref().ok().map(String::as_str))?;
         result
-    }).await.map_err(|_| "failed")?
+    }).await.map_err(|_| {
+        eprintln!("Local Chat worker failed before completion.");
+        "failed"
+    })?
 }
 
 #[tauri::command]
-pub fn cancel_yumiko_chat(state: tauri::State<'_, LocalAiManager>, request_id: String) {
-    if valid_request_id(&request_id) { state.chat_jobs.cancel(&request_id); }
+pub fn cancel_yumiko_chat(state: tauri::State<'_, LocalAiManager>, operation_id: String) {
+    state.chat_jobs.cancel(&operation_id);
 }
 
 #[cfg(test)]

@@ -9,6 +9,7 @@ use reqwest::redirect::Policy;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::{
+    collections::HashMap,
     fs::{self, File},
     io::{Read, Write},
     path::{Path, PathBuf},
@@ -32,6 +33,34 @@ pub(super) const INFERENCE_BUSY: &str = "A local AI operation is active.";
 struct ActiveInference {
     cancel: Arc<AtomicBool>,
     chat: bool,
+}
+
+struct ActiveInferenceGuard(Arc<Mutex<Option<ActiveInference>>>);
+impl Drop for ActiveInferenceGuard {
+    fn drop(&mut self) {
+        *self.0.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+}
+
+#[derive(Default)]
+struct ExperimentalRequests {
+    next: Mutex<u64>,
+    entries: Mutex<HashMap<String, (Arc<AtomicBool>, bool, bool)>>,
+}
+
+/// Owns a claimed reservation through validation and inference, including unwinding.
+pub(super) struct ExperimentalRequest {
+    id: String,
+    cancel: Arc<AtomicBool>,
+    registry: Arc<ExperimentalRequests>,
+}
+impl ExperimentalRequest {
+    pub(super) fn is_cancelled(&self) -> bool { self.cancel.load(Ordering::Acquire) }
+}
+impl Drop for ExperimentalRequest {
+    fn drop(&mut self) {
+        self.registry.entries.lock().unwrap_or_else(|e| e.into_inner()).remove(&self.id);
+    }
 }
 
 #[derive(serde::Deserialize, Serialize)]
@@ -73,6 +102,8 @@ pub struct LocalAiStatus {
     pub qualification_state: String,
     pub inference_state: String,
     pub chat_generating: bool,
+    pub experimental_request_id: Option<String>,
+    pub diagnostic_request_id: Option<String>,
     service: Option<ServiceStatus>,
     pub storage_path: String,
     pub default_storage_path: String,
@@ -92,6 +123,7 @@ pub struct LocalAiManager {
     model_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     runtime_cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     inference_cancel: Arc<Mutex<Option<ActiveInference>>>,
+    experimental_requests: Arc<ExperimentalRequests>,
     pub(super) chat_jobs: Arc<ChatJobs>,
 }
 
@@ -106,6 +138,7 @@ impl LocalAiManager {
             model_cancel: Default::default(),
             runtime_cancel: Default::default(),
             inference_cancel: Default::default(),
+            experimental_requests: Default::default(),
             chat_jobs: Default::default(),
         }
     }
@@ -219,7 +252,7 @@ impl LocalAiManager {
             runtime_path: runtime_installed.then(|| runtime_dir.to_string_lossy().into_owned()), runtime_error: None,
             runtime_sha256: runtime_sha, runtime_version: RUNTIME_VERSION.into(), runtime_url,
             local_test_state: "not_run".into(), diagnostics: Vec::new(),
-            qualification_state: "rejected".into(), inference_state: "idle".into(), chat_generating: false, storage_error,
+            qualification_state: "rejected".into(), inference_state: "idle".into(), chat_generating: false, experimental_request_id: None, diagnostic_request_id: None, storage_error,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: runtime_installed.then(|| runtime_size(&runtime_dir)).flatten(), available_bytes: None,
         }
@@ -235,7 +268,7 @@ impl LocalAiManager {
             model_revision: MODEL_REVISION.into(), model_url: MODEL_URL.into(), runtime_state: "failed".into(),
             runtime_received: 0, runtime_total: None, runtime_path: None, runtime_error: None, runtime_sha256: String::new(),
             runtime_version: RUNTIME_VERSION.into(), runtime_url: None, storage_error: Some("Manager state unavailable".into()), local_test_state: "failed".into(), diagnostics: Vec::new(),
-            qualification_state: "rejected".into(), inference_state: "failed".into(), chat_generating: false,
+            qualification_state: "rejected".into(), inference_state: "failed".into(), chat_generating: false, experimental_request_id: None, diagnostic_request_id: None,
             service: None, storage_path: String::new(), default_storage_path: String::new(),
             runtime_size: None, available_bytes: None,
         });
@@ -245,6 +278,10 @@ impl LocalAiManager {
         }
         snapshot.chat_generating = self.inference_cancel.lock()
             .is_ok_and(|active| active.as_ref().is_some_and(|request| request.chat));
+        if let Ok(entries) = self.experimental_requests.entries.lock() {
+            snapshot.experimental_request_id = entries.iter().find(|(_, (_, started, diagnostic))| *started && !*diagnostic).map(|(id, _)| id.clone());
+            snapshot.diagnostic_request_id = entries.iter().find(|(_, (_, started, diagnostic))| *started && *diagnostic).map(|(id, _)| id.clone());
+        }
         let root = self.root();
         snapshot.storage_path = root.to_string_lossy().into_owned();
         snapshot.default_storage_path = self.default_root.to_string_lossy().into_owned();
@@ -256,7 +293,7 @@ impl LocalAiManager {
     }
 
     pub fn start_model_download(&self) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         let state = self.state();
         let lock = self.download_lock()?;
         let cancel = Arc::new(AtomicBool::new(false));
@@ -331,7 +368,7 @@ impl LocalAiManager {
     }
 
     pub fn delete_model(&self) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         self.require_stopped()?;
         ai_storage::check_path(&self.root().join("models"))?;
         let _lock = self.profile_lock()?;
@@ -366,7 +403,7 @@ impl LocalAiManager {
     }
 
     pub fn start_runtime_download(&self) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         let (Some(url), hash) = runtime_release() else { return Err("No pinned CPU runtime is available for this platform.".into()); };
         let state = self.state();
         let lock = self.download_lock()?;
@@ -440,7 +477,7 @@ impl LocalAiManager {
     }
 
     pub fn delete_runtime(&self) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         self.require_stopped()?;
         ai_storage::check_path(&self.root().join("runtime"))?;
         let _lock = self.profile_lock()?;
@@ -513,7 +550,7 @@ impl LocalAiManager {
     }
 
     fn change_location(&self, destination: PathBuf) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         self.require_stopped()?;
         let status = self.status();
         let _lock = self.profile_lock()?;
@@ -652,7 +689,7 @@ impl LocalAiManager {
     }
 
     fn start_service(&self, authorization: u64) -> Result<(), String> {
-        let _guard = self.execution.try_lock().map_err(|_| "A local AI operation is active.")?;
+        let _guard = self.lock_execution()?;
         self.start_service_locked(authorization, None)
     }
 
@@ -730,6 +767,9 @@ impl LocalAiManager {
 
     fn stop_process(&self, service: &mut Service) {
         self.chat_jobs.cancel_active();
+        if let Ok(mut entries) = self.experimental_requests.entries.lock() {
+            entries.retain(|_, (cancel, started, _)| { cancel.store(true, Ordering::Release); *started });
+        }
         self.cancel_inference(true);
         service.stop();
     }
@@ -740,12 +780,31 @@ impl LocalAiManager {
         if let Ok(mut service) = self.service.lock() { self.stop_process(&mut service); }
     }
 
+    fn lock_execution(&self) -> Result<std::sync::MutexGuard<'_, ()>, String> {
+        match self.execution.try_lock() {
+            Ok(guard) => Ok(guard),
+            Err(std::sync::TryLockError::Poisoned(error)) => {
+                self.execution.clear_poison();
+                Ok(error.into_inner())
+            }
+            Err(std::sync::TryLockError::WouldBlock) => Err(INFERENCE_BUSY.into()),
+        }
+    }
+
     fn with_generation<T>(&self, authorization: u64, chat_cancel: Option<Arc<AtomicBool>>,
         generate: impl FnOnce(&ai_server::Endpoint, &AtomicBool) -> Result<T, String>,
     ) -> Result<T, String> {
-        let _guard = self.execution.try_lock().map_err(|_| INFERENCE_BUSY)?;
+        self.with_generation_token(authorization, chat_cancel, None, generate)
+    }
+
+    fn with_generation_token<T>(&self, authorization: u64, chat_cancel: Option<Arc<AtomicBool>>,
+        token: Option<Arc<AtomicBool>>,
+        generate: impl FnOnce(&ai_server::Endpoint, &AtomicBool) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let _guard = self.lock_execution()?;
         let chat = chat_cancel.is_some();
-        let cancel = chat_cancel.unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
+        let cancel = chat_cancel.or(token).unwrap_or_else(|| Arc::new(AtomicBool::new(false)));
+        if cancel.load(Ordering::Acquire) { return Err("Local generation was cancelled.".into()); }
         let endpoint = {
             let mut service = self.service.lock().map_err(|_| "Model service unavailable.")?;
             service.check_authorization(authorization)?;
@@ -754,9 +813,9 @@ impl LocalAiManager {
                 Some(ActiveInference { cancel: cancel.clone(), chat });
             endpoint
         };
+        let _active = ActiveInferenceGuard(self.inference_cancel.clone());
         let result = generate(&endpoint, &cancel);
         let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
-        if let Ok(mut active) = self.inference_cancel.lock() { *active = None; }
         service.check_authorization(authorization)?;
         result
     }
@@ -813,8 +872,8 @@ impl LocalAiManager {
         result
     }
 
-    fn run_diagnostics(&self, authorization: u64, locale: Locale) -> Result<LocalAiStatus, String> {
-        self.with_generation(authorization, None, |endpoint, cancel| {
+    fn run_diagnostics(&self, authorization: u64, locale: Locale, request: Option<&ExperimentalRequest>) -> Result<LocalAiStatus, String> {
+        self.with_generation_token(authorization, None, request.map(|r| r.cancel.clone()), |endpoint, cancel| {
             let cases = ai_diagnostics::cases(locale);
             {
                 let service = self.service.lock().map_err(|_| "Model service unavailable.")?;
@@ -857,17 +916,71 @@ impl LocalAiManager {
     }
 
     /// The default reading remains Classic. This uses the already-running service.
-    pub fn generate_experimental_interpretation<T>(
-        &self, authorization: u64, system_prompt: &str, user_json: &str, schema: &str,
+    pub(super) fn generate_experimental_interpretation<T>(
+        &self, authorization: u64, request: &ExperimentalRequest, system_prompt: &str, user_json: &str, schema: &str,
         resolve: impl FnOnce(&str) -> Result<T, String>,
     ) -> Result<T, String> {
         let concise = format!("{system_prompt}\nWrite one or two concise sentences. Never include card or position labels in the answer.");
         let prompt = qwen_prompt(&concise, &user_json.replace('<', "\\u003c"));
-        self.request(authorization, &prompt, Some(schema), 768, None, resolve)
+        self.with_generation_token(authorization, None, Some(request.cancel.clone()), |endpoint, cancel| {
+            self.complete_request(authorization, endpoint, &prompt, Some(schema), 768, cancel, false, resolve)
+        })
     }
 
-    pub fn cancel_experimental_interpretation(&self) {
-        self.cancel_inference(false);
+    pub(super) fn reserve_experimental(&self) -> Result<String, String> {
+        self.authorization()?;
+        self.reserve_experimental_token()
+    }
+
+    fn reserve_experimental_token(&self) -> Result<String, String> {
+        self.reserve_token(false)
+    }
+
+    pub(super) fn reserve_diagnostics(&self) -> Result<String, String> {
+        self.authorization()?;
+        self.reserve_token(true)
+    }
+
+    fn reserve_token(&self, diagnostic: bool) -> Result<String, String> {
+        let mut next = self.experimental_requests.next.lock().map_err(|_| "Local generation is unavailable.")?;
+        *next = next.checked_add(1).ok_or("Local generation is unavailable.")?;
+        let id = next.to_string();
+        let mut entries = self.experimental_requests.entries.lock().map_err(|_| "Local generation is unavailable.")?;
+        if entries.len() >= 64 { return Err(INFERENCE_BUSY.into()); }
+        entries.insert(id.clone(), (Arc::new(AtomicBool::new(false)), false, diagnostic));
+        Ok(id)
+    }
+
+    pub(super) fn claim_experimental(&self, id: &str) -> Result<ExperimentalRequest, String> {
+        self.claim_request(id, false)
+    }
+
+    fn claim_request(&self, id: &str, diagnostic: bool) -> Result<ExperimentalRequest, String> {
+        let mut entries = self.experimental_requests.entries.lock().map_err(|_| "Local generation is unavailable.")?;
+        let (cancel, started, kind) = entries.get_mut(id).ok_or("Local generation was cancelled.")?;
+        if *kind != diagnostic || *started || cancel.load(Ordering::Acquire) { return Err("Local generation was cancelled.".into()); }
+        *started = true;
+        Ok(ExperimentalRequest { id: id.into(), cancel: cancel.clone(), registry: self.experimental_requests.clone() })
+    }
+
+    pub(super) fn cancel_experimental_interpretation(&self, id: &str) {
+        if let Ok(mut entries) = self.experimental_requests.entries.lock() {
+            if let Some((cancel, started, diagnostic)) = entries.get(id) {
+                if *diagnostic { return; }
+                cancel.store(true, Ordering::Release);
+                if !started { entries.remove(id); }
+            }
+        }
+    }
+
+    pub(super) fn cancel_diagnostics(&self, id: &str) {
+        if let Ok(mut entries) = self.experimental_requests.entries.lock() {
+            if let Some((cancel, started, diagnostic)) = entries.get(id) {
+                if !*diagnostic { return; }
+                cancel.store(true, Ordering::Release);
+                if !started { entries.remove(id); }
+            }
+        }
     }
 
     fn cancel_inference(&self, include_chat: bool) {
@@ -934,10 +1047,11 @@ pub fn cancel_local_ai_runtime_download(state: tauri::State<'_, LocalAiManager>)
 #[tauri::command]
 pub fn delete_local_ai_runtime(state: tauri::State<'_, LocalAiManager>) -> Result<(), String> { state.delete_runtime() }
 #[tauri::command]
-pub async fn check_local_ai_model(state: tauri::State<'_, LocalAiManager>, locale: Locale) -> Result<LocalAiStatus, String> {
+pub async fn check_local_ai_model(state: tauri::State<'_, LocalAiManager>, locale: Locale, operation_id: String) -> Result<LocalAiStatus, String> {
+    let request = state.claim_request(&operation_id, true)?;
     let authorization = state.authorization()?;
     let manager = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || manager.run_diagnostics(authorization, locale)).await.map_err(|error| error.to_string())?
+    tauri::async_runtime::spawn_blocking(move || manager.run_diagnostics(authorization, locale, Some(&request))).await.map_err(|error| error.to_string())?
 }
 
 #[tauri::command]
@@ -1033,7 +1147,7 @@ mod storage_tests {
         assert!(manager.delete_model().is_err());
         assert!(manager.change_location(root.clone()).is_err());
         assert_eq!(manager.status().service.unwrap().state, "ready");
-        let tested = manager.run_diagnostics(authorization, Locale::En).unwrap();
+        let tested = manager.run_diagnostics(authorization, Locale::En, None).unwrap();
         assert_eq!(tested.local_test_state, "completed");
         assert_eq!(tested.diagnostics.len(), 3);
         assert!(tested.diagnostics.iter().any(|case| case.state == ai_diagnostics::DiagnosticState::Response));
@@ -1272,5 +1386,151 @@ mod runtime_comparison {
         // Only the uniquely created disposable fixture is removed.
         assert!(temp.file_name().unwrap().to_string_lossy().starts_with("fluffy-runtime-compare-"));
         fs::remove_dir_all(temp).unwrap();
+    }
+}
+
+// These tests use the real reservation/ownership machinery and a controlled
+// stand-in for the runtime. No model or service is started.
+#[cfg(test)]
+mod experimental_lifecycle_tests {
+    use super::*;
+    use std::sync::{mpsc, Barrier};
+
+    fn manager() -> LocalAiManager {
+        LocalAiManager::new(PathBuf::new(), PathBuf::new())
+    }
+    fn empty(m: &LocalAiManager) -> bool {
+        m.experimental_requests.entries.lock().unwrap().is_empty()
+    }
+
+    #[test]
+    fn a_cancel_before_runtime_registration() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        m.cancel_experimental_interpretation(&a);
+        assert!(m.claim_experimental(&a).is_err());
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn b_cancel_after_claim_before_runtime() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let job = m.claim_experimental(&a).unwrap();
+        m.cancel_experimental_interpretation(&a);
+        assert!(job.cancel.load(Ordering::Acquire));
+        drop(job);
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn c_cancel_during_controlled_inference() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let job = m.claim_experimental(&a).unwrap();
+        let barrier = Arc::new(Barrier::new(2));
+        let worker_barrier = barrier.clone();
+        let worker = std::thread::spawn(move || {
+            worker_barrier.wait();
+            worker_barrier.wait();
+            job.cancel.load(Ordering::Acquire)
+        });
+        barrier.wait();
+        m.cancel_experimental_interpretation(&a);
+        barrier.wait();
+        assert!(worker.join().unwrap());
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn d_cancel_is_scoped_and_stale_completion_cannot_own_b() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let b = m.reserve_experimental_token().unwrap();
+        let first = m.claim_experimental(&a).unwrap();
+        let second = m.claim_experimental(&b).unwrap();
+        m.cancel_experimental_interpretation(&a);
+        assert!(first.cancel.load(Ordering::Acquire));
+        assert!(!second.cancel.load(Ordering::Acquire));
+        drop(first);
+        m.cancel_experimental_interpretation(&a);
+        assert!(!second.cancel.load(Ordering::Acquire));
+        drop(second);
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn e_repeated_cancel_and_terminal_cancel_are_idempotent() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let job = m.claim_experimental(&a).unwrap();
+        m.cancel_experimental_interpretation(&a);
+        m.cancel_experimental_interpretation(&a);
+        assert!(job.cancel.load(Ordering::Acquire));
+        drop(job);
+        m.cancel_experimental_interpretation(&a);
+        assert!(m.claim_experimental(&a).is_err());
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn f_failure_releases_reservation_and_retry_has_new_identity() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let failed = { let _job = m.claim_experimental(&a).unwrap(); Err::<(), _>("mock failure") };
+        assert!(failed.is_err());
+        assert!(empty(&m));
+        let b = m.reserve_experimental_token().unwrap();
+        assert_ne!(a, b);
+        let retry = m.claim_experimental(&b).unwrap();
+        m.cancel_experimental_interpretation(&a);
+        assert!(!retry.cancel.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn g_rapid_switching_respects_single_runtime_lock() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let b = m.reserve_experimental_token().unwrap();
+        let c = m.reserve_experimental_token().unwrap();
+        let (started_tx, started_rx) = mpsc::channel();
+        let (finish_tx, finish_rx) = mpsc::channel();
+        let worker_manager = m.clone();
+        let worker_a = a.clone();
+        let worker = std::thread::spawn(move || {
+            let job = worker_manager.claim_experimental(&worker_a).unwrap();
+            let _execution = worker_manager.lock_execution().unwrap();
+            started_tx.send(()).unwrap();
+            finish_rx.recv().unwrap();
+            assert!(job.cancel.load(Ordering::Acquire));
+        });
+        started_rx.recv().unwrap();
+        m.cancel_experimental_interpretation(&a);
+        assert!(m.lock_execution().is_err());
+        m.cancel_experimental_interpretation(&b);
+        assert!(m.claim_experimental(&b).is_err());
+        finish_tx.send(()).unwrap();
+        worker.join().unwrap();
+        let _execution = m.lock_execution().unwrap();
+        let last = m.claim_experimental(&c).unwrap();
+        assert!(!last.cancel.load(Ordering::Acquire));
+        drop(last);
+        assert!(empty(&m));
+    }
+
+    #[test]
+    fn h_unwind_releases_request_and_execution_ownership() {
+        let m = manager();
+        let a = m.reserve_experimental_token().unwrap();
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let _job = m.claim_experimental(&a).unwrap();
+            let _execution = m.lock_execution().unwrap();
+            let _active = ActiveInferenceGuard(m.inference_cancel.clone());
+            panic!("controlled worker failure");
+        }));
+        assert!(result.is_err());
+        assert!(empty(&m));
+        assert!(m.inference_cancel.lock().unwrap().is_none());
+        assert!(m.lock_execution().is_ok());
     }
 }

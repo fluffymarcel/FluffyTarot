@@ -28,7 +28,7 @@
   <div class="position-meaning">
     <p class="why-here">{t(locale, 'whyHere')}</p>
     <p>{card.contextualMeaning}</p>
-    <p class="position-description">{position.description[locale] ?? ''}</p>
+    <p class="position-description">{card.questionLink || position.description[locale] || ''}</p>
   </div>
   <div class="reflection-block">
     <h4>{t(locale, 'advice')}</h4><p>{card.practicalAdvice}</p>

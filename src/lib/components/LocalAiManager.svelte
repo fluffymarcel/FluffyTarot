@@ -31,7 +31,7 @@
     runtimeState: string; runtimeReceived: number; runtimeTotal: number | null; runtimePath: string | null;
     runtimeError: string | null; runtimeSha256: string; runtimeVersion: string; runtimeUrl: string | null;
     localTestState: string; diagnostics: DiagnosticResult[];
-    qualificationState: string; inferenceState: string; chatGenerating: boolean;
+    qualificationState: string; inferenceState: string; chatGenerating: boolean; experimentalRequestId: string | null; diagnosticRequestId: string | null;
   };
 
   let { locale }: { locale: Locale } = $props();
@@ -98,7 +98,13 @@
     const isCurrent = () => !disposed && (!inferenceAction || consentGeneration === yumikoAi.generation);
     pending = true;
     operationError = '';
+    let diagnosticId: string | undefined;
     try {
+      if (command === 'check_local_ai_model') {
+        diagnosticId = await commandInvoke<string>('reserve_local_ai_diagnostics');
+        if (!isCurrent()) return;
+        args = { ...args, operationId: diagnosticId };
+      }
       const job = commandInvoke<ManagerStatus | void>(command, args);
       void refresh();
       const result = await job;
@@ -110,6 +116,7 @@
       operationError = typeof error === 'string' ? error : t(locale, 'aiOperationFailed');
       await refresh();
     } finally {
+      if (diagnosticId) await commandInvoke<void>('cancel_local_ai_diagnostics', { operationId: diagnosticId }).catch(() => {});
       pending = false;
     }
   }
@@ -118,8 +125,8 @@
     return window.__TAURI__?.core?.invoke<T>(command, args) ?? invoke<T>(command, args);
   }
 
-  async function interrupt(command: string): Promise<void> {
-    try { await commandInvoke<void>(command); }
+  async function interrupt(command: string, args?: Record<string, unknown>): Promise<void> {
+    try { await commandInvoke<void>(command, args); }
     catch (error) { operationError = typeof error === 'string' ? error : t(locale, 'aiOperationFailed'); }
     await refresh();
   }
@@ -221,14 +228,14 @@
         {:else}
           <button type="button" disabled={pending || status.modelState !== 'installed' || status.runtimeState !== 'installed'} onclick={() => void run('start_local_model')}>{t(locale, 'aiStartModel')}</button>
         {/if}
-        {#if status.inferenceState === 'running' && status.localTestState !== 'running' && !status.chatGenerating}
-          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
+        {#if status.experimentalRequestId}
+          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation', { operationId: status?.experimentalRequestId })}>{t(locale, 'aiExperimentalCancel')}</button>
         {/if}
       </div>
       <div class="actions">
         <button type="button" disabled={pending || !['ready','degraded'].includes(serviceState) || status.inferenceState === 'running' || status.localTestState === 'running'} onclick={() => void run('check_local_ai_model', { locale })}>{t(locale, 'aiCheckModel')}</button>
-        {#if status.localTestState === 'running'}
-          <button type="button" onclick={() => void interrupt('cancel_experimental_reading_interpretation')}>{t(locale, 'aiExperimentalCancel')}</button>
+        {#if status.diagnosticRequestId}
+          <button type="button" onclick={() => void interrupt('cancel_local_ai_diagnostics', { operationId: status?.diagnosticRequestId })}>{t(locale, 'aiExperimentalCancel')}</button>
         {/if}
       </div>
       {#if status.diagnostics.length}

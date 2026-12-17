@@ -11,7 +11,7 @@
   type VisibleMessage = StoredMessage & { unsaved?: boolean };
   type Conversation = { id: string; messages: StoredMessage[] };
   type ConversationSummary = { id: string; title: string | null; updatedAtUtcUnixMs: number; messageCount: number };
-  type ChatRequest = { id: string; conversationId: string; phase: 'savingUser' | 'generating' | 'savingReply'; cancelled: boolean };
+  type ChatRequest = { id: string; conversationId: string; phase: 'savingUser' | 'generating' | 'savingReply'; cancelled: boolean; operationId?: string };
   const maxInput = 800;
   const selectionKey = 'fluffytarrot.yumiko-chat.selected.v1';
   const errorLabels: Partial<Record<string, MessageKey>> = {
@@ -152,9 +152,9 @@
 
   function cancelRequest(): void {
     if (!request || request.cancelled || request.phase === 'savingReply') return;
-    const { id, phase } = request;
+    const { phase } = request;
     request = { ...request, cancelled: true };
-    if (phase === 'generating') void command<void>('cancel_yumiko_chat', { requestId: id }).catch(() => {});
+    if (phase === 'generating' && request.operationId) void command<void>('cancel_yumiko_chat', { operationId: request.operationId }).catch(() => {});
   }
 
   async function newChat(): Promise<void> {
@@ -231,6 +231,7 @@
     request = { id: requestId, conversationId, phase: 'savingUser', cancelled: false };
     const isCurrent = () => selectedId === conversationId && request?.id === requestId && !request.cancelled && open
       && yumikoAi.yumikoAiEnabled && generation === yumikoAi.generation;
+    let operationId: string | undefined;
     const alreadySaved = messages.some(({ id }) => id === requestId);
     if (!alreadySaved) showMessage({ id: requestId, role: 'user', text, createdAtUtcUnixMs: Date.now(), replyTo: null });
     draft = '';
@@ -257,7 +258,10 @@
       request = { id: requestId, conversationId, phase: 'generating', cancelled: false };
       let answer: string;
       try {
-        answer = await command<string>('generate_yumiko_chat', { conversationId, requestId });
+        operationId = await command<string>('reserve_yumiko_chat', { conversationId, requestId });
+        if (!isCurrent()) return;
+        request = { id: requestId, conversationId, phase: 'generating', cancelled: false, operationId };
+        answer = await command<string>('generate_yumiko_chat', { conversationId, requestId, operationId });
       } catch (cause) {
         if (!isCurrent()) return;
         if (cause === 'unavailable') service = null;
@@ -283,6 +287,7 @@
         }
       }
     } finally {
+      if (operationId) await command<void>('cancel_yumiko_chat', { operationId }).catch(() => {});
       if (request?.id === requestId) request = undefined;
     }
   }

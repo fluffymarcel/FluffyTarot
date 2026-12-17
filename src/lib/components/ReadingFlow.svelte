@@ -45,13 +45,18 @@
   let experimentalResult = $state<ResolvedAiInterpretation | null>(null);
   let experimentalError = $state('');
   let experimentalBusy = $state(false);
+  let experimentalInFlight = $state(false);
+  let experimentalCancelRequest: Promise<void> | null = null;
+  let experimentalOperationId: string | null = null;
   let experimentalAvailable = $state(false);
   let experimentalCancelled = false;
   let experimentalRun = 0;
   let errorMessage = $state('');
+  let restoreError = $state.raw<{ cause: unknown } | null>(null);
   let clarification = $state('');
   let busy = $state(false);
   let lastRestoredId = '';
+  let historyRestoreRun = 0;
   let isHistorical = $state(false);
   let failedReadingId = $state('');
   let storageUnavailable = $state(false);
@@ -125,35 +130,44 @@
   });
 
   async function openHistoricalReading(readingId: string): Promise<void> {
+    const restore = ++historyRestoreRun;
+    restoreError = null;
+    const previous = session && result ? { session, result, historical: isHistorical } : null;
+    invalidateExperimental();
+    experimentalResult = null; experimentalError = '';
     clearReadingAnimation();
-    isHistorical = true;
-    busy = true; stage = 'loading'; errorMessage = ''; session = null; result = null; failedReadingId=readingId;
-    let restored:ReadingSessionView;
+    busy = true; stage = 'loading'; errorMessage = ''; failedReadingId = readingId;
     try {
-      restored = await invoke<ReadingSessionView>('restore_reading_state', { requestId: readingId });
-    } catch(error:unknown) { errorMessage=localError(error);stage='failed-restore';busy=false;return; }
-    try {
-      session = restored; analysis = restored.analysis; question = restored.analysis.originalQuestion;
+      const restored = await invoke<ReadingSessionView>('restore_reading_state', { requestId: readingId });
+      if (restore !== historyRestoreRun) return;
+      const savedResult = await invoke<ReadingInterpretation>('interpret_snapshot', { requestId: restored.requestId, snapshot: restored.snapshot, locale });
+      if (restore !== historyRestoreRun) return;
+      session = restored; result = savedResult; isHistorical = true;
+      analysis = restored.analysis; question = restored.analysis.originalQuestion;
       followUpContext = restored.analysis.followUpContext ?? '';
       selectedContext = restored.analysis.contextLens; selectedSpreadId = restored.snapshot.spreadId; requestId = restored.requestId;
-      const savedResult = await invoke<ReadingInterpretation>('interpret_snapshot', { requestId: restored.requestId, snapshot: restored.snapshot, locale });
-      result = savedResult; stage = 'reading';
-    } catch (error: unknown) { errorMessage = localError(error); stage = 'failed-interpretation'; }
-    finally { busy = false; }
+      stage = 'reading';
+    } catch (error: unknown) {
+      if (restore !== historyRestoreRun) return;
+      restoreError = { cause: error };
+      errorMessage = localError(error);
+      if (previous) {
+        session = previous.session; result = previous.result; isHistorical = previous.historical;
+        stage = 'reading';
+      } else {
+        stage = 'failed-restore';
+      }
+    } finally { if (restore === historyRestoreRun) busy = false; }
   }
 
   $effect(() => {
-    const nextLocale = locale;
-    if (experimentalResult && experimentalResult.locale !== nextLocale) experimentalResult = null;
-    if (experimentalBusy && result && result.locale !== nextLocale) cancelExperimental();
-    if (session && result && result.locale !== nextLocale && !busy) {
-      void interpretCurrent(true);
-    }
+    if (restoreError) errorMessage = localError(restoreError.cause);
   });
 
   onDestroy(() => {
+    historyRestoreRun++;
+    invalidateExperimental();
     clearReadingAnimation();
-    if (experimentalBusy) void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {});
   });
 
   function localError(error: unknown): string {
@@ -265,7 +279,7 @@
         return;
       }
       stage = 'interpreting';
-      await callInterpreter(created);
+      await callInterpreter(created, true);
     } catch (error: unknown) {
       if (session) {
         errorMessage = localError(error);
@@ -282,16 +296,16 @@
   async function retrySave(): Promise<void> {
     if (!session || busy) return;
     busy = true; errorMessage = '';
-    try { session = await invoke<ReadingSessionView>('retry_save_reading', { requestId: session.requestId }); stage = 'interpreting'; await callInterpreter(session); }
+    try { session = await invoke<ReadingSessionView>('retry_save_reading', { requestId: session.requestId }); stage = 'interpreting'; await callInterpreter(session, true); }
     catch (error: unknown) { errorMessage = localError(error); stage = 'failed-save'; }
     finally { busy = false; }
   }
 
   let requestId = $state('');
 
-  async function callInterpreter(reading: ReadingSessionView): Promise<void> {
+  async function callInterpreter(reading: ReadingSessionView, createIfMissing = false, restore = historyRestoreRun): Promise<void> {
     const readingId = reading.snapshot.readingId;
-    const isCurrentReading = () => session?.requestId === reading.requestId && session.snapshot.readingId === readingId;
+    const isCurrentReading = () => restore === historyRestoreRun && session?.requestId === reading.requestId && session.snapshot.readingId === readingId;
     const isNewReading = active && mascotStyle && !isHistorical && requestId === reading.requestId
       && reviewCandidate === reading.requestId && isCurrentReading()
       && reading.persistenceStatus === 'saved' && !reviewedReadings.has(readingId);
@@ -303,6 +317,7 @@
         requestId: reading.requestId,
         snapshot: reading.snapshot,
         locale,
+        createIfMissing,
       });
       if (!isCurrentReading()) return;
       result = interpreted;
@@ -324,36 +339,66 @@
   }
 
   async function tryExperimental(): Promise<void> {
-    if (!yumikoAi.yumikoAiEnabled || !experimentalAvailable || !session || !result || experimentalBusy || result.outcome !== 'complete') return;
+    if (!yumikoAi.yumikoAiEnabled || !experimentalAvailable || !session || !result || experimentalInFlight || result.outcome !== 'complete') return;
     const run = ++experimentalRun;
     const consentGeneration = yumikoAi.generation;
-    const isCurrent = () => run === experimentalRun && yumikoAi.yumikoAiEnabled && consentGeneration === yumikoAi.generation;
+    const readingId = session.snapshot.readingId;
+    const requestedLocale = locale;
+    const isCurrent = () => run === experimentalRun && active && yumikoAi.yumikoAiEnabled
+      && consentGeneration === yumikoAi.generation && session?.snapshot.readingId === readingId && locale === requestedLocale;
+    experimentalInFlight = true; experimentalCancelRequest = null;
     experimentalBusy = true; experimentalCancelled = false; experimentalError = ''; experimentalResult = null;
     try {
+      const operationId = await invoke<string>('reserve_experimental_reading_interpretation');
+      experimentalOperationId = operationId;
+      if (!isCurrent() || experimentalCancelled) return;
       const generated = await invoke<ResolvedAiInterpretation>('run_experimental_reading_interpretation', {
-        requestId: session.requestId,
-        snapshot: session.snapshot,
-        locale,
+        operationId,
+        requestId: session!.requestId,
+        snapshot: session!.snapshot,
+        locale: requestedLocale,
       });
-      if (isCurrent() && !experimentalCancelled) experimentalResult = generated;
+      if (isCurrent() && !experimentalCancelled && generated.readingId === readingId) experimentalResult = generated;
     } catch (error: unknown) {
       if (isCurrent() && !experimentalCancelled) experimentalError = error instanceof ReadingApiError ? error.localized(locale) : t(locale, 'aiExperimentalFailed');
     } finally {
-      if (isCurrent()) {
+      // Drain the cancellation request before allowing another inference.
+      if (experimentalOperationId) {
+        await invoke<void>('cancel_experimental_reading_interpretation', { operationId: experimentalOperationId }).catch(() => {});
+      }
+      if (experimentalCancelRequest) await experimentalCancelRequest;
+      experimentalOperationId = null;
+      experimentalInFlight = false;
+      if (run === experimentalRun) {
         experimentalBusy = false;
         if (experimentalCancelled) experimentalError = '';
       }
     }
   }
 
+  function invalidateExperimental(): void {
+    if (experimentalBusy) cancelExperimental();
+    experimentalRun++;
+    experimentalBusy = false;
+  }
+
+  $effect(() => {
+    if (!active && experimentalBusy) invalidateExperimental();
+  });
+
   function cancelExperimental(): void {
-    if (!experimentalBusy) return;
+    if (!experimentalBusy || experimentalCancelled) return;
     experimentalCancelled = true;
-    void invoke<void>('cancel_experimental_reading_interpretation').catch(() => {});
+    if (experimentalOperationId) {
+      experimentalCancelRequest = invoke<void>('cancel_experimental_reading_interpretation', { operationId: experimentalOperationId }).catch(() => {});
+    }
   }
 
   async function interpretCurrent(restoreFirst: boolean): Promise<void> {
     if (!session || busy) return;
+    const restore = ++historyRestoreRun;
+    restoreError = null;
+    const retryUnfinished = stage === 'failed-interpretation' && !isHistorical;
     busy = true;
     errorMessage = '';
     try {
@@ -362,21 +407,25 @@
         reviewReadingId = undefined;
         stage = 'interpreting';
         reading = await invoke<ReadingSessionView>('restore_reading_state', { requestId: session.requestId });
+        if (restore !== historyRestoreRun) return;
         session = reading;
       }
-      await callInterpreter(reading);
+      await callInterpreter(reading, retryUnfinished, restore);
     } catch (error: unknown) {
+      if (restore !== historyRestoreRun) return;
+      restoreError = { cause: error };
       errorMessage = localError(error);
       stage = 'failed-interpretation';
     } finally {
-      busy = false;
+      if (restore === historyRestoreRun) busy = false;
     }
   }
 
   function newReading(): void {
+    historyRestoreRun++;
+    restoreError = null;
     clearReadingAnimation();
-    if (experimentalBusy) cancelExperimental();
-    experimentalRun++;
+    invalidateExperimental();
     isHistorical = false;
     session = null;
     result = null;
@@ -471,6 +520,7 @@
   {:else if stage === 'failed-interpretation' && session}
     <section class="status-panel error-panel" role="alert"><h1>{t(locale, 'failedInterpretation')}</h1><p>{errorMessage || t(locale, 'failedInterpretation')}</p><p><strong>{t(locale, 'originalQuestion')}:</strong> {session.snapshot.originalQuestion}</p><p><strong>{t(locale, 'drawSaved')}:</strong> {session.snapshot.drawnCards.length} {t(locale, 'cards')}</p><div class="actions"><button class="quiet-button" onclick={newReading}>{t(locale, 'newReading')}</button><button class="primary-button" disabled={busy} onclick={() => void interpretCurrent(true)}>{busy ? t(locale, 'retrying') : t(locale, 'retry')}</button></div></section>
   {:else if stage === 'reading' && session && result && selectedSpread && cardCatalog}
+    {#if errorMessage}<p class="flow-error" role="alert">{errorMessage}</p>{/if}
     <ReadingResult
       {locale}
       {showArtworkAuthors}
@@ -482,7 +532,7 @@
       spread={selectedSpread}
       {cardCatalog}
       {result}
-      experimentalAvailable={yumikoAi.yumikoAiEnabled && experimentalAvailable}
+      experimentalAvailable={yumikoAi.yumikoAiEnabled && experimentalAvailable && !experimentalInFlight}
       experimentalBusy={yumikoAi.yumikoAiEnabled && experimentalBusy}
       experimentalError={yumikoAi.yumikoAiEnabled ? experimentalError : ''}
       experimentalResult={yumikoAi.yumikoAiEnabled ? experimentalResult : null}

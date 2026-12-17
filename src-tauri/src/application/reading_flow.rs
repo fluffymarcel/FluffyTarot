@@ -1,7 +1,7 @@
 use crate::domain::{
     analyze_question_with_follow_up_and_skip as classify_question,
     drawing::{DrawError, DrawService, OrientationPolicy},
-    interpretation::{interpret_reading, InterpretationError, ReadingInterpretation},
+    interpretation::{interpret_reading, InterpretationError, InterpretationOutcome, ReadingInterpretation},
     knowledge::KnowledgeCatalog,
     recommend_spreads as rank_spreads,
     spreads::{SpreadCatalog, SpreadCatalogError},
@@ -374,24 +374,36 @@ pub async fn interpret_snapshot(
     request_id: String,
     snapshot: ReadingSnapshot,
     locale: String,
+    create_if_missing: Option<bool>,
 ) -> Result<ReadingInterpretation, IpcError> {
     let locale = parse_locale(&locale)?;
     let service=Arc::clone(&state);
-    tauri::async_runtime::spawn_blocking(move || interpret_saved(&service, &request_id, snapshot, locale))
+    tauri::async_runtime::spawn_blocking(move || interpret_saved(&service, &request_id, snapshot, locale, create_if_missing == Some(true)))
         .await.map_err(|_| storage_error("history_worker", locale))?
 }
 
-fn interpret_saved(service: &ReadingFlowService, request_id: &str, snapshot: ReadingSnapshot, locale: Locale) -> Result<ReadingInterpretation, IpcError> {
+fn interpret_saved(service: &ReadingFlowService, request_id: &str, snapshot: ReadingSnapshot, locale: Locale, create_if_missing: bool) -> Result<ReadingInterpretation, IpcError> {
         let history=service.history(locale)?;
         let saved=history.load(request_id).map_err(|error|history_operation_error(error,"history_unavailable",locale))?.ok_or_else(||historical_error(locale))?;
         if saved.snapshot!=snapshot{return Err(IpcError::for_locale("snapshot_mismatch",locale,"The requested reading does not match its immutable saved snapshot. No new cards were drawn.","Запрошенный расклад не совпадает с неизменным сохранённым снимком. Новые карты не вытягивались.","Запитаний розклад не збігається з незмінним збереженим знімком. Нові карти не витягувалися."));}
         validate_saved_reading(&saved,&service.deck,&service.cards,locale)?;
         let knowledge_version=service.knowledge.catalog_version;
         let engine_version=crate::domain::interpretation::INTERPRETATION_ENGINE_VERSION;
-        if let Some(existing)=history.interpretation(&saved.snapshot.reading_id,locale.code(),engine_version,knowledge_version).map_err(|error|history_operation_error(error,"interpretation_load_failed",locale))?{
-            validate_cached_interpretation(&existing,&saved,locale,engine_version,knowledge_version,&service.knowledge.tradition_id)?;
-            return Ok(existing)
+        let cached = history.saved_interpretation(&saved.snapshot.reading_id, locale.code())
+            .map_err(|error| match error {
+                HistoryError::Data(_) => interpretation_compatibility_error(locale),
+                other => history_operation_error(other, "interpretation_load_failed", locale),
+            })?;
+        if let Some(existing) = cached {
+            if existing.locale != locale || existing.knowledge_catalog_version != knowledge_version
+                || ![engine_version, "local-interpretation-v8", "local-interpretation-v7", "local-interpretation-v6"].contains(&existing.engine_version.as_str()) {
+                return Err(interpretation_compatibility_error(locale));
+            }
+            validate_cached_interpretation(&existing,&saved,locale,&existing.engine_version,knowledge_version,&service.knowledge.tradition_id)
+                .map_err(|_| interpretation_compatibility_error(locale))?;
+            return Ok(existing);
         }
+        if !create_if_missing { return Err(interpretation_compatibility_error(locale)); }
         let mut analysis=saved.analysis.clone(); analysis.locale=locale;
         let result=interpret_reading(&analysis,&saved.snapshot,&saved.spread,&service.deck,&service.cards,&service.knowledge,&service.source_ids,locale).map_err(|error:InterpretationError|interpretation_error(error,locale))?;
         history.save_interpretation(&result).map_err(|_|storage_error("interpretation_save_failed",locale))?;
@@ -406,12 +418,16 @@ pub async fn run_experimental_reading_interpretation(
     request_id: String,
     snapshot: ReadingSnapshot,
     locale: String,
+    operation_id: String,
 ) -> Result<ResolvedAiInterpretation, IpcError> {
     let locale = parse_locale(&locale)?;
     let authorization = local_ai.authorization().map_err(|_| experimental_ai_error(locale))?;
     let service = Arc::clone(&state);
     let local_ai = local_ai.inner().clone();
+    let operation = local_ai.claim_experimental(&operation_id).map_err(|_| experimental_ai_error(locale))?;
     tauri::async_runtime::spawn_blocking(move || {
+        let operation = operation;
+        if operation.is_cancelled() { return Err(experimental_ai_error(locale)); }
         let history = service.history(locale)?;
         let saved = history.load(&request_id).map_err(|error| history_operation_error(error, "history_unavailable", locale))?
             .ok_or_else(|| historical_error(locale))?;
@@ -443,6 +459,7 @@ pub async fn run_experimental_reading_interpretation(
         schema["properties"]["references"]["maxItems"] = prompt.positions.len().min(3).into();
         local_ai.generate_experimental_interpretation(
             authorization,
+            &operation,
             AI_SYSTEM_PROMPT_V2,
             &user_json,
             &schema.to_string(),
@@ -457,8 +474,23 @@ pub async fn run_experimental_reading_interpretation(
 }
 
 #[tauri::command]
-pub fn cancel_experimental_reading_interpretation(local_ai: tauri::State<'_, LocalAiManager>) {
-    local_ai.cancel_experimental_interpretation();
+pub fn reserve_experimental_reading_interpretation(local_ai: tauri::State<'_, LocalAiManager>) -> Result<String, String> {
+    local_ai.reserve_experimental()
+}
+
+#[tauri::command]
+pub fn cancel_experimental_reading_interpretation(local_ai: tauri::State<'_, LocalAiManager>, operation_id: String) {
+    local_ai.cancel_experimental_interpretation(&operation_id);
+}
+
+#[tauri::command]
+pub fn cancel_local_ai_diagnostics(local_ai: tauri::State<'_, LocalAiManager>, operation_id: String) {
+    local_ai.cancel_diagnostics(&operation_id);
+}
+
+#[tauri::command]
+pub fn reserve_local_ai_diagnostics(local_ai: tauri::State<'_, LocalAiManager>) -> Result<String, String> {
+    local_ai.reserve_diagnostics()
 }
 
 fn experimental_ai_error(locale: Locale) -> IpcError {
@@ -497,17 +529,72 @@ fn session_view(item:&CachedReading,save_error:Option<IpcError>)->ReadingSession
 fn validate_saved_reading(saved:&StoredReading,deck:&DeckDefinition,cards:&CardCatalog,locale:Locale)->Result<(),IpcError>{
     deck.validate(cards).map_err(|_|historical_error(locale))?;
     saved.snapshot.validate_for_spread(&saved.spread).map_err(|_|historical_error(locale))?;
+    if !saved.snapshot.original_question.is_empty() && saved.snapshot.original_question != saved.analysis.original_question {
+        return Err(historical_error(locale));
+    }
     if saved.snapshot.deck_id!=deck.id||saved.snapshot.deck_version!=deck.version||saved.snapshot.drawn_cards.iter().any(|drawn|!deck.card_ids.contains(&drawn.card_id))||saved.snapshot.visual_deck.as_ref().is_some_and(|visual|!((visual.id==HEARTSPUN_VISUAL_DECK_ID&&visual.version==HEARTSPUN_VISUAL_DECK_VERSION)||(visual.id==CYBERPUNK_VISUAL_DECK_ID&&visual.version==CYBERPUNK_VISUAL_DECK_VERSION)||(visual.id==RWS_VISUAL_DECK_ID&&visual.version==RWS_VISUAL_DECK_VERSION)||((visual.id==CYBERPUNK_GAME_VISUAL_DECK_ID||visual.id=="neutral-card-fallback")&&visual.version==1))){return Err(historical_error(locale));}
     Ok(())
 }
 fn validate_cached_interpretation(result:&ReadingInterpretation,saved:&StoredReading,locale:Locale,engine:&str,knowledge:u32,tradition:&str)->Result<(),IpcError>{
-    if result.response_schema_version!=1||result.engine_version!=engine||result.knowledge_catalog_version!=knowledge||result.locale!=locale||result.reading_id!=saved.snapshot.reading_id||result.deck_id!=saved.snapshot.deck_id||result.deck_version!=saved.snapshot.deck_version||result.spread_id!=saved.snapshot.spread_id||result.spread_version!=saved.snapshot.spread_version||result.question_analysis_version!=saved.analysis.analysis_version||result.question_context!=saved.analysis.context_lens||result.tradition_id!=tradition||result.positions.len()!=saved.snapshot.drawn_cards.len(){return Err(historical_error(locale));}
-    for (position,drawn) in result.positions.iter().zip(&saved.snapshot.drawn_cards){if position.position_id!=drawn.position_id||position.position_index!=drawn.position_index||position.card_id!=drawn.card_id||position.orientation!=drawn.orientation{return Err(historical_error(locale));}}
+    let invalid = || historical_error(locale);
+    let text = |value: &str| !value.trim().is_empty();
+    let evidence_valid = |e: &crate::domain::interpretation::EvidenceReference|
+        text(&e.source_kind) && text(&e.source_id) && e.source_version > 0 && text(&e.field);
+    if result.response_schema_version != 1 || result.engine_version != engine
+        || result.knowledge_catalog_version != knowledge || result.locale != locale
+        || result.reading_id != saved.snapshot.reading_id || result.deck_id != saved.snapshot.deck_id
+        || result.deck_version != saved.snapshot.deck_version || result.spread_id != saved.snapshot.spread_id
+        || result.spread_version != saved.snapshot.spread_version
+        || result.question_analysis_version != saved.analysis.analysis_version
+        || result.question_context != saved.analysis.context_lens || result.tradition_id != tradition
+        || !text(&result.summary) {
+        return Err(invalid());
+    }
+    // Explicit non-complete outcomes are safe to display as such, without
+    // treating partial card text as a completed reading.
+    if result.outcome != InterpretationOutcome::Complete {
+        if !result.positions.is_empty() || !result.relationships.is_empty()
+            || !result.observations.is_empty() || !result.practical_guidance.is_empty()
+            || (result.outcome == InterpretationOutcome::Incomplete && result.incomplete_reasons.is_empty()) {
+            return Err(invalid());
+        }
+        return Ok(());
+    }
+    if result.positions.len() != saved.snapshot.drawn_cards.len() || result.positions.is_empty()
+        || !result.incomplete_reasons.is_empty() || result.practical_guidance.is_empty()
+        || !result.practical_guidance.iter().all(|value| text(value)) {
+        return Err(invalid());
+    }
+    for (position, drawn) in result.positions.iter().zip(&saved.snapshot.drawn_cards) {
+        if position.position_id != drawn.position_id || position.position_index != drawn.position_index
+            || position.card_id != drawn.card_id || position.orientation != drawn.orientation
+            || ![&position.position_name, &position.card_name, &position.archetype, &position.meaning,
+                &position.contextual_meaning, &position.position_guidance, &position.practical_advice,
+                &position.reflection, &position.psychology].iter().all(|value| text(value))
+            || position.sources.is_empty() || !position.sources.iter().all(|value| text(value))
+            || position.evidence.is_empty() || !position.evidence.iter().all(&evidence_valid) {
+            return Err(invalid());
+        }
+    }
+    if result.relationships.iter().any(|relation|
+        !result.positions.iter().any(|p| p.position_id == relation.from_position_id)
+        || !result.positions.iter().any(|p| p.position_id == relation.to_position_id)
+        || !text(&relation.kind_code) || !text(&relation.relationship_kind)
+        || !text(&relation.explanation) || !evidence_valid(&relation.evidence)) {
+        return Err(invalid());
+    }
     Ok(())
 }
+
 fn trim_cache(readings:&mut VecDeque<CachedReading>){while readings.len()>MAX_IN_MEMORY_READINGS{if let Some(index)=readings.iter().position(|item|item.persisted){readings.remove(index);}else{break}}}
 fn storage_error(code:&str,locale:Locale)->IpcError{let _=locale;IpcError::localized(code,"Local reading history could not be accessed or saved. The current drawn cards remain in memory; retry saving before closing the app.","Не удалось сохранить или открыть локальную историю. Вытянутые карты остаются в памяти; повторите сохранение до закрытия приложения.","Не вдалося зберегти або відкрити локальну історію. Витягнуті карти залишаються в пам’яті; повторіть збереження до закриття застосунку.")}
 fn history_operation_error(error:HistoryError,code:&str,locale:Locale)->IpcError{match error{HistoryError::Data(_)=>historical_error(locale),HistoryError::UnsupportedSchema(_)=>IpcError::for_locale("unsupported_history_schema",locale,"Reading history was created by a newer app version. It was left untouched; history and saving are disabled.","История создана более новой версией приложения. База не изменена; история и сохранение отключены.","Історію створено новішою версією застосунку. Базу не змінено; історію та збереження вимкнено."),_=>storage_error(code,locale)}}
+fn interpretation_compatibility_error(locale: Locale) -> IpcError {
+    IpcError::for_locale("historical_interpretation_unavailable", locale,
+        "The saved interpretation is unavailable in this language or uses an unsupported format. The original reading was preserved and was not regenerated.",
+        "Сохранённая интерпретация недоступна на этом языке или имеет неподдерживаемый формат. Исходный расклад сохранён и не пересоздавался.",
+        "Збережене тлумачення недоступне цією мовою або має непідтримуваний формат. Початковий розклад збережено й не створено повторно.")
+}
 fn historical_error(locale:Locale)->IpcError{IpcError::for_locale("historical_reading_invalid",locale,"This saved reading is missing or uses unsupported historical data. It was not redrawn.","Сохранённый расклад отсутствует или содержит неподдерживаемые исторические данные. Карты не вытягивались повторно.","Збережений розклад відсутній або містить непідтримувані історичні дані. Карти не витягувалися повторно.")}
 
 fn draw_error(error: DrawError, locale: Locale) -> IpcError {
@@ -585,19 +672,56 @@ mod tests {
         let service = ReadingFlowService::load(path.clone()).unwrap();
         let view = create_reading_blocking(&service, request.into(), "What can help with my studies?".into(),
             None, "en".into(), None, "single-card-reflection".into(), HEARTSPUN_VISUAL_DECK_ID.into(), true).unwrap();
-        let mut expected = Vec::new();
-        for locale in [Locale::En, Locale::Ru, Locale::Uk] {
-            expected.push(interpret_saved(&service, request, view.snapshot.clone(), locale).unwrap());
-        }
+        let expected = vec![interpret_saved(&service, request, view.snapshot.clone(), Locale::En, true).unwrap()];
+        assert!(interpret_saved(&service, request, view.snapshot.clone(), Locale::Ru, false).is_err());
         drop(service);
         let reopened = ReadingFlowService::load(path.clone()).unwrap();
         let saved = reopened.history(Locale::En).unwrap().load_by_reading_id(&view.snapshot.reading_id).unwrap().unwrap();
         assert_eq!(saved.snapshot, view.snapshot);
         for original in expected {
-            let restored = interpret_saved(&reopened, request, saved.snapshot.clone(), original.locale).unwrap();
+            let restored = interpret_saved(&reopened, request, saved.snapshot.clone(), original.locale, false).unwrap();
             assert_eq!(restored, original);
         }
         drop(reopened);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn historical_cache_versions_and_malformed_records_are_read_only() {
+        let path = temporary_database("cache-versions");
+        let service = ReadingFlowService::load(path.clone()).unwrap();
+        let request = "cache-versions";
+        let view = create_reading_blocking(&service, request.into(), "What can help with my studies?".into(),
+            None, "en".into(), None, "single-card-reflection".into(), HEARTSPUN_VISUAL_DECK_ID.into(), true).unwrap();
+        let read = |create| interpret_saved(&service, request, view.snapshot.clone(), Locale::En, create);
+        assert!(read(false).is_err()); // No cache is not permission to regenerate.
+        let original = read(true).unwrap();
+        assert_eq!(read(false).unwrap(), original);
+        let connection = rusqlite::Connection::open(&path).unwrap();
+        let change = |engine: &str, json: &str| {
+            connection.execute("UPDATE interpretations SET engine_version=?1,result_json=?2 WHERE reading_id=?3",
+                rusqlite::params![engine,json,view.snapshot.reading_id]).unwrap();
+        };
+        let mut older = original.clone();
+        older.engine_version = "local-interpretation-v6".into();
+        let legacy = serde_json::to_string(&older).unwrap();
+        change(&older.engine_version, &legacy);
+        assert_eq!(read(false).unwrap(), older);
+        assert_eq!(read(false).unwrap(), older);
+        let stored: String = connection.query_row("SELECT result_json FROM interpretations WHERE reading_id=?1",
+            [&view.snapshot.reading_id], |r| r.get(0)).unwrap();
+        assert_eq!(stored, legacy);
+        older.engine_version = "unknown-engine".into();
+        let unknown = serde_json::to_string(&older).unwrap();
+        change(&older.engine_version, &unknown);
+        assert_eq!(read(false).unwrap_err().code, "historical_interpretation_unavailable");
+        change("unknown-engine", "{broken");
+        assert_eq!(read(false).unwrap_err().code, "historical_interpretation_unavailable");
+        let malformed: String = connection.query_row("SELECT result_json FROM interpretations WHERE reading_id=?1",
+            [&view.snapshot.reading_id], |r| r.get(0)).unwrap();
+        assert_eq!(malformed, "{broken");
+        assert_eq!(service.history(Locale::En).unwrap().load(request).unwrap().unwrap().snapshot, view.snapshot);
+        drop(connection); drop(service);
         std::fs::remove_file(path).unwrap();
     }
 
@@ -611,15 +735,39 @@ mod tests {
         let snapshot=ReadingSnapshot{schema_version:1,reading_id:"reading-cache-test".into(),deck_id:"foundation-deck".into(),deck_version:1,visual_deck:None,spread_id:spread.id.clone(),spread_version:spread.version,created_at_utc_unix_ms:1,drawing_algorithm_version:"test".into(),original_question:analysis.original_question.clone(),drawn_cards};
         let saved=StoredReading{request_id:"request-cache-test".into(),analysis:analysis.clone(),snapshot:snapshot.clone(),spread:spread.clone(),title:"test".into(),status:"draw_saved".into()};
         let result=ReadingInterpretation{
-            response_schema_version:1,engine_version:crate::domain::interpretation::INTERPRETATION_ENGINE_VERSION.into(),outcome:InterpretationOutcome::Incomplete,locale:Locale::En,
+            response_schema_version:1,engine_version:"local-interpretation-v6".into(),outcome:InterpretationOutcome::Complete,locale:Locale::En,
             reading_id:snapshot.reading_id.clone(),deck_id:snapshot.deck_id.clone(),deck_version:snapshot.deck_version,spread_id:snapshot.spread_id.clone(),spread_version:snapshot.spread_version,
-            question_analysis_version:analysis.analysis_version.clone(),tradition_id:"rider_waite_smith".into(),knowledge_catalog_version:1,question_context:analysis.context_lens,summary:String::new(),spread_synthesis:String::new(),
-            positions:snapshot.drawn_cards.iter().map(|drawn|PositionInterpretation{position_id:drawn.position_id.clone(),position_index:drawn.position_index,position_name:String::new(),card_id:drawn.card_id.clone(),card_name:String::new(),archetype:String::new(),orientation:drawn.orientation,meaning:String::new(),contextual_meaning:String::new(),question_link:String::new(),position_guidance:String::new(),practical_advice:String::new(),reflection:String::new(),visual_symbolism:vec![],psychology:String::new(),cautions:vec![],sources:vec![],evidence:vec![]}).collect(),
-            relationships:vec![],observations:vec![],practical_guidance:vec![],follow_up_questions:vec![],notices:vec![],incomplete_reasons:vec![],
+            question_analysis_version:analysis.analysis_version.clone(),tradition_id:"rider_waite_smith".into(),knowledge_catalog_version:1,question_context:analysis.context_lens,summary:"Summary".into(),spread_synthesis:String::new(),
+            positions:snapshot.drawn_cards.iter().map(|drawn|PositionInterpretation{
+                position_id:drawn.position_id.clone(),position_index:drawn.position_index,position_name:"Position".into(),card_id:drawn.card_id.clone(),card_name:"Card".into(),archetype:"Archetype".into(),orientation:drawn.orientation,
+                meaning:"Meaning".into(),contextual_meaning:"Context".into(),question_link:String::new(),position_guidance:"Guidance".into(),practical_advice:"Advice".into(),reflection:"Reflection".into(),visual_symbolism:vec![],psychology:"Psychology".into(),cautions:vec![],sources:vec!["source".into()],
+                evidence:vec![crate::domain::interpretation::EvidenceReference{source_kind:"cardKnowledge".into(),source_id:"card".into(),source_version:1,field:"upright".into()}]
+            }).collect(),
+            relationships:vec![],observations:vec![],practical_guidance:vec!["Next step".into()],follow_up_questions:vec![],notices:vec![],incomplete_reasons:vec![],
         };
-        assert!(validate_cached_interpretation(&result,&saved,Locale::En,crate::domain::interpretation::INTERPRETATION_ENGINE_VERSION,1,"rider_waite_smith").is_ok());
-        let mut mismatched=result;
-        mismatched.positions[0].card_id=cards.cards[77].id.clone();
-        assert!(validate_cached_interpretation(&mismatched,&saved,Locale::En,crate::domain::interpretation::INTERPRETATION_ENGINE_VERSION,1,"rider_waite_smith").is_err());
+        let valid = |r: &ReadingInterpretation| validate_cached_interpretation(r,&saved,Locale::En,"local-interpretation-v6",1,"rider_waite_smith").is_ok();
+        assert!(valid(&result));
+        // Optional fields introduced later may be absent from v6.
+        let mut json=serde_json::to_value(&result).unwrap();
+        let object=json.as_object_mut().unwrap();
+        for key in ["spreadSynthesis","relationships","observations","followUpQuestions","notices","incompleteReasons"] { object.remove(key); }
+        for position in object.get_mut("positions").unwrap().as_array_mut().unwrap() {
+            position.as_object_mut().unwrap().remove("questionLink");
+        }
+        let legacy:ReadingInterpretation=serde_json::from_value(json).unwrap();
+        assert!(valid(&legacy));
+        let mut incomplete=result.clone();
+        incomplete.positions[0].contextual_meaning="  ".into();
+        assert!(!valid(&incomplete));
+        incomplete=result.clone();
+        incomplete.positions[0].card_id=cards.cards[77].id.clone();
+        assert!(!valid(&incomplete));
+        incomplete=result.clone();
+        incomplete.outcome=InterpretationOutcome::Incomplete;
+        incomplete.incomplete_reasons=vec!["Missing knowledge".into()];
+        assert!(!valid(&incomplete));
+        incomplete.positions.clear();
+        incomplete.practical_guidance.clear();
+        assert!(valid(&incomplete));
     }
 }

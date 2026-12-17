@@ -222,12 +222,27 @@ fn validate_locales(values: &LocalizedText, card: &CardId) -> Result<(), Knowled
     if SUPPORTED_LOCALES.iter().any(|locale| values.get(*locale).is_none_or(|text| text.trim().is_empty())) {
         return Err(KnowledgeError::MissingLocale(card.clone()));
     }
+    if SUPPORTED_LOCALES.iter().any(|locale| values.get(*locale).is_some_and(|text| unresolved_translation(text))) {
+        return Err(KnowledgeError::UnresolvedTranslation(card.clone()));
+    }
     Ok(())
+}
+
+// Catalog prose is plain text. Reject locale markers and common unexpanded
+// template delimiters without rejecting ordinary words containing them.
+fn unresolved_translation(text: &str) -> bool {
+    let text = text.trim();
+    matches!(text.to_ascii_lowercase().as_str(), "en" | "ru" | "uk")
+        || text.contains("{{") || text.contains("${")
+        || text.contains("{locale}") || text.contains("{language}")
 }
 
 fn validate_localized_lists(values: &LocalizedList, card: &CardId) -> Result<(), KnowledgeError> {
     if SUPPORTED_LOCALES.iter().any(|locale| values.get(*locale).is_none_or(|items| items.is_empty() || items.iter().any(|item| item.trim().is_empty()))) {
         return Err(KnowledgeError::MissingLocale(card.clone()));
+    }
+    if SUPPORTED_LOCALES.iter().any(|locale| values.get(*locale).is_some_and(|items| items.iter().any(|text| unresolved_translation(text)))) {
+        return Err(KnowledgeError::UnresolvedTranslation(card.clone()));
     }
     Ok(())
 }
@@ -245,6 +260,7 @@ pub enum KnowledgeError {
     MissingSources(CardId),
     UnknownSource(CardId),
     MissingLocale(CardId),
+    UnresolvedTranslation(CardId),
     UnknownRelationTarget(CardId),
     IncompleteCatalog { expected: usize, found: usize },
 }
@@ -263,6 +279,7 @@ impl std::fmt::Display for KnowledgeError {
             Self::MissingSources(id) => write!(formatter, "knowledge record for '{}' has no source references", id.as_str()),
             Self::UnknownSource(id) => write!(formatter, "knowledge record for '{}' references an unknown source", id.as_str()),
             Self::MissingLocale(id) => write!(formatter, "knowledge record for '{}' is missing required localized content", id.as_str()),
+            Self::UnresolvedTranslation(id) => write!(formatter, "knowledge record for '{}' contains an unresolved translation", id.as_str()),
             Self::UnknownRelationTarget(id) => write!(formatter, "knowledge record for '{}' has an unknown relation target", id.as_str()),
             Self::IncompleteCatalog { expected, found } => write!(formatter, "knowledge catalog is incomplete: expected {expected} cards, found {found}"),
         }
@@ -346,6 +363,25 @@ mod tests {
         assert!(matches!(validate_locales(&values, &id), Err(KnowledgeError::MissingLocale(_))));
         values.insert("uk".into(), " ".into());
         assert!(matches!(validate_locales(&values, &id), Err(KnowledgeError::MissingLocale(_))));
+    }
+
+    #[test]
+    fn rejects_literal_translation_markers_in_text_and_lists() {
+        let id = CardId::new("major-00-the-fool").unwrap();
+        for marker in ["en", "ru", "uk", " EN ", "{{translation}}", "${language}", "{locale}"] {
+            assert!(matches!(validate_locales(&localized(marker), &id), Err(KnowledgeError::UnresolvedTranslation(_))));
+            assert!(matches!(validate_localized_lists(&localized_list(marker), &id), Err(KnowledgeError::UnresolvedTranslation(_))));
+        }
+        assert!(validate_locales(&localized("Look for a useful first step."), &id).is_ok());
+    }
+
+    #[test]
+    fn shipped_catalog_has_no_unresolved_translations() {
+        let source_catalog: serde_json::Value = serde_json::from_str(include_str!("../../../content/sources/tarot-reference-sources.json")).unwrap();
+        let sources = source_catalog["sources"].as_array().unwrap().iter()
+            .map(|source| source["id"].as_str().unwrap().to_owned()).collect::<HashSet<_>>();
+        assert!(KnowledgeCatalog::from_json(include_str!("../../../content/knowledge/rider_waite_smith.json"),
+            &CardCatalog::standard(), &sources).is_ok());
     }
 
     #[test]

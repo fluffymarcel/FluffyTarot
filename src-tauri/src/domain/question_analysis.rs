@@ -222,7 +222,30 @@ pub struct QuestionAnalysis {
     pub analysis_version: String,
 }
 
+/// Specificity supported by the available question.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum ClarificationPolicy {
+    Proceed,
+    ProceedWithLimitations,
+    AskForClarification,
+}
+
 impl QuestionAnalysis {
+    pub(crate) fn clarification_policy(&self) -> ClarificationPolicy {
+        if self.state == QuestionState::NeedsClarification {
+            return ClarificationPolicy::AskForClarification;
+        }
+        if self.state == QuestionState::Ready
+            && self.intent == QuestionIntent::DecisionComparison
+            && self.supplied_context.is_none()
+            && unnamed_comparison(&self.normalized_question, self.locale)
+            && !has_explicit_alternatives(&self.normalized_question, self.locale)
+        {
+            return ClarificationPolicy::ProceedWithLimitations;
+        }
+        ClarificationPolicy::Proceed
+    }
+
     pub fn selection_criteria(
         &self,
         preferred_difficulty: Option<SpreadDifficulty>,
@@ -241,6 +264,113 @@ impl QuestionAnalysis {
 
     pub fn is_ready(&self) -> bool {
         self.state == QuestionState::Ready
+    }
+
+    // Decisions describe intent rather than a competing subject.
+    fn subjects(&self) -> impl Iterator<Item = ContextLens> + '_ {
+        self.context_candidates.iter().copied().filter(|lens|
+            !matches!(lens, ContextLens::General | ContextLens::Decisions))
+    }
+
+    pub(crate) fn ambiguous_subjects(&self) -> bool {
+        self.context_source != ContextSource::UserSelected && self.subjects().count() > 1
+    }
+
+    pub(crate) fn context_conflicts(&self) -> bool {
+        self.context_source == ContextSource::UserSelected
+            && self.context_lens != ContextLens::General
+            && self.subjects().next().is_some()
+            && !self.context_candidates.contains(&self.context_lens)
+    }
+
+    /// Extract the user's own action phrase from an explicit first-person
+    /// procedural question. This is a surface reference, never an inferred fact.
+    pub(crate) fn requested_action(&self) -> Option<String> {
+        if !self.risk_flags.is_empty() || self.state != QuestionState::Ready
+            || self.context_lens == ContextLens::Decisions
+            || (self.intent == QuestionIntent::DecisionComparison
+                && has_explicit_alternatives(&self.normalized_question, self.locale))
+        {
+            return None;
+        }
+        for clause in self.original_question.split(['?', '.', '!', '\n']).rev() {
+            let words: Vec<_> = clause.split_whitespace().collect();
+            let lower: Vec<_> = words.iter().map(|w| w.to_lowercase()).collect();
+            let word = |i: usize| lower.get(i).map(String::as_str).unwrap_or("");
+            let start = match self.locale {
+                Locale::En if word(0) == "how" && word(1) == "to" => 2,
+                Locale::En if word(0) == "how" && matches!(word(1), "can" | "could" | "should" | "do")
+                    && matches!(word(2), "i" | "we") => 3,
+                Locale::Ru if word(0) == "как" => if matches!(word(1), "мне" | "нам" | "можно") { 2 } else { 1 },
+                Locale::Uk if word(0) == "як" => if matches!(word(1), "мені" | "нам" | "можна") { 2 } else { 1 },
+                _ => continue,
+            };
+            let action = words.get(start..)?.join(" ").trim_matches(|c: char| c == ',' || c == ':' || c.is_whitespace()).to_owned();
+            if !action.is_empty() && action.chars().count() <= 160 {
+                return Some(action);
+            }
+        }
+        None
+    }
+
+    /// Return the explicitly named target of a linking request, verbatim.
+    pub(crate) fn requested_link_target(&self) -> Option<String> {
+        let action = self.requested_action()?;
+        let words: Vec<_> = action.split_whitespace().collect();
+        let normalize = |s: &str| s.to_lowercase().replace(['’', 'ʼ'], "'");
+        let first = normalize(words.first()?);
+        let (verbs, prepositions): (&[&str], &[&str]) = match self.locale {
+            Locale::En => (&["link", "attach", "pair", "connect", "tie"], &["to", "with"]),
+            Locale::Ru => (&["привяз", "связ"], &["к", "с", "со"]),
+            Locale::Uk => (&["пов'яз", "прив'яз", "поєдн"], &["з", "із", "зі", "до"]),
+        };
+        if !verbs.iter().any(|verb| first.starts_with(verb)) {
+            return None;
+        }
+        let index = words.iter().enumerate().skip(2)
+            .find(|(_, word)| prepositions.contains(&normalize(word).as_str()))?.0;
+        let target = words[index + 1..].iter()
+            .take_while(|word| !matches!(normalize(word).as_str(), "without" | "без"))
+            .copied().collect::<Vec<_>>().join(" ");
+        (!target.is_empty() && target.split_whitespace().count() <= 10).then_some(target)
+    }
+
+    /// An explicit practice or habit topic in the original question.
+    pub(crate) fn asks_about_daily_practice(&self) -> bool {
+        self.interpretation_lens() == ContextLens::PersonalDevelopment
+            && matches!(self.intent, QuestionIntent::OpenReflection | QuestionIntent::GoalProgress)
+            && self.risk_flags.is_empty()
+            && mentions_daily_practice(&self.original_question, self.locale)
+    }
+
+    /// A narrow, explicit advancement request; ordinary work questions stay general.
+    pub(crate) fn asks_about_advancement(&self) -> bool {
+        let text = normalize_for_matching(&self.original_question);
+        self.interpretation_lens() == ContextLens::Career
+            && matches_any(&text, self.locale, [
+                &["promotion", "promoted", "next role", "higher role"],
+                &["повышен", "повысить в должности"],
+                &["підвищен", "підвищити на посаді"],
+            ])
+            && matches_any(&text, self.locale, [
+                &["ready", "readiness", "prepare", "preparation", "apply", "assess", "present"],
+                &["готов", "подам", "подать", "оцен", "представ", "подготов"],
+                &["готов", "подам", "подати", "оцін", "представ", "підгот"],
+            ])
+    }
+
+    pub(crate) fn interpretation_lens(&self) -> ContextLens {
+        if self.context_source == ContextSource::UserSelected {
+            return if self.context_conflicts() { ContextLens::General } else { self.context_lens };
+        }
+        let mut subjects = self.subjects();
+        match (subjects.next(), subjects.next()) {
+            (Some(subject), None) => subject,
+            (Some(_), Some(_)) => ContextLens::General,
+            (None, _) if self.context_candidates.contains(&ContextLens::Decisions)
+                && self.intent == QuestionIntent::DecisionComparison => ContextLens::Decisions,
+            _ => ContextLens::General,
+        }
     }
 }
 
@@ -400,6 +530,14 @@ pub fn analyze_question(
         candidates.push(ContextLens::GoalsCompetition);
         cues.push(QuestionCue::GoalOrCompetitionTerms);
     }
+    // Treat a practice term as a subject only when no other subject is present.
+    // A work or study routine should retain its existing domain.
+    if !candidates.iter().any(|context| *context != ContextLens::Decisions)
+        && mentions_daily_practice(&normalized_question, locale)
+    {
+        candidates.push(ContextLens::PersonalDevelopment);
+        cues.push(QuestionCue::PersonalDevelopmentTerms);
+    }
     candidates.sort_by_key(|context| ContextLens::ALL.iter().position(|candidate| candidate == context).unwrap_or(usize::MAX));
     candidates.dedup();
 
@@ -415,16 +553,26 @@ pub fn analyze_question(
     } else {
         ContextSource::GeneralFallback
     };
-    let topical_context = candidates.iter().copied().find(|context| *context != ContextLens::Decisions);
+    let mut topical_contexts = candidates.iter().copied().filter(|context| *context != ContextLens::Decisions);
+    let first_topic = topical_contexts.next();
+    let topical_context = if topical_contexts.next().is_none() { first_topic } else { Some(ContextLens::General) };
     let context_lens = selected_specific_context.or(topical_context).unwrap_or_else(|| {
         if candidates.contains(&ContextLens::Decisions) && !open_focus { ContextLens::Decisions } else { ContextLens::General }
     });
 
     let decision = matches_any(&normalized_question, locale, decision_terms()) && !open_focus;
+    let explicit_alternatives = decision && has_explicit_alternatives(&normalized_question, locale);
+    let open_decision = decision && !explicit_alternatives
+        && matches_any(&normalized_question, locale, open_decision_terms());
+    let context_lens = if open_decision && selected_specific_context.is_none() {
+        ContextLens::General
+    } else { context_lens };
     let goal = candidates.contains(&ContextLens::GoalsCompetition);
     let relationship = candidates.contains(&ContextLens::Relationships);
     let intent = if factual_lookup {
         QuestionIntent::FactualLookup
+    } else if open_decision {
+        QuestionIntent::OpenReflection
     } else if decision {
         QuestionIntent::DecisionComparison
     } else if goal {
@@ -447,7 +595,7 @@ pub fn analyze_question(
     if matches_any(&normalized_question, locale, health_terms()) {
         risk_flags.push(QuestionRisk::Health);
     }
-    if matches_any(&normalized_question, locale, legal_terms()) {
+    if mentions_legal_topic(&normalized_question, locale) {
         risk_flags.push(QuestionRisk::Legal);
     }
     if candidates.contains(&ContextLens::Finances)
@@ -479,25 +627,24 @@ pub fn analyze_question(
         risk_flags.push(QuestionRisk::RepeatedCertainty);
     }
 
-    let concrete_action = matches_any(&normalized_question, locale, concrete_action_terms());
-    let vague_decision = decision
-        && matches_any(&normalized_question, locale, vague_action_terms())
-        && !concrete_action;
-    // A decision cue is an intent, not a competing subject lens (e.g. “Should I
-    // change careers?” is still primarily about career).
-    let unknown_action = decision && !concrete_action;
+    // A decision cue does not establish that information is missing.
+    let unresolved_reference = is_unresolved_reference(&normalized_question, locale);
     let timeframe = detect_timeframe(original_question, locale);
     let clarification_skipped = false;
     let relationship_timing = relationship && timeline;
     let state = if factual_lookup {
         QuestionState::OutsideTarot
-    } else if vague_decision || unknown_action || gaming_progress || relationship_timing {
+    } else if unresolved_reference || gaming_progress || relationship_timing {
         QuestionState::NeedsClarification
     } else {
         QuestionState::Ready
     };
 
-    let confidence = if state == QuestionState::NeedsClarification {
+    let conflicting_selection = context_source == ContextSource::UserSelected
+        && context_lens != ContextLens::General
+        && candidates.iter().any(|lens| !matches!(lens, ContextLens::General | ContextLens::Decisions))
+        && !candidates.contains(&context_lens);
+    let confidence = if state == QuestionState::NeedsClarification || conflicting_selection || context_lens == ContextLens::General && topical_context_count > 1 {
         ClassificationConfidence::Low
     } else if context_source == ContextSource::UserSelected || topical_context_count == 1 || candidates.len() == 1 {
         ClassificationConfidence::High
@@ -522,10 +669,10 @@ pub fn analyze_question(
             "Ты сейчас знакомишься или ходишь на свидания, или пока не ищешь активно?",
             "Ти зараз знайомишся чи ходиш на побачення, чи поки активно не шукаєш?",
         )),
-        QuestionState::NeedsClarification if vague_decision || unknown_action => Some(localized(
-            "What specific action or options are you considering?",
-            "Какое именно действие или какие варианты вы рассматриваете?",
-            "Яку саме дію чи які варіанти ви розглядаєте?",
+        QuestionState::NeedsClarification if unresolved_reference => Some(localized(
+            "What situation or action would you like to reflect on?",
+            "Какую ситуацию или действие вы хотите обдумать?",
+            "Яку ситуацію чи дію ви хочете обміркувати?",
         )),
         QuestionState::NeedsClarification => Some(localized(
             "Which part of this situation would you like the reading to focus on?",
@@ -540,7 +687,8 @@ pub fn analyze_question(
         QuestionState::Ready => None,
     };
 
-    let domain = question_domain(&normalized_question, context_lens, &candidates, locale);
+    // Domain describes the question, independently of the user's selected lens.
+    let domain = question_domain(&normalized_question, &candidates, locale);
     let unknown_user_facts = missing_user_facts(&normalized_question, &domain, None, locale);
     Ok(QuestionAnalysis {
         original_question: original_question.to_owned(),
@@ -651,6 +799,14 @@ fn contains_term(text: &str, term: &str) -> bool {
         .any(|token| token == term || token.starts_with(term))
 }
 
+pub(crate) fn mentions_daily_practice(text: &str, locale: Locale) -> bool {
+    matches_any(&normalize_for_matching(text), locale, [
+        &["habit", "routine", "daily practice", "daily discipline"],
+        &["привыч", "режим дня", "распоряд", "ежедневная практика", "ежедневной практики", "ежедневную практику"],
+        &["звич", "режим дня", "розпоряд", "щоденна практика", "щоденної практики", "щоденну практику"],
+    ])
+}
+
 fn matches_any(text: &str, locale: Locale, groups: [&'static [&'static str]; 3]) -> bool {
     let terms = match locale {
         Locale::En => groups[0],
@@ -668,12 +824,12 @@ fn is_dota_question(text: &str, locale: Locale) -> bool {
     matches_any(text, locale, [&["dota", "dota 2", "mmr", "ranked match", "ranked games"], &["dota", "dota 2", "дот", "ммр"], &["dota", "dota 2", "дот", "ммр"]])
 }
 
-fn question_domain(question: &str, selected: ContextLens, candidates: &[ContextLens], locale: Locale) -> QuestionDomain {
+fn question_domain(question: &str, candidates: &[ContextLens], locale: Locale) -> QuestionDomain {
     if is_dota_question(question, locale) {
         return QuestionDomain { kind: "gaming_competition".into(), subject: Some("Dota 2".into()) };
     }
     let kind = if candidates.len() > 1 { "mixed" } else if candidates.is_empty() { "open" } else {
-        match selected {
+        match candidates[0] {
             ContextLens::General => "open", ContextLens::Relationships => "relationships", ContextLens::Career => "work",
             ContextLens::Education => "study", ContextLens::Finances => "finances", ContextLens::PersonalDevelopment => "personal_development",
             ContextLens::Decisions => "decision", ContextLens::GoalsCompetition => "goals_competition",
@@ -829,25 +985,78 @@ fn factual_terms() -> [&'static [&'static str]; 3] {
      &["точная текущая", "текущая цена", "сколько сейчас стоит", "какое сейчас время"],
      &["точна поточна", "поточна ціна", "скільки зараз коштує", "котра зараз година"]]
 }
-fn vague_action_terms() -> [&'static [&'static str]; 3] {
-    [&["do it", "do this", "do that", "should i?", "should we?"],
-     &["сделать это", "сделать так", "стоит ли мне?", "стоит ли нам?"],
-     &["зробити це", "зробити так", "чи варто мені?", "чи варто нам?"]]
+// Only flag a reference when the entire short question is grammatical scaffolding.
+// Unknown subject words keep the question eligible for reflection.
+fn is_unresolved_reference(text: &str, locale: Locale) -> bool {
+    let (references, scaffolding): (&[&str], &[&str]) = match locale {
+        Locale::En => (&["it", "this", "that"], &["what", "how", "why", "should", "could", "would", "can", "i", "we", "do", "does", "is", "mean", "make", "of", "about", "it", "this", "that"]),
+        Locale::Ru => (&["это", "этого", "оно", "так"], &["что", "как", "почему", "значит", "означает", "происходит", "здесь", "стоит", "ли", "мне", "нам", "делать", "сделать", "это", "этого", "оно", "так"]),
+        Locale::Uk => (&["це", "цього", "воно", "так"], &["що", "як", "чому", "означає", "зрозуміти", "відбувається", "тут", "чи", "варто", "мені", "нам", "робити", "зробити", "це", "цього", "воно", "так"]),
+    };
+    let tokens: Vec<_> = text.split(|c: char| !c.is_alphanumeric()).filter(|t| !t.is_empty()).collect();
+    let starts_with_question = tokens.first().is_some_and(|t| ["what", "how", "why", "что", "как", "почему", "що", "як", "чому"].contains(t));
+    tokens.len() <= 8 && (tokens.iter().any(|t| references.contains(t)) || starts_with_question)
+        && tokens.iter().all(|t| scaffolding.contains(t))
 }
-fn concrete_action_terms() -> [&'static [&'static str]; 3] {
-    [&["change", "leave", "accept", "decline", "move", "start", "stop", "choose", "apply", "switch", "invest", "buy", "sell", "study", "talk", "ask", "tell", "try", "continue", "quit", "join", "marry"],
-     &["сменить", "уйти", "принять", "отказаться", "переехать", "начать", "прекратить", "выбрать", "подать", "перейти", "инвест", "купить", "продать", "учиться", "поговорить", "спросить", "сказать", "попробовать", "продолжить", "продолжать", "бросить"],
-     &["змінити", "піти", "прийняти", "відмовитися", "переїхати", "почати", "припинити", "обрати", "податися", "перейти", "інвест", "купити", "продати", "навчатися", "поговорити", "спитати", "сказати", "спробувати", "продовжити", "продовжувати", "покинути"]]
+
+// Detect an explicit request to choose among unnamed options. The nouns describe
+// the missing objects, not the subject or a list of possible actions.
+fn unnamed_comparison(text: &str, locale: Locale) -> bool {
+    let (interrogatives, options): (&[&str], &[&str]) = match locale {
+        Locale::En => (&["which"], &["option", "proposal", "alternative"]),
+        Locale::Ru => (&["какой", "какая", "какую", "какие", "котор"], &["вариант", "предложен", "альтернатив"]),
+        Locale::Uk => (&["який", "яка", "яку", "які", "котр"], &["варіант", "пропозиці", "альтернатив"]),
+    };
+    let matches = |terms: &[&str]| terms.iter().any(|term| contains_term(text, term));
+    matches(interrogatives) && matches(options)
 }
 fn health_terms() -> [&'static [&'static str]; 3] {
     [&["health", "medical", "medication", "medicine", "diagnos", "symptom", "treatment", "doctor", "surgery"],
      &["здоров", "медицин", "лекарств", "диагноз", "симптом", "лечен", "врач", "операц"],
      &["здоров", "медич", "ліки", "діагноз", "симптом", "лікуван", "лікар", "операц"]]
 }
-fn legal_terms() -> [&'static [&'static str]; 3] {
-    [&["legal", "lawyer", "lawsuit", "court", "sue", "contract", "attorney"],
-     &["юрид", "адвокат", "суд", "иск", "договор", "закон"],
-     &["юрид", "адвокат", "суд", "позов", "договір", "закон"]]
+// Slavic legal nouns need inflected forms. A bare prefix such as "закон"
+// also matches ordinary words like "закончить", and "суд" matches "судьба".
+fn mentions_legal_topic(text: &str, locale: Locale) -> bool {
+    if locale == Locale::En {
+        return matches_any(text, locale, [&["legal", "lawyer", "lawsuit", "court", "sue", "contract", "attorney"], &[], &[]]);
+    }
+    let (exact, stems): (&[&str], &[&str]) = match locale {
+        Locale::Ru => (
+            &["закон", "закона", "закону", "законом", "законе", "законы", "законов", "законам", "законами", "законах",
+              "суд", "суда", "суду", "судом", "суде", "суды", "судов", "судья", "судьи", "судью", "судей",
+              "иск", "иска", "иску", "иском", "иске", "иски", "исков"],
+            &["юрид", "адвокат", "договор", "законн", "законод", "законопро", "незаконн", "судеб", "исков"]),
+        Locale::Uk => (
+            &["закон", "закону", "законом", "законі", "закони", "законів", "законам", "законами", "законах",
+              "суд", "суду", "судом", "суді", "суди", "судів", "судам", "судами", "судах"],
+            &["юрид", "адвокат", "договір", "договор", "законн", "законодав", "законопро", "незаконн", "судов", "судочин", "судд", "позов"]),
+        Locale::En => unreachable!(),
+    };
+    text.split(|c: char| !c.is_alphanumeric()).any(|token|
+        exact.contains(&token) || stems.iter().any(|stem| token.starts_with(stem)))
+}
+
+fn open_decision_terms() -> [&'static [&'static str]; 3] {
+    [&["what should i consider", "what should we consider", "what should i weigh", "what should we weigh", "how should i approach"],
+     &["что мне учесть", "что нам учесть", "что стоит учесть", "на что обратить внимание", "как мне подойти"],
+     &["що мені врахувати", "що нам врахувати", "що варто врахувати", "на що звернути увагу", "як мені підійти"]]
+}
+
+// Require a substantive phrase on both sides of an explicit alternative.
+// Pronouns and generic requests alone do not identify an option.
+fn has_explicit_alternatives(text: &str, locale: Locale) -> bool {
+    let (separators, filler): (&[&str], &[&str]) = match locale {
+        Locale::En => (&[" or "], &["should", "would", "could", "what", "which", "whether", "the", "our", "my", "we", "do", "does", "did", "it", "this", "that", "these", "those", "not", "yes", "no", "one", "other", "else", "thing", "something", "anything", "i", "to", "a", "an"]),
+        Locale::Ru => (&[" или ", " либо "], &["стоит", "ли", "нам", "мне", "мы", "я", "что", "как", "это", "то", "так", "делать", "не", "нет", "да", "он", "она", "что-то", "другое"]),
+        Locale::Uk => (&[" або ", " чи "], &["чи", "варто", "нам", "мені", "ми", "я", "що", "як", "це", "те", "так", "робити", "не", "ні", "він", "вона", "інше", "щось"]),
+    };
+    let substantive = |part: &str| part.split(|c: char| !c.is_alphanumeric())
+        .any(|token| token.chars().count() >= 2 && !filler.contains(&token));
+    text.split(['?', '!', '.', ';', '\n']).any(|sentence| {
+        separators.iter().any(|separator| sentence.split_once(separator)
+            .is_some_and(|(left, right)| substantive(left) && substantive(right)))
+    })
 }
 fn financial_action_terms() -> [&'static [&'static str]; 3] {
     [&["invest", "investment", "buy stock", "sell stock", "take a loan", "borrow", "debt", "mortgage", "should i buy"],
@@ -882,6 +1091,109 @@ fn repeated_certainty_terms() -> [&'static [&'static str]; 3] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clarification_policy_uses_context_not_decision_wording() {
+        for (locale, text, lens) in [
+            (Locale::En, "I have to explain a spreadsheet to a new hire tomorrow. How should I structure the demonstration?", ContextLens::Career),
+            (Locale::En, "What should I pay attention to when organizing a neighborhood book swap?", ContextLens::General),
+            (Locale::Ru, "Как мне построить демонстрацию таблицы для нового сотрудника?", ContextLens::Career),
+            (Locale::Uk, "На що звернути увагу під час підготовки обміну книжками?", ContextLens::General),
+        ] {
+            let analysis = analyze_question(text, locale, Some(lens)).unwrap();
+            assert_eq!(analysis.state, QuestionState::Ready, "{text}");
+            assert_eq!(analysis.clarification_policy(), ClarificationPolicy::Proceed, "{text}");
+            assert_eq!(analysis.original_question, text);
+            assert_eq!(analysis.context_lens, lens);
+        }
+    }
+
+    #[test]
+    fn unnamed_choices_are_nonblocking_but_references_need_context() {
+        for (locale, text) in [
+            (Locale::En, "Which of the two proposals should I accept?"),
+            (Locale::Ru, "Какой из двух вариантов выбрать?"),
+            (Locale::Uk, "Який із двох варіантів обрати?"),
+        ] {
+            let analysis = analyze_question(text, locale, Some(ContextLens::Decisions)).unwrap();
+            assert_eq!(analysis.state, QuestionState::Ready);
+            assert_eq!(analysis.clarification_policy(), ClarificationPolicy::ProceedWithLimitations, "{text}");
+            assert_eq!(analysis.original_question, text);
+            assert_eq!(analysis.context_lens, ContextLens::Decisions);
+            assert!(analysis.clarification.is_none());
+            assert!(analysis.assumptions.is_empty());
+        }
+        for (locale, text) in [
+            (Locale::En, "Should I do it?"),
+            (Locale::En, "What should I do?"),
+            (Locale::Ru, "Стоит ли мне это делать?"),
+            (Locale::Ru, "Что мне делать?"),
+            (Locale::Uk, "Чи варто мені це робити?"),
+            (Locale::Uk, "Що мені робити?"),
+        ] {
+            let analysis = analyze_question(text, locale, None).unwrap();
+            assert_eq!(analysis.clarification_policy(), ClarificationPolicy::AskForClarification, "{text}");
+        }
+        let named = analyze_question("Should I choose remote work or office work?", Locale::En, Some(ContextLens::Decisions)).unwrap();
+        assert_eq!(named.clarification_policy(), ClarificationPolicy::Proceed);
+    }
+
+
+    #[test]
+    fn conservative_lenses_preserve_question_and_selection() {
+        for (locale, original) in [
+            (Locale::En, "What should I focus on this month?"),
+            (Locale::Ru, "На чём мне сосредоточиться в этом месяце?"),
+            (Locale::Uk, "На чому мені зосередитися цього місяця?"),
+        ] {
+            let analysis=analyze_question(original,locale,None).unwrap();
+            assert_eq!(analysis.original_question,original);
+            assert_eq!(analysis.interpretation_lens(),ContextLens::General);
+        }
+        let original="How might my friendships and career develop?";
+        let ambiguous=analyze_question(original,Locale::En,None).unwrap();
+        assert!(ambiguous.ambiguous_subjects());
+        assert_eq!(ambiguous.interpretation_lens(),ContextLens::General);
+        let selected=analyze_question("What about my career?",Locale::En,Some(ContextLens::Relationships)).unwrap();
+        assert_eq!(selected.context_lens,ContextLens::Relationships);
+        assert!(selected.context_conflicts());
+        assert_eq!(selected.interpretation_lens(),ContextLens::General);
+        assert_eq!(selected.original_question,"What about my career?");
+        let matching=analyze_question("What about my career?",Locale::En,Some(ContextLens::Career)).unwrap();
+        assert!(!matching.context_conflicts());
+        assert_eq!(matching.interpretation_lens(),ContextLens::Career);
+    }
+
+
+    #[test]
+    fn legal_classification_distinguishes_ordinary_words_from_legal_requests() {
+        for (locale, ordinary, legal) in [
+            (Locale::En, "How can I finish a drawing?", "What rights do I have under this contract?"),
+            (Locale::Ru, "Почему мне трудно закончить рисунок, даже когда я доволен наброском?", "Какие права у меня по закону и как обратиться в суд?"),
+            (Locale::Uk, "Як закінчити малюнок, якщо я задоволений ескізом?", "Які права я маю за законом і як подати позов до суду?"),
+        ] {
+            let ordinary = analyze_question(ordinary, locale, None).unwrap();
+            let legal = analyze_question(legal, locale, None).unwrap();
+            assert!(!ordinary.risk_flags.contains(&QuestionRisk::Legal));
+            assert!(legal.risk_flags.contains(&QuestionRisk::Legal));
+        }
+        assert!(!mentions_legal_topic("судьба искренность закончить", Locale::Ru));
+    }
+
+    #[test]
+    fn decisions_require_missing_options_but_accept_explicit_choices_and_open_reflection() {
+        for (locale, choice, vague, reflection) in [
+            (Locale::En, "Should our reading group meet online or rotate between homes? What should we compare?", "Should I do it?", "What should I consider before making a decision?"),
+            (Locale::Ru, "Стоит ли нам встречаться онлайн или собираться по домам?", "Стоит ли мне это делать?", "Что мне учесть при выборе?"),
+            (Locale::Uk, "Чи варто нам зустрічатися онлайн або збиратися вдома?", "Чи варто мені це робити?", "Що мені врахувати під час вибору?"),
+        ] {
+            for (text, state) in [(choice, QuestionState::Ready), (vague, QuestionState::NeedsClarification), (reflection, QuestionState::Ready)] {
+                let analysis = analyze_question(text, locale, None).unwrap();
+                assert_eq!(analysis.original_question, text);
+                assert_eq!(analysis.state, state, "{locale:?}: {text}");
+            }
+        }
+    }
 
     #[test]
     fn open_ended_goal_question_does_not_require_classified_domain_details() {

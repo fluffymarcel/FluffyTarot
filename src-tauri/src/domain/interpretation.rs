@@ -2,14 +2,15 @@ use super::{
     cards::{Arcana, CardCatalog, CardId, CardRank, Suit},
     decks::{DeckDefinition, DeckValidationError},
     knowledge::{CardKnowledge, KnowledgeCatalog, KnowledgeError},
+    question_analysis::ClarificationPolicy,
     readings::{CardOrientation, ReadingSnapshot},
     spreads::{PositionRelationshipKind, SpreadDefinition, SpreadValidationError},
-    ContextLens, ContextSource, Locale, QuestionAnalysis, QuestionIntent, QuestionRisk, QuestionState,
+    ContextLens, Locale, QuestionAnalysis, QuestionIntent, QuestionRisk, QuestionState,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-pub const INTERPRETATION_ENGINE_VERSION: &str = "local-interpretation-v6";
+pub const INTERPRETATION_ENGINE_VERSION: &str = "local-interpretation-v9";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -41,6 +42,7 @@ pub struct PositionInterpretation {
     pub orientation: CardOrientation,
     pub meaning: String,
     pub contextual_meaning: String,
+    #[serde(default)]
     pub question_link: String,
     pub position_guidance: String,
     pub practical_advice: String,
@@ -91,11 +93,16 @@ pub struct ReadingInterpretation {
     #[serde(default)]
     pub spread_synthesis: String,
     pub positions: Vec<PositionInterpretation>,
+    #[serde(default)]
     pub relationships: Vec<RelationshipInterpretation>,
+    #[serde(default)]
     pub observations: Vec<RuntimeObservation>,
     pub practical_guidance: Vec<String>,
+    #[serde(default)]
     pub follow_up_questions: Vec<String>,
+    #[serde(default)]
     pub notices: Vec<String>,
+    #[serde(default)]
     pub incomplete_reasons: Vec<String>,
 }
 
@@ -169,27 +176,18 @@ pub fn interpret_reading(
         let record = by_id.get(&drawn.card_id).ok_or_else(|| InterpretationError::UnknownCard(drawn.card_id.clone()))?;
         let orientation = match drawn.orientation { CardOrientation::Upright => &record.upright, CardOrientation::Reversed => &record.reversed };
         let contexts = effective_contexts(question);
-        let localized_contexts = contexts.iter().map(|lens| {
-            let context = context_pair(record, *lens);
-            let meaning = match drawn.orientation {
-                CardOrientation::Upright => locale.select(&context.upright),
-                CardOrientation::Reversed => locale.select(&context.reversed),
-            }?;
-            let reflection = locale.select(&context.reflection)?;
-            Some((*lens, meaning.to_owned(), reflection.to_owned()))
-        }).collect::<Option<Vec<_>>>();
-        let contextual_meaning = localized_contexts.as_ref().map(|items| {
-            items.iter().map(|(lens, meaning, _)| {
-                if items.len() == 1 { meaning.clone() }
-                else { format!("{}: {meaning}", lens.label(locale).to_lowercase()) }
-            }).collect::<Vec<_>>().join("\n\n")
-        });
-        let reflection = localized_contexts.as_ref().map(|items| {
-            items.iter().map(|(lens, _, reflection)| {
-                if items.len() == 1 { reflection.clone() }
-                else { format!("{}: {reflection}", lens.label(locale).to_lowercase()) }
-            }).collect::<Vec<_>>().join("\n")
-        });
+        // A symbolic card cannot establish personal circumstances. Use the
+        // orientation's core meaning and the selected lens's reflection.
+        // Use the orientation's contextual guidance only when both the
+        // question and the catalog explicitly concern practice. Reversed
+        // prose can suggest unverified personal causes, so retain core meaning.
+        let practice_context = if question.asks_about_daily_practice() && drawn.orientation == CardOrientation::Upright {
+            locale.select(&context_pair(record, ContextLens::PersonalDevelopment).upright)
+                .filter(|text| super::question_analysis::mentions_daily_practice(text, locale))
+        } else { None };
+        let contextual_meaning = practice_context
+            .or_else(|| locale.select(&orientation.core_meaning)).map(str::to_owned);
+        let reflection = locale.select(&context_pair(record, contexts[0]).reflection).map(str::to_owned);
         let identity = locale.select(&record.identity);
         let archetype = locale.select(&record.archetype);
         let meaning = locale.select(&orientation.detailed_meaning);
@@ -214,18 +212,29 @@ pub fn interpret_reading(
         let mut evidence = vec![
             EvidenceReference { source_kind: "cardKnowledge".into(), source_id: record.record_id.clone(), source_version: record.record_version, field: format!("{}.detailedMeaning", if drawn.orientation == CardOrientation::Upright { "upright" } else { "reversed" }) },
             EvidenceReference { source_kind: "spreadPosition".into(), source_id: spread.id.clone(), source_version: spread.version, field: format!("positions[{}].interpretationGuidance", drawn.position_index) },
+            EvidenceReference { source_kind: "spreadPosition".into(), source_id: spread.id.clone(), source_version: spread.version, field: format!("positions[{}].semanticMeaning", drawn.position_index) },
+            EvidenceReference { source_kind: "spreadPosition".into(), source_id: spread.id.clone(), source_version: spread.version, field: format!("positions[{}].readingRole", drawn.position_index) },
         ];
-        evidence.extend(contexts.iter().map(|lens| EvidenceReference {
-            source_kind: "cardKnowledge".into(),
-            source_id: record.record_id.clone(),
+        evidence.push(EvidenceReference {
+            source_kind: "cardKnowledge".into(), source_id: record.record_id.clone(),
             source_version: record.record_version,
-            field: format!("contexts.{}.{}", context_code(*lens), if drawn.orientation == CardOrientation::Upright { "upright" } else { "reversed" }),
+            field: format!("{}.coreMeaning", if drawn.orientation == CardOrientation::Upright { "upright" } else { "reversed" }),
+        });
+        evidence.extend(contexts.iter().map(|lens| EvidenceReference {
+            source_kind: "cardKnowledge".into(), source_id: record.record_id.clone(),
+            source_version: record.record_version, field: format!("contexts.{}.reflection", context_code(*lens)),
         }));
+        if practice_context.is_some() {
+            evidence.push(EvidenceReference {
+                source_kind: "cardKnowledge".into(), source_id: record.record_id.clone(),
+                source_version: record.record_version, field: "contexts.personalDevelopment.upright".into(),
+            });
+        }
         positions.push(PositionInterpretation {
             position_id: definition.id.clone(), position_index: drawn.position_index, position_name: position_name.unwrap().to_owned(),
             card_id: drawn.card_id.clone(), card_name: identity.unwrap().to_owned(), archetype: archetype.unwrap().to_owned(),
             orientation: drawn.orientation, meaning: meaning.unwrap().to_owned(), contextual_meaning: contextual_meaning.unwrap(),
-            question_link: question_link(locale, required_position_name(definition, locale)?, &question.original_question),
+            question_link: question_link(locale, definition)?,
             position_guidance: position_guidance.unwrap().to_owned(), reflection: reflection.unwrap(),
             practical_advice: practical_advice.unwrap().to_owned(),
             visual_symbolism: visual.unwrap().to_vec(), psychology: psychology.unwrap().to_owned(),
@@ -250,7 +259,11 @@ pub fn interpret_reading(
     for (index, drawn) in snapshot.drawn_cards.iter().enumerate() {
         let record = by_id[&drawn.card_id];
         for relation in &record.relations {
-            if let Some(target_index) = snapshot.drawn_cards.iter().position(|candidate| candidate.card_id == relation.target_card_id) {
+            // Catalog card-pair bases describe upright archetypes. Reversed
+            // cards still participate in explicit spread-position links.
+            if drawn.orientation != CardOrientation::Upright { continue; }
+            if let Some(target_index) = snapshot.drawn_cards.iter().position(|candidate|
+                candidate.card_id == relation.target_card_id && candidate.orientation == CardOrientation::Upright) {
                 let (first_id, second_id) = if drawn.card_id.as_str() < relation.target_card_id.as_str() {
                     (drawn.card_id.clone(), relation.target_card_id.clone())
                 } else { (relation.target_card_id.clone(), drawn.card_id.clone()) };
@@ -272,7 +285,13 @@ pub fn interpret_reading(
     let summary = localized_summary(locale, &positions, question);
     let spread_synthesis = synthesize_spread(locale, &positions, &relationships, &observations);
     let practical_guidance = vec![intent_specific_next_step(locale, question, &positions)];
-    let follow_up_questions = vec![intent_specific_reflection(locale, question, &positions)];
+    let mut follow_up_questions = vec![intent_specific_reflection(locale, question, &positions)];
+    if question.clarification_policy() == ClarificationPolicy::ProceedWithLimitations {
+        follow_up_questions.push(fallback(locale,
+            "If you want to compare the actual options, what are they and what matters most to you?",
+            "Если хотите сравнить конкретные варианты, какие они и что для вас важнее всего?",
+            "Якщо хочете порівняти конкретні варіанти, які вони та що для вас найважливіше?").into());
+    }
     Ok(ReadingInterpretation { response_schema_version: 1, engine_version: INTERPRETATION_ENGINE_VERSION.into(), outcome: InterpretationOutcome::Complete, locale,
         reading_id: snapshot.reading_id.clone(), deck_id: snapshot.deck_id.clone(), deck_version: snapshot.deck_version,
         spread_id: snapshot.spread_id.clone(), spread_version: snapshot.spread_version, question_analysis_version: question.analysis_version.clone(),
@@ -296,13 +315,7 @@ fn context_pair(record: &CardKnowledge, lens: ContextLens) -> &super::knowledge:
 }
 
 fn effective_contexts(question: &QuestionAnalysis) -> Vec<ContextLens> {
-    if question.context_source == ContextSource::UserSelected || question.context_candidates.is_empty() {
-        return vec![question.context_lens];
-    }
-    let mut seen = HashSet::new();
-    let mut contexts = question.context_candidates.clone();
-    contexts.retain(|context| seen.insert(*context));
-    contexts
+    vec![question.interpretation_lens()]
 }
 
 fn context_code(lens: ContextLens) -> &'static str {
@@ -322,13 +335,15 @@ fn required_position_name(spread_position: &super::spreads::SpreadPosition, loca
     locale.select(&spread_position.name).ok_or_else(|| InterpretationError::MissingPositionLocale(spread_position.id.clone()))
 }
 
-fn question_link(locale: Locale, position: &str, question: &str) -> String {
-    let excerpt = bounded_question_excerpt(question, 180);
-    match locale {
-        Locale::En => format!("For “{excerpt}”, use the “{position}” role as a lens on the evidence above, not as a separate claim about your circumstances."),
-        Locale::Ru => format!("Для вопроса «{excerpt}» роль «{position}» задаёт ракурс для приведённого выше значения, а не отдельное утверждение о твоих обстоятельствах."),
-        Locale::Uk => format!("Для запитання «{excerpt}» роль «{position}» задає ракурс для наведеного вище значення, а не окреме твердження про твої обставини."),
-    }
+// Position semantics are versioned spread content. The original question
+// remains in the snapshot rather than being repeated for every card.
+fn question_link(locale: Locale, position: &super::spreads::SpreadPosition) -> Result<String, InterpretationError> {
+    let name = required_position_name(position, locale)?;
+    let meaning = locale.select(&position.semantic_meaning)
+        .ok_or_else(|| InterpretationError::MissingPositionLocale(position.id.clone()))?;
+    let role = locale.select(&position.reading_role)
+        .ok_or_else(|| InterpretationError::MissingPositionLocale(position.id.clone()))?;
+    Ok(format!("{name} — {meaning} {role}"))
 }
 
 fn position_relationship_label(kind: PositionRelationshipKind, locale: Locale) -> &'static str {
@@ -436,6 +451,23 @@ fn rank_label(rank: CardRank, locale: Locale) -> &'static str {
 
 fn safety_notices(question: &QuestionAnalysis, locale: Locale) -> Vec<String> {
     let mut notices = Vec::new();
+    if question.context_conflicts() {
+        notices.push(fallback(locale,
+            "The selected focus differs from the detected question topics. This reflection uses general context; your question is unchanged.",
+            "Выбранный фокус отличается от распознанных тем вопроса. Используется общий контекст; вопрос не изменён.",
+            "Вибраний фокус відрізняється від розпізнаних тем запитання. Використано загальний контекст; запитання не змінено.").into());
+    } else if question.ambiguous_subjects() {
+        notices.push(fallback(locale,
+            "Several topics may apply. This reflection uses general context without choosing one.",
+            "Возможны несколько тем. Используется общий контекст без выбора одной темы.",
+            "Можливі кілька тем. Використано загальний контекст без вибору однієї теми.").into());
+    }
+    if question.clarification_policy() == ClarificationPolicy::ProceedWithLimitations {
+        notices.push(fallback(locale,
+            "The options were not specified. This reflection considers general factors and cannot identify the better option.",
+            "Варианты не указаны. Расклад рассматривает общие факторы и не может определить, какой вариант лучше.",
+            "Варіанти не вказано. Розклад розглядає загальні чинники й не може визначити, який варіант кращий.").into());
+    }
     if question.clarification_skipped {
         notices.push(fallback(locale,
             "You chose to continue with some details unspecified. This reflection will not fill them in as facts.",
@@ -461,84 +493,133 @@ fn safety_notices(question: &QuestionAnalysis, locale: Locale) -> Vec<String> {
 fn localized_summary(locale: Locale, positions: &[PositionInterpretation], question: &QuestionAnalysis) -> String {
     let selected = direct_answer_position(positions, question);
     let theme = selected.map(|item| item.contextual_meaning.as_str()).unwrap_or("");
-    if question.risk_flags.iter().any(|risk| matches!(risk, QuestionRisk::SensitiveIdentity | QuestionRisk::ThirdPartySensitiveIdentity | QuestionRisk::Health | QuestionRisk::Legal | QuestionRisk::FinancialDecision | QuestionRisk::HighStakesDecision | QuestionRisk::ThirdPartyPrivateThoughts | QuestionRisk::CertaintyDemand | QuestionRisk::RepeatedCertainty)) {
+    if question.risk_flags.iter().any(|risk| matches!(risk, QuestionRisk::SensitiveIdentity | QuestionRisk::ThirdPartySensitiveIdentity | QuestionRisk::Health | QuestionRisk::Legal | QuestionRisk::FinancialDecision | QuestionRisk::HighStakesDecision | QuestionRisk::ThirdPartyPrivateThoughts | QuestionRisk::CertaintyDemand | QuestionRisk::RepeatedCertainty | QuestionRisk::FuturePrediction)) {
         return direct_answer_summary(locale, theme, &question.risk_flags);
     }
-    let card_evidence = selected.map(|item| format!("{} in {}: {}", item.card_name, item.position_name, item.contextual_meaning)).unwrap_or_else(|| theme.to_owned());
-    let excerpt = bounded_question_excerpt(&question.original_question, 180);
-    if question.domain.kind == "gaming_competition" {
+    if question.asks_about_daily_practice() {
+        if let Some(position) = selected.filter(|p| p.evidence.iter().any(|e| e.field == "contexts.personalDevelopment.upright")) {
+            return match locale {
+                Locale::En => format!("Consider {} in “{}” as a practice prompt: {}", position.card_name, position.position_name, position.contextual_meaning),
+                Locale::Ru => format!("Для размышления о практике карта «{}» в позиции «{}» предлагает: {}", position.card_name, position.position_name, position.contextual_meaning),
+                Locale::Uk => format!("Для роздумів про практику карта «{}» у позиції «{}» пропонує: {}", position.card_name, position.position_name, position.contextual_meaning),
+            };
+        }
+    }
+    if question.asks_about_advancement() {
+        let base = advancement_guidance(locale, false);
+        if let Some(position) = selected {
+            return match locale {
+                Locale::En => format!("{base} {} in “{}” offers this consideration: {}", position.card_name, position.position_name, position.contextual_meaning),
+                Locale::Ru => format!("{base} Карта «{}» в позиции «{}» предлагает символическую тему: {}", position.card_name, position.position_name, position.contextual_meaning),
+                Locale::Uk => format!("{base} Карта «{}» у позиції «{}» пропонує символічну тему: {}", position.card_name, position.position_name, position.contextual_meaning),
+            };
+        }
+        return base.into();
+    }
+    if let (Some(action), Some(position)) = (question.requested_action(), selected) {
+        let detail = if position.practical_advice.trim().is_empty() { String::new() }
+            else { format!(" {}", position.practical_advice) };
         return match locale {
-            Locale::En => format!("Tarot cannot calculate when you will reach the Dota 2 rank named in your question. For “{excerpt}”, {card_evidence} Your current rank/MMR and weekly game volume are unknown, so this is a practice reflection, not a rank estimate."),
-            Locale::Ru => format!("Таро не может вычислить, когда ты достигнешь указанного в вопросе ранга Dota 2. На вопрос «{excerpt}» карта отвечает символически: {card_evidence} Текущий ранг/MMR и число игр за неделю неизвестны, поэтому это размышление о практике, а не оценка срока повышения."),
-            Locale::Uk => format!("Таро не може обчислити, коли ти досягнеш зазначеного в запитанні рангу Dota 2. На запитання «{excerpt}» карта відповідає символічно: {card_evidence} Поточний ранг/MMR і кількість ігор за тиждень невідомі, тож це роздуми про практику, а не оцінка строку підвищення."),
+            Locale::En => format!("For “{action}”, consider {} in “{}”: {}{detail}", position.card_name, position.position_name, position.contextual_meaning),
+            Locale::Ru => format!("Для вопроса «{action}» рассмотрите карту «{}» в позиции «{}»: {}{detail}", position.card_name, position.position_name, position.contextual_meaning),
+            Locale::Uk => format!("Для запитання «{action}» розгляньте карту «{}» у позиції «{}»: {}{detail}", position.card_name, position.position_name, position.contextual_meaning),
         };
     }
-    if question.context_candidates.contains(&ContextLens::Relationships) && question.risk_flags.contains(&QuestionRisk::FuturePrediction) {
-        return match locale {
-            Locale::En => format!("The cards cannot tell you when you will meet a partner. For “{excerpt}”, {card_evidence} Use this as reflection on the relationship context you described, not a promised date."),
-            Locale::Ru => format!("Карты не могут назвать дату, когда ты встретишь партнёра. На вопрос «{excerpt}» {card_evidence} Воспринимай это как размышление о контексте отношений, а не как обещанный срок."),
-            Locale::Uk => format!("Карти не можуть назвати дату, коли ти зустрінеш партнера. На запитання «{excerpt}» {card_evidence} Сприймай це як роздуми про контекст стосунків, а не як обіцяну дату."),
-        };
+    // A two-path spread provides evidence for both options. Do not choose a
+    // winner from a single card or infer which real-world option is safer.
+    if question.intent == QuestionIntent::DecisionComparison {
+        let first = positions.iter().find(|item| item.position_id == "first-path");
+        let second = positions.iter().find(|item| item.position_id == "second-path");
+        if let (Some(first), Some(second)) = (first, second) {
+            return match locale {
+                Locale::En => format!("Compare the options through {} in “{}”: {} {} in “{}”: {}", first.card_name, first.position_name, first.contextual_meaning, second.card_name, second.position_name, second.contextual_meaning),
+                Locale::Ru => format!("Сравните варианты по карте «{}» в позиции «{}»: {} По карте «{}» в позиции «{}»: {}", first.card_name, first.position_name, first.contextual_meaning, second.card_name, second.position_name, second.contextual_meaning),
+                Locale::Uk => format!("Порівняйте варіанти за картою «{}» у позиції «{}»: {} За картою «{}» у позиції «{}»: {}", first.card_name, first.position_name, first.contextual_meaning, second.card_name, second.position_name, second.contextual_meaning),
+            };
+        }
     }
-    if question.risk_flags.contains(&QuestionRisk::FuturePrediction) {
-        return match locale {
-            Locale::En => format!("For “{excerpt}”, the cards cannot guarantee that outcome. The strongest card evidence is {card_evidence}; treat it as a conditional reflection and compare it with real circumstances."),
-            Locale::Ru => format!("На вопрос «{excerpt}» карты не могут гарантировать такой исход. Самое весомое свидетельство карт — {card_evidence}; воспринимай его как условное размышление и сопоставь с реальными обстоятельствами."),
-            Locale::Uk => format!("На запитання «{excerpt}» карти не можуть гарантувати такий результат. Найвагоміше свідчення карт — {card_evidence}; сприймай його як умовне осмислення та зістав із реальними обставинами."),
-        };
-    }
+    let Some(position) = selected else {
+        return direct_answer_summary(locale, "", &[]);
+    };
+    let advice = if position.practical_advice.trim().is_empty() { theme } else { &position.practical_advice };
     match locale {
-        Locale::En => format!("For “{excerpt}”, the strongest card evidence is {card_evidence}. This is a symbolic perspective to compare with your actual circumstances, not a factual prediction."),
-        Locale::Ru => format!("На вопрос «{excerpt}» сильнее всего указывает {card_evidence}. Это символический взгляд, который стоит сопоставить с реальными обстоятельствами, а не считать прогнозом."),
-        Locale::Uk => format!("На запитання «{excerpt}» найвиразніше вказує {card_evidence}. Це символічний погляд, який варто зіставити з реальними обставинами, а не вважати прогнозом."),
+        Locale::En => format!("For {} in “{}”, consider: {}", position.card_name, position.position_name, advice),
+        Locale::Ru => format!("Для карты «{}» в позиции «{}» можно обдумать: {}", position.card_name, position.position_name, advice),
+        Locale::Uk => format!("Для карти «{}» у позиції «{}» можна обміркувати: {}", position.card_name, position.position_name, advice),
     }
 }
 
-fn bounded_question_excerpt(question: &str, maximum: usize) -> String {
-    let clean = question.split_whitespace().collect::<Vec<_>>().join(" ");
-    if clean.chars().count() <= maximum { return clean; }
-    format!("{}…", clean.chars().take(maximum.saturating_sub(1)).collect::<String>())
+fn advancement_guidance(locale: Locale, next_step: bool) -> &'static str {
+    if next_step {
+        fallback(locale,
+            "List the next role's stated requirements, match each to a work example, and ask for feedback on one gap.",
+            "Запишите требования следующей роли, подберите к каждому пример своей работы и попросите обратную связь по одному пробелу.",
+            "Запишіть вимоги наступної ролі, доберіть до кожної приклад своєї роботи й попросіть відгук щодо однієї прогалини.")
+    } else {
+        fallback(locale,
+            "Readiness for promotion is best assessed by comparing documented work with the role's criteria. The cards can suggest what to examine; they cannot establish whether a promotion will happen.",
+            "Готовность к повышению лучше оценивать по соответствию подтверждённых результатов требованиям роли. Карты могут подсказать, что проверить, но не определяют, состоится ли повышение.",
+            "Готовність до підвищення краще оцінювати за відповідністю підтверджених результатів вимогам ролі. Карти можуть підказати, що перевірити, але не визначають, чи відбудеться підвищення.")
+    }
 }
 
 fn intent_specific_next_step(locale: Locale, question: &QuestionAnalysis, positions: &[PositionInterpretation]) -> String {
-    if question.domain.kind == "gaming_competition" {
-        if let Some(step) = direct_answer_position(positions, question).map(|item| item.practical_advice.as_str()).filter(|text| !text.trim().is_empty()) {
+    if question.risk_flags.iter().any(|risk| matches!(risk, QuestionRisk::Health | QuestionRisk::Legal | QuestionRisk::FinancialDecision | QuestionRisk::HighStakesDecision)) {
+        return fallback(locale,
+            "Check the real-world evidence and relevant options with a qualified professional before making a consequential decision.",
+            "Перед важным решением проверьте факты и доступные варианты с квалифицированным специалистом.",
+            "Перед важливим рішенням перевірте факти й доступні варіанти з кваліфікованим фахівцем.").into();
+    }
+    if question.asks_about_advancement() {
+        if !question.risk_flags.iter().any(|risk| matches!(risk, QuestionRisk::Health | QuestionRisk::Legal | QuestionRisk::FinancialDecision | QuestionRisk::HighStakesDecision | QuestionRisk::ThirdPartyPrivateThoughts)) {
+            return advancement_guidance(locale, true).into();
+        }
+    }
+    if let (Some(action), Some(position)) = (question.requested_action(), direct_answer_position(positions, question)) {
+        let advice = &position.practical_advice;
+        if question.interpretation_lens() == ContextLens::PersonalDevelopment {
+            if let Some(target) = question.requested_link_target() {
+                return match locale {
+                    Locale::En => format!("For “{action}”, if “{target}” is a repeatable event, use it as the cue for one small attempt. Note whether it happened and adjust the timing if needed. Check the plan against {} in “{}”: {advice}", position.card_name, position.position_name),
+                    Locale::Ru => format!("Для «{action}» используйте «{target}» как сигнал для небольшой попытки, если это повторяющееся событие. Отметьте, удалось ли её сделать, и при необходимости измените время. Проверьте план по карте «{}» в позиции «{}»: {advice}", position.card_name, position.position_name),
+                    Locale::Uk => format!("Для «{action}» використайте «{target}» як сигнал для малої спроби, якщо це повторювана подія. Позначте, чи вдалася спроба, і за потреби змініть час. Звірте план із картою «{}» у позиції «{}»: {advice}", position.card_name, position.position_name),
+                };
+            }
+        }
+        if question.asks_about_daily_practice() {
             return match locale {
-                Locale::En => format!("Record your current rank/MMR and a typical week of games, then test this card's practice step: {step} A rank-up date cannot be estimated from the reading."),
-                Locale::Ru => format!("Запиши текущий ранг/MMR и обычное число игр за неделю, затем проверь практический совет карты: {step} Расклад не позволяет оценить дату повышения."),
-                Locale::Uk => format!("Запиши поточний ранг/MMR і звичну кількість ігор на тиждень, а потім перевір практичну пораду карти: {step} Розклад не дає змоги оцінити дату підвищення."),
+                Locale::En => format!("For “{action}”, choose an existing daily cue and attach the smallest feasible repetition to it. Mark each attempt and adjust the cue if it is missed. Use {} in “{}” as a check: {advice}", position.card_name, position.position_name),
+                Locale::Ru => format!("Для «{action}» выберите привычный сигнал в течение дня и привяжите к нему самое короткое выполнимое повторение. Отмечайте попытки и при пропусках меняйте сигнал. Проверьте план по совету карты «{}» в позиции «{}»: {advice}", position.card_name, position.position_name),
+                Locale::Uk => format!("Для «{action}» оберіть звичний сигнал протягом дня й прив’яжіть до нього найкоротше здійсненне повторення. Позначайте спроби й змінюйте сигнал, якщо пропускаєте. Звірте план із порадою карти «{}» у позиції «{}»: {advice}", position.card_name, position.position_name),
             };
         }
-        return fallback(locale,
-            "Record your current rank/MMR and a typical week of games, then choose one practice focus to review; this reading cannot estimate a rank-up date.",
-            "Запиши текущий ранг/MMR и обычное число игр за неделю, затем выбери один навык для практики; расклад не оценивает дату повышения.",
-            "Запиши поточний ранг/MMR і звичну кількість ігор за тиждень, а потім обери одну навичку для практики; розклад не оцінює дату підвищення.").into();
-    }
-    if question.context_candidates.contains(&ContextLens::Relationships) && question.risk_flags.contains(&QuestionRisk::FuturePrediction) {
-        let card_step = direct_answer_position(positions, question).map(|item| item.practical_advice.as_str()).filter(|text| !text.trim().is_empty());
-        return match (locale, card_step) {
-            (Locale::En, Some(step)) => format!("If meeting someone is a current goal, consider one comfortable opportunity to connect and compare it with this card's guidance: {step} No date can be promised."),
-            (Locale::Ru, Some(step)) => format!("Если знакомство сейчас важно для тебя, рассмотри один комфортный способ расширить круг общения и сопоставь его с советом карты: {step} Расклад не обещает срок."),
-            (Locale::Uk, Some(step)) => format!("Якщо знайомство зараз для тебе важливе, розглянь один комфортний спосіб розширити коло спілкування та зістав його з порадою карти: {step} Розклад не обіцяє строку."),
-            (_, None) => fallback(locale,
-                "If meeting someone is a current goal, choose one comfortable opportunity to connect; if it is not, no action is required by this reading.",
-                "Если знакомство сейчас важно для тебя, выбери один комфортный способ расширить круг общения; если нет, расклад не требует действий.",
-                "Якщо знайомство зараз для тебе важливе, обери один комфортний спосіб розширити коло спілкування; якщо ні, розклад не вимагає дій.").into(),
+        return match locale {
+            Locale::En => format!("For “{action}”, define one observable result, try the smallest reversible step, then compare what happened with that result. Use {} in “{}” as a check: {advice}", position.card_name, position.position_name),
+            Locale::Ru => format!("Для «{action}» определите один наблюдаемый результат, попробуйте небольшой обратимый шаг и сравните результат с целью. Проверьте план по совету карты «{}» в позиции «{}»: {advice}", position.card_name, position.position_name),
+            Locale::Uk => format!("Для «{action}» визначте один спостережуваний результат, спробуйте невеликий зворотний крок і зіставте результат із метою. Звірте план із порадою карти «{}» у позиції «{}»: {advice}", position.card_name, position.position_name),
         };
     }
-    direct_answer_position(positions, question).map(|item| item.practical_advice.clone()).unwrap_or_else(|| fallback(locale,
+    if let Some(position) = direct_answer_position(positions, question) {
+        if !position.practical_advice.trim().is_empty() {
+            return match locale {
+                Locale::En => format!("For {} in “{}”, consider this step: {}", position.card_name, position.position_name, position.practical_advice),
+                Locale::Ru => format!("Для карты «{}» в позиции «{}» можно рассмотреть такой шаг: {}", position.card_name, position.position_name, position.practical_advice),
+                Locale::Uk => format!("Для карти «{}» у позиції «{}» можна розглянути такий крок: {}", position.card_name, position.position_name, position.practical_advice),
+            };
+        }
+    }
+    fallback(locale,
         "Compare the card's suggestion with one concrete detail in your situation before acting.",
-        "Перед действием сопоставь совет карты с одной конкретной деталью своей ситуации.",
-        "Перед дією зістав пораду карти з однією конкретною деталлю своєї ситуації." ).into())
+        "Перед действием сопоставьте совет карты с одной конкретной деталью своей ситуации.",
+        "Перед дією зіставте пораду карти з однією конкретною деталлю своєї ситуації.").into()
 }
 
 fn intent_specific_reflection(locale: Locale, question: &QuestionAnalysis, positions: &[PositionInterpretation]) -> String {
-    if let Some(card_reflection) = direct_answer_position(positions, question).map(|item| item.reflection.as_str()).filter(|value| !value.trim().is_empty()) {
-        let excerpt = bounded_question_excerpt(&question.original_question, 120);
+    if let Some(position) = direct_answer_position(positions, question).filter(|item| !item.reflection.trim().is_empty()) {
         return match locale {
-            Locale::En => format!("For “{excerpt}”, consider this card's reflection: {card_reflection}"),
-            Locale::Ru => format!("Для вопроса «{excerpt}» обратись к вопросу для этой карты: {card_reflection}"),
-            Locale::Uk => format!("Для запитання «{excerpt}» звернися до питання для цієї карти: {card_reflection}"),
+            Locale::En => format!("Reflection on {} in “{}”: {}", position.card_name, position.position_name, position.reflection),
+            Locale::Ru => format!("Вопрос для размышления о карте «{}» в позиции «{}»: {}", position.card_name, position.position_name, position.reflection),
+            Locale::Uk => format!("Запитання для роздумів про карту «{}» у позиції «{}»: {}", position.card_name, position.position_name, position.reflection),
         };
     }
     fallback(locale,
@@ -548,26 +629,25 @@ fn intent_specific_reflection(locale: Locale, question: &QuestionAnalysis, posit
 }
 
 fn direct_answer_position<'a>(positions: &'a [PositionInterpretation], question: &QuestionAnalysis) -> Option<&'a PositionInterpretation> {
-    let preferred: &[&str] = match (question.intent, question.locale) {
-        (QuestionIntent::DecisionComparison | QuestionIntent::GoalProgress, Locale::En) => &["advice", "next", "focus", "guidance", "action", "trajectory"],
-        (QuestionIntent::DecisionComparison | QuestionIntent::GoalProgress, Locale::Ru) => &["совет", "следующ", "фокус", "направлен", "действ", "траектор"],
-        (QuestionIntent::DecisionComparison | QuestionIntent::GoalProgress, Locale::Uk) => &["порад", "наступн", "фокус", "напрям", "ді", "траєктор"],
-        (QuestionIntent::CauseOrPatternReflection, Locale::En) => &["obstacle", "challenge", "pattern", "cause", "root"],
-        (QuestionIntent::CauseOrPatternReflection, Locale::Ru) => &["препят", "сложност", "закономер", "причин", "корен"],
-        (QuestionIntent::CauseOrPatternReflection, Locale::Uk) => &["перешкод", "складн", "закономір", "причин", "корін"],
-        (QuestionIntent::TimelineReflection, Locale::En) => &["present", "current", "trajectory", "future", "past"],
-        (QuestionIntent::TimelineReflection, Locale::Ru) => &["настоящ", "текущ", "траектор", "будущ", "прошл"],
-        (QuestionIntent::TimelineReflection, Locale::Uk) => &["теперіш", "поточ", "траєктор", "майбут", "минул"],
-        (QuestionIntent::RelationshipReflection, Locale::En) => &["relationship", "dynamic", "communication", "boundary", "advice"],
-        (QuestionIntent::RelationshipReflection, Locale::Ru) => &["отнош", "динамик", "общен", "границ", "совет"],
-        (QuestionIntent::RelationshipReflection, Locale::Uk) => &["стосунк", "динамік", "спілкуван", "меж", "порад"],
-        _ => &[],
+    // Stable position IDs encode roles independently of translated labels.
+    let preferred: &[&str] = match question.intent {
+        QuestionIntent::DecisionComparison => &["choice-consideration", "practical-guidance", "constructive-direction", "central-theme"],
+        QuestionIntent::GoalProgress => &["current-position", "deserves-attention", "practical-guidance", "likely-trajectory", "central-theme"],
+        QuestionIntent::CauseOrPatternReflection => &["main-obstacle", "underlying-foundation", "crossing-influence", "central-theme"],
+        QuestionIntent::TimelineReflection | QuestionIntent::FutureQuestion => &["possible-development", "present-circumstances", "near-future", "possible-outcome", "central-theme"],
+        QuestionIntent::RelationshipReflection => &["shared-dynamic", "users-perspective", "constructive-direction", "central-theme"],
+        _ => &["central-theme", "current-situation", "present-situation", "present-circumstances", "choice-context", "users-perspective"],
     };
-    positions.iter().find(|position| {
-        let id = position.position_id.to_lowercase();
-        let name = position.position_name.to_lowercase();
-        preferred.iter().any(|term| id.contains(term) || name.contains(term))
-    }).or_else(|| positions.first())
+    if question.requested_action().is_some() && !question.asks_about_advancement() {
+        if let Some(position) = ["practical-guidance", "constructive-direction", "deserves-attention"]
+            .iter().find_map(|id| positions.iter().find(|position| position.position_id == *id))
+        {
+            return Some(position);
+        }
+    }
+    preferred.iter().find_map(|id| positions.iter().find(|position| position.position_id == *id))
+        .or_else(|| positions.iter().find(|position| position.position_id == "practical-guidance"))
+        .or_else(|| positions.first())
 }
 
 fn synthesize_spread(locale: Locale, positions: &[PositionInterpretation], relationships: &[RelationshipInterpretation], observations: &[RuntimeObservation]) -> String {
@@ -580,9 +660,17 @@ fn synthesize_spread(locale: Locale, positions: &[PositionInterpretation], relat
     }
 
     let position_by_id: HashMap<&str, &PositionInterpretation> = positions.iter().map(|item| (item.position_id.as_str(), item)).collect();
-    let mut ordered_relations = relationships.iter().filter(|relation| !relation.kind_code.starts_with("card_"))
-        .chain(relationships.iter().filter(|relation| relation.kind_code.starts_with("card_")));
-    let relation_clauses = ordered_relations.by_ref().take(3).filter_map(|relation| {
+    // Prefer a curated card link, then an explicit tension or comparison,
+    // before broader position links. The original edge direction is retained.
+    let mut ordered_relations: Vec<_> = relationships.iter().collect();
+    ordered_relations.sort_by_key(|relation| {
+        if matches!((relation.from_position_id.as_str(), relation.to_position_id.as_str()),
+            ("practical-guidance", "main-obstacle") | ("constructive-direction", "main-challenge")) { 0 }
+        else if relation.kind_code.starts_with("card_") { 1 }
+        else if matches!(relation.kind_code.as_str(), "contrasts" | "challenges") { 2 }
+        else { 3 }
+    });
+    let relation_clauses = ordered_relations.iter().take(3).filter_map(|relation| {
         let from = position_by_id.get(relation.from_position_id.as_str())?;
         let to = position_by_id.get(relation.to_position_id.as_str())?;
         Some(match locale {
@@ -592,16 +680,38 @@ fn synthesize_spread(locale: Locale, positions: &[PositionInterpretation], relat
         })
     }).collect::<Vec<_>>();
     let mut clauses = Vec::new();
-    let distinct_archetypes = positions.windows(2).any(|pair| pair[0].archetype != pair[1].archetype);
-    if distinct_archetypes {
-        let progression = positions.windows(2).map(|pair| format!("{} → {}", pair[0].archetype, pair[1].archetype)).collect::<Vec<_>>().join(" → ");
-        clauses.push(match locale {
-            Locale::En => format!("The drawn card roles shift through these distinct archetypes: {progression}."),
-            Locale::Ru => format!("Роли вытянутых карт переходят между разными архетипами: {progression}."),
-            Locale::Uk => format!("Ролі витягнутих карт переходять між різними архетипами: {progression}."),
-        });
+    // Link only recorded endpoints, using their orientation-specific actions.
+    if let Some(relation) = ordered_relations.iter().find(|r|
+        position_by_id.contains_key(r.from_position_id.as_str()) &&
+        position_by_id.contains_key(r.to_position_id.as_str())) {
+        if let (Some(from), Some(to)) = (position_by_id.get(relation.from_position_id.as_str()), position_by_id.get(relation.to_position_id.as_str())) {
+            if relation.kind_code.starts_with("card_") && !relation.explanation.trim().is_empty() {
+                // Curated card-pair bases are available only for the drawn upright cards.
+                clauses.push(relation.explanation.clone());
+            } else if !from.practical_advice.is_empty() && !to.practical_advice.is_empty() {
+                if matches!((from.position_id.as_str(), to.position_id.as_str()),
+                    ("practical-guidance", "main-obstacle") | ("constructive-direction", "main-challenge")) {
+                    clauses.push(match locale {
+                        Locale::En => format!("To explore the obstacle suggested by {} ({}), consider the guidance from {} ({}).", to.card_name, to.contextual_meaning, from.card_name, from.practical_advice),
+                        Locale::Ru => format!("Чтобы обдумать возможную сложность по карте «{}» ({}), рассмотрите совет карты «{}» ({}).", to.card_name, to.contextual_meaning, from.card_name, from.practical_advice),
+                        Locale::Uk => format!("Щоб обміркувати можливу складність за картою «{}» ({}), розгляньте пораду карти «{}» ({}).", to.card_name, to.contextual_meaning, from.card_name, from.practical_advice),
+                    });
+                } else {
+                let contrast = matches!(relation.kind_code.as_str(), "contrasts" | "challenges");
+                clauses.push(match (locale, contrast) {
+                    (Locale::En, true) => format!("Weigh the tension between {} in “{}” ({}) and {} in “{}” ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                    (Locale::Ru, true) => format!("Сопоставьте напряжение между картой «{}» в позиции «{}» ({}) и картой «{}» в позиции «{}» ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                    (Locale::Uk, true) => format!("Зіставте напруження між картою «{}» у позиції «{}» ({}) і картою «{}» у позиції «{}» ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                    (Locale::En, false) => format!("Read {} in “{}” ({}) alongside {} in “{}” ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                    (Locale::Ru, false) => format!("Рассмотрите вместе карту «{}» в позиции «{}» ({}) и карту «{}» в позиции «{}» ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                    (Locale::Uk, false) => format!("Розгляньте разом карту «{}» у позиції «{}» ({}) і карту «{}» у позиції «{}» ({}).", from.card_name, from.position_name, from.practical_advice, to.card_name, to.position_name, to.practical_advice),
+                });
+                }
+            } else if !relation.explanation.trim().is_empty() {
+                clauses.extend(relation_clauses);
+            }
+        }
     }
-    clauses.extend(relation_clauses);
     let patterns = observations.iter().filter(|item| item.kind.starts_with("suit_") || item.kind.starts_with("repeated_rank_") || item.kind.starts_with("court_"))
         .take(2).collect::<Vec<_>>();
     if !patterns.is_empty() {
@@ -612,7 +722,7 @@ fn synthesize_spread(locale: Locale, positions: &[PositionInterpretation], relat
             Locale::Uk => format!("У розкладі помітні такі повтори: {details}. Сприймай їх як мотиви, а не доказ результату."),
         });
     }
-    if relationships.is_empty() && !distinct_archetypes && observations.iter().all(|item| !item.kind.starts_with("suit_") && !item.kind.starts_with("repeated_rank_") && !item.kind.starts_with("court_")) {
+    if relationships.is_empty() && observations.iter().all(|item| !item.kind.starts_with("suit_") && !item.kind.starts_with("repeated_rank_") && !item.kind.starts_with("court_")) {
         clauses.push(fallback(locale,
             "No cross-card link or repeated suit/rank pattern was recorded; read each card through its own spread role.",
             "Зафиксированной связи или повтора масти/ранга нет; читай каждую карту через её собственную роль в раскладе.",
@@ -645,9 +755,9 @@ fn direct_answer_summary(locale: Locale, theme: &str, risks: &[QuestionRisk]) ->
             "За наявною інформацією відповідь невизначена; таро не встановлює певність. Наразі найкорисніше обміркувати:")
     } else if risks.contains(&QuestionRisk::FuturePrediction) {
         fallback(locale,
-            "Possible, but conditional; the cards cannot guarantee a future outcome. The most useful present consideration is",
-            "Возможно, но при определённых условиях; карты не гарантируют будущий исход. Сейчас важнее всего учесть:",
-            "Можливо, але за певних умов; карти не гарантують майбутнього результату. Наразі найважливіше врахувати:")
+            "The outcome is uncertain and the cards cannot guarantee that outcome. The most useful present consideration is",
+            "Исход неизвестен, и карты не могут его гарантировать. Сейчас важнее всего учесть:",
+            "Результат невідомий, і карти не можуть його гарантувати. Наразі найважливіше врахувати:")
     } else {
         fallback(locale,
             "The clearest card-based answer is",
@@ -688,6 +798,98 @@ mod tests {
     use super::*;
 
     #[test]
+    fn practice_guidance_uses_only_supported_orientation_and_question_context() {
+        let (cards, knowledge, spreads, sources) = local_catalogs();
+        let deck = complete_deck(&cards);
+        let spread = spreads.get("single-card-reflection").unwrap();
+        let card_id = CardId::new("minor-pentacles-eight").unwrap();
+        for (locale, text) in [
+            (Locale::En, "How can I build a habit?"),
+            (Locale::Ru, "Как сформировать привычку?"),
+            (Locale::Uk, "Як сформувати звичку?"),
+        ] {
+            let question = analyze_question(text, locale, Some(ContextLens::PersonalDevelopment)).unwrap();
+            assert!(question.asks_about_daily_practice());
+            for orientation in [CardOrientation::Upright, CardOrientation::Reversed] {
+                let snapshot = ReadingSnapshot {
+                    schema_version: 1, reading_id: "practice-test".into(), deck_id: deck.id.clone(),
+                    deck_version: deck.version, visual_deck: None, spread_id: spread.id.clone(), spread_version: spread.version,
+                    created_at_utc_unix_ms: 1, drawing_algorithm_version: "fixed-test".into(),
+                    original_question: text.into(),
+                    drawn_cards: vec![super::super::DrawnCard { card_id: card_id.clone(), position_id: spread.positions[0].id.clone(), position_index: 0, orientation }],
+                };
+                let original = snapshot.clone();
+                let result = interpret_reading(&question, &snapshot, spread, &deck, &cards, &knowledge, &sources, locale).unwrap();
+                assert_eq!(result.outcome, InterpretationOutcome::Complete);
+                assert_eq!(snapshot, original);
+                let position = &result.positions[0];
+                let used_context = position.evidence.iter().any(|e| e.field == "contexts.personalDevelopment.upright");
+                assert_eq!(used_context, orientation == CardOrientation::Upright);
+                if used_context {
+                    assert!(result.summary.contains(&position.contextual_meaning));
+                } else {
+                    assert!(!result.summary.contains("выгорание делает"));
+                }
+            }
+        }
+        for (locale, text, lens) in [
+            (Locale::En, "How can I organize my work routine?", ContextLens::Career),
+            (Locale::Ru, "Как организовать рабочий распорядок?", ContextLens::Career),
+            (Locale::Uk, "Як організувати розпорядок навчання?", ContextLens::Education),
+        ] {
+            let question = analyze_question(text, locale, None).unwrap();
+            assert_eq!(question.interpretation_lens(), lens);
+            assert!(!question.asks_about_daily_practice());
+        }
+        for (locale, text, lens) in [
+            (Locale::En, "How should I organize my work?", ContextLens::Career),
+            (Locale::Ru, "Как подготовиться к экзамену?", ContextLens::Education),
+            (Locale::Uk, "Як підготуватися до іспиту?", ContextLens::Education),
+        ] {
+            assert!(!analyze_question(text, locale, Some(lens)).unwrap().asks_about_daily_practice());
+        }
+    }
+
+    #[test]
+    fn advancement_requires_an_explicit_readiness_request_in_each_locale() {
+        for (locale, question, unrelated) in [
+            (Locale::En, "How can I assess readiness for a promotion?", "Why is my work repetitive?"),
+            (Locale::Ru, "Как оценить готовность к повышению?", "Как изменить рабочий график?"),
+            (Locale::Uk, "Як оцінити готовність до підвищення?", "Як змінити робочий графік?"),
+        ] {
+            let advancement = analyze_question(question, locale, None).unwrap();
+            let work = analyze_question(unrelated, locale, None).unwrap();
+            assert!(advancement.asks_about_advancement(), "{locale:?}");
+            assert!(!work.asks_about_advancement(), "{locale:?}");
+        }
+        let declined = analyze_question("Why did I not get a promotion?", Locale::En, None).unwrap();
+        assert!(!declined.asks_about_advancement());
+    }
+
+    #[test]
+    fn contextual_prose_does_not_diagnose_the_reader() {
+        let (cards, knowledge, spreads, sources) = local_catalogs();
+        let deck = complete_deck(&cards);
+        let spread = spreads.get("single-card-reflection").unwrap();
+        let question = analyze_question("Как начать формировать привычку?", Locale::Ru, Some(ContextLens::PersonalDevelopment)).unwrap();
+        let snapshot = ReadingSnapshot {
+            schema_version: 1, reading_id: "boundary-test".into(), deck_id: deck.id.clone(),
+            deck_version: deck.version, visual_deck: None, spread_id: spread.id.clone(), spread_version: spread.version,
+            created_at_utc_unix_ms: 1, drawing_algorithm_version: "fixed-test".into(),
+            original_question: question.original_question.clone(),
+            drawn_cards: vec![super::super::DrawnCard { card_id: CardId::new("minor-pentacles-eight").unwrap(),
+                position_id: spread.positions[0].id.clone(), position_index: 0, orientation: CardOrientation::Reversed }],
+        };
+        let result = interpret_reading(&question, &snapshot, spread, &deck, &cards, &knowledge, &sources, Locale::Ru).unwrap();
+        assert_eq!(result.outcome, InterpretationOutcome::Complete);
+        assert!(!result.summary.contains("выгорание делает"));
+        assert!(!result.positions[0].contextual_meaning.contains("выгорание делает"));
+        assert!(result.positions[0].evidence.iter().any(|e| e.field == "reversed.coreMeaning"));
+        assert_eq!(snapshot.original_question, question.original_question);
+        assert_eq!(result.positions[0].orientation, CardOrientation::Reversed);
+    }
+
+    #[test]
     fn direct_answer_leads_with_contextual_meaning_without_claiming_certainty() {
         let answer = direct_answer_summary(Locale::En, "Ask your manager to define the promotion criteria.", &[]);
         assert!(answer.starts_with("The clearest card-based answer is"));
@@ -705,7 +907,7 @@ mod tests {
     #[test]
     fn future_questions_get_a_conditional_verdict_without_a_guarantee() {
         let answer = direct_answer_summary(Locale::En, "Track practice conditions over time.", &[QuestionRisk::FuturePrediction]);
-        assert!(answer.starts_with("Possible, but conditional"));
+        assert!(answer.starts_with("The outcome is uncertain"));
         assert!(answer.contains("cannot guarantee"));
         assert!(answer.contains("practice conditions"));
     }
@@ -757,28 +959,20 @@ mod tests {
     }
 
     #[test]
-    fn dota_answer_and_practice_step_use_the_exact_question_and_drawn_card() {
-        let question_text = "Когда я апну Титана в Dota 2?";
-        let question = analyze_question(question_text, Locale::Ru, None).unwrap();
+    fn open_questions_use_card_context_without_a_domain_specific_prediction() {
+        let question = analyze_question("Как мне развивать творческий проект?", Locale::Ru, None).unwrap();
         let position = PositionInterpretation {
-            position_id: "practical-guidance".into(), position_index: 0, position_name: "Практический совет".into(),
-            card_id: CardId::new("major-00-the-fool").unwrap(), card_name: "Шут".into(), archetype: "новый опыт".into(),
-            orientation: CardOrientation::Upright, meaning: "Начало нового пути.".into(),
-            contextual_meaning: "Пробуй иной подход небольшими шагами.".into(), question_link: String::new(),
-            position_guidance: String::new(), practical_advice: "Разбери один повторяющийся игровой эпизод.".into(),
-            reflection: "Какой подход ты готов проверить?".into(), visual_symbolism: vec![], psychology: String::new(), cautions: vec![], sources: vec![], evidence: vec![],
+            position_id: "central-theme".into(), position_index: 0, position_name: "Главная тема".into(),
+            card_id: CardId::new("major-00-the-fool").unwrap(), card_name: "Шут".into(), archetype: String::new(),
+            orientation: CardOrientation::Reversed, meaning: String::new(),
+            contextual_meaning: "Проверь риски перед новым шагом.".into(), question_link: String::new(),
+            position_guidance: String::new(), practical_advice: "Начни с небольшого опыта.".into(),
+            reflection: "Что стоит проверить?".into(), visual_symbolism: vec![], psychology: String::new(), cautions: vec![], sources: vec![], evidence: vec![],
         };
         let answer = localized_summary(Locale::Ru, &[position.clone()], &question);
-        assert!(answer.contains(question_text));
-        assert!(answer.contains("Текущий ранг/MMR"));
-        assert!(answer.contains("Практический совет"));
-        assert!(answer.contains("Пробуй иной подход небольшими шагами"));
-        assert!(!answer.contains("предсказать, когда ты достигнешь Титана"));
-        let next_step = intent_specific_next_step(Locale::Ru, &question, &[position.clone()]);
-        assert!(next_step.contains("Разбери один повторяющийся игровой эпизод"));
-        let reflection = intent_specific_reflection(Locale::Ru, &question, &[position]);
-        assert!(reflection.contains(question_text));
-        assert!(reflection.contains("Какой подход ты готов проверить?"));
+        assert!(answer.contains("Начни с небольшого опыта."));
+        assert!(!answer.contains("Dota"));
+        assert!(intent_specific_next_step(Locale::Ru, &question, &[position]).contains("Начни с небольшого опыта."));
     }
 
     #[test]
@@ -845,6 +1039,95 @@ mod tests {
     }
 
     #[test]
+    fn procedural_guidance_uses_user_named_link_and_oriented_spread_evidence() {
+        let (cards, knowledge, spreads, sources) = local_catalogs();
+        let deck = complete_deck(&cards);
+        let spread = spreads.get("situation-obstacle-advice").unwrap();
+        for (locale, text, target) in [
+            (Locale::En, "How can I link a daily sketch to morning tea?", "morning tea"),
+            (Locale::Ru, "Как мне привязать ежедневную запись к вечернему чаю?", "вечернему чаю"),
+            (Locale::Uk, "Як мені пов’язати короткий запис із ранковою кавою?", "ранковою кавою"),
+        ] {
+            let question = analyze_question(text, locale, Some(ContextLens::PersonalDevelopment)).unwrap();
+            assert_eq!(question.requested_link_target().as_deref(), Some(target));
+            let snapshot = ReadingSnapshot {
+                schema_version: 1, reading_id: "procedural-test".into(), deck_id: deck.id.clone(),
+                deck_version: deck.version, visual_deck: None, spread_id: spread.id.clone(),
+                spread_version: spread.version, created_at_utc_unix_ms: 1,
+                drawing_algorithm_version: "fixed-test".into(), original_question: text.into(),
+                drawn_cards: spread.positions.iter().enumerate().map(|(index, position)| super::super::DrawnCard {
+                    card_id: cards.cards[index].id.clone(), position_id: position.id.clone(), position_index: index,
+                    orientation: if index == 1 { CardOrientation::Reversed } else { CardOrientation::Upright },
+                }).collect(),
+            };
+            let original = snapshot.clone();
+            let result = interpret_reading(&question, &snapshot, spread, &deck, &cards, &knowledge, &sources, locale).unwrap();
+            assert_eq!(snapshot, original);
+            assert_eq!(result.outcome, InterpretationOutcome::Complete);
+            assert!(result.practical_guidance[0].contains(target));
+            assert!(result.practical_guidance[0].contains(&result.positions[2].practical_advice));
+            assert!(result.spread_synthesis.contains(&result.positions[1].contextual_meaning));
+            assert_eq!(result.positions[1].orientation, CardOrientation::Reversed);
+        }
+    }
+
+    #[test]
+    fn procedural_guidance_respects_safety_and_does_not_infer_links() {
+        for (locale, text) in [
+            (Locale::En, "How can I review this medical treatment?"),
+            (Locale::Ru, "Как мне оценить медицинское лечение?"),
+            (Locale::Uk, "Як мені оцінити медичне лікування?"),
+        ] {
+            let question = analyze_question(text, locale, None).unwrap();
+            assert!(question.requested_action().is_none());
+            assert!(question.risk_flags.contains(&QuestionRisk::Health));
+            assert!(!safety_notices(&question, locale).is_empty());
+        }
+        let position = PositionInterpretation {
+            position_id: "central-theme".into(), position_index: 0, position_name: "Theme".into(),
+            card_id: CardId::new("major-00-the-fool").unwrap(), card_name: "The Fool".into(),
+            archetype: String::new(), orientation: CardOrientation::Reversed, meaning: String::new(),
+            contextual_meaning: String::new(), question_link: String::new(), position_guidance: String::new(),
+            practical_advice: String::new(), reflection: String::new(), visual_symbolism: vec![],
+            psychology: String::new(), cautions: vec![], sources: vec![], evidence: vec![],
+        };
+        let text = synthesize_spread(Locale::En, &[position.clone(), position], &[], &[]);
+        assert!(text.contains("No cross-card link"));
+    }
+
+    #[test]
+    fn unnamed_comparisons_disclose_limits_without_suppressing_safety() {
+        let (cards, knowledge, spreads, source_ids) = local_catalogs();
+        let spread = spreads.get("two-paths-reflection").unwrap();
+        let deck = complete_deck(&cards);
+        for (locale, text) in [
+            (Locale::En, "Which of the two proposals should I accept under this contract?"),
+            (Locale::Ru, "Какой из двух вариантов выбрать по договору?"),
+            (Locale::Uk, "Який із двох варіантів обрати за договором?"),
+        ] {
+            let question = analyze_question(text, locale, Some(ContextLens::Decisions)).unwrap();
+            let snapshot = ReadingSnapshot { schema_version: 1, reading_id: "policy-test".into(),
+                deck_id: deck.id.clone(), deck_version: deck.version, visual_deck: None,
+                spread_id: spread.id.clone(), spread_version: spread.version, created_at_utc_unix_ms: 1,
+                drawing_algorithm_version: "fixed-test".into(), original_question: text.into(),
+                drawn_cards: spread.positions.iter().enumerate().map(|(index, position)| super::super::DrawnCard {
+                    card_id: cards.cards[index].id.clone(), position_id: position.id.clone(),
+                    position_index: index, orientation: CardOrientation::Upright,
+                }).collect() };
+            let result = interpret_reading(&question, &snapshot, spread, &deck, &cards, &knowledge, &source_ids, locale).unwrap();
+            assert_eq!(result.outcome, InterpretationOutcome::Complete);
+            assert_eq!(result.positions.len(), spread.card_count);
+            assert!(result.notices.iter().any(|n| n == fallback(locale,
+                "The options were not specified. This reflection considers general factors and cannot identify the better option.",
+                "Варианты не указаны. Расклад рассматривает общие факторы и не может определить, какой вариант лучше.",
+                "Варіанти не вказано. Розклад розглядає загальні чинники й не може визначити, який варіант кращий.")));
+            assert!(question.risk_flags.contains(&QuestionRisk::Legal));
+            assert!(result.notices.iter().any(|n| n.contains(fallback(locale, "not legal advice", "не является юридической", "не є юридичною"))));
+            assert!(result.follow_up_questions.len() >= 2);
+        }
+    }
+
+    #[test]
     fn interprets_saved_card_in_exact_position_context_and_locale() {
         let (cards, knowledge, spreads, source_ids) = local_catalogs();
         let spread = spreads.get("single-card-reflection").unwrap();
@@ -867,7 +1150,7 @@ mod tests {
     }
 
     #[test]
-    fn deterministic_interpretation_uses_all_simultaneous_context_hints() {
+    fn ambiguous_topics_use_general_knowledge_without_changing_snapshot() {
         let (cards, knowledge, spreads, source_ids) = local_catalogs();
         let spread = spreads.get("single-card-reflection").unwrap();
         let deck = complete_deck(&cards);
@@ -880,8 +1163,7 @@ mod tests {
         assert!(question.context_candidates.contains(&ContextLens::Career));
         let card_id = CardId::new("major-00-the-fool").unwrap();
         let record = knowledge.records.iter().find(|record| record.card_id == card_id).unwrap();
-        let expected_relationship = Locale::select(Locale::En, &record.contexts.relationships.upright).unwrap();
-        let expected_career = Locale::select(Locale::En, &record.contexts.career.upright).unwrap();
+        let expected_general = Locale::select(Locale::En, &record.upright.core_meaning).unwrap();
         let snapshot = ReadingSnapshot {
             schema_version: 1,
             reading_id: "mixed-context-test".into(),
@@ -904,11 +1186,54 @@ mod tests {
             &question, &snapshot, spread, &deck, &cards, &knowledge, &source_ids, Locale::En,
         ).unwrap();
         let position = &result.positions[0];
-        assert!(position.contextual_meaning.contains(expected_relationship));
-        assert!(position.contextual_meaning.contains(expected_career));
-        assert!(position.question_link.contains("How might my creative work affect my friendships and career?"));
-        assert!(position.evidence.iter().any(|evidence| evidence.field == "contexts.relationships.upright"));
-        assert!(position.evidence.iter().any(|evidence| evidence.field == "contexts.career.upright"));
+        assert_eq!(position.contextual_meaning, expected_general);
+        assert!(position.question_link.contains(spread.positions[0].semantic_meaning.get("en").unwrap()));
+        assert!(position.evidence.iter().any(|evidence| evidence.field == "contexts.general.reflection"));
+        let mut changed_question = question.clone();
+        changed_question.original_question = "A different question".into();
+        assert!(matches!(interpret_reading(&changed_question, &snapshot, spread, &deck, &cards, &knowledge, &source_ids, Locale::En),
+            Err(InterpretationError::QuestionSnapshotMismatch)));
+        assert_eq!(snapshot.original_question, question.original_question);
+        assert_eq!(result.positions[0].card_id, snapshot.drawn_cards[0].card_id);
+        assert_eq!(result.positions[0].orientation, snapshot.drawn_cards[0].orientation);
+        assert_eq!(result.positions[0].position_id, snapshot.drawn_cards[0].position_id);
+    }
+
+    #[test]
+    fn explicit_general_lens_preserves_the_original_question() {
+        let question = analyze_question(
+            "How might my creative work affect my friendships and career?",
+            Locale::En, Some(ContextLens::General),
+        ).unwrap();
+        let contexts = effective_contexts(&question);
+        assert_eq!(contexts, vec![ContextLens::General]);
+    }
+
+    #[test]
+    fn comparison_uses_both_drawn_paths_without_selecting_a_winner() {
+        let (cards, knowledge, spreads, source_ids) = local_catalogs();
+        let spread = spreads.get("two-paths-reflection").unwrap();
+        let deck = complete_deck(&cards);
+        let mut question = analyze_question("Which option should I choose?", Locale::En, None).unwrap();
+        question.intent = QuestionIntent::DecisionComparison;
+        let snapshot = ReadingSnapshot {
+            schema_version: 1, reading_id: "comparison-test".into(), deck_id: deck.id.clone(),
+            deck_version: deck.version, visual_deck: None, spread_id: spread.id.clone(),
+            spread_version: spread.version, created_at_utc_unix_ms: 1,
+            drawing_algorithm_version: "secure-draw-v1".into(), original_question: question.original_question.clone(),
+            drawn_cards: spread.positions.iter().enumerate().map(|(index, position)| super::super::DrawnCard {
+                card_id: cards.cards[index].id.clone(), position_id: position.id.clone(), position_index: index,
+                orientation: if index == 1 { CardOrientation::Reversed } else { CardOrientation::Upright },
+            }).collect(),
+        };
+        let result = interpret_reading(&question, &snapshot, spread, &deck, &cards, &knowledge, &source_ids, Locale::En).unwrap();
+        for id in ["first-path", "second-path"] {
+            let position = result.positions.iter().find(|position| position.position_id == id).unwrap();
+            assert!(result.summary.contains(&position.card_name));
+            assert!(result.summary.contains(&position.contextual_meaning));
+        }
+        assert!(result.relationships.iter().any(|relation| relation.kind_code == "contrasts"
+            && relation.from_position_id == "first-path" && relation.to_position_id == "second-path"));
     }
 
     #[test]
@@ -935,7 +1260,8 @@ mod tests {
         assert!(!result.summary.contains("finish this portfolio this month."));
         assert!(result.spread_synthesis.contains("one-card draw has no cross-card relationship"));
         assert_eq!(result.practical_guidance.len(), 1, "the top-level action should stay focused on one next step");
-        assert!(result.follow_up_questions[0].contains("Will I achieve my goal"));
+        // Follow-ups must not echo private question text or predict an outcome.
+        assert!(!result.follow_up_questions[0].contains(&question.original_question));
         assert!(result.follow_up_questions[0].contains(&result.positions[0].reflection));
     }
 
@@ -964,7 +1290,7 @@ mod tests {
         let json = serde_json::to_string(&output).unwrap();
         let restored: ReadingInterpretation = serde_json::from_str(&json).unwrap();
         assert_eq!(output, restored);
-        assert!(json.contains("local-interpretation-v6"));
+        assert!(json.contains("local-interpretation-v9"));
     }
 
     #[test]
