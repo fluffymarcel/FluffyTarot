@@ -17,6 +17,9 @@ const exe = join(fixture, 'FluffyTarrot.exe');
 const locationKey = 'fluffytarrot.yumiko-position.v1';
 const companion = '.welcome .companion, .reading-host:not(.hidden) .companion';
 let app, socket, evaluate, command;
+let webviewProbe = { responses: 0, targets: [], lastError: null };
+let processOutput = "";
+
 const pending = new Map();
 
 async function wait(description, probe, timeout = 12000) {
@@ -40,12 +43,15 @@ async function launch() {
   await new Promise((done) => listener.close(done));
   app = spawn(exe, [], {
     cwd: fixture,
-    stdio: 'ignore',
+    stdio: ['ignore', 'pipe', 'pipe'],
     env: {
       ...process.env,
       WEBVIEW2_USER_DATA_FOLDER: join(fixture, 'webview'),
       WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
     },
+  });
+  for (const stream of [app.stdout, app.stderr]) stream?.on('data', data => {
+    processOutput = (processOutput + data.toString()).slice(-16000);
   });
   await new Promise((ready, reject) => {
     app.once('spawn', ready);
@@ -54,8 +60,12 @@ async function launch() {
   const target = await wait('native Tauri WebView', async () => {
     try {
       const response = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(1000) });
-      return (await response.json()).find(({ type, url }) => type === 'page' && url.startsWith('http://tauri.localhost'));
-    } catch {
+      const targets = await response.json();
+      webviewProbe.responses++;
+      webviewProbe.targets = targets.map(({ type, url }) => ({ type, url }));
+      return targets.find(({ type, url }) => type === 'page' && url.startsWith('http://tauri.localhost'));
+    } catch (error) {
+      webviewProbe.lastError = error.message;
       return undefined;
     }
   }, 45000);
@@ -430,6 +440,12 @@ try {
   else console.log('Installed-model smoke requires the separate disposable model fixture.');
   await closeApp();
   console.log('Windows desktop acceptance passed: Archive and Reading, versioned default, all four styles, run, drag, wheel scaling, resize and restart.');
+} catch (error) {
+  await writeFile(join(screenshotDir, 'acceptance-failure.json'), JSON.stringify({
+    error: error.message, node: process.version, webviewProbe,
+    exitCode: app?.exitCode, signalCode: app?.signalCode, processOutput,
+  }, null, 2));
+  throw error;
 } finally {
   socket?.close();
   if (app && app.exitCode === null && app.signalCode === null) {

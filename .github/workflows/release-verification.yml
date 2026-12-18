@@ -10,6 +10,10 @@ on:
         type: choice
         default: verify
         options: [verify, arch-fixture, preflight-preview, replace-preview]
+      candidate-run:
+        description: Exact successful build.yml run on current main
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -176,16 +180,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          artifact-ids: '16783956255'
-          run-id: '49335066378'
-          github-token: ${{ github.token }}
-          path: candidate
-          merge-multiple: true
+      - name: Download and verify the exact candidate artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate-run }}
+        run: python3 tools/preview-publication.py download candidate
       - name: Verify source, artifacts, release and rollback
         env:
           GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate-run }}
         run: python3 tools/preview-publication.py preflight candidate rollback
       - uses: actions/upload-artifact@v4
         with:
@@ -211,13 +214,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          artifact-ids: '16783956255'
-          run-id: '49335066378'
-          github-token: ${{ github.token }}
-          path: candidate
-          merge-multiple: true
+      - name: Download and verify the exact candidate artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate-run }}
+        run: python3 tools/preview-publication.py download candidate
       - uses: actions/download-artifact@v4
         with:
           name: preview-rollback
@@ -225,4 +226,5 @@ jobs:
       - name: Publish assets after protected owner approval
         env:
           GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate-run }}
         run: python3 tools/preview-publication.py publish candidate rollback

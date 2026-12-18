@@ -189,3 +189,12 @@ Release `477117859` remains `v0.1.1`. The observed annotated tag object is `fe2a
 The focused direct and Rust-manager comparisons used the installed pinned model and runtime. The server stayed alive through sequential requests and cancellation. The Ukrainian greeting reached the 256-token limit in both paths. The application now reports incomplete output, distinguishes a degraded response from a dead process, and keeps the model unqualified. English, Russian and two synthetic Tarot prompts passed structural chat validation. Full language and Tarot quality approval remains open.
 
 The manager drains both process pipes and exposes only fixed stderr categories, process and request metrics, and redacted startup arguments. It checks authenticated slot status after cancellation. The focused Rust comparison and five diagnostic tests passed, and `pnpm check` reported zero errors and warnings. The comparison used disposable copies and the production chat adapter without modifying chat history. Windows UI interaction and Linux runtime behavior were not retested.
+
+
+## V6 Preview continuation — 2026-12-18
+
+The mixed-work-friendships development-corpus expectation now reflects the existing conservative General lens for two explicit topics, retaining both candidate topics. Targeted verification also exposed missing-subject decision scaffolding and a study-habit double classification. The classifier now asks for the missing subject and uses the existing domain-aware practice fallback. EN/RU/UK regression coverage includes friendship nouns.
+
+Preview publication now requires an explicit successful build.yml run on exact current main, its exact attempt and successful package/acceptance jobs, and the verified-release-set artifact digest. Candidate source/build identity and all five package hashes are checked. The existing release ID, annotated tag, metadata, staged uploads, verified rollback, rename order and protected public-release approval remain guarded. Publication is not accepted until the complete package workflow and preflight succeed.
+
+The previous Windows timeout identified an unobserved debugging endpoint while the process was alive; it did not establish native WebView failure. The harness now retains bounded process output and endpoint probe evidence on failure. Its acceptance assertions remain required. No real user profile is used for CI desktop acceptance.

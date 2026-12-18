@@ -64,6 +64,8 @@ jobs:
         run: node tools/cyberpunk-artwork.mjs --verify-production
       - name: Test Cyberpunk artwork validation and CI exclusions
         run: node --test tools/test-cyberpunk-artwork.mjs
+      - name: Test Preview publication provenance guards
+        run: python3 tools/test_preview_publication.py
       - name: Check Svelte and TypeScript
         run: pnpm check
       - name: Build frontend
@@ -183,6 +185,13 @@ jobs:
           $node = (Get-Command node -ErrorAction Stop).Source
           & (Join-Path $tool 'x64/gsudo.exe') --integrity Medium $node $runner (Join-Path $extracted 'FluffyTarrot.exe') (Join-Path $env:RUNNER_TEMP 'desktop-screenshots')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain Windows acceptance diagnostics
+        if: always() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-acceptance-evidence
+          path: ${{ runner.temp }}/desktop-screenshots/*
+          if-no-files-found: warn
       - name: Build Linux package format
         if: runner.os == 'Linux'
         run: pnpm tauri build --bundles ${{ matrix.bundle }}

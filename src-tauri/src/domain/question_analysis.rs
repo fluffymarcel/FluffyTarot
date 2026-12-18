@@ -927,8 +927,8 @@ fn extract_labeled_value(question: &str, markers: &[&str]) -> Option<String> {
 
 fn relationship_terms() -> [&'static [&'static str]; 3] {
     [&["relationship", "partner", "boyfriend", "girlfriend", "marriage", "breakup", "family", "friend", "communication", "boundary", "dating"],
-     &["отнош", "партнер", "парн", "девуш", "свидан", "брак", "расстав", "семь", "друг", "общен", "границ"],
-     &["стосунк", "партнер", "хлопц", "дівчин", "побач", "шлюб", "розрив", "родин", "друг", "спілкуван", "меж"]]
+     &["отнош", "партнер", "парн", "девуш", "свидан", "брак", "расстав", "семь", "друг", "дружб", "общен", "границ"],
+     &["стосунк", "партнер", "хлопц", "дівчин", "побач", "шлюб", "розрив", "родин", "друг", "дружб", "спілкуван", "меж"]]
 }
 fn career_terms() -> [&'static [&'static str]; 3] {
     [&["career", "job", "work", "workplace", "profession", "boss", "colleague", "promotion", "role"],
@@ -946,9 +946,9 @@ fn finance_terms() -> [&'static [&'static str]; 3] {
      &["грош", "фінанс", "інвест", "борг", "кредит", "зарплат", "бюджет", "оренд", "іпотек", "заощад", "дохід"]]
 }
 fn personal_development_terms() -> [&'static [&'static str]; 3] {
-    [&["habit", "postpone", "procrastinat", "personal growth", "self development", "keep avoiding", "why do i keep"],
-     &["привыч", "откладыва", "прокраст", "личное развитие", "саморазвит", "избегаю", "почему я продолжаю"],
-     &["звич", "відклада", "прокраст", "особистий розвиток", "саморозвит", "уникаю", "чому я продовжую"]]
+    [&["postpone", "procrastinat", "personal growth", "self development", "keep avoiding", "why do i keep"],
+     &["откладыва", "прокраст", "личное развитие", "саморазвит", "избегаю", "почему я продолжаю"],
+     &["відклада", "прокраст", "особистий розвиток", "саморозвит", "уникаю", "чому я продовжую"]]
 }
 fn decision_terms() -> [&'static [&'static str]; 3] {
     [&["should i", "should we", "which option", "which path", "choose", "decide", "decision", "between", "whether i"],
@@ -994,7 +994,7 @@ fn is_unresolved_reference(text: &str, locale: Locale) -> bool {
         Locale::Uk => (&["це", "цього", "воно", "так"], &["що", "як", "чому", "означає", "зрозуміти", "відбувається", "тут", "чи", "варто", "мені", "нам", "робити", "зробити", "це", "цього", "воно", "так"]),
     };
     let tokens: Vec<_> = text.split(|c: char| !c.is_alphanumeric()).filter(|t| !t.is_empty()).collect();
-    let starts_with_question = tokens.first().is_some_and(|t| ["what", "how", "why", "что", "как", "почему", "що", "як", "чому"].contains(t));
+    let starts_with_question = tokens.first().is_some_and(|t| ["what", "how", "why", "should", "could", "would", "can", "что", "как", "почему", "стоит", "що", "як", "чому", "чи"].contains(t));
     tokens.len() <= 8 && (tokens.iter().any(|t| references.contains(t)) || starts_with_question)
         && tokens.iter().all(|t| scaffolding.contains(t))
 }
@@ -1214,6 +1214,42 @@ mod tests {
         assert!(analysis.context_candidates.contains(&ContextLens::Relationships));
         assert!(analysis.context_candidates.contains(&ContextLens::Career));
         assert_eq!(analysis.state, QuestionState::Ready);
+    }
+
+    #[test]
+    fn study_habits_keep_the_education_domain_in_all_locales() {
+        for (locale, question) in [
+            (Locale::En, "What study habit could help me stay consistent?"),
+            (Locale::Ru, "Какая учебная привычка поможет мне заниматься регулярно?"),
+            (Locale::Uk, "Яка навчальна звичка допоможе мені вчитися регулярно?"),
+        ] {
+            assert_eq!(analyze_question(question, locale, None).unwrap().context_lens, ContextLens::Education);
+        }
+    }
+
+    #[test]
+    fn empty_decision_scaffolding_requires_a_subject_in_all_locales() {
+        for (locale, question) in [(Locale::En, "Should I?"), (Locale::Ru, "Стоит ли мне?"), (Locale::Uk, "Чи варто мені?")] {
+            let analysis = analyze_question(question, locale, None).unwrap();
+            assert_eq!(analysis.state, QuestionState::NeedsClarification);
+            assert_eq!(analysis.original_question, question);
+        }
+    }
+
+    #[test]
+    fn mixed_work_and_friendships_preserve_both_topics_in_all_locales() {
+        for (locale, question) in [
+            (Locale::En, "How might my new project affect my friendships and my work?"),
+            (Locale::Ru, "Как мой новый проект повлияет на дружбу и карьеру?"),
+            (Locale::Uk, "Як мій новий проєкт вплине на дружбу та кар'єру?"),
+        ] {
+            let analysis = analyze_question(question, locale, None).unwrap();
+            assert_eq!(analysis.original_question, question);
+            assert_eq!(analysis.context_lens, ContextLens::General);
+            assert!(analysis.context_candidates.contains(&ContextLens::Relationships));
+            assert!(analysis.context_candidates.contains(&ContextLens::Career));
+            assert_eq!(analysis.state, QuestionState::Ready);
+        }
     }
 
     #[test]

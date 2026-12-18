@@ -7,33 +7,15 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import re
+import zipfile
 
 REPO = "fluffymarcel/FluffyTarot"
 TAG = "v0.1.1"
 RELEASE = 477117859
-SOURCE = "18d2d3e9022567f64b215065a19281388dd9575d"
-BUILD = "github-49335066378-1"
-RUN = 49335066378
-ARTIFACT = 16783956255
-ARTIFACT_DIGEST = "sha256:397d8cb224e4fa38ca8b12e53900348669b46bfd65d3d1f3d74b2a9c215e529d"
 MANIFEST = "FluffyTarrot-release-manifest.json"
-MANIFEST_SHA = "e2ace4f4c46bebcf46e7305efd56f3fe1e686f3372cc79c345e008f1a78261ab"
-# Public assets verified against the retained rollback copy before this task.
-OLD = {
-    "FluffyTarrot-Windows-x64.zip": (48711256, "2b809f0fd55ede8b65a51ffbdfccab40fb0043ce3985816313e49acc28d2ddf0"),
-    "FluffyTarrot_0.1.1_amd64.AppImage": (125680120, "f2162438437f0ddd0746d06abed15a5b18d09d3640b170b48c36ce6b244e3f6c"),
-    "FluffyTarrot_0.1.1_amd64.deb": (48061760, "7f42a1a3979bb95203c5911ecccf4a75b5e7dc318b741329333d48e7be233966"),
-    "FluffyTarrot-0.1.1-1.x86_64.rpm": (48066906, "66edf1550c144f4ef3c8b00d4585c8654c1864b891bca0b12d75c38b2c0dfc47"),
-    "fluffy-tarrot-bin-0.1.1-1-x86_64.pkg.tar.zst": (47271782, "52c4e241b7200f39bc5fac48062a38a84d2a1ede88a0c0c62e639ab84a4edf07"),
-    MANIFEST: (996, "80e993e9a33ef6a01a7b745f26f5730f2f3709a0d32ab5cbbe3faa91188f00ed"),
-}
-# Only these changes since the package source have been reviewed as non-product inputs.
-REVIEWED = {
-    ".github/workflows/arch-candidate.yml", ".github/workflows/build.yml",
-    ".github/workflows/release-verification.yml", "tools/arch-release-acceptance.sh",
-    "tools/publish-preview-refresh.sh", "tools/preview-publication.py",
-    "docs/RELEASE_READINESS.md", "docs/ROADMAP.md",
-}
+SOURCE = BUILD = RUN = ARTIFACT = ARTIFACT_DIGEST = None
+OLD = {}
 
 
 def require(ok, message):
@@ -73,7 +55,7 @@ def snapshot():
     require(ref["type"] == "tag", "Expected annotated tag")
     tag = api(f"git/tags/{ref['sha']}")
     require(tag["object"]["type"] == "commit" and tag["tag"] == TAG, "Unexpected annotated tag target")
-    return {"tagObject": ref["sha"], "tagTarget": tag["object"]["sha"],
+    return {"releaseMetadata": {k: release.get(k) for k in ("id", "tag_name", "name", "body", "draft", "prerelease", "target_commitish", "published_at")}, "tagObject": ref["sha"], "tagTarget": tag["object"]["sha"],
             "tagMetadata": {k: tag.get(k) for k in ("tag", "message", "tagger", "verification")},
             "assets": [{k: a.get(k) for k in ("id", "name", "size", "digest", "state")}
                        for a in sorted(release["assets"], key=lambda a: a["name"])]}
@@ -93,9 +75,6 @@ def check_source():
     head = os.environ["GITHUB_SHA"]
     require(git("rev-parse", "HEAD") == head and api("git/ref/heads/main")["object"]["sha"] == head,
             "Main changed since dispatch")
-    git("merge-base", "--is-ancestor", SOURCE, head)
-    changed = set(git("diff", "--name-only", SOURCE, head).splitlines())
-    require(changed <= REVIEWED, f"Unreviewed package inputs since source: {changed - REVIEWED}")
     env = api("environments/public-release")
     require(any(r["type"] == "required_reviewers" and r.get("reviewers") for r in env["protection_rules"])
             and any(r["type"] == "branch_policy" for r in env["protection_rules"]),
@@ -104,43 +83,83 @@ def check_source():
 
 
 def check_provenance():
+    global SOURCE, BUILD, RUN, ARTIFACT, ARTIFACT_DIGEST
+    value = os.environ.get("CANDIDATE_RUN", "")
+    require(re.fullmatch(r"[1-9][0-9]*", value), "An explicit candidate run ID is required")
+    RUN = int(value)
     run = api(f"actions/runs/{RUN}")
-    require(run["head_sha"] == SOURCE and run["run_attempt"] == 1 and
-            run["path"] == ".github/workflows/build.yml" and run["event"] == "workflow_dispatch",
-            "Unexpected source run")
-    jobs = api(f"actions/runs/{RUN}/jobs?per_page=100")["jobs"]
-    needed = [j for j in jobs if j["name"] in ("verify", "verify-release-set", "artwork-reproducibility")
-              or j["name"].startswith("package (")]
-    require(len(needed) == 8 and all(j["conclusion"] == "success" for j in needed),
-            "Package matrix did not pass")
-    artifact = api(f"actions/artifacts/{ARTIFACT}")
-    require(artifact["name"] == "verified-release-set" and not artifact["expired"] and
-            artifact["digest"] == ARTIFACT_DIGEST and
-            artifact["workflow_run"]["id"] == RUN and artifact["workflow_run"]["head_sha"] == SOURCE,
-            "Artifact provenance changed")
-    for run_id, name, sha in (
-        (49477485862, "arch-desktop-acceptance", None),
-        (49335064421, "windows-desktop", None),
-    ):
-        evidence = api(f"actions/runs/{run_id}/jobs?per_page=100")["jobs"]
-        require(any(j["name"] == name and j["conclusion"] == "success" for j in evidence),
-                f"Missing successful acceptance: {run_id}")
+    SOURCE = api("git/ref/heads/main")["object"]["sha"]
+    require(run["head_sha"] == SOURCE and run["head_branch"] == "main" and
+            run["path"] == ".github/workflows/build.yml" and run["event"] == "workflow_dispatch" and
+            run["status"] == "completed" and run["conclusion"] == "success" and
+            run["repository"]["full_name"] == REPO, "Candidate is not a successful current-main build")
+    attempt = run["run_attempt"]
+    require(isinstance(attempt, int) and attempt > 0, "Invalid run attempt")
+    BUILD = f"github-{RUN}-{attempt}"
+    jobs = api(f"actions/runs/{RUN}/attempts/{attempt}/jobs?per_page=100")["jobs"]
+    require(len(jobs) < 100, "Unexpected job pagination")
+    for name in ("verify", "verify-release-set", "artwork-reproducibility"):
+        matches = [j for j in jobs if j["name"] == name]
+        require(len(matches) == 1 and matches[0]["conclusion"] == "success", f"Missing successful {name}")
+    packages = [j for j in jobs if j["name"].startswith("package (")]
+    require(len(packages) == 5 and all(j["conclusion"] == "success" for j in packages),
+            "Expected five successful package jobs")
+    require(any("arch-desktop-acceptance" in j["name"] and j["conclusion"] == "success" for j in jobs),
+            "Missing candidate Arch acceptance")
+    artifacts = api(f"actions/runs/{RUN}/artifacts?per_page=100")["artifacts"]
+    require(len(artifacts) < 100, "Unexpected artifact pagination")
+    matches = [a for a in artifacts if a["name"] == "verified-release-set"]
+    require(len(matches) == 1, "Expected one verified release set")
+    artifact = matches[0]
+    require(not artifact["expired"] and artifact["workflow_run"]["id"] == RUN and
+            artifact["workflow_run"]["head_sha"] == SOURCE and
+            re.fullmatch(r"sha256:[0-9a-f]{64}", artifact.get("digest") or ""), "Invalid artifact provenance")
+    ARTIFACT = artifact["id"]
+    ARTIFACT_DIGEST = artifact["digest"]
+
+
+def download_candidate(directory):
+    check_source()
+    check_provenance()
+    require(not directory.exists(), "Candidate directory already exists")
+    archive = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/artifacts/{ARTIFACT}/zip"])
+    require("sha256:" + hashlib.sha256(archive).hexdigest() == ARTIFACT_DIGEST, "Artifact archive digest mismatch")
+    import io
+    with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+        names = bundle.namelist()
+        require(len(names) == 6 and len(set(names)) == 6 and
+                all(Path(n).name == n and not n.startswith(".") for n in names),
+                "Unexpected artifact archive layout")
+        require(bundle.testzip() is None, "Artifact archive CRC failure")
+        directory.mkdir()
+        bundle.extractall(directory)
+    candidate_files(directory)
 
 
 def candidate_files(directory):
     manifest = directory / MANIFEST
-    require(file_identity(manifest)[1] == MANIFEST_SHA, "Manifest digest mismatch")
     data = json.loads(manifest.read_text(encoding="utf-8"))
     require(data["schemaVersion"] == 1 and data["version"] == "0.1.1" and
             data["sourceCommit"] == SOURCE and data["buildId"] == BUILD and
-            data["builtAt"] == "2026-12-14T16:37:52Z", "Manifest identity mismatch")
+            isinstance(data["builtAt"], str) and data["builtAt"].endswith("Z"), "Manifest identity mismatch")
+    from release_artifacts import validate_build
+    validate_build(data)
     packages = data["packages"]
     require(len(packages) == 5 and {p["format"] for p in packages} ==
             {"windows-zip", "appimage", "deb", "rpm", "pacman"}, "Invalid package set")
+    filenames = {
+        "windows-zip": "FluffyTarrot-Windows-x64.zip",
+        "appimage": "FluffyTarrot_0.1.1_amd64.AppImage",
+        "deb": "FluffyTarrot_0.1.1_amd64.deb",
+        "rpm": "FluffyTarrot-0.1.1-1.x86_64.rpm",
+        "pacman": "fluffy-tarrot-bin-0.1.1-1-x86_64.pkg.tar.zst",
+    }
     expected = {MANIFEST: file_identity(manifest)}
     for p in packages:
         name = p["file"]
-        require(Path(name).name == name and name in OLD and name != MANIFEST and name not in expected,
+        require(name == filenames[p["format"]] and isinstance(p["bytes"], int) and p["bytes"] > 0
+                and re.fullmatch(r"[0-9a-f]{64}", p["sha256"]), "Invalid package metadata")
+        require(Path(name).name == name and name != MANIFEST and name not in expected,
                 "Unexpected package filename")
         require(p["downloadUrl"] == f"https://github.com/{REPO}/releases/download/{TAG}/{name}"
                 and p["version"] == "0.1.1", "Unexpected package URL or version")
@@ -162,11 +181,15 @@ def no_other_publication():
 
 
 def preflight(candidate, backup):
+    global OLD
     head = check_source()
     check_provenance()
     expected = candidate_files(candidate)
     no_other_publication()
     before = snapshot()
+    require({a["name"] for a in before["assets"]} == set(expected), "Existing release asset set differs")
+    OLD = {a["name"]: (a["size"], (a["digest"] or "").removeprefix("sha256:")) for a in before["assets"]}
+    require(all(size > 0 and re.fullmatch(r"[0-9a-f]{64}", digest) for size, digest in OLD.values()), "Invalid current asset digests")
     check_assets(before["assets"], OLD)
     backup.mkdir()
     gh("release", "download", TAG, "--repo", REPO, "--dir", backup)
@@ -175,7 +198,7 @@ def preflight(candidate, backup):
         require(file_identity(backup / name) == identity, f"Rollback digest mismatch {name}")
     require(snapshot() == before, "Release changed during backup")
     receipt = {"main": head, "source": SOURCE, "build": BUILD, "before": before,
-               "candidate": expected, "artifact": ARTIFACT}
+               "candidate": expected, "artifact": ARTIFACT, "artifactDigest": ARTIFACT_DIGEST, "old": OLD}
     (backup / "publication-receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     print(json.dumps(receipt, indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -189,13 +212,15 @@ def preflight(candidate, backup):
 
 
 def publish(candidate, backup):
+    global OLD
     head = check_source()
     check_provenance()
     no_other_publication()
     receipt = json.loads((backup / "publication-receipt.json").read_text(encoding="utf-8"))
+    OLD = {k: tuple(v) for k, v in receipt["old"].items()}
     expected = candidate_files(candidate)
     require(receipt["main"] == head and receipt["source"] == SOURCE and receipt["build"] == BUILD
-            and receipt["artifact"] == ARTIFACT and
+            and receipt["artifact"] == ARTIFACT and receipt["artifactDigest"] == ARTIFACT_DIGEST and
             receipt["candidate"] == {k: list(v) for k, v in expected.items()}, "Receipt mismatch")
     for name, identity in OLD.items():
         require(file_identity(backup / name) == identity, f"Rollback changed {name}")
@@ -217,6 +242,9 @@ def publish(candidate, backup):
     def guard_ref():
         require(api("git/ref/heads/main")["object"]["sha"] == head, "Main changed")
         require(api(f"git/ref/tags/{TAG}")["object"]["sha"] == before["tagObject"], "Tag changed")
+        current_release = api(f"releases/{RELEASE}")
+        require({k: current_release.get(k) for k in before["releaseMetadata"]} == before["releaseMetadata"],
+                "Release metadata changed")
 
     with tempfile.TemporaryDirectory() as temp:
         try:
@@ -263,8 +291,12 @@ def publish(candidate, backup):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("preflight", "publish"))
+    parser.add_argument("mode", choices=("download", "preflight", "publish"))
     parser.add_argument("candidate", type=Path)
-    parser.add_argument("backup", type=Path)
+    parser.add_argument("backup", type=Path, nargs="?")
     args = parser.parse_args()
-    (preflight if args.mode == "preflight" else publish)(args.candidate, args.backup)
+    if args.mode == "download":
+        download_candidate(args.candidate)
+    else:
+        require(args.backup is not None, "Backup directory required")
+        (preflight if args.mode == "preflight" else publish)(args.candidate, args.backup)
